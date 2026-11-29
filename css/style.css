@@ -5342,3 +5342,13 @@ body.nav-open { overflow: hidden !important; }
 /* Kategorie-Sprungmenü (Gravel, Wandern): klebt unter dem Header über die ganze Seite */
 .kat-nav{position:sticky!important;top:78px!important;z-index:900!important;box-shadow:0 4px 14px rgba(0,0,0,.25);}
 @media (max-width:768px){.kat-nav{top:58px!important;}}
+
+/* Mobil: Sprungmenü als eine wischbare Zeile statt mehrzeiliger Block, damit es beim Scrollen nicht die Seite verdeckt */
+@media (max-width:768px){
+  .kat-nav{flex-wrap:nowrap!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:6px!important;gap:6px!important;border-radius:0 0 10px 10px!important;margin-left:-4px!important;margin-right:-4px!important;}
+  .kat-nav::-webkit-scrollbar{display:none;}
+  .kat-nav a{flex:0 0 auto!important;white-space:nowrap!important;font-size:.78rem!important;padding:5px 9px!important;line-height:1.2!important;}
+}
+/* Mobil: Menü-Knopf im dunklen Header sichtbar machen */
+.site-header .hamburger-line{background:#fff!important;}
+.site-header .nav-toggle{border-color:rgba(255,255,255,.6)!important;}
