@@ -10,16 +10,16 @@ E = lambda t: html.escape(t, quote=False)
 H2 = lambda i, t: f'<h2 id="{i}" style="color:#14532d;margin:34px 0 10px;scroll-margin-top:140px;">{t}</h2>'
 P = lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 TH = 'style="text-align:left;padding:7px 10px;background:#e8f5e9;color:#14532d;"'
-TD = 'style="padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#1f2933;vertical-align:top;"'
+TD = 'style="padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#1f2933;vertical-align:top;overflow-wrap:anywhere;"'
 
 def tab(kopf, rows):
-    return ('<table style="width:100%;border-collapse:collapse;font-size:.94rem;margin:8px 0 14px;">'
+    return ('<table style="width:100%;border-collapse:collapse;font-size:.94rem;margin:8px 0 14px;table-layout:fixed;">'
             + '<tr>' + ''.join(f'<th {TH}>{E(k)}</th>' for k in kopf) + '</tr>'
             + ''.join('<tr>' + ''.join(f'<td {TD}>{c}</td>' for c in r) + '</tr>' for r in rows) + '</table>')
 
 def kv(rows):
-    return ('<table style="width:100%;border-collapse:collapse;font-size:.94rem;margin:8px 0 14px;">'
-            + ''.join(f'<tr><th style="text-align:left;padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#14532d;width:30%;vertical-align:top;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
+    return ('<table style="width:100%;border-collapse:collapse;font-size:.94rem;margin:8px 0 14px;table-layout:fixed;">'
+            + ''.join(f'<tr><th style="text-align:left;padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#14532d;width:34%;vertical-align:top;overflow-wrap:anywhere;hyphens:auto;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
 
 def karte(id_, img, kopf, titel, text, fakten, quellen, extra=''):
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in quellen)
@@ -85,8 +85,9 @@ FIRST = karte('obere-firstalm', 'obere-firstalm-terrasse.jpg', 'Obere Firstalm �
     [('Öffnungszeiten', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'),
      ('Frühstück', '8–10 Uhr, 17,50 € pro Person'),
      ('Rodeln', 'Mondscheinrodeln ab 27.11.2026, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €'),
+     ('Übernachtung', 'Doppelzimmer 159 € pro Nacht inkl. Frühstück, Familienzimmer ab 163 €, Ferienwohnung ab 110 € (je 2 Personen) – alle Preise und Buchung <a href="/huetten.html#obere-firstalm">im Hüttenführer</a> und <a href="https://www.firstalm.de/" target="_blank" rel="noopener">auf firstalm.de</a>'),
      ('Telefon', '<a href="tel:+4980267302">08026 7302</a>')],
-    [('Angabe der Hütte, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html')],
+    [('Angabe der Hütte, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('firstalm.de, Stand 29.11.2026', 'https://www.firstalm.de/')],
     '<p style="font-size:.84rem;margin:6px 0 0;"><a href="/content/winter/firstalm-rodelbahn.html">→ Rodelbahn Obere Firstalm</a></p>')
 b.append(H2('einkehr', '🍕 Einkehr im Skigebiet') + GRID + LYRA + FIRST + '</div>' +
          P('Weitere Hütten rund um den Spitzingsee: <a href="/huetten.html">Hütten &amp; Almen</a>.'))

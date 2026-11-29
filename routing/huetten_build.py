@@ -9,13 +9,13 @@ F = 'huetten.html'
 E = lambda t: html.escape(t, quote=False)
 H2 = lambda i, t: f'<h2 id="{i}" style="color:#14532d;margin:34px 0 8px;scroll-margin-top:140px;">{t}</h2>'
 P = lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
-TD = 'style="padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#1f2933;vertical-align:top;"'
+TD = 'style="padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#1f2933;vertical-align:top;overflow-wrap:anywhere;"'
 BW, HR, MU = 'https://www.bergwelten.com/h/', 'https://www.hoehenrausch.de/huetten/', 'https://www.muenchen.de/freizeit/berge-uebersicht/berghuetten/'
 TAGTXT = {'e': '🍽️ Einkehr', 'u': '🛏 Übernachtung', 'w': '❄️ Winter offen', 's': '☀️ nur Sommer', 'b': '🚡 mit Bahn'}
 
 def kv(rows):
-    return ('<table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 8px;">'
-            + ''.join(f'<tr><th style="text-align:left;padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#14532d;width:32%;vertical-align:top;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
+    return ('<table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 8px;table-layout:fixed;">'
+            + ''.join(f'<tr><th style="text-align:left;padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#14532d;width:36%;vertical-align:top;overflow-wrap:anywhere;hyphens:auto;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
 
 def tel(n, show):
     return f'<a href="tel:{n}">{show}</a>'
@@ -43,11 +43,18 @@ GRID = '<div class="hgrid" style="display:grid;grid-template-columns:repeat(auto
 # ---------------- Daten ----------------
 FIRSTALM = [
  dict(id='obere-firstalm', top=True, name='Obere Firstalm', hoehe='1.375 m', kopf='⭐ Unsere Alm · Berggasthof · Spitzingsee', bild='obere-firstalm-terrasse.jpg', tags='euwb',
-      text='Der Berggasthof oberhalb des Spitzingsees, direkt an der beleuchteten 2,5-km-Rodelbahn. Bayerische Küche, Zimmer und Lager, im Winter Mondscheinrodeln bis 22:30 Uhr.',
-      f=[('Geöffnet', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'), ('Frühstück', '8–10 Uhr, 17,50 € pro Person'),
-         ('Übernachtung', '42 Betten in Zimmern, 30 Lagerplätze (bergwelten)'), ('Zustieg', 'ca. 40 min ab Spitzingsattel, 246 Hm (bergwelten)'),
+      text='Der Berggasthof oberhalb des Spitzingsees, direkt an der beleuchteten 2,5-km-Rodelbahn. Bayerische Küche, Übernachtung in Doppel- und Familienzimmern oder in der Ferienwohnung, im Winter Mondscheinrodeln bis 22:30 Uhr.',
+      f=[('Geöffnet', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'), ('Frühstück', '8–10 Uhr, 17,50 € pro Person; bei Übernachtung im Zimmerpreis enthalten'),
+         ('Doppelzimmer', '159 € pro Nacht inkl. Frühstück; 30 % Ermäßigung als Einzelzimmer'),
+         ('Vierbett- & Familienzimmer', 'ab 163 € pro Nacht inkl. Frühstück für 2 Personen; je weitere erwachsene Person 51,50 €, je weiteres Kind 33 €'),
+         ('Ferienwohnung', 'ab 110 € pro Nacht für 2 Personen; je weitere erwachsene Person 20 €, je weiteres Kind 15 €'),
+         ('Zuschläge', 'Fremdenverkehrsbeitrag pro Person und Nacht 2 € (Erwachsene), 1 € (Kinder); Hund 15 € pro Nacht'),
+         ('Zimmer', 'Dusche/WC, Fernseher, WLAN'),
+         ('Gruppen', 'ab 10 Personen Menü- und Buffetvorschläge zur Auswahl'),
+         ('Hinweise', 'nicht mit dem eigenen Pkw erreichbar; keine Zimmer für Junggesellenabschiede oder ähnliche Partys'),
+         ('Buchen', '<a href="https://www.firstalm.de/" target="_blank" rel="noopener">direkt auf firstalm.de</a>'), ('Zustieg', 'ca. 40 min ab Spitzingsattel, 246 Hm (bergwelten)'),
          ('Winter', 'Rodelbahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Sattel 8 €/Tag'), ('Kontakt', tel('+4980267302', '08026 7302') + ' · info@firstalm.de')],
-      q=[('Angaben der Oberen Firstalm, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('bergwelten', BW + 'obere-firstalm')]),
+      q=[('firstalm.de (Zimmer & Preise), Stand 29.11.2026', 'https://www.firstalm.de/'), ('Angaben der Oberen Firstalm, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('bergwelten (Zustieg)', BW + 'obere-firstalm')]),
  dict(id='lyra-alm', top=True, name='Lyra Alm Schirmbar', hoehe='Talstation Stümpflingbahn', kopf='⭐ Gehört zur Oberen Firstalm · nur im Winter', bild='lyra-alm-kabine.jpg', tags='ew',
       text='Die Schirmbar am Lyralift direkt am Pistenende: Pizza, Flammkuchen, Leberkassemmel, Germknödel, Chili con carne und Après-Ski. Donnerstag und Freitag zum Nachtskilauf bis 23 Uhr.',
       f=[('Adresse', 'Lyraweg 6, 83727 Schliersee'), ('Geöffnet', 'nur in der Wintersaison; laut Google Sa–Mi 9–17, Do–Fr 9–23 Uhr'),
