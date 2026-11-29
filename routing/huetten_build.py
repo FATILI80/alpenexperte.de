@@ -47,7 +47,7 @@ FIRSTALM = [
       f=[('Geöffnet', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'), ('Frühstück', '8–10 Uhr, 17,50 € pro Person; bei Übernachtung im Zimmerpreis enthalten'),
          ('Doppelzimmer', '159 € pro Nacht inkl. Frühstück; 30 % Ermäßigung als Einzelzimmer'),
          ('Vierbett- & Familienzimmer', 'ab 163 € pro Nacht inkl. Frühstück für 2 Personen; je weitere erwachsene Person 51,50 €, je weiteres Kind 33 €'),
-         ('Ferienwohnung', 'ab 110 € pro Nacht für 2 Personen; je weitere erwachsene Person 20 €, je weiteres Kind 15 €'),
+         ('Ferienwohnung', 'an der Unteren Firstalm, ca. 200 m (5 min zu Fuß) unterhalb: 1 Schlafzimmer mit Doppelbett, Wohnküche, Dusche/WC; ab 110 € pro Nacht für 2 Personen, je weitere erwachsene Person 20 €, je weiteres Kind 15 €'),
          ('Zuschläge', 'Fremdenverkehrsbeitrag pro Person und Nacht 2 € (Erwachsene), 1 € (Kinder); Hund 15 € pro Nacht'),
          ('Zimmer', 'Dusche/WC, Fernseher, WLAN'),
          ('Gruppen', 'ab 10 Personen Menü- und Buffetvorschläge zur Auswahl'),
@@ -64,7 +64,7 @@ FIRSTALM = [
 SPITZING = [
  dict(id='untere-firstalm', name='Untere Firstalm', hoehe='1.318 m', kopf='Berggasthof · Firstgraben', bild='untere-firstalm.jpg', tags='ew',
       text='Wenige Minuten unterhalb der Oberen Firstalm im Firstgraben zwischen Brecherspitz, Bodenschneid und Suttenstein. Am schnellsten vom Parkplatz Kurvenlift.',
-      f=[('Geöffnet', 'ganzjährig; laut hoehenrausch Mi–Mo 9–17 Uhr, Di Ruhetag'), ('Übernachtung', 'nein (komoot)'), ('Web', 'unterefirstalm.de')],
+      f=[('Geöffnet', 'ganzjährig; laut hoehenrausch Mi–Mo 9–17 Uhr, Di Ruhetag'), ('Übernachtung', 'Ferienwohnung der Oberen Firstalm, Buchung über <a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a> – Preise <a href="#obere-firstalm">bei der Oberen Firstalm</a>'), ('Web', 'unterefirstalm.de')],
       q=[('hoehenrausch', HR + 'untere-firstalm/')]),
  dict(id='jagahuettn', name="Jagahütt'n am Stümpfling", hoehe='ca. 1.485 m', kopf='Berghütte · Bergstation Stümpflingbahn', bild='jagahuettn.jpg', tags='ewb',
       text='Die Hütte an der Bergstation der Stümpflingbahn – im Winter mitten im Skigebiet, im Sommer mit der Bahn oder zu Fuß erreichbar.',

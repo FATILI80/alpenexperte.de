@@ -85,7 +85,7 @@ FIRST = karte('obere-firstalm', 'obere-firstalm-terrasse.jpg', 'Obere Firstalm �
     [('Öffnungszeiten', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'),
      ('Frühstück', '8–10 Uhr, 17,50 € pro Person'),
      ('Rodeln', 'Mondscheinrodeln ab 27.11.2026, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €'),
-     ('Übernachtung', 'Doppelzimmer 159 € pro Nacht inkl. Frühstück, Familienzimmer ab 163 €, Ferienwohnung ab 110 € (je 2 Personen) – alle Preise und Buchung <a href="/huetten.html#obere-firstalm">im Hüttenführer</a> und <a href="https://www.firstalm.de/" target="_blank" rel="noopener">auf firstalm.de</a>'),
+     ('Übernachtung', 'Doppelzimmer 159 € pro Nacht inkl. Frühstück, Familienzimmer ab 163 €, Ferienwohnung an der Unteren Firstalm ab 110 € (je 2 Personen) – alle Preise und Buchung <a href="/huetten.html#obere-firstalm">im Hüttenführer</a> und <a href="https://www.firstalm.de/" target="_blank" rel="noopener">auf firstalm.de</a>'),
      ('Telefon', '<a href="tel:+4980267302">08026 7302</a>')],
     [('Angabe der Hütte, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('firstalm.de, Stand 29.11.2026', 'https://www.firstalm.de/')],
     '<p style="font-size:.84rem;margin:6px 0 0;"><a href="/content/winter/firstalm-rodelbahn.html">→ Rodelbahn Obere Firstalm</a></p>')
