@@ -114,6 +114,10 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
    ('Blomberg Blitz','Ganzjahres-Rodelbahn (Schienenbahn)','leicht','läuft auch im Winter – keine Naturrodelbahn')],
    kopf=['Bahn','Länge','Anspruch','Hinweis'])+
  P('Für die Naturrodelbahn am Blomberg nennen die Quellen keine einheitliche Länge; die Bergbahn meldet den aktuellen Zustand unter blombergbahn.de.')+
+ H2('🇦🇹 Grenzgänger: Tirol')+tab([
+   ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')],
+   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
+ P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird uns von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
  H2('⚠️ Sicher rodeln')+'<ul style="line-height:1.7;color:#1f2933;"><li>Helm, vor allem für Kinder.</li><li>Beim Aufstieg am Rand gehen – Rodelbahnen sind oft zugleich der Aufstiegsweg.</li><li>Abstand halten, nicht im Auslauf stehen bleiben.</li><li>Zustand der Bahn vorab beim Betreiber oder der Hütte erfragen.</li></ul>'+
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
           ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
@@ -123,6 +127,9 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('bergwelten.com – Von der Neureuth nach Gmund: 3,7 km','https://www.bergwelten.com/t/r/7560'),
           ('bergwelten.com – Riederstein: 1,7 km','https://www.bergwelten.com/t/r/7562'),
           ('bergwelten.com – Aueralm: 4,3 km','https://www.bergwelten.com/touren/aueralm'),
+          ('Tirol Werbung – Kala-Alm-Rodelbahn: 3 km, 390 Hm, 1 h 15 min','https://www.tyrol.com/things-to-do/sports/tobogganing/toboggan-runs/a-kala-alm-toboggan-run'),
+          ('almenrausch.at – Kala Alm Naturrodelbahn: 424 Hm, 1–1,5 h','https://www.almenrausch.at/touren/detail/kala-alm-naturrodelbahn/'),
+          ('bergtour-online.de – Kala Alm: beleuchtete Abfahrt, Rodelverleih','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/kala-alm-rodel-kufstein/'),
           ('bergwelten.com – Vom Hirschberg nach Kreuth-Scharling: 4,5 km','https://www.bergwelten.com/t/r/7563'),
           ('DAV – Schlemmen und Rodeln (Rotwandhaus nicht präpariert)','https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8'),
           ('karwendel-urlaub.de – Wallberg: 6,5 km, ca. 825 Hm','https://www.karwendel-urlaub.de/?p=2832'),
