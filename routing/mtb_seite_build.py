@@ -25,7 +25,7 @@ body_open = re.search(r"<body[^>]*>", SRC).group(0)
 kl = (ROOT / "content/klettern/index.html").read_text(encoding="utf-8")
 a = kl.find('<header class="site-header"'); e = kl.find("</header>", a) + 9
 HEADER = kl[a:e].replace(" nav-link--active", "").replace(' aria-current="page"', "")
-i = SRC.find("Faktor-10 Wissenschaftliches Kompendium"); a = SRC.rfind("<section", 0, i); e = SRC.find("</section>", i) + 10
+i = SRC.find("Kompendium: Wissen mit Quellen"); a = SRC.rfind("<section", 0, i); e = SRC.find("</section>", i) + 10
 KOMPENDIUM = SRC[a:e]
 i = SRC.find("Was bedeutet die Singletrail-Skala"); a = SRC.rfind('<div class="silo-card"', 0, i)
 STS = SRC[a:divend(SRC, a)]

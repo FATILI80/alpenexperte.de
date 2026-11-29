@@ -42,7 +42,7 @@ def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
 </head><body>
 {HEADER}
 <main class="ka" id="main"><article>
-<span class="badge">🔬 Faktor-10 Gravel-Kompendium · Teil {nr} von 5</span>
+<span class="badge">🔬 Gravel-Kompendium · Teil {nr} von 5</span>
 <h1>{titel}</h1>
 <p class="lead">{lead}</p>
 {body}
