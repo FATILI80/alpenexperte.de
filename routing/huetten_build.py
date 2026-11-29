@@ -48,7 +48,7 @@ FIRSTALM = [
          ('Übernachtung', '42 Betten in Zimmern, 30 Lagerplätze (bergwelten)'), ('Zustieg', 'ca. 40 min ab Spitzingsattel, 246 Hm (bergwelten)'),
          ('Winter', 'Rodelbahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Sattel 8 €/Tag'), ('Kontakt', tel('+4980267302', '08026 7302') + ' · info@firstalm.de')],
       q=[('Angaben der Oberen Firstalm, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('bergwelten', BW + 'obere-firstalm')]),
- dict(id='lyra-alm', top=True, name='Lyra Alm Schirmbar', hoehe='Talstation Stümpflingbahn', kopf='⭐ Gehört zur Oberen Firstalm · nur im Winter', bild='Alm-Restaurants.jpg', tags='ew',
+ dict(id='lyra-alm', top=True, name='Lyra Alm Schirmbar', hoehe='Talstation Stümpflingbahn', kopf='⭐ Gehört zur Oberen Firstalm · nur im Winter', bild='lyra-alm-kabine.jpg', tags='ew',
       text='Die Schirmbar am Lyralift direkt am Pistenende: Pizza, Flammkuchen, Leberkassemmel, Germknödel, Chili con carne und Après-Ski. Donnerstag und Freitag zum Nachtskilauf bis 23 Uhr.',
       f=[('Adresse', 'Lyraweg 6, 83727 Schliersee'), ('Geöffnet', 'nur in der Wintersaison; laut Google Sa–Mi 9–17, Do–Fr 9–23 Uhr'),
          ('Kontakt', tel('+4980263959390', '08026 3959390') + ' · info@firstalm.de')],
@@ -338,6 +338,7 @@ for pat in [r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*', r'<!--
     tail = re.sub(pat, '', tail, flags=re.S)
 i = tail.find('<footer')
 if re.search(r'amazon|awin|urwahn|lucky|digistore', tail[:i], re.I): tail = tail[:0] + tail[i:]
+tail = re.sub(r"<script>\s*\(function\(\)\{var bt=document\.querySelectorAll\('#hfilter button'\).*?</script>\s*", '', tail, flags=re.S)
 tail = tail.replace('</body>', JS + '</body>', 1)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok', len(ALLE))

@@ -67,7 +67,7 @@ b.append(H2('pisten', '🎿 Pisten, Parks &amp; Kinderbereiche') + tab(['Abfahrt
     '')
 
 # Einkehr
-LYRA = karte('lyra-alm', 'Alm-Restaurants.jpg', '⭐ Gehört zur Oberen Firstalm · direkt am Pistenende · nur im Winter',
+LYRA = karte('lyra-alm', 'lyra-alm-kabine.jpg', '⭐ Gehört zur Oberen Firstalm · direkt am Pistenende · nur im Winter',
     'Lyra Alm Schirmbar', 'Die Schirmbar am Lyralift, gleich bei der Talstation der Stümpflingbahn: Einkehrschwung zum Schluss, Après-Ski und an den Nachtskilauf-Abenden bis spät geöffnet. Auf der Karte stehen unter anderem Pizza, Flammkuchen, Leberkassemmel, Germknödel – und das Chili con carne, auf das das Firstalm-Team schwört.',
     [('Adresse', 'Lyraweg 6, 83727 Schliersee (am Lyralift, nahe Talstation Stümpflingbahn)'),
      ('Telefon', '<a href="tel:+4980263959390">08026 3959390</a>'),
@@ -76,7 +76,10 @@ LYRA = karte('lyra-alm', 'Alm-Restaurants.jpg', '⭐ Gehört zur Oberen Firstalm
      ('Angebot', 'Getränke, warme Speisen, Sitzplätze im Freien, auch zum Mitnehmen'),
      ('Events', 'Après-Ski und Veranstaltungen – aktuelle Termine auf Instagram und Facebook der Schirmbar'),
      ('Ab Oberer Firstalm', 'zu Fuß oder auf Ski bergab, ca. 3,5 km (Google Maps)')],
-    [('Angaben der Oberen Firstalm, Öffnungszeiten laut Google (Stand Nov. 2026)', '#quellen')])
+    [('Angaben der Oberen Firstalm, Öffnungszeiten laut Google (Stand Nov. 2026)', '#quellen')],
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">'
+     '<img src="/images/lyra-alm-terrasse.jpg" alt="Terrasse der Lyra Alm mit Blick auf Talstation, Piste und Kabine" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:6px;">'
+     '<img src="/images/lyra-alm-innen.jpg" alt="Gastraum der Lyra Alm Schirmbar mit Panoramafenstern" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:6px;"></div>')
 FIRST = karte('obere-firstalm', 'obere-firstalm-terrasse.jpg', 'Obere Firstalm · 1.375 m · täglich 11–22 Uhr',
     'Obere Firstalm', 'Die Alm oberhalb des Skigebiets: Küche 11–21 Uhr, Frühstück 8–10 Uhr, abends Mondscheinrodeln auf der beleuchteten Rodelbahn hinunter zum Spitzingsattel.',
     [('Öffnungszeiten', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'),
