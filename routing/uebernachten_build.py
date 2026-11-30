@@ -41,7 +41,7 @@ b.append(q.liste())
 
 # --- Booking.com über CJ (Anzeige) – Firstalm bleibt immer oben und direkt
 from urllib.parse import quote
-CJ = 'https://www.dpbolvw.net/click-101928035-13006903?sid=uebernachten&url='
+CJ = 'https://www.anrdoezrs.net/click-101928035-13011924?sid=uebernachten&url='
 ORTE = ['Spitzingsee', 'Schliersee', 'Neuhaus (Schliersee)', 'Bayrischzell', 'Fischbachau', 'Miesbach', 'Tegernsee', 'Rottach-Egern', 'Bad Wiessee', 'Kreuth']
 def blink(ort):
     return CJ + quote('https://www.booking.com/searchresults.de.html?ss=' + quote(ort + ', Bayern'), safe='')
@@ -53,7 +53,7 @@ b.insert(len(b)-1, H2('region', '🏘 Weitere Unterkünfte in der Region', 'Fall
  + BOX('<span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.75rem;font-weight:700;">Anzeige</span> Die folgenden Links führen zu Booking.com (Partnerprogramm über CJ). Buchst du darüber, erhalten wir eine Provision; der Preis ändert sich für dich nicht. Die Obere Firstalm buchst du bitte immer direkt.', '#f8fafc', '#94a3b8')
  + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">'
  + ''.join(f'<a href="{blink(o)}" target="_blank" rel="sponsored noopener nofollow" style="background:#003580;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;">{o} →</a>' for o in ORTE)
- + '</div><img src="https://www.awltovhc.com/image-101928035-13006903" width="1" height="1" alt="" style="border:0;position:absolute;">'
+ + '</div><img src="https://www.awltovhc.com/image-101928035-13011924" width="1" height="1" alt="" style="border:0;position:absolute;">'
  + WIDGET)
 
 
