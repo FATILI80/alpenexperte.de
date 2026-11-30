@@ -22,7 +22,7 @@ b.append(TAB(['Zimmer', 'Preis pro Nacht', 'Hinweis'], [
 b.append(UL(['<strong>Ausstattung der Zimmer:</strong> Dusche/WC, Fernseher, WLAN.' + q(*FA),
              '<strong>Gruppen ab 10 Personen:</strong> Auswahl aus Menü- und Buffetvorschlägen.' + q(*FA),
              '<strong>Küche:</strong> täglich bis 21 Uhr, Haus bis 22 Uhr geöffnet.' + q(*FA),
-             '<strong>Im Winter:</strong> Mondscheinrodeln auf der beleuchteten Rodelbahn bis 22:30 Uhr – <a href="/content/winter/firstalm-rodelbahn.html">Infos zur Rodelbahn</a>.']))
+             '<strong>Im Winter:</strong> Mondscheinrodeln auf der beleuchteten Rodelbahn bis 22:30 Uhr, ab Januar montags Livemusik – <a href="/content/winter/firstalm-rodelbahn.html">Infos zur Rodelbahn</a> · aktueller Bahnstatus auf <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a>.']))
 b.append(BOX('<strong>Wichtig vor der Buchung:</strong> Die Obere Firstalm ist <strong>nicht mit dem eigenen Pkw erreichbar</strong>. Zimmer für Junggesellenabschiede oder ähnliche Partys werden nicht vergeben.' + q(*FA), '#fef2f2', '#b91c1c'))
 b.append(P(BTN('Direkt auf firstalm.de buchen', 'https://www.firstalm.de/') + BTN('Anrufen: 08026 7302', 'tel:+4980267302') + BTN('E-Mail: info@firstalm.de', 'mailto:info@firstalm.de')))
 

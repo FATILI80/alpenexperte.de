@@ -44,7 +44,7 @@ GRID = '<div class="hgrid" style="display:grid;grid-template-columns:repeat(auto
 FIRSTALM = [
  dict(id='obere-firstalm', top=True, name='Obere Firstalm', hoehe='1.375 m', kopf='⭐ Unsere Alm · Berggasthof · Spitzingsee', bild='obere-firstalm-terrasse.jpg', tags='euwb',
       text='Der Berggasthof oberhalb des Spitzingsees, direkt an der beleuchteten 2,5-km-Rodelbahn. Bayerische Küche, Übernachtung in Doppel- und Familienzimmern oder in der Ferienwohnung, im Winter Mondscheinrodeln bis 22:30 Uhr.',
-      f=[('Geöffnet', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'), ('Frühstück', '8–10 Uhr, 17,50 € pro Person; bei Übernachtung im Zimmerpreis enthalten'),
+      f=[('Geöffnet', 'täglich 8–22 Uhr (Frühstück 8–10 Uhr), ab 22 Uhr Hüttenruhe; Küche bis 21 Uhr'), ('Frühstück', '8–10 Uhr, 17,50 € pro Person; bei Übernachtung im Zimmerpreis enthalten'),
          ('Doppelzimmer', '159 € pro Nacht inkl. Frühstück; 30 % Ermäßigung als Einzelzimmer'),
          ('Vierbett- & Familienzimmer', 'ab 163 € pro Nacht inkl. Frühstück für 2 Personen; je weitere erwachsene Person 51,50 €, je weiteres Kind 33 €'),
          ('Ferienwohnung', 'an der Unteren Firstalm, ca. 200 m (5 min zu Fuß) unterhalb: 1 Schlafzimmer mit Doppelbett, Wohnküche, Dusche/WC; ab 110 € pro Nacht für 2 Personen, je weitere erwachsene Person 20 €, je weiteres Kind 15 €'),
@@ -62,7 +62,7 @@ FIRSTALM = [
       q=[('Angaben der Oberen Firstalm', '/content/skigebiete/#lyra-alm')]),
  dict(id='untere-firstalm', top=True, name='Untere Firstalm', hoehe='1.318 m', kopf='⭐ Gehört zur Oberen Firstalm · Berggasthof · Firstgraben', bild='untere-firstalm.jpg', tags='euw',
       text='Wenige Minuten unterhalb der Oberen Firstalm im Firstgraben zwischen Brecherspitz, Bodenschneid und Suttenstein. Am schnellsten vom Parkplatz Kurvenlift.',
-      f=[('Geöffnet', 'ganzjährig; Zeiten bitte über die Obere Firstalm erfragen: <a href="tel:+4980267302">08026 7302</a>'), ('Übernachtung', 'Ferienwohnung (1 Schlafzimmer, Wohnküche, Dusche/WC), Buchung über <a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a> – Preise <a href="#obere-firstalm">bei der Oberen Firstalm</a>'), ('Web', 'unterefirstalm.de')],
+      f=[('Geöffnet', 'ganzjährig; im Winter täglich bis 17 Uhr (<a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a>, Stand 30.11.2026). Rückfragen: <a href="tel:+4980267302">08026 7302</a>'), ('Übernachtung', 'Ferienwohnung (1 Schlafzimmer, Wohnküche, Dusche/WC), Buchung über <a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a> – Preise <a href="#obere-firstalm">bei der Oberen Firstalm</a>'), ('Web', 'unterefirstalm.de')],
       q=[('Angaben der Oberen Firstalm, Stand 30.11.2026', 'https://www.firstalm.de/'), ('hoehenrausch (Lage)', HR + 'untere-firstalm/')]),
 ]
 SPITZING = [

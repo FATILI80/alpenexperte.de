@@ -80,9 +80,9 @@ LYRA = karte('lyra-alm', 'lyra-alm-kabine.jpg', '⭐ Gehört zur Oberen Firstalm
     '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">'
      '<img src="/images/lyra-alm-terrasse.jpg" alt="Terrasse der Lyra Alm mit Blick auf Talstation, Piste und Kabine" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:6px;">'
      '<img src="/images/lyra-alm-innen.jpg" alt="Gastraum der Lyra Alm Schirmbar mit Panoramafenstern" loading="lazy" style="width:100%;height:120px;object-fit:cover;border-radius:6px;"></div>')
-FIRST = karte('obere-firstalm', 'obere-firstalm-terrasse.jpg', 'Obere Firstalm · 1.375 m · täglich 11–22 Uhr',
+FIRST = karte('obere-firstalm', 'obere-firstalm-terrasse.jpg', 'Obere Firstalm · 1.375 m · täglich 8–22 Uhr',
     'Obere Firstalm', 'Die Alm oberhalb des Skigebiets: Küche 11–21 Uhr, Frühstück 8–10 Uhr, abends Mondscheinrodeln auf der beleuchteten Rodelbahn hinunter zum Spitzingsattel.',
-    [('Öffnungszeiten', 'täglich 11–22 Uhr, ab 22 Uhr Hüttenruhe; Küche 11–21 Uhr'),
+    [('Öffnungszeiten', 'täglich 8–22 Uhr (Frühstück 8–10 Uhr), ab 22 Uhr Hüttenruhe; Küche bis 21 Uhr'),
      ('Frühstück', '8–10 Uhr, 17,50 € pro Person'),
      ('Rodeln', 'Mondscheinrodeln ab 27.11.2026, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €'),
      ('Übernachtung', 'Doppelzimmer 159 € pro Nacht inkl. Frühstück, Familienzimmer ab 163 €, Ferienwohnung an der Unteren Firstalm ab 110 € (je 2 Personen) – alle Preise und Buchung <a href="/huetten.html#obere-firstalm">im Hüttenführer</a> und <a href="https://www.firstalm.de/" target="_blank" rel="noopener">auf firstalm.de</a>'),
