@@ -18,6 +18,35 @@ def _lvl(a):
     if 'mittel' in a and 'leicht' not in a: return 'mittel','#b45309','#fef3c7'
     if 'mittel' in a: return 'leicht mittel','#1d4ed8','#dbeafe'
     return 'leicht','#15803d','#dcfce7'
+OSM_KM={'obere-firstalm':'2,6','hirschberg':'3,9','wallberg':'5,7','blomberg':'3,7'}
+EXTRA={
+ 'Obere Firstalm':{'f':[('📏','ca. 2,5 km'),('⛰️','ca. 240–250 Hm'),('🔝','1.375 m'),('🥾','Aufstieg ca. 1 h ab Spitzingsattel'),('💡','Dez.–Mitte März bis 22:30 Uhr beleuchtet'),('🛷','Verleih an der Alm, 7 €')],'map':'obere-firstalm','link':('/content/winter/firstalm-rodelbahn.html','Alles zum Mondscheinrodeln an der Oberen Firstalm →')},
+ 'Untere Firstalm':{'f':[('🔝','Einkehr auf 1.318 m'),('🛷','Rodelverleih an der Firstalm'),('↘️','relativ flach, lange Geraden, wenige scharfe Kurven')]},
+ 'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','660 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')]},
+ 'Neureuth → Tegernsee':{'f':[('🔝','1.260 m'),('⬇️','bis ca. 900 m')]},
+ 'Aueralm (Bad Wiessee)':{'f':[('🔝','1.260 m'),('⛰️','475 Hm bergab')]},
+ 'Hirschberg (Kreuth)':{'f':[('🔝','Start 1.335 m'),('⛰️','573 Hm bergab'),('🥾','Aufstieg ca. 1:30 h ab Scharling'),('⚠️','nur für versierte Rodler')],'map':'hirschberg'},
+ 'Wallberg (Rottach-Egern)':{'f':[('🔝','Start 1.620 m (Bergstation)'),('⛰️','ca. 825–840 Hm'),('🚡','Auffahrt mit der Wallbergbahn'),('🛷','Leihschlitten an der Bergstation')],'map':'wallberg'},
+ 'Blomberg (Bad Tölz-Wackersberg)':{'f':[('📏','Familienabfahrt ca. 5,5 km'),('💡','Nachtrodeln meist samstags 19–22 Uhr')],'map':'blomberg'},
+}
+def _details(name):
+    x=EXTRA.get(name)
+    if not x: return ''
+    h=('<details style="margin-top:10px;border-top:1px dashed #d1d5db;padding-top:8px;"><summary style="cursor:pointer;font-weight:700;color:#14532d;">'
+       +('🗺️ Details &amp; Karte' if x.get('map') else 'ℹ️ Details')+'</summary>'
+       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">'
+       +''.join(f'<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;font-size:.85rem;color:#1f2933;">{i} {E(t)}</div>' for i,t in x['f'])+'</div>')
+    m=x.get('map')
+    if m:
+        h+=(f'<div class="mini-karte" data-rodel="{m}" style="height:210px;border-radius:8px;background:#e5e7eb;"></div>'
+            f'<p style="margin:6px 0 0;font-size:.78rem;color:#4b5563;">Linie laut OpenStreetMap (ca. {OSM_KM[m]} km) – kann vom präparierten Verlauf abweichen. Karte &amp; Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>. '
+            f'<a href="/content/winter/gpx/rodel-{m}.gpx" download style="font-weight:700;color:#0369a1;">⬇ GPX</a></p>')
+    if x.get('link'): h+=f'<p style="margin:8px 0 0;"><a href="{x["link"][0]}" style="font-weight:700;color:#c2410c;">{x["link"][1]}</a></p>'
+    return h+'</details>'
+MINIJS=('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>'
+ '<style>.mini-karte{position:relative;isolation:isolate;overflow:hidden;}.mini-karte img,.mini-karte .leaflet-tile{max-width:none!important;max-height:none!important;width:256px!important;height:256px!important;}</style>'
+ '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
+ '<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".mini-karte[data-rodel]").forEach(function(el){var d=el.closest("details"),ok=false;d.addEventListener("toggle",function(){if(!d.open||ok)return;ok=true;var m=L.map(el,{attributionControl:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18}).addTo(m);fetch("/content/winter/geojson/rodel-"+el.dataset.rodel+".geojson").then(function(r){return r.json();}).then(function(g){var l=L.geoJSON(g,{style:{color:"#dc2626",weight:5}}).addTo(m);m.fitBounds(l.getBounds(),{padding:[12,12]});setTimeout(function(){m.invalidateSize();},60);}).catch(function(){el.innerHTML="<div style=\\"padding:8px;font-size:.8rem\\">Karte konnte nicht geladen werden.</div>";});});});});</script>')
 def bahnen(rows):
     h='<div class="rodel-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 16px;">'
     for name,laenge,anspruch,hinweis in rows:
@@ -27,7 +56,7 @@ def bahnen(rows):
             f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;">'
             f'<span style="background:#f1f5f9;color:#0f172a;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600;">📏 {E(laenge)}</span>'
             f'<span style="background:{bg};color:{fg};border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:700;">{E(anspruch)}</span></div>'
-            f'<p style="margin:0;color:#1f2933;font-size:.93rem;line-height:1.55;">{E(hinweis)}</p></div>')
+            f'<p style="margin:0;color:#1f2933;font-size:.93rem;line-height:1.55;">{E(hinweis)}</p>'+_details(name)+'</div>')
     return h+'</div>'
 _chip='display:inline-block;padding:7px 12px;border-radius:999px;background:#e8f5e9;color:#14532d;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid #bbf7d0;'
 RNAV=('<nav aria-label="Regionen" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">'
@@ -120,7 +149,8 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  '<li>Mondscheinrodeln: Dezember bis Mitte März bis 22:30 Uhr beleuchtet</li><li>Schlitten-Verleih an der Alm: 7 €</li>'
  '<li>Hütte täglich 8–22 Uhr, Küche bis 21 Uhr, Frühstück 8–10 Uhr (17,50 € p. P.)</li><li>Aktueller Bahnstatus: <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">mondscheinrodeln.de</a></li><li>Bus 362 bis Spitzingsattel · Parken am Sattel 8 €</li></ul>'
  '<a href="/content/winter/firstalm-rodelbahn.html" style="display:inline-block;background:#fff;color:#14532d;font-weight:700;padding:9px 16px;border-radius:8px;text-decoration:none;">Alle Infos zur Firstalm-Rodelbahn →</a></div>'+
- RNAV+H2i('spitzing','🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+bahnen([
+ RNAV+MINIJS+H2i('spitzing','🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+bahnen([
+   ('Obere Firstalm','ca. 2,5 km','leicht','Unsere Hausbahn vom Berggasthof Obere Firstalm zum Spitzingsattel – präpariert und abends beleuchtet.'),
    ('Untere Firstalm','ca. 1,5 km','leicht','geräumter Fahrweg hinab Richtung Spitzingsee'),
    ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')])+
  H2i('tegernsee','🌊 Tegernseer Tal')+bahnen([
@@ -163,6 +193,18 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('karwendel-urlaub.de – Wallberg: 6,5 km, ca. 825 Hm','https://www.karwendel-urlaub.de/?p=2832'),
           ('muenchen.de – Blomberg: eine der längsten Naturrodelbahnen Deutschlands, Bus 9612/9591','https://www.muenchen.de/freizeit/skigebiete/blombergbahn'),
           ('bergtour-online.de – Rodelbahn am Blomberg: rund 550 Hm, Blombergbahn oder zu Fuß','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
+          ('bergwelten.com (Rother Rodelführer Oberbayern und Tirol) – Untere Firstalm: Einkehr 1.318 m, Rodelverleih, flache Strecke','https://www.bergwelten.com/t/r/9170'),
+          ('bergwelten.com – Hirschberg → Kreuth-Scharling: 4,5 km, höchster Punkt 1.335 m, 573 Hm, Aufstieg ca. 1:30 h','https://www.bergwelten.com/t/r/7563'),
+          ('bergwelten.com – Rodelbahn Aueralm: 4,3 km, höchster Punkt 1.260 m, 475 Hm','https://www.bergwelten.com/touren/aueralm'),
+          ('bergtour-online.de – Obere Firstalm: ca. 240 Hm, Aufstieg ca. 1 h, ca. 2,5 km, beleuchtet bis 22:30','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/'),
+          ('alpenverein.de – Obere Firstalm: beleuchtet Dez.–Mitte März bis 22:30, Verleih 7 €','https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8'),
+          ('hoehenrausch.de – Rotwandhaus: Aufstieg 2:30 h, 660 Hm, 1.737 m, Forstweg nicht präpariert','https://www.hoehenrausch.de/wandern/rodeln/rotwandhaus-spitzingsee'),
+          ('mux.de – Neureuth: höchster Punkt 1.260 m, niedrigster 900 m','https://www.mux.de/info/die-schoensten-rodelbahnen-im-muenchner-umland/'),
+          ('ADAC Maps – Wallberg: Start 1.620 m, Leihschlitten an der Bergstation','https://maps.adac.de/poi/naturrodelbahn-am-wallberg-rottach-egern'),
+          ('gps-tour.info – Wallberg: 6,4 km, 840 Hm','https://www.gps-tour.info/en/tracks/detail.95781.html'),
+          ('bergtour-online.de – Blomberg: Familienabfahrt ca. 5,5 km','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
+          ('karwendel-urlaub.de – Blomberg: Nachtrodeln samstags 19–22 Uhr','https://www.karwendel-urlaub.de/?p=2205'),
+          ('OpenStreetMap (ODbL) – Streckenlinien der Rodelbahnen (piste:type=sled)','https://www.openstreetmap.org/copyright'),
           ('bergwelten.com – Wildkogel–Bramberg: 14 km, 1.350 Hm Abstieg, höchster Punkt 2.095 m','https://www.bergwelten.com/t/r/23027'),
           ('Bergbahnen Wildkogel (Ticketshop) – letzte Auffahrt 16:15, Fr bis 18:30, beleuchtet bis 22 Uhr, Abendauffahrt nur mit Rodelticket','https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522'),
           ('SalzburgerLand – längste beleuchtete Rodelbahn der Welt, Smaragdbahn auf 2.100 m','https://www.salzburgerland.com/de/magazin/rodelvergnuegen-in-bramberg-am-wildkogel'),

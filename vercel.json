@@ -4,7 +4,7 @@
   "trailingSlash": false,
   "headers": [
     {
-      "source": "/content/(gravel|wandern)/gpx/(.*)",
+      "source": "/content/(gravel|wandern|winter)/gpx/(.*)",
       "headers": [
         {
           "key": "Content-Type",
