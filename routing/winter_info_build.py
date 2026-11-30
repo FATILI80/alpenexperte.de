@@ -11,6 +11,30 @@ def tab(rows, kopf=None):
     return h+'</table>'
 H2=lambda t: f'<h2 style="color:#14532d;margin:30px 0 10px;">{t}</h2>'
 P=lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
+H2i=lambda i,t: f'<h2 id="{i}" style="color:#14532d;margin:30px 0 10px;scroll-margin-top:90px;">{t}</h2>'
+def _lvl(a):
+    a=a.lower()
+    if any(w in a for w in ('geübt','fortgeschr','anspruchsvoll','sportlich')): return 'schwer','#b91c1c','#fee2e2'
+    if 'mittel' in a and 'leicht' not in a: return 'mittel','#b45309','#fef3c7'
+    if 'mittel' in a: return 'leicht mittel','#1d4ed8','#dbeafe'
+    return 'leicht','#15803d','#dcfce7'
+def bahnen(rows):
+    h='<div class="rodel-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 16px;">'
+    for name,laenge,anspruch,hinweis in rows:
+        lv,fg,bg=_lvl(anspruch)
+        h+=(f'<div class="rodel-card" data-lvl="{lv}" style="background:#fff;border:1px solid #e5e7eb;border-top:5px solid {fg};border-radius:14px;padding:14px 16px;box-shadow:0 2px 8px rgba(0,0,0,.06);">'
+            f'<h3 style="margin:0 0 8px;font-size:1.08rem;color:#14532d;">🛷 {E(name)}</h3>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;">'
+            f'<span style="background:#f1f5f9;color:#0f172a;border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:600;">📏 {E(laenge)}</span>'
+            f'<span style="background:{bg};color:{fg};border-radius:999px;padding:3px 10px;font-size:.85rem;font-weight:700;">{E(anspruch)}</span></div>'
+            f'<p style="margin:0;color:#1f2933;font-size:.93rem;line-height:1.55;">{E(hinweis)}</p></div>')
+    return h+'</div>'
+_chip='display:inline-block;padding:7px 12px;border-radius:999px;background:#e8f5e9;color:#14532d;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid #bbf7d0;'
+RNAV=('<nav aria-label="Regionen" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">'
+ +''.join(f'<a href="#{i}" style="{_chip}">{t}</a>' for i,t in [('spitzing','🏔️ Spitzingsee'),('tegernsee','🌊 Tegernsee'),('toelz','🏞️ Tölzer Land'),('tirol','🇦🇹 Tirol'),('wildkogel','🏆 Wildkogel')])+'</nav>'
+ '<div id="rodelFilter" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;"><span style="font-weight:700;color:#14532d;">Anspruch:</span>'
+ +''.join(f'<button type="button" data-f="{f}" style="cursor:pointer;padding:6px 12px;border-radius:999px;border:2px solid {c};background:{"%s"%c if f=="alle" else "#fff"};color:{"#fff" if f=="alle" else c};font-weight:700;font-size:.88rem;">{t}</button>' for f,t,c in [('alle','Alle','#14532d'),('leicht','🟢 Leicht','#15803d'),('mittel','🟠 Mittel','#b45309'),('schwer','🔴 Sportlich','#b91c1c')])+'</div>'
+ '<script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelectorAll("#rodelFilter button");b.forEach(function(x){x.addEventListener("click",function(){var f=x.dataset.f;b.forEach(function(y){var c=y.style.borderColor;y.style.background=y===x?c:"#fff";y.style.color=y===x?"#fff":c;});document.querySelectorAll(".rodel-card").forEach(function(k){var l=k.dataset.lvl.split(" ");k.style.display=(f==="alle"||l.indexOf(f)>-1)?"":"none";});document.querySelectorAll(".rodel-grid").forEach(function(g){var v=[].some.call(g.children,function(k){return k.style.display!=="none";});g.style.display=v?"":"none";var h=g.previousElementSibling;if(h&&h.tagName==="H2")h.style.display=v?"":"none";});});});});</script>')
 LAW=('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:12px 16px;border-radius:10px;margin:0 0 20px;color:#1f2933;">'
      'Abseits der Pisten gilt der <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht</a>. Notruf <strong>112</strong>.</div>')
 def quellen(q): return H2('📚 Quellen')+'<ul style="line-height:1.7;font-size:.92rem;">'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t,u in q)+'</ul><p style="font-size:.82rem;color:#4b5563;">Stand: 27. November 2026. Alle Angaben ohne Gewähr.</p>'
@@ -96,31 +120,26 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  '<li>Mondscheinrodeln: Dezember bis Mitte März bis 22:30 Uhr beleuchtet</li><li>Schlitten-Verleih an der Alm: 7 €</li>'
  '<li>Hütte täglich 8–22 Uhr, Küche bis 21 Uhr, Frühstück 8–10 Uhr (17,50 € p. P.)</li><li>Aktueller Bahnstatus: <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">mondscheinrodeln.de</a></li><li>Bus 362 bis Spitzingsattel · Parken am Sattel 8 €</li></ul>'
  '<a href="/content/winter/firstalm-rodelbahn.html" style="display:inline-block;background:#fff;color:#14532d;font-weight:700;padding:9px 16px;border-radius:8px;text-decoration:none;">Alle Infos zur Firstalm-Rodelbahn →</a></div>'+
- H2('🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+tab([
+ RNAV+H2i('spitzing','🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+bahnen([
    ('Untere Firstalm','ca. 1,5 km','leicht','geräumter Fahrweg hinab Richtung Spitzingsee'),
-   ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')],
-   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
- H2('🌊 Tegernseer Tal')+tab([
+   ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')])+
+ H2i('tegernsee','🌊 Tegernseer Tal')+bahnen([
    ('Neureuth → Tegernsee','ca. 2,1 km','für Fortgeschrittene','ab Berggasthof Neureuth (1.259 m), 363 Hm Abfahrt, steile Passagen und enge Kurven; Aufstieg ca. 1 h ab Parkplatz Neureuthstraße'),
    ('Neureuth → Gmund (Oberbuchberg)','ca. 3,7 km','nur für Geübte','schnelle Geraden, enge Kurven'),
    ('Riederstein','ca. 1,7 km','mittel','Start auf 1.062 m, 264 Hm Abfahrt'),
    ('Galaun (Tegernsee)','ca. 2 km','leicht bis mittel','Aufstieg gut 1 h'),
    ('Aueralm (Bad Wiessee)','ca. 4,3–4,5 km','mittel','Aufstieg ca. 1,5 h'),
    ('Hirschberg (Kreuth)','ca. 4,5–5 km','anspruchsvoll','Start Ortsteil Scharling, für geübte Rodler'),
-   ('Wallberg (Rottach-Egern)','ca. 6,5 km','sportlich','mit der Wallbergbahn auf 1.620 m, rund 825 Hm; nicht für Kleinkinder')],
-   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
- H2('🏞️ Tölzer Land')+tab([
+   ('Wallberg (Rottach-Egern)','ca. 6,5 km','sportlich','mit der Wallbergbahn auf 1.620 m, rund 825 Hm; nicht für Kleinkinder')])+
+ H2i('toelz','🏞️ Tölzer Land')+bahnen([
    ('Blomberg (Bad Tölz-Wackersberg)','eine der längsten Naturrodelbahnen Deutschlands','mittel','rund 550 Hm; hinauf mit der Blombergbahn oder zu Fuß; Nachtrodeln in der Regel samstags; Bus 9612/9591 ab Bahnhof Bad Tölz bis „Blombergbahn“'),
-   ('Blomberg Blitz','Ganzjahres-Rodelbahn (Schienenbahn)','leicht','läuft auch im Winter – keine Naturrodelbahn')],
-   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
+   ('Blomberg Blitz','Ganzjahres-Rodelbahn (Schienenbahn)','leicht','läuft auch im Winter – keine Naturrodelbahn')])+
  P('Für die Naturrodelbahn am Blomberg nennen die Quellen keine einheitliche Länge; die Bergbahn meldet den aktuellen Zustand unter blombergbahn.de.')+
- H2('🇦🇹 Grenzgänger: Tirol')+tab([
-   ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')],
-   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
+ H2i('tirol','🇦🇹 Grenzgänger: Tirol')+bahnen([
+   ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')])+
  P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird uns von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
- H2('🏆 Ausflugstipp: Wildkogel – längste beleuchtete Rodelbahn der Welt')+tab([
-   ('Wildkogel → Bramberg (Salzburger Pinzgau)','14 km','mittel, lang','Start auf rund 2.100 m an der Bergstation der Smaragdbahn (Bramberg), ca. 1.300 Hm bergab, Fahrzeit etwa 30–50 Min.; bis 22 Uhr beleuchtet')],
-   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
+ H2i('wildkogel','🏆 Ausflugstipp: Wildkogel – längste beleuchtete Rodelbahn der Welt')+bahnen([
+   ('Wildkogel → Bramberg (Salzburger Pinzgau)','14 km','mittel, lang','Start auf rund 2.100 m an der Bergstation der Smaragdbahn (Bramberg), ca. 1.300 Hm bergab, Fahrzeit etwa 30–50 Min.; bis 22 Uhr beleuchtet')])+
  '<ul style="line-height:1.7;color:#1f2933;">'
  '<li><b>Auffahrt:</b> Smaragdbahn in Bramberg; alternativ Wildkogelbahn in Neukirchen, von deren Bergstation sind es rund 10 Minuten zu Fuß zum Start.</li>'
  '<li><b>Zeiten laut Bergbahnen:</b> letzte Auffahrt 16:15 Uhr, freitags bei guter Witterung Smaragdbahn bis 18:30 Uhr; die Bahn ist bis 22 Uhr beleuchtet und wird dann gesperrt. Das SalzburgerLand-Magazin nennt montags eine Sperre schon um 18 Uhr – vor der Fahrt aktuell prüfen.</li>'
