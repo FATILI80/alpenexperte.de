@@ -22,7 +22,6 @@ def _lvl(a):
 OSM_KM={'rotwandhaus':'4,7','kala-alm':'3,1','obere-firstalm':'2,6','hirschberg':'3,9','wallberg':'5,7','blomberg':'3,7'}
 EXTRA={
  'Obere Firstalm':{'f':[('📏','ca. 2,5 km'),('⛰️','ca. 240–250 Hm'),('🔝','1.375 m'),('🥾','Aufstieg ca. 1 h ab Spitzingsattel'),('💡','Dez.–Mitte März bis 22:30 Uhr beleuchtet'),('🛷','Verleih an der Alm, 7 €')],'map':'obere-firstalm','link':('/content/winter/firstalm-rodelbahn.html','Alles zum Mondscheinrodeln an der Oberen Firstalm →')},
- 'Untere Firstalm':{'f':[('🔝','Einkehr auf 1.318 m'),('🛷','Rodelverleih an der Firstalm'),('↘️','relativ flach, lange Geraden, wenige scharfe Kurven')]},
  'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','660 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')],'map':'rotwandhaus'},
  'Kala Alm (Thiersee)':{'f':[],'map':'kala-alm'},
  'Riederstein':{'f':[]},
@@ -54,7 +53,7 @@ MINIJS=('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leafl
 # Daten aus rodelfuehrer.de (Übersicht „Rodelbahnen in Bayern und Oesterreich“, Stand Nov. 2026):
 # Länge km, Talhöhe m, Höhenmeter, Aufstieg min, Abfahrt min, Lift, Beleuchtung, Hütte
 RF={
- 'Obere Firstalm':(2.5,1130,240,40,10,0,1,1),'Untere Firstalm':(2,1110,200,30,7,0,0,1),'Rotwandhaus':(4.5,1100,620,120,20,0,0,1),
+ 'Obere Firstalm':(2.5,1130,240,40,10,0,1,1),'Rotwandhaus':(4.5,1100,620,120,20,0,0,1),
  'Neureuth → Tegernsee':(2,900,360,60,15,0,0,1),'Riederstein':(1.9,780,280,45,10,0,0,1),'Aueralm (Bad Wiessee)':(4.2,830,470,90,25,0,0,1),
  'Hirschberg (Kreuth)':(4.5,790,460,90,20,0,0,1),'Wallberg (Rottach-Egern)':(6.5,780,830,0,40,1,0,1),'Blomberg (Bad Tölz-Wackersberg)':(3.3,700,540,100,20,1,0,1),
  'Kala Alm (Thiersee)':(3.5,950,420,75,10,0,1,1),
@@ -179,7 +178,7 @@ RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
           ('bergwelten.com – Obere Firstalm (1.375 m), Gehzeit 40 min, Alternative über Untere Firstalm','https://www.bergwelten.com/h/obere-firstalm')]))
 
 RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
- 'Die Familien-Rodelbahn am Spitzingsee ist die an der Oberen Firstalm – leicht, schneesicher und abends beleuchtet. Darunter alle weiteren belegten Bahnen der Region, vom kurzen Stück an der Unteren Firstalm bis zur 6,5 km langen Wallberg-Bahn.',
+ 'Die Familien-Rodelbahn am Spitzingsee ist die an der Oberen Firstalm – leicht, schneesicher und abends beleuchtet. Darunter alle weiteren belegten Bahnen der Region, von kurzen Familienbahnen bis zur 6,5 km langen Wallberg-Bahn.',
  '<div style="background:linear-gradient(135deg,#14532d,#2d8a56);color:#fff;border-radius:14px;padding:20px 22px;margin:0 0 22px;">'
  '<div style="font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;">Unsere Hausbahn · Familien-Tipp</div>'
  '<h2 style="color:#fff;margin:6px 0 8px;">⭐ Rodelbahn Obere Firstalm</h2>'
@@ -189,8 +188,8 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  '<a href="/content/winter/firstalm-rodelbahn.html" style="display:inline-block;background:#fff;color:#14532d;font-weight:700;padding:9px 16px;border-radius:8px;text-decoration:none;">Alle Infos zur Firstalm-Rodelbahn →</a></div>'+
  RNAV+MINIJS+H2i('spitzing','🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+bahnen([
    ('Obere Firstalm','ca. 2,5 km','leicht','Unsere Hausbahn vom Berggasthof Obere Firstalm zum Spitzingsattel – präpariert und abends beleuchtet.'),
-   ('Untere Firstalm','ca. 1,5 km','leicht','geräumter Fahrweg hinab Richtung Spitzingsee'),
    ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')]+NEUR['spitzing'])+
+ '<div style="background:#fff7ed;border-left:5px solid #ea580c;border-radius:10px;padding:12px 16px;margin:4px 0 18px;color:#1f2933;line-height:1.6;">⚠️ <strong>Richtigstellung Untere Firstalm:</strong> Manche Rodelführer und Tourenportale nennen eine Rodelbahn von der Unteren Firstalm Richtung Spitzingsee. Das stimmt nicht – von der Unteren Firstalm wird nicht gerodelt, und es ist von den Wirtsleuten auch nicht gewünscht. Die Rodelbahn ist die der <a href="/content/winter/firstalm-rodelbahn.html">Oberen Firstalm</a> zum Spitzingsattel; die Untere Firstalm ist eine Einkehr am Weg.</div>'+
  H2i('tegernsee','🌊 Tegernseer Tal')+bahnen([
    ('Neureuth → Tegernsee','ca. 2,1 km','für Fortgeschrittene','ab Berggasthof Neureuth (1.259 m), 363 Hm Abfahrt, steile Passagen und enge Kurven; Aufstieg ca. 1 h ab Parkplatz Neureuthstraße'),
    ('Neureuth → Gmund (Oberbuchberg)','ca. 3,7 km','nur für Geübte','schnelle Geraden, enge Kurven'),
@@ -219,7 +218,7 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
           ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
           ('in-muenchen.de – Firstalm: beleuchtet bis 22:30 Uhr, schneesicher','https://www.in-muenchen.de/stadtleben/schlittenfahren-rodeln.html'),
-          ('karwendel-urlaub.de – Untere Firstalm ca. 1,5 km; Neureuth, Galaun, Aueralm, Hirschberg','https://www.karwendel-urlaub.de/umgebung/tegernsee/rodeln/'),
+          ('karwendel-urlaub.de – Neureuth, Galaun, Aueralm, Hirschberg','https://www.karwendel-urlaub.de/umgebung/tegernsee/rodeln/'),
           ('bergwelten.com – Von der Neureuth nach Tegernsee: 2,1 km','https://www.bergwelten.com/t/r/7559'),
           ('bergwelten.com – Von der Neureuth nach Gmund: 3,7 km','https://www.bergwelten.com/t/r/7560'),
           ('bergwelten.com – Riederstein: 1,7 km','https://www.bergwelten.com/t/r/7562'),
@@ -234,7 +233,6 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('bergtour-online.de – Rodelbahn am Blomberg: rund 550 Hm, Blombergbahn oder zu Fuß','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
           ('rodelfuehrer.de – Übersicht „Rodelbahnen in Bayern und Oesterreich“: Länge, Talhöhe, Höhenmeter, Auf-/Abfahrtszeit, Lift, Beleuchtung, Hütte','https://www.rodelfuehrer.de/'),
           ('rodelfuehrer.de – Rodel-Tipps: Verhaltensregeln und Ausrüstung','https://www.rodelfuehrer.de/'),
-          ('bergwelten.com (Rother Rodelführer Oberbayern und Tirol) – Untere Firstalm: Einkehr 1.318 m, Rodelverleih, flache Strecke','https://www.bergwelten.com/t/r/9170'),
           ('bergwelten.com – Hirschberg → Kreuth-Scharling: 4,5 km, höchster Punkt 1.335 m, 573 Hm, Aufstieg ca. 1:30 h','https://www.bergwelten.com/t/r/7563'),
           ('bergwelten.com – Rodelbahn Aueralm: 4,3 km, höchster Punkt 1.260 m, 475 Hm','https://www.bergwelten.com/touren/aueralm'),
           ('bergtour-online.de – Obere Firstalm: ca. 240 Hm, Aufstieg ca. 1 h, ca. 2,5 km, beleuchtet bis 22:30','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/'),
