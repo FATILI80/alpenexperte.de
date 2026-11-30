@@ -75,6 +75,13 @@ b.append(GRID([
  CARD('wattersdorf', 'Wattersdorfer Moor', 'FFH-Gebiet · Landkreis Miesbach',
       'Die Wälder im FFH-Gebiet nehmen im voralpinen Hügelland des Landkreises wegen ihrer Ausprägung und naturnahen Abfolge eine besondere Stellung ein.' + q3(*WAT), [], icon='🌲'),
 ]))
+LSG = ('Landkreis Miesbach: Entwurf Verordnung LSG „Spitzingsee und Umgebung“ (2. Auslegung, PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6641_1.PDF?1763630337')
+LSGB = ('Landkreis Miesbach: Gebietsbeschreibung LSG „Schutz des Spitzingsee und Umgebung“ (PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6168_1.PDF?1751557274')
+SPI = ('waldwissen.net: Die Spirke – eine bedrohte Moorspezialistin (Latschen- und Spirkenfilze)', 'https://www.waldwissen.net/de/lebensraum-wald/baeume-und-waldpflanzen/nadelbaeume/die-spirke-eine-bedrohte-moorspezialistin')
+b.append(H2('spitzing', '💧 Moore direkt am Spitzingsee', 'Man läuft oft daran vorbei, ohne es zu merken.'))
+b.append(P('Am Nordwestufer des Spitzingsees, an der Mündung des Firstgrabens, nennt der Verordnungsentwurf zum Landschaftsschutzgebiet als schutzwürdige Biotope Uferröhricht, Großseggenriede mit Zwischenmoorarten, Braunseggensumpf und Hochmoor.' + q3(*LSG)))
+b.append(P('Als landesweit bedeutsam beschreibt der Landkreis die Rote Valepp südlich des Sees mit den angrenzenden Flach- und Hochmoorlebensräumen.' + q3(*LSGB) + q3(*LSG)))
+b.append(P('Typisch für Moore in den Bergen sind Latschen- und Spirkenfilze: Die Spirke kann mit Adventivwurzeln mit dem wachsenden Hochmoor mitwachsen; Spirkenfilze gelten als Endstadium naturnaher Moore.' + q3(*SPI)))
 b.append(BOX('Moore sind trittempfindlich: auf Wegen und Stegen bleiben, Hunde anleinen. Welche Pflanzen in feuchten Lagen am Spitzing wachsen, steht in der <a href="/content/botanik/index.html">Pflanzenwelt</a>.'))
 moore = (b, q3)
 
@@ -113,8 +120,8 @@ for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
      FIG('spitzingsee-perfekt.jpg', 'Spitzingsee', 'Der Spitzingsee auf 1.084 m.'),
      [('seen', '💧 Seen'), ('quellen', '📚 Quellen')], limno,
      'Seen mit Quellen: Spitzingsee (28 ha, Einzugsgebiet, Abfluss Rote Valepp), Tegernsee und Schliersee mit Ringkanalisation.', 'Seen'),
-    ('content/moore/index.html', 'Moore im Landkreis Miesbach', '🌿 Moore', '33 Hochmoore im Landkreis, ihre Bedeutung fürs Klima und wie Renaturierung funktioniert – mit amtlichen Zahlen.',
-     '', [('moore', '🌿 Moore'), ('quellen', '📚 Quellen')], moore,
+    ('content/moore/index.html', 'Moore im Landkreis Miesbach', '🌿 Moore', '33 Hochmoore im Landkreis, die Moore am Spitzingsee und an der Roten Valepp, ihre Bedeutung fürs Klima und wie Renaturierung funktioniert – mit amtlichen Zahlen.',
+     '', [('moore', '🌿 Moore'), ('spitzing', '💧 Am Spitzingsee'), ('quellen', '📚 Quellen')], moore,
      'Moore mit Quellen: 33 Hochmoore mit 238 ha im Landkreis Miesbach, Klimawirkung, Wiedervernässung, Wattersdorfer Moor.', 'Moore'),
     ('content/forstwirtschaft/index.html', 'Bergwald und Forstwirtschaft am Spitzingsee', '🌲 Bergwald & Forst', 'Warum der Wald hier vor allem Schutzwald ist, was der Forstbetrieb Schliersee macht und wo man im Winter Rotwild beobachten kann.',
      '', [('bergwald', '🌲 Bergwald'), ('quellen', '📚 Quellen')], forst,
