@@ -174,4 +174,4 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
-      'Sternenhimmel', 'Weiter: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/">Layering</a> · <a href="/content/fauna/">Tierwelt</a>')
+      'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/">Layering</a> · <a href="/content/fauna/">Tierwelt</a>')
