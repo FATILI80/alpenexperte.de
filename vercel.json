@@ -4601,7 +4601,7 @@
     },
     {
       "source": "/content/apps(/|/index\\.html)?",
-      "destination": "/content/tech/apps/",
+      "destination": "/content/ausruestung/",
       "permanent": true
     },
     {
@@ -4951,7 +4951,7 @@
     },
     {
       "source": "/content/kommunikation(/|/index\\.html)?",
-      "destination": "/content/tech/kommunikation/",
+      "destination": "/content/sicherheit/",
       "permanent": true
     },
     {
@@ -5061,7 +5061,7 @@
     },
     {
       "source": "/content/mountaincarts(/|/index\\.html)?",
-      "destination": "/content/aktivitaeten/mountaincarts.html",
+      "destination": "/content/regional/#sommer",
       "permanent": true
     },
     {
@@ -5421,7 +5421,7 @@
     },
     {
       "source": "/content/wandern-uebersicht(/|/index\\.html)?",
-      "destination": "/content/aktivitaeten/wandern-uebersicht.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -5441,7 +5441,7 @@
     },
     {
       "source": "/content/wearables(/|/index\\.html)?",
-      "destination": "/content/tech/wearables/",
+      "destination": "/content/ausruestung/",
       "permanent": true
     },
     {
@@ -5796,7 +5796,7 @@
     },
     {
       "source": "/karte(/|/index\\.html)?",
-      "destination": "/content/karte/",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -5971,7 +5971,7 @@
     },
     {
       "source": "/mountaincarts(/|/index\\.html)?",
-      "destination": "/content/aktivitaeten/mountaincarts.html",
+      "destination": "/content/regional/#sommer",
       "permanent": true
     },
     {
@@ -6301,7 +6301,7 @@
     },
     {
       "source": "/tech(/|/index\\.html)?",
-      "destination": "/content/tech/",
+      "destination": "/content/ausruestung/",
       "permanent": true
     },
     {
@@ -6406,7 +6406,7 @@
     },
     {
       "source": "/wandern-uebersicht(/|/index\\.html)?",
-      "destination": "/content/aktivitaeten/wandern-uebersicht.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -7717,6 +7717,81 @@
     {
       "source": "/content/wandern/baumgartenschneid-ueberschreitung.html",
       "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/tech(/|/index\\.html)?",
+      "destination": "/content/ausruestung/",
+      "permanent": true
+    },
+    {
+      "source": "/content/tech/apps(/|/index\\.html)?",
+      "destination": "/content/ausruestung/",
+      "permanent": true
+    },
+    {
+      "source": "/content/tech/wearables(/|/index\\.html)?",
+      "destination": "/content/ausruestung/",
+      "permanent": true
+    },
+    {
+      "source": "/content/tech/kommunikation(/|/index\\.html)?",
+      "destination": "/content/sicherheit/",
+      "permanent": true
+    },
+    {
+      "source": "/content/premium-guiding(/|/index\\.html)?",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/content/mountaincards(/|/index\\.html)?",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/karte(/|/index\\.html)?",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/aktivitaeten/mountaincarts.html",
+      "destination": "/content/regional/#sommer",
+      "permanent": true
+    },
+    {
+      "source": "/content/aktivitaten/mountaincart.html",
+      "destination": "/content/regional/#sommer",
+      "permanent": true
+    },
+    {
+      "source": "/content/aktivitaeten/wandern-uebersicht.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/index_future.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/karte-test.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/_partner_hub.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/_index_truncated_graveledit.bak.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/_wartungs_report_2026-06-01.html",
+      "destination": "/",
       "permanent": true
     }
   ]
