@@ -23,7 +23,7 @@ b.append(UL(['<strong>Ausstattung der Zimmer:</strong> Dusche/WC, Fernseher, WLA
              '<strong>Gruppen ab 10 Personen:</strong> Auswahl aus Menü- und Buffetvorschlägen.' + q(*FA),
              '<strong>Küche:</strong> täglich bis 21 Uhr, Haus bis 22 Uhr geöffnet.' + q(*FA),
              '<strong>Im Winter:</strong> Mondscheinrodeln auf der beleuchteten Rodelbahn bis 22:30 Uhr, ab Januar montags Livemusik – <a href="/content/winter/firstalm-rodelbahn.html">Infos zur Rodelbahn</a> · aktueller Bahnstatus auf <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a>.']))
-b.append(BOX('<strong>Wichtig vor der Buchung:</strong> Die Obere Firstalm ist <strong>nicht mit dem eigenen Pkw erreichbar</strong>. Zimmer für Junggesellenabschiede oder ähnliche Partys werden nicht vergeben.' + q(*FA), '#fef2f2', '#b91c1c'))
+b.append(BOX('<strong>Wichtig vor der Buchung:</strong> Die Obere Firstalm ist <strong>nicht mit dem eigenen Pkw erreichbar</strong>. Ausnahme für Übernachtungsgäste: Von Mai bis Oktober kann man vom Parkplatz Kurvenlift an der HVB-Hütte vorbei bis zur Unteren Firstalm fahren; von dort sind es noch rund 200 m zu Fuß.' + q('Ferienwohnung Untere Firstalm – Inserat (holidu), Zufahrt Mai bis Oktober für Übernachtungsgäste', 'https://www.holidu.de/d/43089336') + ' Zimmer für Junggesellenabschiede oder ähnliche Partys werden nicht vergeben.' + q(*FA), '#fef2f2', '#b91c1c'))
 b.append(P(BTN('Direkt auf firstalm.de buchen', 'https://www.firstalm.de/') + BTN('Anrufen: 08026 7302', 'tel:+4980267302') + BTN('E-Mail: info@firstalm.de', 'mailto:info@firstalm.de')))
 
 b.append(H2('untere-firstalm', '🏡 Ferienwohnung an der Unteren Firstalm', 'Die Untere Firstalm gehört zur Oberen Firstalm.'))
@@ -43,7 +43,7 @@ b.append(TAB(['Anlass', 'Was die Firstalm anbietet'], [
     ('🪕 Hüttenabend', 'Mit zünftiger Musik; dazu Brotzeit, bayerische Buffets oder Spanferkel mit Krautsalat und hausgemachten Knödeln. Bier auf Wunsch aus dem Holzfass zum Selberzapfen.' + q(*FE)),
     ('🎂 Geburtstag & Familienfeier', 'Zu jeder Jahreszeit, mit passendem Angebot.' + q(*FE)),
 ]))
-b.append(BOX('<strong>Gut zu wissen für die Planung:</strong> Die Alm ist nicht mit dem Pkw erreichbar – vom Parkplatz Spitzingsattel sind es zu Fuß rund 40 Minuten. Im Winter führt der Weg über die Rodelbahn. Für Gruppen ab 10 Personen gibt es Menü- und Buffetvorschläge; Übernachtung in den Zimmern ist möglich (siehe oben). Junggesellenabschiede werden nicht aufgenommen.' + q(*FA), '#fff7ed', '#ef6c00'))
+b.append(BOX('<strong>Gut zu wissen für die Planung:</strong> Für Tagesgäste ist die Alm nicht mit dem Pkw erreichbar – vom Parkplatz Spitzingsattel sind es zu Fuß rund 40 Minuten. Übernachtungsgäste können von Mai bis Oktober bis zur Unteren Firstalm fahren. Im Winter führt der Weg über die Rodelbahn. Für Gruppen ab 10 Personen gibt es Menü- und Buffetvorschläge; Übernachtung in den Zimmern ist möglich (siehe oben). Junggesellenabschiede werden nicht aufgenommen.' + q(*FA), '#fff7ed', '#ef6c00'))
 b.append(P('Individuelles Angebot direkt bei der Firstalm anfragen: ' + BTN('Anfrage per E-Mail', 'mailto:info@firstalm.de?subject=Anfrage%20Veranstaltung') + BTN('Anrufen: 08026 7302', 'tel:+4980267302')))
 
 b.append(H2('anreise', '🚶 So kommst du hin'))

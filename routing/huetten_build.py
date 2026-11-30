@@ -51,7 +51,7 @@ FIRSTALM = [
          ('Zuschläge', 'Fremdenverkehrsbeitrag pro Person und Nacht 2 € (Erwachsene), 1 € (Kinder); Hund 15 € pro Nacht'),
          ('Zimmer', 'Dusche/WC, Fernseher, WLAN'),
          ('Gruppen', 'ab 10 Personen Menü- und Buffetvorschläge zur Auswahl'),
-         ('Hinweise', 'nicht mit dem eigenen Pkw erreichbar; keine Zimmer für Junggesellenabschiede oder ähnliche Partys'),
+         ('Hinweise', 'für Tagesgäste nicht mit dem Pkw erreichbar; Übernachtungsgäste können von Mai bis Oktober über den Parkplatz Kurvenlift an der HVB-Hütte vorbei bis zur Unteren Firstalm fahren; keine Zimmer für Junggesellenabschiede oder ähnliche Partys'),
          ('Buchen', '<a href="https://www.firstalm.de/" target="_blank" rel="noopener">direkt auf firstalm.de</a> · <a href="/content/uebernachten/index.html">alle Zimmer auf einer Seite</a>'), ('Zustieg', 'ca. 40 min ab Spitzingsattel, 246 Hm (bergwelten)'),
          ('Winter', 'Rodelbahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Sattel 8 €/Tag'), ('Kontakt', tel('+4980267302', '08026 7302') + ' · info@firstalm.de')],
       q=[('firstalm.de (Zimmer & Preise), Stand 29.11.2026', 'https://www.firstalm.de/'), ('Angaben der Oberen Firstalm, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('bergwelten (Zustieg)', BW + 'obere-firstalm')]),
@@ -62,7 +62,7 @@ FIRSTALM = [
       q=[('Angaben der Oberen Firstalm', '/content/skigebiete/#lyra-alm')]),
  dict(id='untere-firstalm', top=True, name='Untere Firstalm', hoehe='1.318 m', kopf='⭐ Gehört zur Oberen Firstalm · Berggasthof · Firstgraben', bild='untere-firstalm.jpg', tags='euw',
       text='Wenige Minuten unterhalb der Oberen Firstalm im Firstgraben zwischen Brecherspitz, Bodenschneid und Suttenstein. Am schnellsten vom Parkplatz Kurvenlift.',
-      f=[('Geöffnet', 'ganzjährig; im Winter täglich bis 17 Uhr (<a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a>, Stand 30.11.2026). Rückfragen: <a href="tel:+4980267302">08026 7302</a>'), ('Übernachtung', 'Ferienwohnung (1 Schlafzimmer, Wohnküche, Dusche/WC), Buchung über <a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a> – Preise <a href="#obere-firstalm">bei der Oberen Firstalm</a>'), ('Web', 'unterefirstalm.de')],
+      f=[('Geöffnet', 'ganzjährig, kein Ruhetag (Angabe der Oberen Firstalm, 30.11.2026); im Winter täglich bis 17 Uhr (<a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a>, Stand 30.11.2026). Rückfragen: <a href="tel:+4980267302">08026 7302</a>'), ('Übernachtung', 'Ferienwohnung (1 Schlafzimmer, Wohnküche, Dusche/WC), Buchung über <a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a> – Preise <a href="#obere-firstalm">bei der Oberen Firstalm</a>'), ('Web', 'unterefirstalm.de')],
       q=[('Angaben der Oberen Firstalm, Stand 30.11.2026', 'https://www.firstalm.de/'), ('hoehenrausch (Lage)', HR + 'untere-firstalm/')]),
 ]
 SPITZING = [

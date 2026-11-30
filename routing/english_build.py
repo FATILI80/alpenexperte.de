@@ -25,7 +25,7 @@ b.append(P('The Obere Firstalm (1,375 m) is a mountain inn above the Spitzingsat
 b.append(H2('getting', '🚆 Getting there'))
 b.append(UL([
     f'<strong>By train and bus:</strong> BRB regional train RB 55 from Munich Central Station to Schliersee or Fischhausen-Neuhaus,{BRB} then bus 362 to the stop „Spitzingsattel“. Since December 2023 the whole district is part of the Munich MVV tariff – one ticket for train and bus.{MVV}',
-    'From the Spitzingsattel it is about 40 minutes and 246 m of ascent on foot to the Obere Firstalm. <strong>You cannot drive up to the hut.</strong>',
+    'From the Spitzingsattel it is about 40 minutes and 246 m of ascent on foot to the Obere Firstalm. <strong>Day visitors cannot drive up to the hut.</strong> Overnight guests may drive from May to October via the Kurvenlift car park, past the HVB hut, to the Untere Firstalm (about 200 m below).',
     'By car: A8 Munich – Salzburg, exit Weyarn or Irschenberg, then via Schliersee to the Spitzingsattel. Parking at the pass: about 8 € per day (Nov 2026). In winter, snow chains are recommended.',
     '<a href="/anreise.html">Full details in German: Anreise &amp; Parken →</a>',
 ]))
