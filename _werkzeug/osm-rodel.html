@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><meta name="color-scheme" content="only light">
+<title>Werkzeug: Rodelbahnen aus OpenStreetMap</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:24px auto;padding:0 16px;color:#1f2933;background:#fff}
+button,a.btn{display:block;width:100%;box-sizing:border-box;text-align:center;font-size:1.15rem;font-weight:800;padding:16px;border-radius:12px;border:0;margin:14px 0;text-decoration:none}
+button{background:#ef6c00;color:#fff}a.btn{background:#15803d;color:#fff}#s{font-size:1.05rem;line-height:1.5}</style></head>
+<body><h1>🛷 Rodelbahnen aus OpenStreetMap</h1>
+<p>Interne Hilfsseite für alpenexperte.de. Holt alle in OpenStreetMap eingetragenen Rodelbahnen zwischen Tegernsee, Schliersee, Spitzingsee, Bayrischzell und dem Tiroler Grenzgebiet. Daten © OpenStreetMap-Mitwirkende (ODbL).</p>
+<button id="go">1. Daten laden</button>
+<div id="s"></div>
+<script>
+var Q='[out:json][timeout:90];(way["piste:type"="sled"](47.50,11.40,47.80,12.15);relation["piste:type"="sled"](47.50,11.40,47.80,12.15););out tags geom;';
+var SERVER=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+var s=document.getElementById('s');
+function lade(i){
+  if(i>=SERVER.length){s.innerHTML='❌ Kein Server hat geantwortet. Bitte in ein paar Minuten noch einmal versuchen.';document.getElementById('go').disabled=false;return;}
+  s.innerHTML='⏳ Lade von Server '+(i+1)+' … (kann bis zu 1 Minute dauern)';
+  fetch(SERVER[i],{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(Q)})
+  .then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+  .then(function(t){var j=JSON.parse(t);var n=(j.elements||[]).length;
+    var url=URL.createObjectURL(new Blob([t],{type:'application/json'}));
+    s.innerHTML='✅ '+n+' Abschnitte gefunden.<a class="btn" href="'+url+'" download="rodel-osm.json">2. Datei speichern (rodel-osm.json)</a>3. Die gespeicherte Datei im Chat bei Claude hochladen.';})
+  .catch(function(e){lade(i+1);});
+}
+document.getElementById('go').onclick=function(){this.disabled=true;lade(0);};
+</script></body></html>
