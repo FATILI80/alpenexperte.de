@@ -1,0 +1,218 @@
+[
+ {
+  "id": "GG-AT-01",
+  "profil": "gravel",
+  "km": 92.5,
+  "hm": 684,
+  "wegpunkte": [
+   {
+    "lat": 47.6701,
+    "lon": 11.854,
+    "treffer": "Obere Firstalm (start.json)",
+    "anfrage": "@start"
+   },
+   {
+    "lat": 47.6163779,
+    "lon": 11.8939524,
+    "treffer": "Forsthaus Valepp, 2, Valepp, Schliersee, Landkreis Miesbach, Bayern, 83727, Deutschland",
+    "anfrage": "Forsthaus Valepp"
+   },
+   {
+    "lat": 47.5813954,
+    "lon": 11.8881194,
+    "treffer": "Erzherzog-Johann-Klause, 82, Aschau, Pinegg, Aschau, Brandenberg, Bezirk Kufstein, Tirol, 6234, Österreich",
+    "anfrage": "Erzherzog-Johann-Klause"
+   },
+   {
+    "lat": 47.5204766,
+    "lon": 11.8960983,
+    "treffer": "Pinegg, Aschau, Brandenberg, Bezirk Kufstein, Tirol, 6234, Österreich",
+    "anfrage": "Pinegg, Brandenberg"
+   },
+   {
+    "lat": 47.5096917,
+    "lon": 11.8890843,
+    "treffer": "Aschau, Brandenberg, Bezirk Kufstein, Tirol, 6234, Österreich",
+    "anfrage": "Aschau, Brandenberg, Tirol"
+   },
+   {
+    "lat": 47.3449529,
+    "lon": 11.7084253,
+    "treffer": "Schwaz, Bezirk Schwaz, Tirol, 6130, Österreich",
+    "anfrage": "Schwaz, Tirol"
+   },
+   {
+    "lat": 47.2632966,
+    "lon": 11.4010207,
+    "treffer": "Innsbruck Hauptbahnhof, Autoverladung, Innsbruck, Tirol, 6020, Österreich",
+    "anfrage": "Innsbruck Hauptbahnhof"
+   }
+  ]
+ },
+ {
+  "id": "GG-AT-02",
+  "profil": "gravel",
+  "km": 49.2,
+  "hm": 1729,
+  "wegpunkte": [
+   {
+    "lat": 47.6701,
+    "lon": 11.854,
+    "treffer": "Obere Firstalm (start.json)",
+    "anfrage": "@start"
+   },
+   {
+    "lat": 47.6163779,
+    "lon": 11.8939524,
+    "treffer": "Forsthaus Valepp, 2, Valepp, Schliersee, Landkreis Miesbach, Bayern, 83727, Deutschland",
+    "anfrage": "Forsthaus Valepp"
+   },
+   {
+    "lat": 47.5859359,
+    "lon": 11.9546661,
+    "treffer": "Ackernalm, 48, Almen, Thiersee, Bezirk Kufstein, Tirol, 6335, Österreich",
+    "anfrage": "Ackernalm, Thiersee"
+   },
+   {
+    "lat": 47.5890029,
+    "lon": 12.0354284,
+    "treffer": "Landl, Thiersee, Bezirk Kufstein, Tirol, 6335, Österreich",
+    "anfrage": "Landl, Thiersee"
+   },
+   {
+    "lat": 47.5948303,
+    "lon": 12.1180112,
+    "treffer": "Vorderthiersee, Thiersee, Bezirk Kufstein, Tirol, 6335, Österreich",
+    "anfrage": "Vorderthiersee"
+   },
+   {
+    "lat": 47.5799706,
+    "lon": 12.0940254,
+    "treffer": "Alpengasthof Schneeberg, 50, Schneeberg, Alpmoosau-Schneeberg, Mitterland, Thiersee, Bezirk Kufstein, Tirol, 6335, Österreich",
+    "anfrage": "Alpengasthof Schneeberg, Thiersee"
+   },
+   {
+    "lat": 47.5633528,
+    "lon": 12.0913833,
+    "treffer": "Kala-Alm, Thiersee, Bezirk Kufstein, Tirol, 6335, Österreich",
+    "anfrage": "Kala Alm, Thiersee"
+   }
+  ]
+ },
+ {
+  "id": "F21",
+  "profil": "gravel",
+  "km": 46.7,
+  "hm": 305,
+  "wegpunkte": [
+   {
+    "lat": 47.6701,
+    "lon": 11.854,
+    "treffer": "Obere Firstalm (start.json)",
+    "anfrage": "@start"
+   },
+   {
+    "lat": 47.750822,
+    "lon": 11.738955,
+    "treffer": "Gmund, Landkreis Miesbach, Bayern, 83703, Deutschland",
+    "anfrage": "Gmund am Tegernsee"
+   },
+   {
+    "lat": 47.7605289,
+    "lon": 11.5733108,
+    "treffer": "Bahnhof Bad Tölz, 8, Bahnhofplatz, Eichmühle, Bad Tölz, Landkreis Bad Tölz-Wolfratshausen, Bayern, 83646, Deutschland",
+    "anfrage": "Bahnhof Bad Tölz"
+   }
+  ]
+ },
+ {
+  "id": "F22",
+  "profil": "gravel",
+  "km": 48.7,
+  "hm": 158,
+  "wegpunkte": [
+   {
+    "lat": 47.6701,
+    "lon": 11.854,
+    "treffer": "Obere Firstalm (start.json)",
+    "anfrage": "@start"
+   },
+   {
+    "lat": 47.8640504,
+    "lon": 12.0097685,
+    "treffer": "Bad Aibling, Landkreis Rosenheim, Bayern, 83043, Deutschland",
+    "anfrage": "Bad Aibling"
+   },
+   {
+    "lat": 47.8503485,
+    "lon": 12.1195039,
+    "treffer": "Rosenheim, 1, Südtiroler Platz, Roßacker, Aisinger Landstraße, Fürstätt, Rosenheim, Bayern, 83022, Deutschland",
+    "anfrage": "Bahnhof Rosenheim"
+   }
+  ]
+ },
+ {
+  "id": "F22R",
+  "profil": "gravel",
+  "km": 66.3,
+  "hm": 1582,
+  "wegpunkte": [
+   {
+    "lat": 47.8503485,
+    "lon": 12.1195039,
+    "treffer": "Rosenheim, 1, Südtiroler Platz, Roßacker, Aisinger Landstraße, Fürstätt, Rosenheim, Bayern, 83022, Deutschland",
+    "anfrage": "Bahnhof Rosenheim"
+   },
+   {
+    "lat": 47.8640504,
+    "lon": 12.0097685,
+    "treffer": "Bad Aibling, Landkreis Rosenheim, Bayern, 83043, Deutschland",
+    "anfrage": "Bad Aibling"
+   },
+   {
+    "lat": 47.7907904,
+    "lon": 11.8307819,
+    "treffer": "Miesbach, Bahnhofplatz, Straß, Miesbach, Landkreis Miesbach, Bayern, 83714, Deutschland",
+    "anfrage": "Bahnhof Miesbach"
+   },
+   {
+    "lat": 47.7355828,
+    "lon": 11.8597632,
+    "treffer": "Schliersee, Bahnhofstraße, Kreit, Kalkgraben, Schliersee, Landkreis Miesbach, Bayern, 83727, Deutschland",
+    "anfrage": "Bahnhof Schliersee"
+   },
+   {
+    "lat": 47.6773913,
+    "lon": 11.8523121,
+    "treffer": "Freudenreich-Alm, Dürnbachwandsteig, Neuhaus, Schliersee, Landkreis Miesbach, Bayern, 83727, Deutschland",
+    "anfrage": "Freudenreich-Alm, Schliersee"
+   },
+   {
+    "lat": 47.6701,
+    "lon": 11.854,
+    "treffer": "Obere Firstalm (start.json)",
+    "anfrage": "@start"
+   }
+  ]
+ },
+ {
+  "id": "F23",
+  "profil": "gravel",
+  "km": 104.9,
+  "hm": 504,
+  "wegpunkte": [
+   {
+    "lat": 47.6701,
+    "lon": 11.854,
+    "treffer": "Obere Firstalm (start.json)",
+    "anfrage": "@start"
+   },
+   {
+    "lat": 48.0774825,
+    "lon": 11.1322425,
+    "treffer": "80, Landsberger Straße, Stegen, Inning am Ammersee, Landkreis Starnberg, Bayern, 82266, Deutschland",
+    "anfrage": "Landsberger Straße 80, Inning am Ammersee"
+   }
+  ]
+ }
+]
