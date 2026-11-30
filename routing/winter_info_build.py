@@ -14,6 +14,7 @@ P=lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 H2i=lambda i,t: f'<h2 id="{i}" style="color:#14532d;margin:30px 0 10px;scroll-margin-top:90px;">{t}</h2>'
 def _lvl(a):
     a=a.lower()
+    if 'ohne einstufung' in a: return 'ka','#6b7280','#f3f4f6'
     if any(w in a for w in ('geübt','fortgeschr','anspruchsvoll','sportlich')): return 'schwer','#b91c1c','#fee2e2'
     if 'mittel' in a and 'leicht' not in a: return 'mittel','#b45309','#fef3c7'
     if 'mittel' in a: return 'leicht mittel','#1d4ed8','#dbeafe'
@@ -24,6 +25,7 @@ EXTRA={
  'Untere Firstalm':{'f':[('🔝','Einkehr auf 1.318 m'),('🛷','Rodelverleih an der Firstalm'),('↘️','relativ flach, lange Geraden, wenige scharfe Kurven')]},
  'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','660 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')],'map':'rotwandhaus'},
  'Kala Alm (Thiersee)':{'f':[],'map':'kala-alm'},
+ 'Riederstein':{'f':[]},
  'Neureuth → Tegernsee':{'f':[('🔝','1.260 m'),('⬇️','bis ca. 900 m')]},
  'Aueralm (Bad Wiessee)':{'f':[('🔝','1.260 m'),('⛰️','475 Hm bergab')]},
  'Hirschberg (Kreuth)':{'f':[('🔝','Start 1.335 m'),('⛰️','573 Hm bergab'),('🥾','Aufstieg ca. 1:30 h ab Scharling'),('⚠️','nur für versierte Rodler')],'map':'hirschberg'},
@@ -31,12 +33,13 @@ EXTRA={
  'Blomberg (Bad Tölz-Wackersberg)':{'f':[('📏','Familienabfahrt ca. 5,5 km'),('💡','Nachtrodeln meist samstags 19–22 Uhr')],'map':'blomberg'},
 }
 def _details(name):
-    x=EXTRA.get(name)
-    if not x: return ''
+    x=dict(EXTRA.get(name,{'f':[]}))
+    if name in RF and name in EXTRA: x['f']=list(x['f'])+[rf_fakt(name)]
+    if not x['f'] and not x.get('map'): return ''
     h=('<details style="margin-top:10px;border-top:1px dashed #d1d5db;padding-top:8px;"><summary style="cursor:pointer;font-weight:700;color:#14532d;">'
        +('🗺️ Details &amp; Karte' if x.get('map') else 'ℹ️ Details')+'</summary>'
        +('<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">'
-       +''.join(f'<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;font-size:.85rem;color:#1f2933;">{i} {E(t)}</div>' for i,t in x['f'])+'</div>' if x['f'] else '<div style="height:8px"></div>'))
+       +''.join(f'<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;font-size:.85rem;color:#1f2933;'+('grid-column:1/-1;' if i=='📊' else '')+f'">{i} {E(t)}</div>' for i,t in x['f'])+'</div>' if x['f'] else '<div style="height:8px"></div>'))
     m=x.get('map')
     if m:
         h+=(f'<div class="mini-karte" data-rodel="{m}" style="height:210px;border-radius:8px;background:#e5e7eb;"></div>'
@@ -48,6 +51,39 @@ MINIJS=('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leafl
  '<style>.mini-karte{position:relative;isolation:isolate;overflow:hidden;}.mini-karte img,.mini-karte .leaflet-tile{max-width:none!important;max-height:none!important;width:256px!important;height:256px!important;}</style>'
  '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
  '<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".mini-karte[data-rodel]").forEach(function(el){var d=el.closest("details"),ok=false;d.addEventListener("toggle",function(){if(!d.open||ok)return;ok=true;var m=L.map(el,{attributionControl:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18}).addTo(m);fetch("/content/winter/geojson/rodel-"+el.dataset.rodel+".geojson").then(function(r){return r.json();}).then(function(g){var l=L.geoJSON(g,{style:{color:"#dc2626",weight:5}}).addTo(m);m.fitBounds(l.getBounds(),{padding:[12,12]});setTimeout(function(){m.invalidateSize();},60);}).catch(function(){el.innerHTML="<div style=\\"padding:8px;font-size:.8rem\\">Karte konnte nicht geladen werden.</div>";});});});});</script>')
+# Daten aus rodelfuehrer.de (Übersicht „Rodelbahnen in Bayern und Oesterreich“, Stand Nov. 2026):
+# Länge km, Talhöhe m, Höhenmeter, Aufstieg min, Abfahrt min, Lift, Beleuchtung, Hütte
+RF={
+ 'Obere Firstalm':(2.5,1130,240,40,10,0,1,1),'Untere Firstalm':(2,1110,200,30,7,0,0,1),'Rotwandhaus':(4.5,1100,620,120,20,0,0,1),
+ 'Neureuth → Tegernsee':(2,900,360,60,15,0,0,1),'Riederstein':(1.9,780,280,45,10,0,0,1),'Aueralm (Bad Wiessee)':(4.2,830,470,90,25,0,0,1),
+ 'Hirschberg (Kreuth)':(4.5,790,460,90,20,0,0,1),'Wallberg (Rottach-Egern)':(6.5,780,830,0,40,1,0,1),'Blomberg (Bad Tölz-Wackersberg)':(3.3,700,540,100,20,1,0,1),
+ 'Kala Alm (Thiersee)':(3.5,950,420,75,10,0,1,1),
+ 'Bodenschneidhaus (Neuhaus)':(3.8,855,490,90,20,0,0,1),'Schliersbergalm (Schliersee)':(2.2,830,250,45,5,1,0,1),'Huberspitz (Hausham)':(2.5,810,250,45,10,0,0,1),
+ 'Kesselalm (Fischbachau)':(2.8,850,430,70,15,0,0,1),'Alte Spitzingseestraße (Josefsthal)':(1.5,820,180,25,5,0,0,0),
+ 'Setzberg (Kreuth)':(2.6,790,320,50,10,0,0,0),'Klamm (Kreuth)':(1.4,830,190,20,2,0,1,0),'Buchsteinhütte (Kreuth)':(5.8,840,420,120,20,0,0,1),
+ 'Schwaigeralm (Gaißach)':(4.5,680,450,90,15,0,0,0),
+ 'Wendelstein – Wildalpjoch':(3.5,1070,410,90,30,0,0,0),'Hocheck (Oberaudorf)':(3,500,300,60,15,1,1,1),'Brünnsteinhaus (Oberaudorf)':(5,620,720,135,25,0,0,1),'Hohe Asten (Flintsbach)':(4.3,490,610,105,25,0,0,1),
+ 'Christlum (Achenkirch)':(3.5,950,350,0,15,1,1,1),'Rodelhütte Pertisau (Achensee)':(1.4,980,150,30,5,0,1,1),'Aschenbrenner (Kufstein)':(5.2,503,625,100,20,0,0,1),
+ 'Zahmer Kaiser (Durchholzen)':(3.1,691,321,0,10,1,0,1),'Ottenalm (Walchsee)':(2.1,700,260,45,10,0,0,1),'Mariandlalm / Trockenbachalm (Ursprung)':(2.9,830,400,75,15,0,0,1),
+}
+def _m(x): return f'{x:,}'.replace(',','.')
+def _km(x): return (f'{x:.1f}'.rstrip('0').rstrip('.')).replace('.',',')
+def rf_fakt(n):
+    l,t,h,a,b,lift,licht,hut=RF[n]
+    auf='Auffahrt mit Lift' if a==0 else (f'Lift oder Aufstieg ca. {a} min' if lift else f'Aufstieg ca. {a} min')
+    return ('📊',f'rodelfuehrer.de: {_km(l)} km, Start im Tal {_m(t)} m, {h} Hm, {auf}, Abfahrt ca. {b} min')
+def rf_neu(n):
+    l,t,h,a,b,lift,licht,hut=RF[n]
+    teile=[f'Start im Tal auf {_m(t)} m, {h} Hm', 'Auffahrt mit Lift' if a==0 else (f'Lift oder Aufstieg ca. {a} min' if lift else f'Aufstieg ca. {a} min'), f'Abfahrt ca. {b} min']
+    if licht: teile.append('beleuchtet')
+    teile.append('Einkehr an der Strecke' if hut else 'keine Hütte an der Strecke')
+    return (n,f'ca. {_km(l)} km','ohne Einstufung',', '.join(teile)+'.')
+NEU={'spitzing':['Bodenschneidhaus (Neuhaus)','Schliersbergalm (Schliersee)','Huberspitz (Hausham)','Kesselalm (Fischbachau)','Alte Spitzingseestraße (Josefsthal)'],
+     'tegernsee':['Setzberg (Kreuth)','Klamm (Kreuth)','Buchsteinhütte (Kreuth)'],
+     'toelz':['Schwaigeralm (Gaißach)'],
+     'inntal':['Wendelstein – Wildalpjoch','Hocheck (Oberaudorf)','Brünnsteinhaus (Oberaudorf)','Hohe Asten (Flintsbach)'],
+     'tirol':['Christlum (Achenkirch)','Rodelhütte Pertisau (Achensee)','Aschenbrenner (Kufstein)','Zahmer Kaiser (Durchholzen)','Ottenalm (Walchsee)','Mariandlalm / Trockenbachalm (Ursprung)']}
+NEUR={k:[rf_neu(n) for n in v] for k,v in NEU.items()}
 def bahnen(rows):
     h='<div class="rodel-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 16px;">'
     for name,laenge,anspruch,hinweis in rows:
@@ -60,8 +96,9 @@ def bahnen(rows):
             f'<p style="margin:0;color:#1f2933;font-size:.93rem;line-height:1.55;">{E(hinweis)}</p>'+_details(name)+'</div>')
     return h+'</div>'
 _chip='display:inline-block;padding:7px 12px;border-radius:999px;background:#e8f5e9;color:#14532d;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid #bbf7d0;'
-RNAV=('<nav aria-label="Regionen" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">'
- +''.join(f'<a href="#{i}" style="{_chip}">{t}</a>' for i,t in [('spitzing','🏔️ Spitzingsee'),('tegernsee','🌊 Tegernsee'),('toelz','🏞️ Tölzer Land'),('tirol','🇦🇹 Tirol'),('wildkogel','🏆 Wildkogel')])+'</nav>'
+RNAV=('<p style="font-size:.88rem;color:#4b5563;margin:0 0 10px;">Längen, Höhenmeter und Gehzeiten in den Details stammen überwiegend aus der Übersicht von <a href="https://www.rodelfuehrer.de/" target="_blank" rel="noopener">rodelfuehrer.de</a>, dort gibt es auch aktuelle Zustandsmeldungen. Grau markierte Bahnen haben bei uns <b>keine eigene Schwierigkeitseinstufung</b> – Länge und Höhenmeter geben einen Anhaltspunkt.</p>'
+ '<nav aria-label="Regionen" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">'
+ +''.join(f'<a href="#{i}" style="{_chip}">{t}</a>' for i,t in [('spitzing','🏔️ Spitzingsee'),('tegernsee','🌊 Tegernsee'),('toelz','🏞️ Tölzer Land'),('inntal','⛰️ Inntal'),('tirol','🇦🇹 Tirol'),('wildkogel','🏆 Wildkogel')])+'</nav>'
  '<div id="rodelFilter" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;"><span style="font-weight:700;color:#14532d;">Anspruch:</span>'
  +''.join(f'<button type="button" data-f="{f}" style="cursor:pointer;padding:6px 12px;border-radius:999px;border:2px solid {c};background:{"%s"%c if f=="alle" else "#fff"};color:{"#fff" if f=="alle" else c};font-weight:700;font-size:.88rem;">{t}</button>' for f,t,c in [('alle','Alle','#14532d'),('leicht','🟢 Leicht','#15803d'),('mittel','🟠 Mittel','#b45309'),('schwer','🔴 Sportlich','#b91c1c')])+'</div>'
  '<script>document.addEventListener("DOMContentLoaded",function(){var b=document.querySelectorAll("#rodelFilter button");b.forEach(function(x){x.addEventListener("click",function(){var f=x.dataset.f;b.forEach(function(y){var c=y.style.borderColor;y.style.background=y===x?c:"#fff";y.style.color=y===x?"#fff":c;});document.querySelectorAll(".rodel-card").forEach(function(k){var l=k.dataset.lvl.split(" ");k.style.display=(f==="alle"||l.indexOf(f)>-1)?"":"none";});document.querySelectorAll(".rodel-grid").forEach(function(g){var v=[].some.call(g.children,function(k){return k.style.display!=="none";});g.style.display=v?"":"none";var h=g.previousElementSibling;if(h&&h.tagName==="H2")h.style.display=v?"":"none";});});});});</script>')
@@ -153,7 +190,7 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  RNAV+MINIJS+H2i('spitzing','🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+bahnen([
    ('Obere Firstalm','ca. 2,5 km','leicht','Unsere Hausbahn vom Berggasthof Obere Firstalm zum Spitzingsattel – präpariert und abends beleuchtet.'),
    ('Untere Firstalm','ca. 1,5 km','leicht','geräumter Fahrweg hinab Richtung Spitzingsee'),
-   ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')])+
+   ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')]+NEUR['spitzing'])+
  H2i('tegernsee','🌊 Tegernseer Tal')+bahnen([
    ('Neureuth → Tegernsee','ca. 2,1 km','für Fortgeschrittene','ab Berggasthof Neureuth (1.259 m), 363 Hm Abfahrt, steile Passagen und enge Kurven; Aufstieg ca. 1 h ab Parkplatz Neureuthstraße'),
    ('Neureuth → Gmund (Oberbuchberg)','ca. 3,7 km','nur für Geübte','schnelle Geraden, enge Kurven'),
@@ -161,13 +198,14 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
    ('Galaun (Tegernsee)','ca. 2 km','leicht bis mittel','Aufstieg gut 1 h'),
    ('Aueralm (Bad Wiessee)','ca. 4,3–4,5 km','mittel','Aufstieg ca. 1,5 h'),
    ('Hirschberg (Kreuth)','ca. 4,5–5 km','anspruchsvoll','Start Ortsteil Scharling, für geübte Rodler'),
-   ('Wallberg (Rottach-Egern)','ca. 6,5 km','sportlich','mit der Wallbergbahn auf 1.620 m, rund 825 Hm; nicht für Kleinkinder')])+
+   ('Wallberg (Rottach-Egern)','ca. 6,5 km','sportlich','mit der Wallbergbahn auf 1.620 m, rund 825 Hm; nicht für Kleinkinder')]+NEUR['tegernsee'])+
  H2i('toelz','🏞️ Tölzer Land')+bahnen([
    ('Blomberg (Bad Tölz-Wackersberg)','eine der längsten Naturrodelbahnen Deutschlands','mittel','rund 550 Hm; hinauf mit der Blombergbahn oder zu Fuß; Nachtrodeln in der Regel samstags; Bus 9612/9591 ab Bahnhof Bad Tölz bis „Blombergbahn“'),
-   ('Blomberg Blitz','Ganzjahres-Rodelbahn (Schienenbahn)','leicht','läuft auch im Winter – keine Naturrodelbahn')])+
+   ('Blomberg Blitz','Ganzjahres-Rodelbahn (Schienenbahn)','leicht','läuft auch im Winter – keine Naturrodelbahn')]+NEUR['toelz'])+
  P('Für die Naturrodelbahn am Blomberg nennen die Quellen keine einheitliche Länge; die Bergbahn meldet den aktuellen Zustand unter blombergbahn.de.')+
+ H2i('inntal','⛰️ Inntal &amp; Wendelstein')+bahnen(NEUR['inntal'])+
  H2i('tirol','🇦🇹 Grenzgänger: Tirol')+bahnen([
-   ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')])+
+   ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')]+NEUR['tirol'])+
  P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird uns von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
  H2i('wildkogel','🏆 Ausflugstipp: Wildkogel – längste beleuchtete Rodelbahn der Welt')+bahnen([
    ('Wildkogel → Bramberg (Salzburger Pinzgau)','14 km','mittel, lang','Start auf rund 2.100 m an der Bergstation der Smaragdbahn (Bramberg), ca. 1.300 Hm bergab, Fahrzeit etwa 30–50 Min.; bis 22 Uhr beleuchtet')])+
@@ -177,7 +215,7 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  '<li><b>Saison:</b> je nach Schnee etwa Mitte Dezember bis Mitte März. Abendauffahrten sind in der Rodel-Tageskarte enthalten, nicht im Skipass.</li>'
  '<li><b>Preise:</b> ändern sich jede Saison – aktuell im <a href="https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522" target="_blank" rel="noopener">Ticketshop der Bergbahnen Wildkogel</a>.</li></ul>'+
  P('Zur Einordnung: Der Wildkogel liegt nicht am Spitzingsee, sondern im Salzburger Pinzgau (Anfahrt z.\u00a0B. über Kufstein, Kitzbühel und den Pass Thurn) – das ist eher ein Ausflug mit Übernachtung als eine Feierabend-Runde. Für den Abend direkt bei uns: das <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln an der Oberen Firstalm</a>.')+
- H2('⚠️ Sicher rodeln')+'<ul style="line-height:1.7;color:#1f2933;"><li>Helm, vor allem für Kinder.</li><li>Beim Aufstieg am Rand gehen – Rodelbahnen sind oft zugleich der Aufstiegsweg.</li><li>Abstand halten, nicht im Auslauf stehen bleiben.</li><li>Zustand der Bahn vorab beim Betreiber oder der Hütte erfragen.</li></ul>'+
+ H2('⚠️ Sicher rodeln')+'<ul style="line-height:1.7;color:#1f2933;"><li><b>Tempo unterschätzt:</b> Auf hartem Schnee oder Eis erreicht ein Rodel schnell 50–60 km/h – nur so schnell fahren, dass du jederzeit bremsen kannst.</li><li><b>Aufstieg:</b> am Rand und in der Innenkurve gehen, an unübersichtlichen Stellen hintereinander; den Schlitten nicht mitten über die Bahn ziehen. Beim Hochgehen die Bahn anschauen – Eisplatten in Kurven merkst du dir so für die Abfahrt.</li><li><b>Nicht in der Außenkurve stehen:</b> Wer zuschauen will, geht neben die Bahn oder auf einen erhöhten Schneehaufen.</li><li><b>Sturz:</b> die Bahn sofort freimachen, auch wenn es wehtut – und nie dicht hintereinander fahren.</li><li><b>Gegenverkehr:</b> Viele Rodelbahnen sind zugleich Zufahrt zu den Hütten – mit Fahrzeugen rechnen.</li><li><b>Hund:</b> nur mit, wenn er zuverlässig folgt, lieber auf ruhigen Bahnen und nicht bei Eis. Bei der Abfahrt nicht an die Leine nehmen – sonst fährst du ihm über die Pfoten oder er reißt dich mit.</li><li><b>Nachts auf unbeleuchteten Bahnen:</b> Stirnlampe, fest am Kopf, schon beim Aufstieg einschalten, damit dich Abfahrende sehen. Ersatzbatterien mitnehmen.</li><li><b>Ausrüstung:</b> Helm (vor allem für Kinder), feste Winterschuhe – keine Skischuhe –, stabile Ski- oder Snowboardhandschuhe statt Wolle, bei Schneefall eine Skibrille.</li><li><b>Kein Alkohol vor der Abfahrt</b> – du gefährdest nicht nur dich.</li><li>Zustand der Bahn vorab beim Betreiber, bei der Hütte oder bei <a href="https://www.rodelfuehrer.de/" target="_blank" rel="noopener">rodelfuehrer.de</a> (Meldungen von Rodlern) prüfen.</li></ul>'+
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
           ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
           ('in-muenchen.de – Firstalm: beleuchtet bis 22:30 Uhr, schneesicher','https://www.in-muenchen.de/stadtleben/schlittenfahren-rodeln.html'),
@@ -194,6 +232,8 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('karwendel-urlaub.de – Wallberg: 6,5 km, ca. 825 Hm','https://www.karwendel-urlaub.de/?p=2832'),
           ('muenchen.de – Blomberg: eine der längsten Naturrodelbahnen Deutschlands, Bus 9612/9591','https://www.muenchen.de/freizeit/skigebiete/blombergbahn'),
           ('bergtour-online.de – Rodelbahn am Blomberg: rund 550 Hm, Blombergbahn oder zu Fuß','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
+          ('rodelfuehrer.de – Übersicht „Rodelbahnen in Bayern und Oesterreich“: Länge, Talhöhe, Höhenmeter, Auf-/Abfahrtszeit, Lift, Beleuchtung, Hütte','https://www.rodelfuehrer.de/'),
+          ('rodelfuehrer.de – Rodel-Tipps: Verhaltensregeln und Ausrüstung','https://www.rodelfuehrer.de/'),
           ('bergwelten.com (Rother Rodelführer Oberbayern und Tirol) – Untere Firstalm: Einkehr 1.318 m, Rodelverleih, flache Strecke','https://www.bergwelten.com/t/r/9170'),
           ('bergwelten.com – Hirschberg → Kreuth-Scharling: 4,5 km, höchster Punkt 1.335 m, 573 Hm, Aufstieg ca. 1:30 h','https://www.bergwelten.com/t/r/7563'),
           ('bergwelten.com – Rodelbahn Aueralm: 4,3 km, höchster Punkt 1.260 m, 475 Hm','https://www.bergwelten.com/touren/aueralm'),
