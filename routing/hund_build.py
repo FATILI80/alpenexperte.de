@@ -42,9 +42,11 @@ b.append(H2('wild', '🦌 Wild, Winter und Brutzeit'))
 DTB = q('Deutscher Tierschutzbund: Positionspapier Leinenpflicht für Hunde (Brut- und Setzzeit, Energiereserven der Wildtiere)', 'https://tierschutzbund.de/fileadmin/Seiten/tierschutzbund.de/Downloads/Berichte/Positionspapier_DTschB_Anordnung_Leinenpflicht_fuer_Hunde.pdf')
 b.append(P(f'Eine landesweite Leinenpflicht für eine bestimmte Jahreszeit gibt es in Bayern nicht; geregelt wird das über die Gemeinden.{BP} Trotzdem: Ein frei laufender Hund, der Wild hetzt, gilt nach dem Jagdgesetz als wildernd.{J42} In der Brut- und Aufzuchtzeit und im Winter brauchen Wildtiere ihre Energiereserven; der Tierschutzbund empfiehlt, mit Hunden auf den Wegen zu bleiben.{DTB} Am Spitzing heißt das: im Winter und im Frühjahr an die Leine.'))
 
+FA = q('firstalm.de – Übernachtung, Preise (Hund 15 € pro Nacht), Stand 29.11.2026', 'https://www.firstalm.de/')
 b.append(H2('praxis', '🎒 Praxis am Spitzingsee', 'Eigene Hinweise, kein Gesetzestext.'))
 b.append(UL([
     'Ob Hunde in einer Hütte, Gaststube oder zur Übernachtung erlaubt sind, regelt jedes Haus selbst – vorher anrufen.',
+    f'Auf der Oberen Firstalm kann der Hund mit übernachten; das kostet 15 € pro Nacht.{FA} <a href="/content/uebernachten/index.html">Übernachten auf der Firstalm →</a>',
     'Bergbahnen und Busse haben eigene Regeln zur Hundemitnahme; vor der Fahrt beim Betreiber nachsehen.',
     'Im Sommer werden viele Almen bestoßen: Weidegatter schließen, Hund vor dem Gatter anleinen.',
     'Wasser für den Hund mitnehmen – auf Kammwegen gibt es oft keinen Bach.',
