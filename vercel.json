@@ -4436,7 +4436,7 @@
     },
     {
       "source": "/blomberg(/|/index\\.html)?",
-      "destination": "/content/wandern/blomberg.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -4681,7 +4681,7 @@
     },
     {
       "source": "/content/blomberg(/|/index\\.html)?",
-      "destination": "/content/wandern/blomberg.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -4906,7 +4906,7 @@
     },
     {
       "source": "/content/jaegerkamp(/|/index\\.html)?",
-      "destination": "/content/wandern/jaegerkamp.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -5211,22 +5211,22 @@
     },
     {
       "source": "/content/schwierigkeit-t1(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t1.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeit-t2(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t2.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeit-t3(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t3.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeit-t4(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t4.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
@@ -5316,7 +5316,7 @@
     },
     {
       "source": "/content/taubenstein(/|/index\\.html)?",
-      "destination": "/content/wandern/taubenstein.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -5776,7 +5776,7 @@
     },
     {
       "source": "/jaegerkamp(/|/index\\.html)?",
-      "destination": "/content/wandern/jaegerkamp.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -6156,22 +6156,22 @@
     },
     {
       "source": "/schwierigkeit-t1(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t1.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeit-t2(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t2.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeit-t3(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t3.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeit-t4(/|/index\\.html)?",
-      "destination": "/content/wandern/schwierigkeit-t4.html",
+      "destination": "/content/wandern/#sac",
       "permanent": true
     },
     {
@@ -6286,7 +6286,7 @@
     },
     {
       "source": "/taubenstein(/|/index\\.html)?",
-      "destination": "/content/wandern/taubenstein.html",
+      "destination": "/content/wandern/",
       "permanent": true
     },
     {
@@ -7442,6 +7442,281 @@
     {
       "source": "/content/mtb/schwierigkeits-guide-sts.html",
       "destination": "/content/mtb/#sts",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/almwirtschaft-wandel.html",
+      "destination": "/content/almwirtschaft/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/alpine-gefahren-fruehjahr.html",
+      "destination": "/content/sicherheit/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/ausruestung-mehrtagestouren.html",
+      "destination": "/content/ausruestung/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/badeseen.html",
+      "destination": "/content/limnologie/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/bikepacking.html",
+      "destination": "/content/gravel/bikepacking-schwerpunkt.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/ebike-ladestationen.html",
+      "destination": "/content/mtb/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/familien-wandern.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/fotospots.html",
+      "destination": "/content/regional/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/huetten-winter.html",
+      "destination": "/huetten.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/huettenschlafsack-knigge.html",
+      "destination": "/huetten.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/huettenwandern-hund.html",
+      "destination": "/huetten.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/lawinenlagebericht.html",
+      "destination": "/content/winter/lawinenkunde-grundlagen.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/notfall-berg.html",
+      "destination": "/content/sicherheit/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/rennrad-anstiege.html",
+      "destination": "/gravel.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/schneeschuh-tegernsee.html",
+      "destination": "/content/winter/schneeschuh/",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/wetterkunde.html",
+      "destination": "/wetter-webcams.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/guides/wildtierschongebiete.html",
+      "destination": "/content/fauna/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/stuibenalm-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/krottentalalm.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/herbstwandern-voralpen.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/rauschberghuette.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/himmelmoosalm.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/untere-firstalm-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/kuempflalm.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schwierigkeit-t1.html",
+      "destination": "/content/wandern/#sac",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/jaegerkamp-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/spitzingsee-suesswasser.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/hinterriss-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/blomberg.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schoenfeldalm-rotwand.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/riederstein-galaun-wanderung.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schwarzenkopf.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/teufelsgraben.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/rettenscharten.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schoenmoosrunde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/oberaudorf-kaltental.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/miesing-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/angerer-alm.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/toter-mann-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/rottachalm.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/frillensee-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schwierigkeit-t2.html",
+      "destination": "/content/wandern/#sac",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/brecherspitz-grat.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/kirchlesberg-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/taubenstein.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/wandern-mit-kindern-berge.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/rauhkopf-wanderung.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schwierigkeit-t4.html",
+      "destination": "/content/wandern/#sac",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/schwierigkeit-t3.html",
+      "destination": "/content/wandern/#sac",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/jaegerkamp.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/aibleck-rundweg.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/acher-blick-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/sulzbergalm-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/aiplspitz-runde.html",
+      "destination": "/content/wandern/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wandern/baumgartenschneid-ueberschreitung.html",
+      "destination": "/content/wandern/",
       "permanent": true
     }
   ]
