@@ -64,292 +64,292 @@
   "redirects": [
     {
       "source": "/content/wandern/wendelstein.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/wendelstein",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/wallberg.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/wallberg",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/valepp-talwanderung.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/valepp-talwanderung",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/untere-firstalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/untere-firstalm",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/tegernseer-hoehenweg.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/tegernseer-hoehenweg",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/spitzingsee-umrundung.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/spitzingsee-umrundung",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/spitzingsee-bergwald.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/spitzingsee-bergwald",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schoenfeldalm-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schoenfeldalm-runde",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schliersbergalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schliersbergalm",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schinder.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schinder",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rotwandhaus-aufstieg.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rotwandhaus-aufstieg",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rotwand-rundtour.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rotwand-rundtour",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rottach-egern-seerunde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rottach-egern-seerunde",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rossstein.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rossstein",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rinnerspitz.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rinnerspitz",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/ringsee-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/ringsee-runde",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/plankenstein.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/plankenstein",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/kesselalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/kesselalm",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hw-001-spitzingsattel-rottach.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hw-001-spitzingsattel-rottach",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hw-002-fischbachau-rotwand.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hw-002-fischbachau-rotwand",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hw-003-blauberge-spitzingsee.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hw-003-blauberge-spitzingsee",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/holzeralm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/holzeralm",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hochmiesing.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hochmiesing",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/buchstein.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/buchstein",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/brecherspitz.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/brecherspitz",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/bodenschneid.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/bodenschneid",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/bleckstein.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/bleckstein",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/aueralm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/aueralm",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/aiplspitz.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/aiplspitz",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -1164,7 +1164,7 @@
     },
     {
       "source": "/wandern.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -1194,12 +1194,12 @@
     },
     {
       "source": "/content/wandern/hintere-firstalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hintere-firstalm",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -1224,12 +1224,12 @@
     },
     {
       "source": "/content/skitouren/rosskopf-stuempfling-skitour.html",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
       "source": "/content/skitouren/rosskopf-stuempfling-skitour",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
@@ -1264,12 +1264,12 @@
     },
     {
       "source": "/content/winter/rosskopf-stuempfling-skitour.html",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
       "source": "/content/winter/rosskopf-stuempfling-skitour",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
@@ -1314,12 +1314,12 @@
     },
     {
       "source": "/content/skigebiete/spitzingsee-stuempfling.html",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/spitzingsee-stuempfling",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
@@ -1664,152 +1664,152 @@
     },
     {
       "source": "/content/winter/skigebiet(/|/index\\.html)?",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
       "source": "/content/skigebiet(/|/index\\.html)?",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/sudelfeld.html",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/sudelfeld.md",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/wallberg.html",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/wallberg.md",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/wendelstein.html",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/wendelstein.md",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/schliersee-tatzelwurm.html",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/schliersee-tatzelwurm.md",
-      "destination": "/content/skigebiete/#umgebung",
+      "destination": "/content/skigebiete/index.html#umgebung",
       "permanent": true
     },
     {
       "source": "/content/skigebiete/index.md",
-      "destination": "/content/skigebiete/",
+      "destination": "/content/skigebiete/index.html",
       "permanent": true
     },
     {
       "source": "/nordic-walking(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/haas-fertigbau-trail.html",
-      "destination": "/content/nordic-walking/#haas-fertigbau-trail",
+      "destination": "/content/nordic-walking/index.html#haas-fertigbau-trail",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/haas-fertigbau-trail(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#haas-fertigbau-trail",
+      "destination": "/content/nordic-walking/index.html#haas-fertigbau-trail",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/eon-schliersee.html",
-      "destination": "/content/nordic-walking/#eon-schliersee",
+      "destination": "/content/nordic-walking/index.html#eon-schliersee",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/eon-schliersee(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#eon-schliersee",
+      "destination": "/content/nordic-walking/index.html#eon-schliersee",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/eon-spitzingsee.html",
-      "destination": "/content/nordic-walking/#eon-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#eon-spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/eon-spitzingsee(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#eon-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#eon-spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/siegsdorfer-petrusquelle.html",
-      "destination": "/content/nordic-walking/#petrusquelle-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#petrusquelle-spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/siegsdorfer-petrusquelle(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#petrusquelle-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#petrusquelle-spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/alpiner-marathon.html",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/alpiner-marathon(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/praeventionssport.html",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/praeventionssport(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/faszien-aktivierung.html",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/faszien-aktivierung(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/naturgenuss.html",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/naturgenuss(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/rhythmisches-gehen.html",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
       "source": "/content/nordic-walking/rhythmisches-gehen(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/",
+      "destination": "/content/nordic-walking/index.html",
       "permanent": true
     },
     {
@@ -2944,87 +2944,87 @@
     },
     {
       "source": "/content/ausruestung/rucksaecke(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#rucksack",
+      "destination": "/content/ausruestung/index.html#rucksack",
       "permanent": true
     },
     {
       "source": "/content/ausruestung/wanderschuhe(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#schuhe",
+      "destination": "/content/ausruestung/index.html#schuhe",
       "permanent": true
     },
     {
       "source": "/content/ausruestung/wanderstoecke(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#stoecke",
+      "destination": "/content/ausruestung/index.html#stoecke",
       "permanent": true
     },
     {
       "source": "/content/wanderstoecke(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#stoecke",
+      "destination": "/content/ausruestung/index.html#stoecke",
       "permanent": true
     },
     {
       "source": "/content/layering/baselayer(/|/index\\.html)?",
-      "destination": "/content/layering/#base",
+      "destination": "/content/layering/index.html#base",
       "permanent": true
     },
     {
       "source": "/content/layering/midlayer(/|/index\\.html)?",
-      "destination": "/content/layering/#mid",
+      "destination": "/content/layering/index.html#mid",
       "permanent": true
     },
     {
       "source": "/content/layering/outer-shell(/|/index\\.html)?",
-      "destination": "/content/layering/#shell",
+      "destination": "/content/layering/index.html#shell",
       "permanent": true
     },
     {
       "source": "/content/baselayer(/|/index\\.html)?",
-      "destination": "/content/layering/#base",
+      "destination": "/content/layering/index.html#base",
       "permanent": true
     },
     {
       "source": "/content/midlayer(/|/index\\.html)?",
-      "destination": "/content/layering/#mid",
+      "destination": "/content/layering/index.html#mid",
       "permanent": true
     },
     {
       "source": "/content/fehlkauf-vermeidung/anfaengerfehler(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/fehlkauf-vermeidung/preis-leistung(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/fehlkauf-vermeidung/qualitaetsmerkmale(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/fehlkauf-vermeidung(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/fitness/einsteiger(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/fitness/fortgeschrittene(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/fitness/huettentour(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/fitness/trainingsplaene(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
@@ -3034,12 +3034,12 @@
     },
     {
       "source": "/content/sicherheit/erste-hilfe.html",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
       "source": "/content/sicherheit/erste-hilfe",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
@@ -3054,57 +3054,57 @@
     },
     {
       "source": "/content/sicherheit/berg-knigge.html",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/sicherheit/berg-knigge",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/anfaengerfehler(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/preis-leistung(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/qualitaetsmerkmale(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/fehlkauf-vermeidung(/|/index\\.html)?",
-      "destination": "/content/ausruestung/#fehlkauf",
+      "destination": "/content/ausruestung/index.html#fehlkauf",
       "permanent": true
     },
     {
       "source": "/content/einsteiger(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/fortgeschrittene(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/huettentour(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/trainingsplaene(/|/index\\.html)?",
-      "destination": "/content/fitness/#plan",
+      "destination": "/content/fitness/index.html#plan",
       "permanent": true
     },
     {
       "source": "/content/outer-shell(/|/index\\.html)?",
-      "destination": "/content/layering/#shell",
+      "destination": "/content/layering/index.html#shell",
       "permanent": true
     },
     {
@@ -3114,872 +3114,872 @@
     },
     {
       "source": "/content/fauna/gaemse.html",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/content/fauna/gaemse(/|/index\\.html)?",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/content/fauna/rothirsch.html",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/content/fauna/rothirsch(/|/index\\.html)?",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/content/fauna/steinadler.html",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/content/fauna/steinadler(/|/index\\.html)?",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/content/fauna/auerhahn.html",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/fauna/auerhahn(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/fauna/auerhuhn.html",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/fauna/auerhuhn(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/fauna/birkhuhn.html",
-      "destination": "/content/fauna/#birkhuhn",
+      "destination": "/content/fauna/index.html#birkhuhn",
       "permanent": true
     },
     {
       "source": "/content/fauna/birkhuhn(/|/index\\.html)?",
-      "destination": "/content/fauna/#birkhuhn",
+      "destination": "/content/fauna/index.html#birkhuhn",
       "permanent": true
     },
     {
       "source": "/content/fauna/wanderfalke-weissrueckenspecht.html",
-      "destination": "/content/fauna/#greifvoegel",
+      "destination": "/content/fauna/index.html#greifvoegel",
       "permanent": true
     },
     {
       "source": "/content/fauna/wanderfalke-weissrueckenspecht(/|/index\\.html)?",
-      "destination": "/content/fauna/#greifvoegel",
+      "destination": "/content/fauna/index.html#greifvoegel",
       "permanent": true
     },
     {
       "source": "/content/fauna/gebirgsstelze.html",
-      "destination": "/content/fauna/#wald-bach",
+      "destination": "/content/fauna/index.html#wald-bach",
       "permanent": true
     },
     {
       "source": "/content/fauna/gebirgsstelze(/|/index\\.html)?",
-      "destination": "/content/fauna/#wald-bach",
+      "destination": "/content/fauna/index.html#wald-bach",
       "permanent": true
     },
     {
       "source": "/content/fauna/wasseramsel.html",
-      "destination": "/content/fauna/#wasseramsel",
+      "destination": "/content/fauna/index.html#wasseramsel",
       "permanent": true
     },
     {
       "source": "/content/fauna/wasseramsel(/|/index\\.html)?",
-      "destination": "/content/fauna/#wasseramsel",
+      "destination": "/content/fauna/index.html#wasseramsel",
       "permanent": true
     },
     {
       "source": "/content/fauna/neuntoeter.html",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/fauna/neuntoeter(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/fauna/murmeltier.html",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/content/fauna/murmeltier(/|/index\\.html)?",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/content/fauna/weitere-arten.html",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/fauna/weitere-arten(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/fauna/vogel-tierliste-mangfallgebirge.html",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/fauna/vogel-tierliste-mangfallgebirge(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/fauna/pilze-region.html",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fauna/pilze-region(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fauna/waldfruechte-region.html",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fauna/waldfruechte-region(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fauna/wildpflanzen.html",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fauna/wildpflanzen(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/alpenrose.html",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/alpenrose(/|/index\\.html)?",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/arnika.html",
-      "destination": "/content/botanik/#arnika",
+      "destination": "/content/botanik/index.html#arnika",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/arnika(/|/index\\.html)?",
-      "destination": "/content/botanik/#arnika",
+      "destination": "/content/botanik/index.html#arnika",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/edelweiss.html",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/edelweiss(/|/index\\.html)?",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/enzian.html",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/enzian(/|/index\\.html)?",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/hohenstufen.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/hohenstufen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/laerchengold.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/laerchengold(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/orchideen-wildblumen.html",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/orchideen-wildblumen(/|/index\\.html)?",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/content/fauna/flora/index(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpenrosen.html",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpenrosen(/|/index\\.html)?",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-blumenwiesen.html",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-blumenwiesen(/|/index\\.html)?",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-kraeuterkueche.html",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-kraeuterkueche(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-rasen.html",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-rasen(/|/index\\.html)?",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-wildkraeuter-heilkraeuter.html",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/botanik/alpine-wildkraeuter-heilkraeuter(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/botanik/baumgrenze-alpen.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/baumgrenze-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/bergwald-oekologie.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/bergwald-oekologie(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/edelweiss-alpen.html",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/content/botanik/edelweiss-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/content/botanik/enzian-alpen.html",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/content/botanik/enzian-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/content/botanik/flechten-moose-alpen.html",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/content/botanik/flechten-moose-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/content/botanik/latschengebuesch-alpen.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/latschengebuesch-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/naturschutz-alpine-flora.html",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/botanik/naturschutz-alpine-flora(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/botanik/orchideen-alpen.html",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/content/botanik/orchideen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/content/botanik/pflanzenanpassungen-alpen.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/pflanzenanpassungen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/vegetationsstufen-alpen.html",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/botanik/vegetationsstufen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/zoologie/alpensalamander-bayerische-voralpen.html",
-      "destination": "/content/fauna/#alpensalamander",
+      "destination": "/content/fauna/index.html#alpensalamander",
       "permanent": true
     },
     {
       "source": "/content/zoologie/alpensalamander-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#alpensalamander",
+      "destination": "/content/fauna/index.html#alpensalamander",
       "permanent": true
     },
     {
       "source": "/content/zoologie/alpenschneehuhn-bayerische-voralpen.html",
-      "destination": "/content/fauna/#alpenschneehuhn",
+      "destination": "/content/fauna/index.html#alpenschneehuhn",
       "permanent": true
     },
     {
       "source": "/content/zoologie/alpenschneehuhn-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#alpenschneehuhn",
+      "destination": "/content/fauna/index.html#alpenschneehuhn",
       "permanent": true
     },
     {
       "source": "/content/zoologie/auerhuhn-bayerische-voralpen.html",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/zoologie/auerhuhn-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/zoologie/bachforelle-bayerische-voralpen.html",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/zoologie/bachforelle-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/zoologie/biodiversitaet-artenschutz-voralpen.html",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/zoologie/biodiversitaet-artenschutz-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/zoologie/fuchs-dachs-bayerische-voralpen.html",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/content/zoologie/fuchs-dachs-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/content/zoologie/gaemse-bayerische-voralpen.html",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/content/zoologie/gaemse-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/content/zoologie(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/zoologie/index(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/zoologie/kreuzotter-bayerische-voralpen.html",
-      "destination": "/content/fauna/#kreuzotter",
+      "destination": "/content/fauna/index.html#kreuzotter",
       "permanent": true
     },
     {
       "source": "/content/zoologie/kreuzotter-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#kreuzotter",
+      "destination": "/content/fauna/index.html#kreuzotter",
       "permanent": true
     },
     {
       "source": "/content/zoologie/libellen-voralpenseen.html",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/zoologie/libellen-voralpenseen(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/zoologie/murmeltier-bayerische-voralpen.html",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/content/zoologie/murmeltier-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/content/zoologie/reh-bayerische-voralpen.html",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/content/zoologie/reh-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/content/zoologie/rothirsch-bayerische-voralpen.html",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/content/zoologie/rothirsch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/content/zoologie/saeugetiere-bayerische-voralpen.html",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/zoologie/saeugetiere-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/zoologie/steinadler-bayerische-voralpen.html",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/content/zoologie/steinadler-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/content/zoologie/wildschwein-bayerische-voralpen.html",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/zoologie/wildschwein-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/flora(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/content/wildpflanzen(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/murmeltier(/|/index\\.html)?",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/content/murmeltier-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/content/naturschutz-alpine-flora(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/pflanzenanpassungen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/saeugetiere-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/orchideen-wildblumen(/|/index\\.html)?",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/content/orchideen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/content/kreuzotter-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#kreuzotter",
+      "destination": "/content/fauna/index.html#kreuzotter",
       "permanent": true
     },
     {
       "source": "/content/vegetationsstufen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/alpine-wildkraeuter-heilkraeuter(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/fuchs-dachs-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/content/wanderfalke-weissrueckenspecht(/|/index\\.html)?",
-      "destination": "/content/fauna/#greifvoegel",
+      "destination": "/content/fauna/index.html#greifvoegel",
       "permanent": true
     },
     {
       "source": "/content/waldfruechte-region(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/auerhuhn(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/enzian-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/content/edelweiss(/|/index\\.html)?",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/content/alpenschneehuhn-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#alpenschneehuhn",
+      "destination": "/content/fauna/index.html#alpenschneehuhn",
       "permanent": true
     },
     {
       "source": "/content/edelweiss-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/content/auerhahn(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/wasseramsel(/|/index\\.html)?",
-      "destination": "/content/fauna/#wasseramsel",
+      "destination": "/content/fauna/index.html#wasseramsel",
       "permanent": true
     },
     {
       "source": "/content/auerhuhn-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/content/birkhuhn(/|/index\\.html)?",
-      "destination": "/content/fauna/#birkhuhn",
+      "destination": "/content/fauna/index.html#birkhuhn",
       "permanent": true
     },
     {
       "source": "/content/rothirsch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/content/bachforelle-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/steinadler-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/content/flechten-moose-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/content/biodiversitaet-artenschutz-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/alpine-blumenwiesen(/|/index\\.html)?",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/content/weitere-arten(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/neuntoeter(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/content/alpine-rasen(/|/index\\.html)?",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/content/alpine-kraeuterkueche(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/laerchengold(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/libellen-voralpenseen(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/latschengebuesch-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/gaemse(/|/index\\.html)?",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/content/hohenstufen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/gebirgsstelze(/|/index\\.html)?",
-      "destination": "/content/fauna/#wald-bach",
+      "destination": "/content/fauna/index.html#wald-bach",
       "permanent": true
     },
     {
       "source": "/content/alpenrosen(/|/index\\.html)?",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/content/reh-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/content/alpensalamander-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#alpensalamander",
+      "destination": "/content/fauna/index.html#alpensalamander",
       "permanent": true
     },
     {
       "source": "/content/alpenrose(/|/index\\.html)?",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/content/bergwald-oekologie(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/steinadler(/|/index\\.html)?",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/content/enzian(/|/index\\.html)?",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/content/pilze-region(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/wildschwein-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/content/arnika(/|/index\\.html)?",
-      "destination": "/content/botanik/#arnika",
+      "destination": "/content/botanik/index.html#arnika",
       "permanent": true
     },
     {
       "source": "/content/baumgrenze-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/rothirsch(/|/index\\.html)?",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/content/gaemse-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/pflanzenanpassungen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/saeugetiere-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/murmeltier-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/murmeltier(/|/index\\.html)?",
-      "destination": "/content/fauna/#murmeltier",
+      "destination": "/content/fauna/index.html#murmeltier",
       "permanent": true
     },
     {
       "source": "/fauna(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/zoologie(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/botanik(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/wildpflanzen(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/naturschutz-alpine-flora(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/content/regional/3-seen-vergleich.html",
-      "destination": "/content/regional/#vergleich",
+      "destination": "/content/regional/index.html#vergleich",
       "permanent": true
     },
     {
       "source": "/content/regional/3-seen-vergleich",
-      "destination": "/content/regional/#vergleich",
+      "destination": "/content/regional/index.html#vergleich",
       "permanent": true
     },
     {
@@ -3994,107 +3994,107 @@
     },
     {
       "source": "/content/regional/geschichte-jennerwein.html",
-      "destination": "/content/regional/#jennerwein",
+      "destination": "/content/regional/index.html#jennerwein",
       "permanent": true
     },
     {
       "source": "/content/regional/geschichte-jennerwein",
-      "destination": "/content/regional/#jennerwein",
+      "destination": "/content/regional/index.html#jennerwein",
       "permanent": true
     },
     {
       "source": "/content/regional/spitzingsee.html",
-      "destination": "/content/regional/#spitzingsee",
+      "destination": "/content/regional/index.html#spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/regional/spitzingsee",
-      "destination": "/content/regional/#spitzingsee",
+      "destination": "/content/regional/index.html#spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/regional/tegernsee.html",
-      "destination": "/content/regional/#tegernsee",
+      "destination": "/content/regional/index.html#tegernsee",
       "permanent": true
     },
     {
       "source": "/content/regional/tegernsee",
-      "destination": "/content/regional/#tegernsee",
+      "destination": "/content/regional/index.html#tegernsee",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte(/|/index\\.html)?",
-      "destination": "/content/regional/#geschichte",
+      "destination": "/content/regional/index.html#geschichte",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte/fischerei-schliersee.html",
-      "destination": "/content/regional/#schliersee",
+      "destination": "/content/regional/index.html#schliersee",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte/fischerei-schliersee",
-      "destination": "/content/regional/#schliersee",
+      "destination": "/content/regional/index.html#schliersee",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte/markus-wasmeier.html",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte/markus-wasmeier",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte/wilparting.html",
-      "destination": "/content/regional/#wilparting",
+      "destination": "/content/regional/index.html#wilparting",
       "permanent": true
     },
     {
       "source": "/content/regional/kultur-geschichte/wilparting",
-      "destination": "/content/regional/#wilparting",
+      "destination": "/content/regional/index.html#wilparting",
       "permanent": true
     },
     {
       "source": "/region(/|/index\\.html)?",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/region/spitzingsee(/|/index\\.html)?",
-      "destination": "/content/regional/#spitzingsee",
+      "destination": "/content/regional/index.html#spitzingsee",
       "permanent": true
     },
     {
       "source": "/region/schliersee(/|/index\\.html)?",
-      "destination": "/content/regional/#schliersee",
+      "destination": "/content/regional/index.html#schliersee",
       "permanent": true
     },
     {
       "source": "/region/tegernsee(/|/index\\.html)?",
-      "destination": "/content/regional/#tegernsee",
+      "destination": "/content/regional/index.html#tegernsee",
       "permanent": true
     },
     {
       "source": "/region/valepp(/|/index\\.html)?",
-      "destination": "/content/regional/#valepp",
+      "destination": "/content/regional/index.html#valepp",
       "permanent": true
     },
     {
       "source": "/region/geschichte(/|/index\\.html)?",
-      "destination": "/content/regional/#geschichte",
+      "destination": "/content/regional/index.html#geschichte",
       "permanent": true
     },
     {
       "source": "/region/schliersee/geschichte(/|/index\\.html)?",
-      "destination": "/content/regional/#schliersee",
+      "destination": "/content/regional/index.html#schliersee",
       "permanent": true
     },
     {
       "source": "/region/tegernsee/geschichte(/|/index\\.html)?",
-      "destination": "/content/regional/#tegernsee",
+      "destination": "/content/regional/index.html#tegernsee",
       "permanent": true
     },
     {
@@ -4129,17 +4129,17 @@
     },
     {
       "source": "/pilze-region(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/waldfruechte-region(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/3-seen-vergleich(/|/index\\.html)?",
-      "destination": "/content/regional/#vergleich",
+      "destination": "/content/regional/index.html#vergleich",
       "permanent": true
     },
     {
@@ -4154,22 +4154,22 @@
     },
     {
       "source": "/alkaese-milchverarbeitung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/alm-kulinarik(/|/index\\.html)?",
-      "destination": "/content/almkultur/#alm",
+      "destination": "/content/almkultur/index.html#alm",
       "permanent": true
     },
     {
       "source": "/alm-und-wald-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/almauftrieb-abtrieb-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#almabtrieb",
+      "destination": "/content/almkultur/index.html#almabtrieb",
       "permanent": true
     },
     {
@@ -4179,17 +4179,17 @@
     },
     {
       "source": "/almgenossenschaften-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#formen",
+      "destination": "/content/almwirtschaft/index.html#formen",
       "permanent": true
     },
     {
       "source": "/almhuetten-architektur-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/almkultur(/|/index\\.html)?",
-      "destination": "/content/almkultur/",
+      "destination": "/content/almkultur/index.html",
       "permanent": true
     },
     {
@@ -4199,107 +4199,107 @@
     },
     {
       "source": "/almtiere-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#zahlen",
+      "destination": "/content/almwirtschaft/index.html#zahlen",
       "permanent": true
     },
     {
       "source": "/almwald-beweidung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/almwirtschaft(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/almwirtschaft-artenvielfalt-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/almwirtschaft-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/almwirtschaft-klimawandel-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/almwirtschaft-landschaftspflege-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/almwirtschaft-tourismus-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#verhalten",
+      "destination": "/content/almwirtschaft/index.html#verhalten",
       "permanent": true
     },
     {
       "source": "/almwirtschaft-winter-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/alpenrose(/|/index\\.html)?",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/alpenrosen(/|/index\\.html)?",
-      "destination": "/content/botanik/#alpenrose",
+      "destination": "/content/botanik/index.html#alpenrose",
       "permanent": true
     },
     {
       "source": "/alpensalamander-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#alpensalamander",
+      "destination": "/content/fauna/index.html#alpensalamander",
       "permanent": true
     },
     {
       "source": "/alpenschneehuhn-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#alpenschneehuhn",
+      "destination": "/content/fauna/index.html#alpenschneehuhn",
       "permanent": true
     },
     {
       "source": "/alpine-blumenwiesen(/|/index\\.html)?",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/alpine-ethik-nachhaltigkeit-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/alpine-gefahren-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#unfaelle",
+      "destination": "/content/sicherheit/index.html#unfaelle",
       "permanent": true
     },
     {
       "source": "/alpine-kraeuterkueche(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/alpine-rasen(/|/index\\.html)?",
-      "destination": "/content/botanik/#wiesen",
+      "destination": "/content/botanik/index.html#wiesen",
       "permanent": true
     },
     {
       "source": "/alpine-wildkraeuter-heilkraeuter(/|/index\\.html)?",
-      "destination": "/content/botanik/#sammeln",
+      "destination": "/content/botanik/index.html#sammeln",
       "permanent": true
     },
     {
       "source": "/alpinismus-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
       "source": "/alpinismus_sicherheit(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -4309,7 +4309,7 @@
     },
     {
       "source": "/anfaenger-guide(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#nacht",
+      "destination": "/content/sternenhimmel/index.html#nacht",
       "permanent": true
     },
     {
@@ -4319,12 +4319,12 @@
     },
     {
       "source": "/arnika(/|/index\\.html)?",
-      "destination": "/content/botanik/#arnika",
+      "destination": "/content/botanik/index.html#arnika",
       "permanent": true
     },
     {
       "source": "/astronomie-events(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#kalender",
+      "destination": "/content/sternenhimmel/index.html#kalender",
       "permanent": true
     },
     {
@@ -4334,27 +4334,27 @@
     },
     {
       "source": "/auerhahn(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/auerhuhn(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/auerhuhn-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#auerhuhn",
+      "destination": "/content/fauna/index.html#auerhuhn",
       "permanent": true
     },
     {
       "source": "/ausruestung(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/ausruestung-bergtouren-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
@@ -4364,42 +4364,42 @@
     },
     {
       "source": "/bachforelle-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/bauernhofmuseum-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
       "source": "/baumgrenze-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/bedeutende-moorgebiete-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/berg-knigge(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/bergbau-geschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#bergbau",
+      "destination": "/content/kultur_geschichte/index.html#bergbau",
       "permanent": true
     },
     {
       "source": "/bergmischwald-natuerliche-waldgesellschaft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/bergrettung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#notruf",
+      "destination": "/content/sicherheit/index.html#notruf",
       "permanent": true
     },
     {
@@ -4409,12 +4409,12 @@
     },
     {
       "source": "/bergwald-im-wandel(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/bergwald-oekologie(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4429,17 +4429,17 @@
     },
     {
       "source": "/best-locations(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#orte",
+      "destination": "/content/sternenhimmel/index.html#orte",
       "permanent": true
     },
     {
       "source": "/biodiversitaet-artenschutz-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/birkhuhn(/|/index\\.html)?",
-      "destination": "/content/fauna/#birkhuhn",
+      "destination": "/content/fauna/index.html#birkhuhn",
       "permanent": true
     },
     {
@@ -4449,7 +4449,7 @@
     },
     {
       "source": "/blomberg(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -4469,7 +4469,7 @@
     },
     {
       "source": "/braeuche-feste(/|/index\\.html)?",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
@@ -4489,12 +4489,12 @@
     },
     {
       "source": "/buche-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/3-seen-vergleich(/|/index\\.html)?",
-      "destination": "/content/regional/#vergleich",
+      "destination": "/content/regional/index.html#vergleich",
       "permanent": true
     },
     {
@@ -4504,22 +4504,22 @@
     },
     {
       "source": "/content/alkaese-milchverarbeitung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/alm-kulinarik(/|/index\\.html)?",
-      "destination": "/content/almkultur/#alm",
+      "destination": "/content/almkultur/index.html#alm",
       "permanent": true
     },
     {
       "source": "/content/alm-und-wald-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almauftrieb-abtrieb-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#almabtrieb",
+      "destination": "/content/almkultur/index.html#almabtrieb",
       "permanent": true
     },
     {
@@ -4529,12 +4529,12 @@
     },
     {
       "source": "/content/almgenossenschaften-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#formen",
+      "destination": "/content/almwirtschaft/index.html#formen",
       "permanent": true
     },
     {
       "source": "/content/almhuetten-architektur-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -4544,57 +4544,57 @@
     },
     {
       "source": "/content/almtiere-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#zahlen",
+      "destination": "/content/almwirtschaft/index.html#zahlen",
       "permanent": true
     },
     {
       "source": "/content/almwald-beweidung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft-artenvielfalt-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft-klimawandel-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft-landschaftspflege-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft-tourismus-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#verhalten",
+      "destination": "/content/almwirtschaft/index.html#verhalten",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft-winter-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/alpine-ethik-nachhaltigkeit-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/alpine-gefahren-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#unfaelle",
+      "destination": "/content/sicherheit/index.html#unfaelle",
       "permanent": true
     },
     {
       "source": "/content/alpinismus-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -4604,7 +4604,7 @@
     },
     {
       "source": "/content/anfaenger-guide(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#nacht",
+      "destination": "/content/sternenhimmel/index.html#nacht",
       "permanent": true
     },
     {
@@ -4614,12 +4614,12 @@
     },
     {
       "source": "/content/apps(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/astronomie-events(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#kalender",
+      "destination": "/content/sternenhimmel/index.html#kalender",
       "permanent": true
     },
     {
@@ -4629,7 +4629,7 @@
     },
     {
       "source": "/content/ausruestung-bergtouren-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
@@ -4639,37 +4639,37 @@
     },
     {
       "source": "/content/bauernhofmuseum-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
       "source": "/content/bedeutende-moorgebiete-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/berg-knigge(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/bergbau-geschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#bergbau",
+      "destination": "/content/kultur_geschichte/index.html#bergbau",
       "permanent": true
     },
     {
       "source": "/content/bergmischwald-natuerliche-waldgesellschaft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/bergrettung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#notruf",
+      "destination": "/content/sicherheit/index.html#notruf",
       "permanent": true
     },
     {
       "source": "/content/bergwald-im-wandel(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -4684,7 +4684,7 @@
     },
     {
       "source": "/content/best-locations(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#orte",
+      "destination": "/content/sternenhimmel/index.html#orte",
       "permanent": true
     },
     {
@@ -4694,7 +4694,7 @@
     },
     {
       "source": "/content/blomberg(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -4714,7 +4714,7 @@
     },
     {
       "source": "/content/braeuche-feste(/|/index\\.html)?",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
@@ -4734,12 +4734,12 @@
     },
     {
       "source": "/content/buche-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/die-alpidische-gebirgsbildung(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -4749,37 +4749,37 @@
     },
     {
       "source": "/content/elefanten-in-den-alpen(/|/index\\.html)?",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/content/eon-schliersee(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#eon-schliersee",
+      "destination": "/content/nordic-walking/index.html#eon-schliersee",
       "permanent": true
     },
     {
       "source": "/content/eon-spitzingsee(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#eon-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#eon-spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/erdbeben(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/erdgeschichte-auf-einen-blick(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/erste-hilfe(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
       "source": "/content/erste-hilfe-berge-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
@@ -4789,7 +4789,7 @@
     },
     {
       "source": "/content/fichte-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -4799,17 +4799,17 @@
     },
     {
       "source": "/content/fischerei-schliersee(/|/index\\.html)?",
-      "destination": "/content/regional/#schliersee",
+      "destination": "/content/regional/index.html#schliersee",
       "permanent": true
     },
     {
       "source": "/content/fischpopulation-voralpenseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/flyschzone(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -4824,42 +4824,42 @@
     },
     {
       "source": "/content/forstliche-foerderprogramme(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwege-management(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/fossilien-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/gefaehrdung-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/geomorphologie(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geschichte-jennerwein(/|/index\\.html)?",
-      "destination": "/content/regional/#jennerwein",
+      "destination": "/content/regional/index.html#jennerwein",
       "permanent": true
     },
     {
       "source": "/content/gesteine-spitzingsattel(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/gesteinskreislauf-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -4869,17 +4869,17 @@
     },
     {
       "source": "/content/glaubenskultur-kirchen-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#kirchen",
+      "destination": "/content/kultur_geschichte/index.html#kirchen",
       "permanent": true
     },
     {
       "source": "/content/haas-fertigbau-trail(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#haas-fertigbau-trail",
+      "destination": "/content/nordic-walking/index.html#haas-fertigbau-trail",
       "permanent": true
     },
     {
       "source": "/content/historische-verkehrswege-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#verkehr",
+      "destination": "/content/kultur_geschichte/index.html#verkehr",
       "permanent": true
     },
     {
@@ -4889,17 +4889,17 @@
     },
     {
       "source": "/content/hochmoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/holzernte-ruecketechniken(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/holzkunst-schnitzerei-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
@@ -4919,17 +4919,17 @@
     },
     {
       "source": "/content/jaegerkamp(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/jagd-und-wald-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/jahreszeiten(/|/index\\.html)?",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
@@ -4939,7 +4939,7 @@
     },
     {
       "source": "/content/karst-und-hoehlen(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -4954,7 +4954,7 @@
     },
     {
       "source": "/content/klimawandel-alpine-seen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -4964,27 +4964,27 @@
     },
     {
       "source": "/content/kommunikation(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
       "source": "/content/kultur-geschichte(/|/index\\.html)?",
-      "destination": "/content/regional/#geschichte",
+      "destination": "/content/regional/index.html#geschichte",
       "permanent": true
     },
     {
       "source": "/content/kultur-geschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/kulturelles-erbe-zukunft-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/langlauf(/|/index\\.html)?",
-      "destination": "/content/winter/langlauf/",
+      "destination": "/content/winter/langlauf/index.html",
       "permanent": true
     },
     {
@@ -4999,112 +4999,112 @@
     },
     {
       "source": "/content/malerei-kunst-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#kunst",
+      "destination": "/content/kultur_geschichte/index.html#kunst",
       "permanent": true
     },
     {
       "source": "/content/markus-wasmeier(/|/index\\.html)?",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
       "source": "/content/milchstrasse-fotografieren(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#foto",
+      "destination": "/content/sternenhimmel/index.html#foto",
       "permanent": true
     },
     {
       "source": "/content/mineralien-und-bodenschaetze(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/mittelalter-astronomie-tegernsee(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/",
+      "destination": "/content/sternenhimmel/index.html",
       "permanent": true
     },
     {
       "source": "/content/molassebecken-alpenvorland(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/moor-klima-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moor-wasserhaushalt-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore-archive-naturgeschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore-biodiversitaet-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore-mensch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moorrenaturierung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moorschutz-bayern-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moorvegetation-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/mountaincarts(/|/index\\.html)?",
-      "destination": "/content/regional/#sommer",
+      "destination": "/content/regional/index.html#sommer",
       "permanent": true
     },
     {
       "source": "/content/mtb-saisonkalender(/|/index\\.html)?",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/content/muenchen-spitzingsee-mtb(/|/index\\.html)?",
-      "destination": "/content/regional/#anreise",
+      "destination": "/content/regional/index.html#anreise",
       "permanent": true
     },
     {
       "source": "/content/musik-instrumente(/|/index\\.html)?",
-      "destination": "/content/almkultur/#musik",
+      "destination": "/content/almkultur/index.html#musik",
       "permanent": true
     },
     {
       "source": "/content/musik-singen-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#musik",
+      "destination": "/content/almkultur/index.html#musik",
       "permanent": true
     },
     {
       "source": "/content/nachhaltige-waldwirtschaft-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/naehrstoffkreislauf-bergseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -5114,7 +5114,7 @@
     },
     {
       "source": "/content/niedermoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
@@ -5124,32 +5124,32 @@
     },
     {
       "source": "/content/noerdliche-kalkalpen(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/oepnv-guide(/|/index\\.html)?",
-      "destination": "/content/regional/#anreise",
+      "destination": "/content/regional/index.html#anreise",
       "permanent": true
     },
     {
       "source": "/content/orientierung-berge-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/packlisten(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/persoenlichkeiten-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#personen",
+      "destination": "/content/kultur_geschichte/index.html#personen",
       "permanent": true
     },
     {
       "source": "/content/plankton-bergseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -5189,22 +5189,22 @@
     },
     {
       "source": "/content/sagen-legenden-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/saisonaler-kalender(/|/index\\.html)?",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
       "source": "/content/schichtstufen-und-reliefentwicklung(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/schliersee-limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -5214,7 +5214,7 @@
     },
     {
       "source": "/content/schneeschuh(/|/index\\.html)?",
-      "destination": "/content/winter/schneeschuh/",
+      "destination": "/content/winter/schneeschuh/index.html",
       "permanent": true
     },
     {
@@ -5224,62 +5224,62 @@
     },
     {
       "source": "/content/schwierigkeit-t1(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeit-t2(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeit-t3(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeit-t4(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/schwierigkeits-guide-sts(/|/index\\.html)?",
-      "destination": "/content/mtb/#sts",
+      "destination": "/content/mtb/index.html#sts",
       "permanent": true
     },
     {
       "source": "/content/sedimente-seeboden(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/seen-moore-wechselwirkung(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/seenentstehung-alpen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/seeufer-lebensraum(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/senner-käsekultur-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#alm",
+      "destination": "/content/almkultur/index.html#alm",
       "permanent": true
     },
     {
       "source": "/content/sicherheit-wetter-berge-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#wetter",
+      "destination": "/content/sicherheit/index.html#wetter",
       "permanent": true
     },
     {
       "source": "/content/siegsdorfer-petrusquelle(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#petrusquelle-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#petrusquelle-spitzingsee",
       "permanent": true
     },
     {
@@ -5294,12 +5294,12 @@
     },
     {
       "source": "/content/spitzingsee(/|/index\\.html)?",
-      "destination": "/content/regional/#spitzingsee",
+      "destination": "/content/regional/index.html#spitzingsee",
       "permanent": true
     },
     {
       "source": "/content/spitzingsee-limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -5309,27 +5309,27 @@
     },
     {
       "source": "/content/steinzeit-jaeger-spitzingsee(/|/index\\.html)?",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/content/sternenkaerte-saisonal(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#milchstrasse",
+      "destination": "/content/sternenhimmel/index.html#milchstrasse",
       "permanent": true
     },
     {
       "source": "/content/sternenklar-mangfallgebirge(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#dunkel",
+      "destination": "/content/sternenhimmel/index.html#dunkel",
       "permanent": true
     },
     {
       "source": "/content/tanne-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/taubenstein(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -5344,22 +5344,22 @@
     },
     {
       "source": "/content/tegernsee(/|/index\\.html)?",
-      "destination": "/content/regional/#tegernsee",
+      "destination": "/content/regional/index.html#tegernsee",
       "permanent": true
     },
     {
       "source": "/content/tegernsee-limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/tektonik(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/teleskop-auswahl(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#ausruestung",
+      "destination": "/content/sternenhimmel/index.html#ausruestung",
       "permanent": true
     },
     {
@@ -5369,37 +5369,37 @@
     },
     {
       "source": "/content/temperaturschichtung-bergseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/tierwelt-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/torfmoose-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/tourenplanung(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/tourenplanung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/trachten(/|/index\\.html)?",
-      "destination": "/content/almkultur/#tracht",
+      "destination": "/content/almkultur/index.html#tracht",
       "permanent": true
     },
     {
       "source": "/content/trachten-brauchtum-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#tracht",
+      "destination": "/content/almkultur/index.html#tracht",
       "permanent": true
     },
     {
@@ -5409,32 +5409,32 @@
     },
     {
       "source": "/content/vergletscherung(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/wald-klimawandel-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/waldboden-humus(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/waldverjuengung-naturverjuengung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/wallfahrten-prozessionen-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#kirchen",
+      "destination": "/content/kultur_geschichte/index.html#kirchen",
       "permanent": true
     },
     {
       "source": "/content/wandern-uebersicht(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -5444,17 +5444,17 @@
     },
     {
       "source": "/content/wasserkreislauf-alpen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/wasserqualitaet-gewaesserschutz(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/wearables(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
@@ -5494,12 +5494,12 @@
     },
     {
       "source": "/content/wildbachverbauung-schutzwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/wilparting(/|/index\\.html)?",
-      "destination": "/content/regional/#wilparting",
+      "destination": "/content/regional/index.html#wilparting",
       "permanent": true
     },
     {
@@ -5514,7 +5514,7 @@
     },
     {
       "source": "/content/wirtschaftsgeschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#bergbau",
+      "destination": "/content/kultur_geschichte/index.html#bergbau",
       "permanent": true
     },
     {
@@ -5524,12 +5524,12 @@
     },
     {
       "source": "/content/zufluesse-hydrologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/zukunft-almwirtschaft-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#foerderung",
+      "destination": "/content/almwirtschaft/index.html#foerderung",
       "permanent": true
     },
     {
@@ -5539,7 +5539,7 @@
     },
     {
       "source": "/die-alpidische-gebirgsbildung(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -5549,57 +5549,57 @@
     },
     {
       "source": "/edelweiss(/|/index\\.html)?",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/edelweiss-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#edelweiss",
+      "destination": "/content/botanik/index.html#edelweiss",
       "permanent": true
     },
     {
       "source": "/elefanten-in-den-alpen(/|/index\\.html)?",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/enzian(/|/index\\.html)?",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/enzian-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#enzian",
+      "destination": "/content/botanik/index.html#enzian",
       "permanent": true
     },
     {
       "source": "/eon-schliersee(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#eon-schliersee",
+      "destination": "/content/nordic-walking/index.html#eon-schliersee",
       "permanent": true
     },
     {
       "source": "/eon-spitzingsee(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#eon-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#eon-spitzingsee",
       "permanent": true
     },
     {
       "source": "/erdbeben(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/erdgeschichte-auf-einen-blick(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/erste-hilfe(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
       "source": "/erste-hilfe-berge-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
@@ -5614,7 +5614,7 @@
     },
     {
       "source": "/fichte-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -5624,27 +5624,27 @@
     },
     {
       "source": "/fischerei-schliersee(/|/index\\.html)?",
-      "destination": "/content/regional/#schliersee",
+      "destination": "/content/regional/index.html#schliersee",
       "permanent": true
     },
     {
       "source": "/fischpopulation-voralpenseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/fitness(/|/index\\.html)?",
-      "destination": "/content/fitness/",
+      "destination": "/content/fitness/index.html",
       "permanent": true
     },
     {
       "source": "/flechten-moose-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/",
+      "destination": "/content/botanik/index.html",
       "permanent": true
     },
     {
       "source": "/flyschzone(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -5659,72 +5659,72 @@
     },
     {
       "source": "/forstliche-foerderprogramme(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/forstwege-management(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/forstwirtschaft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/fossilien-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/fuchs-dachs-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
       "source": "/gaemse(/|/index\\.html)?",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/gaemse-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#gaemse",
+      "destination": "/content/fauna/index.html#gaemse",
       "permanent": true
     },
     {
       "source": "/gebirgsstelze(/|/index\\.html)?",
-      "destination": "/content/fauna/#wald-bach",
+      "destination": "/content/fauna/index.html#wald-bach",
       "permanent": true
     },
     {
       "source": "/gefaehrdung-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/geologie(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/geomorphologie(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/geschichte-jennerwein(/|/index\\.html)?",
-      "destination": "/content/regional/#jennerwein",
+      "destination": "/content/regional/index.html#jennerwein",
       "permanent": true
     },
     {
       "source": "/gesteine-spitzingsattel(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/gesteinskreislauf-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
@@ -5734,17 +5734,17 @@
     },
     {
       "source": "/glaubenskultur-kirchen-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#kirchen",
+      "destination": "/content/kultur_geschichte/index.html#kirchen",
       "permanent": true
     },
     {
       "source": "/haas-fertigbau-trail(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#haas-fertigbau-trail",
+      "destination": "/content/nordic-walking/index.html#haas-fertigbau-trail",
       "permanent": true
     },
     {
       "source": "/historische-verkehrswege-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#verkehr",
+      "destination": "/content/kultur_geschichte/index.html#verkehr",
       "permanent": true
     },
     {
@@ -5754,22 +5754,22 @@
     },
     {
       "source": "/hochmoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/hohenstufen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/holzernte-ruecketechniken(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/holzkunst-schnitzerei-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
@@ -5789,12 +5789,12 @@
     },
     {
       "source": "/jaegerkamp(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/jagd-und-wald-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -5804,12 +5804,12 @@
     },
     {
       "source": "/karst-und-hoehlen(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/karte(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -5834,7 +5834,7 @@
     },
     {
       "source": "/klimawandel-alpine-seen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -5844,32 +5844,32 @@
     },
     {
       "source": "/kreuzotter-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#kreuzotter",
+      "destination": "/content/fauna/index.html#kreuzotter",
       "permanent": true
     },
     {
       "source": "/kultur-geschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/kultur_geschichte(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/kulturelles-erbe-zukunft-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/laerchengold(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/latschengebuesch-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5879,7 +5879,7 @@
     },
     {
       "source": "/layering(/|/index\\.html)?",
-      "destination": "/content/layering/",
+      "destination": "/content/layering/index.html",
       "permanent": true
     },
     {
@@ -5889,22 +5889,22 @@
     },
     {
       "source": "/libellen-voralpenseen(/|/index\\.html)?",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/malerei-kunst-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#kunst",
+      "destination": "/content/kultur_geschichte/index.html#kunst",
       "permanent": true
     },
     {
       "source": "/markus-wasmeier(/|/index\\.html)?",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
@@ -5914,87 +5914,87 @@
     },
     {
       "source": "/milchstrasse-fotografieren(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#foto",
+      "destination": "/content/sternenhimmel/index.html#foto",
       "permanent": true
     },
     {
       "source": "/mineralien-und-bodenschaetze(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/mittelalter-astronomie-tegernsee(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/",
+      "destination": "/content/sternenhimmel/index.html",
       "permanent": true
     },
     {
       "source": "/molassebecken-alpenvorland(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/moor-klima-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moor-wasserhaushalt-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moore(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moore-archive-naturgeschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moore-biodiversitaet-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moore-mensch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moorrenaturierung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moorschutz-bayern-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/moorvegetation-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/mountaincarts(/|/index\\.html)?",
-      "destination": "/content/regional/#sommer",
+      "destination": "/content/regional/index.html#sommer",
       "permanent": true
     },
     {
       "source": "/mtb(/|/index\\.html)?",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/mtb-saisonkalender(/|/index\\.html)?",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
@@ -6004,27 +6004,27 @@
     },
     {
       "source": "/muenchen-spitzingsee-mtb(/|/index\\.html)?",
-      "destination": "/content/regional/#anreise",
+      "destination": "/content/regional/index.html#anreise",
       "permanent": true
     },
     {
       "source": "/musik-instrumente(/|/index\\.html)?",
-      "destination": "/content/almkultur/#musik",
+      "destination": "/content/almkultur/index.html#musik",
       "permanent": true
     },
     {
       "source": "/musik-singen-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#musik",
+      "destination": "/content/almkultur/index.html#musik",
       "permanent": true
     },
     {
       "source": "/nachhaltige-waldwirtschaft-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/naehrstoffkreislauf-bergseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -6034,12 +6034,12 @@
     },
     {
       "source": "/neuntoeter(/|/index\\.html)?",
-      "destination": "/content/fauna/#schutzgebiet",
+      "destination": "/content/fauna/index.html#schutzgebiet",
       "permanent": true
     },
     {
       "source": "/niedermoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
@@ -6049,37 +6049,37 @@
     },
     {
       "source": "/noerdliche-kalkalpen(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/orchideen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/orchideen-wildblumen(/|/index\\.html)?",
-      "destination": "/content/botanik/#orchideen",
+      "destination": "/content/botanik/index.html#orchideen",
       "permanent": true
     },
     {
       "source": "/orientierung-berge-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/persoenlichkeiten-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#personen",
+      "destination": "/content/kultur_geschichte/index.html#personen",
       "permanent": true
     },
     {
       "source": "/plankton-bergseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/praxis(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -6089,12 +6089,12 @@
     },
     {
       "source": "/regional(/|/index\\.html)?",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/reh-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#fuchs",
+      "destination": "/content/fauna/index.html#fuchs",
       "permanent": true
     },
     {
@@ -6114,12 +6114,12 @@
     },
     {
       "source": "/rothirsch(/|/index\\.html)?",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
       "source": "/rothirsch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#rothirsch",
+      "destination": "/content/fauna/index.html#rothirsch",
       "permanent": true
     },
     {
@@ -6139,22 +6139,22 @@
     },
     {
       "source": "/sagen-legenden-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/saisonaler-kalender(/|/index\\.html)?",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
       "source": "/schichtstufen-und-reliefentwicklung(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/schliersee-limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -6169,57 +6169,57 @@
     },
     {
       "source": "/schwierigkeit-t1(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeit-t2(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeit-t3(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeit-t4(/|/index\\.html)?",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/schwierigkeits-guide-sts(/|/index\\.html)?",
-      "destination": "/content/mtb/#sts",
+      "destination": "/content/mtb/index.html#sts",
       "permanent": true
     },
     {
       "source": "/sedimente-seeboden(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/seen-moore-wechselwirkung(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/seenentstehung-alpen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/seeufer-lebensraum(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/senner-käsekultur-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#alm",
+      "destination": "/content/almkultur/index.html#alm",
       "permanent": true
     },
     {
       "source": "/sicherheit(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -6229,12 +6229,12 @@
     },
     {
       "source": "/sicherheit-wetter-berge-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#wetter",
+      "destination": "/content/sicherheit/index.html#wetter",
       "permanent": true
     },
     {
       "source": "/siegsdorfer-petrusquelle(/|/index\\.html)?",
-      "destination": "/content/nordic-walking/#petrusquelle-spitzingsee",
+      "destination": "/content/nordic-walking/index.html#petrusquelle-spitzingsee",
       "permanent": true
     },
     {
@@ -6249,12 +6249,12 @@
     },
     {
       "source": "/spitzingsee(/|/index\\.html)?",
-      "destination": "/content/regional/#spitzingsee",
+      "destination": "/content/regional/index.html#spitzingsee",
       "permanent": true
     },
     {
       "source": "/spitzingsee-limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -6264,42 +6264,42 @@
     },
     {
       "source": "/steinadler(/|/index\\.html)?",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/steinadler-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#steinadler",
+      "destination": "/content/fauna/index.html#steinadler",
       "permanent": true
     },
     {
       "source": "/steinzeit-jaeger-spitzingsee(/|/index\\.html)?",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/sternenhimmel(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/",
+      "destination": "/content/sternenhimmel/index.html",
       "permanent": true
     },
     {
       "source": "/sternenkaerte-saisonal(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#milchstrasse",
+      "destination": "/content/sternenhimmel/index.html#milchstrasse",
       "permanent": true
     },
     {
       "source": "/sternenklar-mangfallgebirge(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#dunkel",
+      "destination": "/content/sternenhimmel/index.html#dunkel",
       "permanent": true
     },
     {
       "source": "/tanne-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/taubenstein(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -6314,27 +6314,27 @@
     },
     {
       "source": "/tech(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/tegernsee(/|/index\\.html)?",
-      "destination": "/content/regional/#tegernsee",
+      "destination": "/content/regional/index.html#tegernsee",
       "permanent": true
     },
     {
       "source": "/tegernsee-limnologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/tektonik(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/teleskop-auswahl(/|/index\\.html)?",
-      "destination": "/content/sternenhimmel/#ausruestung",
+      "destination": "/content/sternenhimmel/index.html#ausruestung",
       "permanent": true
     },
     {
@@ -6344,32 +6344,32 @@
     },
     {
       "source": "/temperaturschichtung-bergseen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/tierwelt-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/torfmoose-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/tourenplanung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/trachten(/|/index\\.html)?",
-      "destination": "/content/almkultur/#tracht",
+      "destination": "/content/almkultur/index.html#tracht",
       "permanent": true
     },
     {
       "source": "/trachten-brauchtum-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almkultur/#tracht",
+      "destination": "/content/almkultur/index.html#tracht",
       "permanent": true
     },
     {
@@ -6379,47 +6379,47 @@
     },
     {
       "source": "/vegetationsstufen-alpen(/|/index\\.html)?",
-      "destination": "/content/botanik/#bergwald",
+      "destination": "/content/botanik/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/vergletscherung(/|/index\\.html)?",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/wald-klimawandel-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/waldboden-humus(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/waldverjuengung-naturverjuengung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/wallfahrten-prozessionen-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#kirchen",
+      "destination": "/content/kultur_geschichte/index.html#kirchen",
       "permanent": true
     },
     {
       "source": "/wanderfalke-weissrueckenspecht(/|/index\\.html)?",
-      "destination": "/content/fauna/#greifvoegel",
+      "destination": "/content/fauna/index.html#greifvoegel",
       "permanent": true
     },
     {
       "source": "/wandern(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/wandern-uebersicht(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
@@ -6429,22 +6429,22 @@
     },
     {
       "source": "/wasseramsel(/|/index\\.html)?",
-      "destination": "/content/fauna/#wasseramsel",
+      "destination": "/content/fauna/index.html#wasseramsel",
       "permanent": true
     },
     {
       "source": "/wasserkreislauf-alpen(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/wasserqualitaet-gewaesserschutz(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/weitere-arten(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
@@ -6484,17 +6484,17 @@
     },
     {
       "source": "/wildbachverbauung-schutzwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/wildschwein-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/fauna/#saeugetiere",
+      "destination": "/content/fauna/index.html#saeugetiere",
       "permanent": true
     },
     {
       "source": "/wilparting(/|/index\\.html)?",
-      "destination": "/content/regional/#wilparting",
+      "destination": "/content/regional/index.html#wilparting",
       "permanent": true
     },
     {
@@ -6504,7 +6504,7 @@
     },
     {
       "source": "/winter(/|/index\\.html)?",
-      "destination": "/content/winter/",
+      "destination": "/content/winter/index.html",
       "permanent": true
     },
     {
@@ -6519,7 +6519,7 @@
     },
     {
       "source": "/wirtschaftsgeschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/kultur_geschichte/#bergbau",
+      "destination": "/content/kultur_geschichte/index.html#bergbau",
       "permanent": true
     },
     {
@@ -6529,12 +6529,12 @@
     },
     {
       "source": "/zufluesse-hydrologie(/|/index\\.html)?",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/zukunft-almwirtschaft-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/almwirtschaft/#foerderung",
+      "destination": "/content/almwirtschaft/index.html#foerderung",
       "permanent": true
     },
     {
@@ -6544,7 +6544,7 @@
     },
     {
       "source": "/content/almkultur/alm-kulinarik.html",
-      "destination": "/content/almkultur/#alm",
+      "destination": "/content/almkultur/index.html#alm",
       "permanent": true
     },
     {
@@ -6554,67 +6554,67 @@
     },
     {
       "source": "/content/almkultur/braeuche-feste.html",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
       "source": "/content/almkultur/musik-instrumente.html",
-      "destination": "/content/almkultur/#musik",
+      "destination": "/content/almkultur/index.html#musik",
       "permanent": true
     },
     {
       "source": "/content/almkultur/trachten.html",
-      "destination": "/content/almkultur/#tracht",
+      "destination": "/content/almkultur/index.html#tracht",
       "permanent": true
     },
     {
       "source": "/content/sternenhimmel/anfaenger-guide.html",
-      "destination": "/content/sternenhimmel/#nacht",
+      "destination": "/content/sternenhimmel/index.html#nacht",
       "permanent": true
     },
     {
       "source": "/content/sternenhimmel/astronomie-events.html",
-      "destination": "/content/sternenhimmel/#kalender",
+      "destination": "/content/sternenhimmel/index.html#kalender",
       "permanent": true
     },
     {
       "source": "/content/sternenhimmel/best-locations.html",
-      "destination": "/content/sternenhimmel/#orte",
+      "destination": "/content/sternenhimmel/index.html#orte",
       "permanent": true
     },
     {
       "source": "/content/sternenhimmel/milchstrasse-fotografieren.html",
-      "destination": "/content/sternenhimmel/#foto",
+      "destination": "/content/sternenhimmel/index.html#foto",
       "permanent": true
     },
     {
       "source": "/content/sternenhimmel/sternenkaerte-saisonal.html",
-      "destination": "/content/sternenhimmel/#milchstrasse",
+      "destination": "/content/sternenhimmel/index.html#milchstrasse",
       "permanent": true
     },
     {
       "source": "/content/sternenhimmel/teleskop-auswahl.html",
-      "destination": "/content/sternenhimmel/#ausruestung",
+      "destination": "/content/sternenhimmel/index.html#ausruestung",
       "permanent": true
     },
     {
       "source": "/content/astronomie_geschichte/sternenklar-mangfallgebirge.html",
-      "destination": "/content/sternenhimmel/#dunkel",
+      "destination": "/content/sternenhimmel/index.html#dunkel",
       "permanent": true
     },
     {
       "source": "/content/astronomie_geschichte/mittelalter-astronomie-tegernsee.html",
-      "destination": "/content/sternenhimmel/",
+      "destination": "/content/sternenhimmel/index.html",
       "permanent": true
     },
     {
       "source": "/content/astronomie_geschichte/steinzeit-jaeger-spitzingsee.html",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
       "source": "/content/astronomie_geschichte/elefanten-in-den-alpen.html",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
@@ -6624,97 +6624,97 @@
     },
     {
       "source": "/content/kultur_geschichte/bauernhofmuseum-bayerische-voralpen.html",
-      "destination": "/content/regional/#wasmeier",
+      "destination": "/content/regional/index.html#wasmeier",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/bergbau-geschichte-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#bergbau",
+      "destination": "/content/kultur_geschichte/index.html#bergbau",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/glaubenskultur-kirchen-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#kirchen",
+      "destination": "/content/kultur_geschichte/index.html#kirchen",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/historische-verkehrswege-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#verkehr",
+      "destination": "/content/kultur_geschichte/index.html#verkehr",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/holzkunst-schnitzerei-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/kultur-geschichte-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/kulturelles-erbe-zukunft-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/malerei-kunst-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#kunst",
+      "destination": "/content/kultur_geschichte/index.html#kunst",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/musik-singen-bayerische-voralpen.html",
-      "destination": "/content/almkultur/#musik",
+      "destination": "/content/almkultur/index.html#musik",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/persoenlichkeiten-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#personen",
+      "destination": "/content/kultur_geschichte/index.html#personen",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/sagen-legenden-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/",
+      "destination": "/content/kultur_geschichte/index.html",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/trachten-brauchtum-bayerische-voralpen.html",
-      "destination": "/content/almkultur/#tracht",
+      "destination": "/content/almkultur/index.html#tracht",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/wallfahrten-prozessionen-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#kirchen",
+      "destination": "/content/kultur_geschichte/index.html#kirchen",
       "permanent": true
     },
     {
       "source": "/content/kultur_geschichte/wirtschaftsgeschichte-bayerische-voralpen.html",
-      "destination": "/content/kultur_geschichte/#bergbau",
+      "destination": "/content/kultur_geschichte/index.html#bergbau",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/alkaese-milchverarbeitung-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/alm-und-wald-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almauftrieb-abtrieb-bayerische-voralpen.html",
-      "destination": "/content/almkultur/#almabtrieb",
+      "destination": "/content/almkultur/index.html#almabtrieb",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almgenossenschaften-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#formen",
+      "destination": "/content/almwirtschaft/index.html#formen",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almhuetten-architektur-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -6724,347 +6724,347 @@
     },
     {
       "source": "/content/almwirtschaft/almtiere-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#zahlen",
+      "destination": "/content/almwirtschaft/index.html#zahlen",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almwirtschaft-artenvielfalt-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almwirtschaft-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almwirtschaft-klimawandel-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almwirtschaft-landschaftspflege-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#natur",
+      "destination": "/content/almwirtschaft/index.html#natur",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almwirtschaft-tourismus-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#verhalten",
+      "destination": "/content/almwirtschaft/index.html#verhalten",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/almwirtschaft-winter-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/senner-käsekultur-bayerische-voralpen.html",
-      "destination": "/content/almkultur/#alm",
+      "destination": "/content/almkultur/index.html#alm",
       "permanent": true
     },
     {
       "source": "/content/almwirtschaft/zukunft-almwirtschaft-bayerische-voralpen.html",
-      "destination": "/content/almwirtschaft/#foerderung",
+      "destination": "/content/almwirtschaft/index.html#foerderung",
       "permanent": true
     },
     {
       "source": "/content/geologie/erdgeschichte-auf-einen-blick.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/gesteinskreislauf-im-alpenraum.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/gesteine-spitzingsattel.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/tektonik.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/geomorphologie.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/karst-und-hoehlen.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/molassebecken-alpenvorland.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/flyschzone.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/vergletscherung.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/schichtstufen-und-reliefentwicklung.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/fossilien-im-alpenraum.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/mineralien-und-bodenschaetze.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/noerdliche-kalkalpen.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/erdbeben.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/geologie/die-alpidische-gebirgsbildung.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/tegernsee-limnologie.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/naehrstoffkreislauf-bergseen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/fischpopulation-voralpenseen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/spitzingsee-limnologie.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/klimawandel-alpine-seen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/seenentstehung-alpen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/zufluesse-hydrologie.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/temperaturschichtung-bergseen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/plankton-bergseen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/seen-moore-wechselwirkung.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/sedimente-seeboden.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/seeufer-lebensraum.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/schliersee-limnologie.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/wasserqualitaet-gewaesserschutz.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/limnologie/wasserkreislauf-alpen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-mensch-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-archive-naturgeschichte-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/niedermoore-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/hochmoore-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/torfmoose-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moorvegetation-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moor-wasserhaushalt-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moorschutz-bayern-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moor-klima-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/tierwelt-moore-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moorrenaturierung-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/gefaehrdung-moore-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-biodiversitaet-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/moore/bedeutende-moorgebiete-bayerische-voralpen.html",
-      "destination": "/content/moore/",
+      "destination": "/content/moore/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/wald-klimawandel-voralpen.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/holzernte-ruecketechniken.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/waldboden-humus.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/bergmischwald-natuerliche-waldgesellschaft.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/almwald-beweidung.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/fichte-bergwald.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/bergwald-im-wandel.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/tanne-bergwald.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/buche-bergwald.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/forstliche-foerderprogramme.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/waldverjuengung-naturverjuengung.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/wildbachverbauung-schutzwald.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/jagd-und-wald-voralpen.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/nachhaltige-waldwirtschaft-voralpen.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/forstwege-management.html",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -7154,32 +7154,32 @@
     },
     {
       "source": "/content/alpinismus_sicherheit/alpine-ethik-nachhaltigkeit-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/alpine-gefahren-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#unfaelle",
+      "destination": "/content/sicherheit/index.html#unfaelle",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/alpinismus-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/ausruestung-bergtouren-bayerische-voralpen.html",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/bergrettung-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#notruf",
+      "destination": "/content/sicherheit/index.html#notruf",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/bergtour-umkehrentscheidung.html",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
@@ -7194,32 +7194,32 @@
     },
     {
       "source": "/content/alpinismus_sicherheit/erste-hilfe-berge-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/erste-hilfe-set-bergtour.html",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/notfall-am-berg-erste-hilfe.html",
-      "destination": "/content/sicherheit/#erstehilfe",
+      "destination": "/content/sicherheit/index.html#erstehilfe",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/gehzeit-bergtour-berechnen.html",
-      "destination": "/content/fitness/#gehzeit",
+      "destination": "/content/fitness/index.html#gehzeit",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/gewitter-bergtour-verhalten.html",
-      "destination": "/content/sicherheit/#wetter",
+      "destination": "/content/sicherheit/index.html#wetter",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/sicherheit-wetter-berge-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#wetter",
+      "destination": "/content/sicherheit/index.html#wetter",
       "permanent": true
     },
     {
@@ -7234,27 +7234,27 @@
     },
     {
       "source": "/content/alpinismus_sicherheit/offlinekarten-gps-wandern.html",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/orientierung-berge-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/tourenplanung-bayerische-voralpen.html",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/regenjacke-bergtour.html",
-      "destination": "/content/layering/#shell",
+      "destination": "/content/layering/index.html#shell",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/wanderkleidung-zwiebelprinzip.html",
-      "destination": "/content/layering/",
+      "destination": "/content/layering/index.html",
       "permanent": true
     },
     {
@@ -7269,22 +7269,22 @@
     },
     {
       "source": "/content/alpinismus_sicherheit/stirnlampe-powerbank-bergtour.html",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/tagesrucksack-wandern.html",
-      "destination": "/content/ausruestung/#rucksack",
+      "destination": "/content/ausruestung/index.html#rucksack",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/wanderschuhe-kaufberatung.html",
-      "destination": "/content/ausruestung/#schuhe",
+      "destination": "/content/ausruestung/index.html#schuhe",
       "permanent": true
     },
     {
       "source": "/content/alpinismus_sicherheit/wandersocken-blasen-vermeiden.html",
-      "destination": "/content/ausruestung/#schuhe",
+      "destination": "/content/ausruestung/index.html#schuhe",
       "permanent": true
     },
     {
@@ -7294,7 +7294,7 @@
     },
     {
       "source": "/content/alpinismus_sicherheit(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -7304,72 +7304,72 @@
     },
     {
       "source": "/content/praxis/geologie.html",
-      "destination": "/content/geologie/",
+      "destination": "/content/geologie/index.html",
       "permanent": true
     },
     {
       "source": "/content/praxis/packliste-tagestour-berge.html",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/praxis/packlisten(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/praxis/wandern-ohne-auto-voralpen.html",
-      "destination": "/content/regional/#anreise",
+      "destination": "/content/regional/index.html#anreise",
       "permanent": true
     },
     {
       "source": "/content/praxis/oepnv-guide(/|/index\\.html)?",
-      "destination": "/content/regional/#anreise",
+      "destination": "/content/regional/index.html#anreise",
       "permanent": true
     },
     {
       "source": "/content/praxis/saisonaler-kalender.html",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
       "source": "/content/praxis/jahreszeiten(/|/index\\.html)?",
-      "destination": "/content/almkultur/#jahreslauf",
+      "destination": "/content/almkultur/index.html#jahreslauf",
       "permanent": true
     },
     {
       "source": "/content/praxis/tourenplanung(/|/index\\.html)?",
-      "destination": "/content/sicherheit/#regeln",
+      "destination": "/content/sicherheit/index.html#regeln",
       "permanent": true
     },
     {
       "source": "/content/praxis(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
       "source": "/waldkrankheit(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/ressourcen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/symptome(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/ursachen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/zukunft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/",
+      "destination": "/content/forstwirtschaft/index.html",
       "permanent": true
     },
     {
@@ -7429,52 +7429,52 @@
     },
     {
       "source": "/content/mtb/enduro-stage.html",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/content/mtb/emtb-reichweite-bergtour.html",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/content/mtb/fahrradhelm-pannenset-tour.html",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/content/mtb/mtb-saisonkalender.html",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/content/mtb/muenchen-spitzingsee-mtb.html",
-      "destination": "/content/regional/#anreise",
+      "destination": "/content/regional/index.html#anreise",
       "permanent": true
     },
     {
       "source": "/content/mtb/schwierigkeits-guide-sts.html",
-      "destination": "/content/mtb/#sts",
+      "destination": "/content/mtb/index.html#sts",
       "permanent": true
     },
     {
       "source": "/content/guides/almwirtschaft-wandel.html",
-      "destination": "/content/almwirtschaft/",
+      "destination": "/content/almwirtschaft/index.html",
       "permanent": true
     },
     {
       "source": "/content/guides/alpine-gefahren-fruehjahr.html",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
       "source": "/content/guides/ausruestung-mehrtagestouren.html",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/guides/badeseen.html",
-      "destination": "/content/limnologie/",
+      "destination": "/content/limnologie/index.html",
       "permanent": true
     },
     {
@@ -7484,17 +7484,17 @@
     },
     {
       "source": "/content/guides/ebike-ladestationen.html",
-      "destination": "/content/mtb/",
+      "destination": "/content/mtb/index.html",
       "permanent": true
     },
     {
       "source": "/content/guides/familien-wandern.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/guides/fotospots.html",
-      "destination": "/content/regional/",
+      "destination": "/content/regional/index.html",
       "permanent": true
     },
     {
@@ -7519,7 +7519,7 @@
     },
     {
       "source": "/content/guides/notfall-berg.html",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -7529,7 +7529,7 @@
     },
     {
       "source": "/content/guides/schneeschuh-tegernsee.html",
-      "destination": "/content/winter/schneeschuh/",
+      "destination": "/content/winter/schneeschuh/index.html",
       "permanent": true
     },
     {
@@ -7539,217 +7539,217 @@
     },
     {
       "source": "/content/guides/wildtierschongebiete.html",
-      "destination": "/content/fauna/",
+      "destination": "/content/fauna/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/stuibenalm-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/krottentalalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/herbstwandern-voralpen.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rauschberghuette.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/himmelmoosalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/untere-firstalm-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/kuempflalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schwierigkeit-t1.html",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/wandern/jaegerkamp-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/spitzingsee-suesswasser.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/hinterriss-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/blomberg.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schoenfeldalm-rotwand.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/riederstein-galaun-wanderung.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schwarzenkopf.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/teufelsgraben.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rettenscharten.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schoenmoosrunde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/oberaudorf-kaltental.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/miesing-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/angerer-alm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/toter-mann-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rottachalm.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/frillensee-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schwierigkeit-t2.html",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/wandern/brecherspitz-grat.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/kirchlesberg-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/taubenstein.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/wandern-mit-kindern-berge.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/rauhkopf-wanderung.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/schwierigkeit-t4.html",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/wandern/schwierigkeit-t3.html",
-      "destination": "/content/wandern/#sac",
+      "destination": "/content/wandern/index.html#sac",
       "permanent": true
     },
     {
       "source": "/content/wandern/jaegerkamp.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/aibleck-rundweg.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/acher-blick-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/sulzbergalm-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/aiplspitz-runde.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/wandern/baumgartenschneid-ueberschreitung.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/tech(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/tech/apps(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/tech/wearables(/|/index\\.html)?",
-      "destination": "/content/ausruestung/",
+      "destination": "/content/ausruestung/index.html",
       "permanent": true
     },
     {
       "source": "/content/tech/kommunikation(/|/index\\.html)?",
-      "destination": "/content/sicherheit/",
+      "destination": "/content/sicherheit/index.html",
       "permanent": true
     },
     {
@@ -7759,27 +7759,27 @@
     },
     {
       "source": "/content/mountaincards(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/karte(/|/index\\.html)?",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {
       "source": "/content/aktivitaeten/mountaincarts.html",
-      "destination": "/content/regional/#sommer",
+      "destination": "/content/regional/index.html#sommer",
       "permanent": true
     },
     {
       "source": "/content/aktivitaten/mountaincart.html",
-      "destination": "/content/regional/#sommer",
+      "destination": "/content/regional/index.html#sommer",
       "permanent": true
     },
     {
       "source": "/content/aktivitaeten/wandern-uebersicht.html",
-      "destination": "/content/wandern/",
+      "destination": "/content/wandern/index.html",
       "permanent": true
     },
     {

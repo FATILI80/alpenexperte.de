@@ -140,7 +140,7 @@ b.append(GRID([
       [('Was du siehst', 'Andromedagalaxie als länglicher Fleck, Orionnebel als neblige Aufhellung um drei Sterne' + q(*FG)),
        ('Warum Fernglas', 'aufrechtes Bild, großes Gesichtsfeld, freihändig – ideal zum Aufsuchen am Himmel' + q(*SPF))], img='sternenhimmel-milchstrasse.jpg', alt='Orionnebel (Symbolbild)'),
  CARD('kleidung', 'Warm anziehen', 'auch im Sommer',
-      'Wer still steht und nach oben schaut, kühlt am Berg schnell aus. Wie man dafür richtig schichtet, steht in unserem <a href="/content/layering/">Layering-Ratgeber</a>.',
+      'Wer still steht und nach oben schaut, kühlt am Berg schnell aus. Wie man dafür richtig schichtet, steht in unserem <a href="/content/layering/index.html">Layering-Ratgeber</a>.',
       [('Licht', 'Stirnlampe mit gedimmtem Rotlicht, damit die Dunkelanpassung erhalten bleibt' + q(*ASTR))], icon='🧥'),
 ]))
 b.append(AFF([('Fernglas 10×50', 'fernglas+10x50'), ('Stirnlampe mit Rotlicht', 'stirnlampe+rotlicht'), ('Drehbare Sternkarte', 'drehbare+sternkarte')]))
@@ -163,7 +163,7 @@ b.append(GRID([
       'Mit zwei Spiegel- und zwei Linsenteleskopen, Planetarium und regelmäßigen Abendführungen – geöffnet nur zu Führungen und Sonderveranstaltungen.' + q(*VSW) + q(*VSW2),
       [], icon='🏛️'),
 ]))
-b.append(BOX('<strong>Rücksicht in der Nacht:</strong> Im Winter sind Wildtiere wie die Raufußhühner auf Ruhe angewiesen – nachts bitte auf Wegen und freien Flächen bleiben. Mehr dazu auf unserer Seite <a href="/content/fauna/#raufusshuehner">Tierwelt</a>. Und vor jeder Nacht am Berg: <a href="/wetter-webcams.html">Wetter prüfen</a>.', '#eef2ff', '#4338ca'))
+b.append(BOX('<strong>Rücksicht in der Nacht:</strong> Im Winter sind Wildtiere wie die Raufußhühner auf Ruhe angewiesen – nachts bitte auf Wegen und freien Flächen bleiben. Mehr dazu auf unserer Seite <a href="/content/fauna/index.html#raufusshuehner">Tierwelt</a>. Und vor jeder Nacht am Berg: <a href="/wetter-webcams.html">Wetter prüfen</a>.', '#eef2ff', '#4338ca'))
 b.append(q.liste())
 
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
@@ -174,4 +174,4 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
-      'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/">Layering</a> · <a href="/content/fauna/">Tierwelt</a>')
+      'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')

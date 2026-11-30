@@ -62,12 +62,12 @@ b.append(GRID([
       [('Sammelfahrten', 'Von seiner Wohnung in Bad Kreuth aus zog er in den 1920er Jahren durchs südliche Oberbayern und schrieb Lieder bei Hunderten Sängerinnen und Sängern auf' + q(*EBES)),
        ('Preissingen', 'Er organisierte ein Preissingen in Rottach-Egern – die Quellen nennen 1929 (Gasthaus Überfahrt) bzw. 1930' + q(*KPW) + q(*WUE))], icon='🎶'),
  CARD('bauerntheater', 'Schlierseer Bauerntheater', 'seit 1892',
-      'Eine der ältesten Volksbühnen Bayerns – Gründung und Geschichte stehen mit Quellen auf unserer <a href="/content/regional/#schliersee">Region-Seite</a>.', [], icon='🎭'),
+      'Eine der ältesten Volksbühnen Bayerns – Gründung und Geschichte stehen mit Quellen auf unserer <a href="/content/regional/index.html#schliersee">Region-Seite</a>.', [], icon='🎭'),
 ]))
 
 b.append(H2('alm', '🧀 Auf der Alm', 'Almkultur heißt hier vor allem: Brotzeit, Milch und Käse dort, wo das Vieh im Sommer steht.'))
 b.append(FIG('alm-wirtschaft.jpg', 'Sennküche mit Kupferkessel über offenem Feuer', 'In der Sennküche wird die Milch im Kupferkessel über dem Feuer verarbeitet (Symbolbild).'))
-b.append(P('Welche Almen rund um den Spitzingsee bewirtschaftet sind, was es dort gibt und wann sie offen haben, steht im <a href="/huetten.html">Hüttenführer</a> – jede Alm mit Quelle. Wie die Almwirtschaft selbst funktioniert, behandeln wir in der Kategorie <a href="/content/almwirtschaft/">Almwirtschaft</a>.'))
+b.append(P('Welche Almen rund um den Spitzingsee bewirtschaftet sind, was es dort gibt und wann sie offen haben, steht im <a href="/huetten.html">Hüttenführer</a> – jede Alm mit Quelle. Wie die Almwirtschaft selbst funktioniert, behandeln wir in der Kategorie <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.'))
 b.append(BOX('<strong>Von der Oberen Firstalm aus:</strong> Die <a href="/huetten.html#ankelalm">Ankelalm</a> (1.311 m) im Kessel unter dem Brecherspitz ist eine der kleinen Brotzeitalmen, die im Sommer Käse und Milch von der eigenen Alm anbieten.'))
 b.append(q.liste())
 
@@ -78,4 +78,4 @@ seite('content/almkultur/index.html', 'Almkultur & Brauchtum am Schliersee und T
       [('jahreslauf', '📅 Jahreslauf'), ('tracht', '👗 Tracht'), ('musik', '🎻 Volksmusik'), ('alm', '🧀 Auf der Alm'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Almkultur & Brauchtum mit Quellen: älteste Leonhardifahrt Bayerns in Kreuth, Leonhardifahrt Fischhausen, Alt-Schlierseer Kirchtag, erster Trachtenverein 1883, Kiem Pauli.',
-      'Almkultur', 'Weiter: <a href="/content/regional/">Region</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/almwirtschaft/">Almwirtschaft</a>')
+      'Almkultur', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')

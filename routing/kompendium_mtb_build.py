@@ -52,7 +52,7 @@ def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
 <div class="anzeige"><span style="background:#6c757d;color:#fff;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:700;">Anzeige / Affiliate</span>
 <h3 style="margin:12px 0 6px;color:#1f2933;">🛒 {ad_titel}</h3><p>{ad_text}</p>
 <a href="{ad_url}" target="_blank" rel="sponsored noopener nofollow" style="background:#ff9900;color:#111;font-weight:700;padding:8px 18px;border-radius:6px;text-decoration:none;display:inline-block;">Bei Amazon ansehen &rarr;</a></div>
-<p style="margin-top:28px;text-align:center;"><a href="/content/mtb/" style="font-weight:700;color:#14532d;">← Zurück zur MTB-Übersicht</a></p>
+<p style="margin-top:28px;text-align:center;"><a href="/content/mtb/index.html" style="font-weight:700;color:#14532d;">← Zurück zur MTB-Übersicht</a></p>
 </article></main>
 <footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025-2026 Alpen-Experte. Alle Rechte vorbehalten.</p></div></footer>
 <script src="/js/main.js?v=20260612b" defer></script>
@@ -79,7 +79,7 @@ seite("flow-zustand", 1, "Flow auf dem Trail: Was die Forschung weiß – und wa
 <li><strong>Bekannte Strecken:</strong> Wer die Linie nicht mehr bewusst suchen muss, hat Kapazität frei. Deshalb fühlt sich die dritte Abfahrt auf demselben Trail oft am besten an.</li>
 <li><strong>Kein Zwang:</strong> Flow lässt sich nicht erzwingen. Gerade wenn man darauf wartet, beobachtet man sich selbst – genau das Gegenteil.</li>
 </ul>
-<div class="firstalm"><strong>Rund um die Firstalm:</strong> Die Touren auf der <a href="/content/mtb/">MTB-Seite</a> sind nach Schwierigkeit sortiert. Für den „Flow-Bereich“ eine Kategorie unter dem eigenen Limit wählen.</div>
+<div class="firstalm"><strong>Rund um die Firstalm:</strong> Die Touren auf der <a href="/content/mtb/index.html">MTB-Seite</a> sind nach Schwierigkeit sortiert. Für den „Flow-Bereich“ eine Kategorie unter dem eigenen Limit wählen.</div>
 """,
 [("Dietrich (2003): Functional neuroanatomy of altered states of consciousness – the transient hypofrontality hypothesis, Consciousness and Cognition 12", "https://bibliography.maps.org/resources/download/13063"),
  ("Dietrich (2004): Neurocognitive mechanisms underlying the experience of flow (PubMed)", "https://pubmed.ncbi.nlm.nih.gov/15522630/"),

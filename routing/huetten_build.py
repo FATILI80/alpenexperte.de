@@ -52,7 +52,7 @@ FIRSTALM = [
          ('Zimmer', 'Dusche/WC, Fernseher, WLAN'),
          ('Gruppen', 'ab 10 Personen Menü- und Buffetvorschläge zur Auswahl'),
          ('Hinweise', 'nicht mit dem eigenen Pkw erreichbar; keine Zimmer für Junggesellenabschiede oder ähnliche Partys'),
-         ('Buchen', '<a href="https://www.firstalm.de/" target="_blank" rel="noopener">direkt auf firstalm.de</a> · <a href="/content/uebernachten/">alle Zimmer auf einer Seite</a>'), ('Zustieg', 'ca. 40 min ab Spitzingsattel, 246 Hm (bergwelten)'),
+         ('Buchen', '<a href="https://www.firstalm.de/" target="_blank" rel="noopener">direkt auf firstalm.de</a> · <a href="/content/uebernachten/index.html">alle Zimmer auf einer Seite</a>'), ('Zustieg', 'ca. 40 min ab Spitzingsattel, 246 Hm (bergwelten)'),
          ('Winter', 'Rodelbahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Sattel 8 €/Tag'), ('Kontakt', tel('+4980267302', '08026 7302') + ' · info@firstalm.de')],
       q=[('firstalm.de (Zimmer & Preise), Stand 29.11.2026', 'https://www.firstalm.de/'), ('Angaben der Oberen Firstalm, Stand 27.11.2026', '/content/winter/firstalm-rodelbahn.html'), ('bergwelten (Zustieg)', BW + 'obere-firstalm')]),
  dict(id='lyra-alm', top=True, name='Lyra Alm Schirmbar', hoehe='Talstation Stümpflingbahn', kopf='⭐ Gehört zur Oberen Firstalm · nur im Winter', bild='lyra-alm-kabine.jpg', tags='ew',
@@ -318,7 +318,7 @@ b.append(H2('tipps', '🎒 Hütten-Tipps') + '<ul style="line-height:1.7;color:#
          '<li><strong>Hüttenschlafsack</strong> ist auf DAV-Hütten Pflicht, Hüttenruhe meist 22 oder 23 Uhr.</li>'
          '<li><strong>Bargeld</strong> mitnehmen – auf manchen Hütten ist keine Kartenzahlung möglich.</li>'
          '<li><strong>Rodeln:</strong> die Hütten mit Rodelbahn – allen voran die Obere Firstalm – im <a href="/content/winter/rodeln-familie.html">Rodel-Überblick</a>.</li>'
-         '<li><strong>Touren zu den Hütten</strong> ab der Oberen Firstalm, mit BRouter nachgerechnet: <a href="/content/wandern/index.html">Wandern</a> · <a href="/content/mtb/index.html">MTB</a> · <a href="/content/winter/index.html">Winter</a> · <a href="/content/skigebiete/">Skigebiete</a></li></ul>'
+         '<li><strong>Touren zu den Hütten</strong> ab der Oberen Firstalm, mit BRouter nachgerechnet: <a href="/content/wandern/index.html">Wandern</a> · <a href="/content/mtb/index.html">MTB</a> · <a href="/content/winter/index.html">Winter</a> · <a href="/content/skigebiete/index.html">Skigebiete</a></li></ul>'
          '<aside style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;font-size:.95rem;color:#1f2933;margin-top:16px;"><span style="font-size:.75rem;text-transform:uppercase;color:#6b7280;">Anzeige</span><br>'
          '<a href="https://www.amazon.de/s?k=H%C3%BCttenschlafsack&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Hüttenschlafsäcke</a> · '
          '<a href="https://www.amazon.de/s?k=Stirnlampe&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Stirnlampen</a> bei Amazon</aside>')

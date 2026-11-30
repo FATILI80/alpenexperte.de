@@ -3,7 +3,7 @@
 import sys; sys.path.insert(0, 'routing')
 from kern import Q, CARD, seite, H2, P, BOX, GRID, FIG, UL, TAB
 
-WEITER = 'Weiter: <a href="/content/geologie/">Geologie</a> · <a href="/content/limnologie/">Seen</a> · <a href="/content/moore/">Moore</a> · <a href="/content/forstwirtschaft/">Bergwald</a> · <a href="/wetter-webcams.html">Wetter</a>'
+WEITER = 'Weiter: <a href="/content/geologie/index.html">Geologie</a> · <a href="/content/limnologie/index.html">Seen</a> · <a href="/content/moore/index.html">Moore</a> · <a href="/content/forstwirtschaft/index.html">Bergwald</a> · <a href="/wetter-webcams.html">Wetter</a>'
 
 # ---------------- GEOLOGIE ----------------
 q = Q()
@@ -18,7 +18,7 @@ GEO = ('Geologica Bavarica 73 – Die oberbayerische Pechkohle (1975, PDF)', 'ht
 b = []
 b.append(H2('zonen', '🪨 Drei Zonen auf wenigen Kilometern', 'Von Hausham bis zur Rotwand quert man drei völlig verschiedene Gesteinswelten.'))
 b.append(TAB(['Zone', 'Wo', 'Was man wissen sollte'], [
-    ('Faltenmolasse', 'Hausham, Miesbach', 'Hier lag die oberbayerische Pechkohle, die bis 1966 bzw. 1971 abgebaut wurde' + q(*GEO) + ' – siehe <a href="/content/kultur_geschichte/#bergbau">Bergbau</a>'),
+    ('Faltenmolasse', 'Hausham, Miesbach', 'Hier lag die oberbayerische Pechkohle, die bis 1966 bzw. 1971 abgebaut wurde' + q(*GEO) + ' – siehe <a href="/content/kultur_geschichte/index.html#bergbau">Bergbau</a>'),
     ('Flysch', 'um den Schliersee', 'Die Kalkgraben-Schichten des Flysches am Schliersee stammen aus der Oberkreide (Campan)' + q(*KIR) + '; Seeschwelle und Insel Wörth bestehen aus diesem Material, Typlokalität ist der ehemalige Steinbruch Kalkgraben' + q(*USP)),
     ('Nördliche Kalkalpen', 'Spitzingsee, Rotwand, Brecherspitz', 'Typisch ist die Hauptdolomit-Fazies mit Hauptdolomit, Plattenkalk, Kössener Schichten und Oberrhätkalk' + q(*PLO)),
 ]))
@@ -44,12 +44,12 @@ LAU97 = ('Laufener Seminarbeiträge 3/1997 – Wasserwirtschaft und Gewässerök
 MUC = ('muenchen.de – Tegernsee', 'https://www.muenchen.de/int/en/culture-leisure/sport-fitness/tegernsee.html')
 b = []
 b.append(H2('seen', '💧 Drei Seen, drei Charaktere', 'Höhe, Fläche und Tiefe im direkten Vergleich stehen auf der Region-Seite.'))
-b.append(P('Der <a href="/content/regional/#vergleich">Seen-Vergleich</a> zeigt Spitzingsee, Schliersee und Tegernsee nebeneinander – mit Quellen für jede Zahl. Hier geht es darum, wie die Seen funktionieren.'))
+b.append(P('Der <a href="/content/regional/index.html#vergleich">Seen-Vergleich</a> zeigt Spitzingsee, Schliersee und Tegernsee nebeneinander – mit Quellen für jede Zahl. Hier geht es darum, wie die Seen funktionieren.'))
 b.append(GRID([
  CARD('spitzingsee', 'Spitzingsee', '1.084 m · 28 ha',
       'Mit 28 Hektar ist er laut Schlösserverwaltung Bayerns größter Bergsee.' + q2(*SV) + ' Er hat mit 7,51 km² ein vergleichsweise großes Einzugsgebiet; Zuflüsse sind Lochgraben und Firstgraben, der Abfluss ist die Rote Valepp.' + q2(*WEN),
       [('Winter', 'Wegen der Höhenlage friert der See sehr schnell zu und überschneit dann' + q2(*WVS)),
-       ('Wasserscheide', 'Der Abfluss geht nach Süden zum Inn, nicht zur Mangfall – siehe <a href="/content/regional/#vergleich">Region</a>')], icon='🏔️'),
+       ('Wasserscheide', 'Der Abfluss geht nach Süden zum Inn, nicht zur Mangfall – siehe <a href="/content/regional/index.html#vergleich">Region</a>')], icon='🏔️'),
  CARD('tegernsee', 'Tegernsee', 'Vorbild der Seensanierung',
       'Zu Beginn des 20. Jahrhunderts noch nährstoffarm, war der Tegernsee bis Mitte der 1950er durch Abwasser eutroph geworden. Dagegen entstand die weltweit erste Ringkanalisation, 1965 mit einer Sammelkläranlage für 60.000 Einwohnerwerte vollendet; die Sanierung kostete rund 40 Mio. DM.' + q2(*LAU79),
       [('Schliersee', 'Nicht lange nach dem Tegernsee folgte auch der Schliersee mit einer Ringkanalisation' + q2(*LAU97)),
@@ -75,7 +75,7 @@ b.append(GRID([
  CARD('wattersdorf', 'Wattersdorfer Moor', 'FFH-Gebiet · Landkreis Miesbach',
       'Die Wälder im FFH-Gebiet nehmen im voralpinen Hügelland des Landkreises wegen ihrer Ausprägung und naturnahen Abfolge eine besondere Stellung ein.' + q3(*WAT), [], icon='🌲'),
 ]))
-b.append(BOX('Moore sind trittempfindlich: auf Wegen und Stegen bleiben, Hunde anleinen. Welche Pflanzen in feuchten Lagen am Spitzing wachsen, steht in der <a href="/content/botanik/">Pflanzenwelt</a>.'))
+b.append(BOX('Moore sind trittempfindlich: auf Wegen und Stegen bleiben, Hunde anleinen. Welche Pflanzen in feuchten Lagen am Spitzing wachsen, steht in der <a href="/content/botanik/index.html">Pflanzenwelt</a>.'))
 moore = (b, q3)
 
 # ---------------- FORST ----------------
@@ -101,7 +101,7 @@ b.append(GRID([
  CARD('lsg', 'Landschaftsschutzgebiet', '„Spitzingsee und Umgebung“',
       'Der Landkreis Miesbach hat eine neue Verordnung für das rund 3.234 ha große Landschaftsschutzgebiet ausgelegt; prägend sind Spitzingsee, Rote Valepp und die umliegenden Berge mit zahlreichen Almen.' + q4(*LSG), [], icon='📜'),
 ]))
-b.append(P('Welche Baumarten den Bergmischwald bilden, steht in der <a href="/content/botanik/#bergwald">Pflanzenwelt</a>; welche Tiere darin leben, in der <a href="/content/fauna/">Tierwelt</a>.'))
+b.append(P('Welche Baumarten den Bergmischwald bilden, steht in der <a href="/content/botanik/index.html#bergwald">Pflanzenwelt</a>; welche Tiere darin leben, in der <a href="/content/fauna/index.html">Tierwelt</a>.'))
 forst = (b, q4)
 
 for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [

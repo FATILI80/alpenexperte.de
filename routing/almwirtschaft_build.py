@@ -46,7 +46,7 @@ b.append(UL([
     'Düngung gilt als Gefahr für die Artenvielfalt auf Almen.' + q(*BN),
     'Die Regierung von Oberbayern ließ ab 2010 auf sechs Almen, u. a. im Landkreis Miesbach, gemeinsam mit den Bewirtschaftern untersuchen, wie Nutzung und Artenvielfalt zusammenhängen.' + q(*ANL),
 ]))
-b.append(P('Welche Pflanzen auf den Almen rund um den Spitzingsee wachsen, steht in der <a href="/content/botanik/">Pflanzenwelt</a>.'))
+b.append(P('Welche Pflanzen auf den Almen rund um den Spitzingsee wachsen, steht in der <a href="/content/botanik/index.html">Pflanzenwelt</a>.'))
 
 b.append(H2('foerderung', '💶 Förderung', 'Ohne Ausgleichszahlungen wäre Almwirtschaft kaum wirtschaftlich.'))
 b.append(P('Für Almen und Alpen flossen laut Agrarbericht 2020 u. a. rund 8,3 Mio. € Ausgleichszulage (Almen und Flächen über 1.000 m), rund 3,7 Mio. € aus dem Kulturlandschaftsprogramm (KULAP), rund 1,2 Mio. € Vertragsnaturschutz und rund 12,1 Mio. € EU-Direktzahlungen.' + q(*AGR)
@@ -61,7 +61,7 @@ b.append(UL([
     'Milchkühe sind den Kontakt mit Menschen gewohnt und meist am ruhigsten; Mutterkuhherden verteidigen ihre Kälber impulsiv.' + q(*BGL2),
 ]))
 b.append(BOX('Weidetore immer wieder schließen. Und wer auf einer Alm einkehrt, unterstützt genau die Bewirtschaftung, die diese Landschaft offen hält.'))
-b.append(P('Bräuche rund um Almauftrieb und Almabtrieb: <a href="/content/almkultur/#almabtrieb">Almkultur</a>.'))
+b.append(P('Bräuche rund um Almauftrieb und Almabtrieb: <a href="/content/almkultur/index.html#almabtrieb">Almkultur</a>.'))
 b.append(q.liste())
 
 seite('content/almwirtschaft/index.html', 'Almwirtschaft im Mangfallgebirge',
@@ -71,4 +71,4 @@ seite('content/almwirtschaft/index.html', 'Almwirtschaft im Mangfallgebirge',
       [('zahlen', '📊 Zahlen'), ('formen', '🏡 Besitz'), ('natur', '🌸 Artenvielfalt'), ('foerderung', '💶 Förderung'), ('verhalten', '🚶 Verhalten'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Almwirtschaft mit Quellen: 156 Almen im Landkreis Miesbach, rund 1.470 in Bayern, Artenvielfalt und Schwenden, Förderung, 10 Regeln für Wanderer auf der Weide.',
-      'Almwirtschaft', 'Weiter: <a href="/content/almkultur/">Almkultur</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/botanik/">Pflanzenwelt</a>')
+      'Almwirtschaft', 'Weiter: <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/botanik/index.html">Pflanzenwelt</a>')

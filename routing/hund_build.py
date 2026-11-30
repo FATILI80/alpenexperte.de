@@ -63,4 +63,4 @@ seite('content/wandern/mit-hund.html',
       [('kurz', '🐕 Kurz gesagt'), ('kuehe', '🐄 Kühe'), ('wild', '🦌 Wild'), ('praxis', '🎒 Praxis'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Wandern mit Hund am Spitzingsee: Leinenpflicht in Bayern (Art. 18 LStVG), wildernde Hunde (BayJG), 10 Regeln für Weidevieh und Tiroler Almschutzgesetz – mit Quellen.',
-      'Wandern mit Hund', 'Weiter: <a href="/content/wandern/">Alle Wanderungen</a> · <a href="/content/almwirtschaft/">Almwirtschaft</a> · <a href="/content/sicherheit/">Sicherheit</a>')
+      'Wandern mit Hund', 'Weiter: <a href="/content/wandern/index.html">Alle Wanderungen</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')

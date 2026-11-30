@@ -52,7 +52,7 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      '<li><strong>Höhe zählt:</strong> Vergleiche die drei Punkte oben – zwischen Schliersee (784 m) und Rotwand (1.884 m) liegen gut 1.100 Höhenmeter.</li>'
      '<li><strong>Webcam vor Wetterkarte:</strong> Das Bild von der Firstalm zeigt Nebel, Schnee und Rodelbahn-Zustand, bevor ein Modell es tut.</li>'
      '<li><strong>Lawinenlagebericht</strong> gilt im Winter für jede Tour abseits gesicherter Pisten – mehr dazu in den <a href="/content/winter/lawinenkunde-grundlagen.html">Lawinen-Grundlagen</a>.</li>'
-     '<li>Gewitter und Wetterumschwung: Verhaltensregeln im <a href="/content/sicherheit/#wetter">Sicherheits-Ratgeber</a>.</li></ul>'
+     '<li>Gewitter und Wetterumschwung: Verhaltensregeln im <a href="/content/sicherheit/index.html#wetter">Sicherheits-Ratgeber</a>.</li></ul>'
      + H2('foehn', '🌬️ Föhn')
      + '<ul style="line-height:1.7;color:#1f2933;">'
      '<li>Föhn ist ein warmer, trockener, oft böiger Fallwind auf der Leeseite hoher Gebirge – bei uns auf der Alpennordseite als Südföhn.<sup><a href="https://www.spektrum.de/lexikon/geowissenschaften/foehn/5103" target="_blank" rel="noopener">[Spektrum]</a></sup></li>'

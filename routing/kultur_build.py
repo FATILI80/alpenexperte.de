@@ -40,7 +40,7 @@ b.append(GRID([
  CARD('reichsgrafschaft', 'Reichsgrafschaft', 'bis 1734',
       'Die Reichsgrafschaft Hohenwaldeck umfasste mit dem Gericht Miesbach auch das Gebiet um Schliersee; der Historische Atlas von Bayern behandelt sie als eigenen Band.' + q(*HAB),
       [('Maxlrainer', 'Nach dem Tod des letzten Maxlrainers 1734 ging dessen Eigenbesitz an den Reichsgrafen Max von Rheinstein-Tattenbach' + q(*KOM)),
-       ('Mehr', 'Klostergründung 779 und Umzug des Stifts nach München 1495: siehe <a href="/content/regional/#schliersee">Region</a>')], icon='📜'),
+       ('Mehr', 'Klostergründung 779 und Umzug des Stifts nach München 1495: siehe <a href="/content/regional/index.html#schliersee">Region</a>')], icon='📜'),
 ]))
 
 b.append(H2('kirchen', '⛪ Kirchen & Wallfahrten', 'Barock, Rokoko und eine Loreto-Kapelle – drei Kirchen, die man gesehen haben sollte.'))
@@ -57,7 +57,7 @@ b.append(GRID([
       'Die Kirche wurde 1111 erstmals erwähnt, 1466 spätgotisch erweitert und ab 1670 barock ausgestaltet.' + q(*RE),
       [('Friedhof', 'Auf dem Friedhof liegen Ludwig Thoma und Ludwig Ganghofer' + q(*ADL) + ' – mehr unter <a href="#kunst">Kunst & Literatur</a>')], icon='🔔'),
 ]))
-b.append(P('Zu den Leonhardifahrten in Kreuth und Fischhausen siehe <a href="/content/almkultur/#jahreslauf">Almkultur & Brauchtum</a>.'))
+b.append(P('Zu den Leonhardifahrten in Kreuth und Fischhausen siehe <a href="/content/almkultur/index.html#jahreslauf">Almkultur & Brauchtum</a>.'))
 
 b.append(H2('bergbau', '⛏️ Bergbau in Hausham', 'Über hundert Jahre prägte die Pechkohle das Tal zwischen Miesbach und Schliersee.'))
 b.append(GRID([
@@ -73,10 +73,10 @@ b.append(GRID([
       'Die Strecke Holzkirchen–Miesbach wurde 1868 bis Hausham und 1869 bis Schliersee verlängert.' + q(*HKS) + ' Der Bahnhof Schliersee ist seit dem 1. August 1869 in Betrieb; der Ausbau bis Hausham hing am Bergwerk.' + q(*WMS),
       [('Bayrischzell', 'Der Abschnitt Schliersee–Bayrischzell ging am 1. Oktober 1911 in Betrieb' + q(*BYZ)),
        ('Spitzkehre', 'Schliersee blieb ein Kopfbahnhof, in dem die Züge Richtung Bayrischzell wenden' + q(*WMS)),
-       ('Heute', 'Anreise mit RB 55 und Bussen: <a href="/content/regional/#anreise">Region – Anreise</a>')], icon='🚂'),
+       ('Heute', 'Anreise mit RB 55 und Bussen: <a href="/content/regional/index.html#anreise">Region – Anreise</a>')], icon='🚂'),
  CARD('ski', 'Wiege des Skisports', 'Fischhausen · ab 1891',
       'Der Münchner Buchhändler August Finsterlin kaufte 1891 den Högerhof in Fischhausen; 1902 gab es dort den ersten Skikurs, 1904 das erste Skirennen.' + q(*WV),
-      [('Bockerlbahn', 'Die Waldbahn über den Spitzingsattel 1919/20: <a href="/content/regional/#bockerlbahn">Region</a>')], icon='⛷️'),
+      [('Bockerlbahn', 'Die Waldbahn über den Spitzingsattel 1919/20: <a href="/content/regional/index.html#bockerlbahn">Region</a>')], icon='⛷️'),
 ]))
 
 b.append(H2('kunst', '🎨 Kunst & Literatur', 'Am Tegernsee lebten und liegen einige der bekanntesten bayerischen Künstler.'))
@@ -91,7 +91,7 @@ b.append(GRID([
 ]))
 
 b.append(H2('personen', '👤 Köpfe der Region', 'Weitere Persönlichkeiten haben wir dort beschrieben, wo sie hingehören:'))
-b.append(P('Wildschütz <a href="/content/regional/#jennerwein">Georg Jennerwein</a>, Alpenvereinsgründer <a href="/content/regional/#trautwein">Theodor Trautwein</a> (mit unserem Foto der Gedenktafel), Olympiasieger <a href="/content/regional/#wasmeier">Markus Wasmeier</a>, Volksliedsammler <a href="/content/almkultur/#kiem-pauli">Kiem Pauli</a> und der Gründer des ersten Trachtenvereins <a href="/content/almkultur/#trachtenverein">Josef Vogl</a>.'))
+b.append(P('Wildschütz <a href="/content/regional/index.html#jennerwein">Georg Jennerwein</a>, Alpenvereinsgründer <a href="/content/regional/index.html#trautwein">Theodor Trautwein</a> (mit unserem Foto der Gedenktafel), Olympiasieger <a href="/content/regional/index.html#wasmeier">Markus Wasmeier</a>, Volksliedsammler <a href="/content/almkultur/index.html#kiem-pauli">Kiem Pauli</a> und der Gründer des ersten Trachtenvereins <a href="/content/almkultur/index.html#trachtenverein">Josef Vogl</a>.'))
 b.append(q.liste())
 
 seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schliersee und Tegernsee',
@@ -101,4 +101,4 @@ seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schli
       [('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Kultur & Geschichte mit Quellen: Reichsgrafschaft Hohenwaldeck, St. Sixtus mit Zimmermann-Fresken, Birkenstein, Bergwerk Hausham 1860–1966, Bahn 1869, Skigeschichte Fischhausen, Gulbransson, Egerner Friedhof.',
-      'Kultur & Geschichte', 'Weiter: <a href="/content/regional/">Region</a> · <a href="/content/almkultur/">Almkultur</a> · <a href="/content/almwirtschaft/">Almwirtschaft</a>')
+      'Kultur & Geschichte', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')

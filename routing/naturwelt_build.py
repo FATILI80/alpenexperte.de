@@ -110,7 +110,7 @@ b.append(H2('saeugetiere', '🦌 Säugetiere') + GRID([
       [('In Bayern', 'nur in zehn gesetzlich festgelegten Rotwildgebieten' + q('LWF/waldwissen – Rotwild in Bayern: Populationsstrukturen (PDF)', 'https://www.waldwissen.net/assets/wald/wild/oekologie/lwf_rotwild_genetik/a159_s14-17_koenig.pdf')),
        ('Störung', 'Schon eine Person pro Woche, die ein Rotwildgebiet betritt, kann dazu führen, dass die Tiere es um 300–500 m meiden' + q('NABU – Rothirsch', 'https://www.nabu.de/tiere-und-pflanzen/saeugetiere/sonstige-saeugetiere/30840.html'))], img='rothirsch-und-almen.jpg', alt='Rothirsch mit Bastgeweih'),
  CARD('fuchs', 'Rotfuchs, Reh & Co.', 'Vulpes vulpes · Capreolus capreolus', 'Fuchs, Reh, Dachs und Marder sind im Bergwald verbreitet, aber scheu. Der Fuchs ist Hauptwirt des Fuchsbandwurms – mehr dazu bei den Sammelregeln.' + q('ÖKO-TEST – Fuchsbandwurm', 'https://www.oekotest.de/gesundheit-medikamente/Baerlauch-Walderdbeeren-Pilze-So-gefaehrlich-ist-der-Bandwurm-wirklich_12737_1.html'),
-      [('Weiter', '<a href="/content/botanik/#sammeln">Beeren, Pilze &amp; Fuchsbandwurm</a>')], img='tier-fuchs.jpg', alt='Rotfuchs'),
+      [('Weiter', '<a href="/content/botanik/index.html#sammeln">Beeren, Pilze &amp; Fuchsbandwurm</a>')], img='tier-fuchs.jpg', alt='Rotfuchs'),
  CARD('murmeltier', 'Murmeltier – eher nicht hier', 'Marmota marmota', 'Murmeltiere leben in Deutschland vor allem in den Kalkhochalpen: Berchtesgadener Alpen, Karwendel, Wetterstein und Allgäuer Alpen.' + q('DAV – Das Murmeltier', DAV + 'das-murmeltier_f9a8c3e1-564a-4ef5-b3f7-f1e515cfe005')
       + ' In den Voralpen kommen sie mitunter ab 1.100 m vor' + q('DAV – Das Murmeltier (Kurzführer)', 'https://www.alpenverein.de/natur/naturschutzverband/tiere-der-alpen/das-murmeltier_aid_31841.html') + ' – ein gesichertes Vorkommen im Mangfallgebirge haben wir nicht belegt gefunden.',
       [('Status Bayern', 'nicht gefährdet, unterliegt dem Jagdrecht ohne Jagdzeit' + q('DAV – Das Murmeltier', DAV + 'das-murmeltier_f9a8c3e1-564a-4ef5-b3f7-f1e515cfe005')), ('Hinweis', 'Wer eines sieht: gern melden, z. B. bei Projekten wie Wildes Bayern' + q('DAV – Das Murmeltier (Kurzführer)', 'https://www.alpenverein.de/natur/naturschutzverband/tiere-der-alpen/das-murmeltier_aid_31841.html'))], icon='❓')]))
@@ -134,7 +134,7 @@ seite('content/fauna/index.html', 'Tierwelt im Mangfallgebirge – Raufußhühne
       '🦅 Tierwelt im Mangfallgebirge', 'Welche Tiere rund um Spitzingsee und Rotwand wirklich vorkommen, wie gefährdet sie sind und wie du sie nicht störst – belegt mit Managementplan, LfU, DAV und NABU.',
       HERO('gaemse.jpg', 'Gämse am Steilhang'), [('schutzgebiet', '🗺️ Schutzgebiet'), ('raufusshuehner', '🐓 Raufußhühner'), ('greifvoegel', '🦅 Greifvögel'), ('wald-bach', '🌲 Wald & Bach'), ('saeugetiere', '🦌 Säugetiere'), ('reptilien', '🦎 Reptilien'), ('verhalten', '🤫 Rücksicht'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Tierwelt im Mangfallgebirge mit Quellen: Birkhuhn im Wildschutzgebiet Rotwand, Auerhuhn, Steinadler, Gämse, Rothirsch, Kreuzotter, Alpensalamander – und warum das Murmeltier hier kaum vorkommt.', 'Tierwelt',
-      'Weiter: <a href="/content/botanik/">Pflanzenwelt</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/wandern/index.html">Wandern</a>')
+      'Weiter: <a href="/content/botanik/index.html">Pflanzenwelt</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/wandern/index.html">Wandern</a>')
 
 # =================== PFLANZENWELT ===================
 q = Q(); b = []
@@ -179,4 +179,4 @@ seite('content/botanik/index.html', 'Pflanzenwelt im Mangfallgebirge – Bergwal
       '🌸 Pflanzenwelt im Mangfallgebirge', 'Vom Bergmischwald über Latschen und Almwiesen bis zu Alpenrose, Enzian, Arnika und Frauenschuh – was hier wächst, was geschützt ist und was du sammeln darfst. Mit Quellen von LfU, LWF, DAV und NABU.',
       HERO('alpenblumen.jpg', 'Alpenrosen an einem Bergsee (Symbolbild)'), [('bergwald', '🌲 Bergwald'), ('wiesen', '🌼 Almwiesen'), ('arten', '🌸 Arten'), ('sammeln', '🧺 Sammeln'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Pflanzenwelt im Mangfallgebirge mit Quellen: Bergmischwald, Latschen-Alpenrosengebüsch, Almwiesen, Alpenrosen, Enziane, Arnika, Frauenschuh, Edelweiß – und die Regeln zum Sammeln.', 'Pflanzenwelt',
-      'Weiter: <a href="/content/fauna/">Tierwelt</a> · <a href="/content/wandern/index.html">Wandern</a> · <a href="/huetten.html">Hüttenführer</a>')
+      'Weiter: <a href="/content/fauna/index.html">Tierwelt</a> · <a href="/content/wandern/index.html">Wandern</a> · <a href="/huetten.html">Hüttenführer</a>')
