@@ -16,7 +16,7 @@ def card(img, f, kopf):
             '<span style="display:inline-block;margin-top:8px;color:#14532d;font-weight:700;font-size:.88rem;">Tour ansehen →</span></div></a>')
 GRID='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">'
 LAW=('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:12px 16px;border-radius:10px;margin:0 0 20px;color:#1f2933;">'
-     '<strong style="color:#991b1b;">Kein Hang ist „lawinensicher“.</strong> Vor jeder Tour den <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen. LVS, Sonde, Schaufel. Notruf <strong>112</strong>.</div>')
+     '<strong style="color:#991b1b;">Kein Hang ist „lawinensicher“.</strong> Vor jeder Tour den <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen. LVS, Sonde, Schaufel. Notruf <strong>112</strong>. <strong>Vom 1.12. bis 14.7. gilt in den <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebieten im Rotwandgebiet</a> Betretungsverbot.</strong></div>')
 
 PAGES={
  'content/winter/skitouren/index.html':('Skitouren','🎿 Skitouren am Spitzingsee',

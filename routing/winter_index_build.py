@@ -41,7 +41,7 @@ LAW=('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:16px 
      '<li>Notruf: <strong>112</strong> – die Leitstelle alarmiert die Bergwacht. (Die 140 ist der Alpin-Notruf in Österreich.)</li>'
      '<li>Notfall-App <strong>SOS EU ALP</strong>: übermittelt beim Notruf den GPS-Standort an die Leitstelle in Bayern, Tirol oder Südtirol.</li></ul>'
      '<p style="margin:0;"><a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">→ Lawinenwarndienst Bayern</a> · '
-     '<a href="/content/winter/lawinenkunde-grundlagen.html">Lawinenkunde-Grundlagen</a></p></div>')
+     '<a href="/content/winter/lawinenkunde-grundlagen.html">Lawinenkunde-Grundlagen</a> · <a href="/content/winter/wildschutzgebiete.html"><strong>Wildschutzgebiete: Betretungsverbot 1.12.–14.7.</strong></a></p></div>')
 
 SKIG=[('Höhe','983–1.570 m'),('Lifte','10 Bahnen und Lifte (manche Portale zählen 11)'),
       ('Pisten','je nach Quelle 14–20 km (schneehoehen.de 14,2 km, planetoutdoor 14,7 km, wetteronline 20 km)'),
