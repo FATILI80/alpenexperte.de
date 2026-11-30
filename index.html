@@ -1262,7 +1262,7 @@
 <section class="section" style="background:linear-gradient(135deg,#1f2a20,#2e3d2f);color:#fff;padding:50px 20px;border-radius:18px;margin:30px auto;max-width:1100px;">
     <div style="text-align:center;max-width:700px;margin:0 auto 20px;">
         <h2 style="font-family:var(--font-display);font-size:2rem;margin:0 0 8px;color:#fff;">Das Große Alpen-Experte Quiz</h2>
-        <p style="color:rgba(255,255,255,.85);font-size:0.95rem;">Teste dein Wissen über das Mangfallgebirge und den Spitzingsee!</p>
+        <p style="color:rgba(255,255,255,.85);font-size:0.95rem;">Zehn Fragen pro Runde aus einem Pool von 20 – jede Antwort mit Erklärung und Link zur Quelle auf unserer Seite.</p>
     </div>
     <div id="alpenQuizContainer" style="background:rgba(255,255,255,0.07);border-radius:14px;padding:24px;max-width:700px;margin:0 auto;">
         <div id="quizQuestion" style="font-size:1.1rem;font-weight:700;margin-bottom:16px;">Frage wird geladen...</div>
@@ -1271,46 +1271,52 @@
         <button id="quizNextBtn" style="display:none;background:#f0a500;color:#111;font-weight:700;padding:8px 20px;border-radius:20px;border:none;cursor:pointer;" onclick="nextQuizQuestion()">Nächste Frage →</button>
     </div>
     <script>
-    const quizData = [
-        { q: "Wie hoch ist die Rotwand im Mangfallgebirge?", options: ["1.683 m", "1.722 m", "1.884 m", "1.998 m"], correct: 2, explanation: "Richtig! Die Rotwand ist mit 1.884 m der höchste Gipfel rund um den Spitzingsee." },
-        { q: "Welches Gewässer bildet das Herz des Spitzingsee-Gebiets?", options: ["Königssee", "Spitzingsee", "Tegernsee", "Sylvensteinspeicher"], correct: 1, explanation: "Richtig! Der Spitzingsee liegt auf 1.084 m Höhe." },
-        { q: "Auf welcher Höhe liegt die Obere Firstalm?", options: ["1.084 m", "1.375 m", "1.683 m", "1.884 m"], correct: 1, explanation: "Richtig! Die Obere Firstalm liegt auf 1.375 m – 1.084 m ist der Spitzingsee, 1.683 m der Brecherspitz, 1.884 m die Rotwand." }
-    ];
-    let currentQuiz = 0, score = 0;
-    function loadQuiz() {
-        const q = quizData[currentQuiz];
-        document.getElementById('quizQuestion').innerText = `Frage ${currentQuiz + 1} von ${quizData.length}: ${q.q}`;
-        const opts = document.getElementById('quizOptions');
-        opts.innerHTML = '';
-        q.options.forEach((opt, idx) => {
-            const btn = document.createElement('button');
-            btn.innerText = opt;
-            btn.style.cssText = "background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:10px 16px;border-radius:8px;text-align:left;cursor:pointer;font-size:.95rem;";
-            btn.onclick = () => selectQuizOption(idx);
-            opts.appendChild(btn);
+    (function () {
+    const ALLE = [{"q": "Wie hoch ist die Rotwand?", "o": ["1.683 m", "1.722 m", "1.884 m", "1.998 m"], "c": 2, "e": "Die Rotwand ist mit 1.884 m der höchste Gipfel rund um den Spitzingsee.", "u": "/content/winter/skitouren/rotwand.html"}, {"q": "Auf welcher Höhe liegt die Obere Firstalm?", "o": ["1.084 m", "1.318 m", "1.375 m", "1.683 m"], "c": 2, "e": "Die Obere Firstalm liegt auf 1.375 m, die Untere Firstalm auf 1.318 m.", "u": "/huetten.html#obere-firstalm"}, {"q": "Auf welcher Höhe liegt der Spitzingsee?", "o": ["884 m", "1.084 m", "1.284 m", "1.375 m"], "c": 1, "e": "Der Spitzingsee liegt auf 1.084 m.", "u": "/content/regional/index.html"}, {"q": "Wie lang ist die Rodelbahn von der Oberen Firstalm hinunter?", "o": ["ca. 1 km", "ca. 2,5 km", "ca. 4,5 km", "ca. 6,5 km"], "c": 1, "e": "Rund 2,5 km. 6,5 km lang ist die Wallberg-Bahn am Tegernsee.", "u": "/content/winter/firstalm-rodelbahn.html"}, {"q": "Bis wann ist die Firstalm-Rodelbahn im Winter abends beleuchtet?", "o": ["20:00 Uhr", "21:00 Uhr", "22:30 Uhr", "Die ganze Nacht"], "c": 2, "e": "Von Dezember bis Mitte März bis 22:30 Uhr. Außerhalb der Öffnungszeiten ist Rodeln verboten, weil die Bahn präpariert wird.", "u": "/content/winter/firstalm-rodelbahn.html"}, {"q": "Welche Buslinie fährt zum Spitzingsattel?", "o": ["Bus 9550", "Bus 362", "Bus 365", "Bus 9612"], "c": 1, "e": "Die MVV-Regionalbuslinie 362 fährt Schliersee – Neuhaus – Spitzingsee. Die 365 fährt im Sommer in die Valepp.", "u": "/anreise.html"}, {"q": "Wie hoch ist der Taubenstein?", "o": ["1.469 m", "1.692 m", "1.884 m", "2.012 m"], "c": 1, "e": "Der Taubenstein ist 1.692 m hoch.", "u": "/content/winter/skitouren/taubenstein.html"}, {"q": "Wie hoch ist die Bodenschneid?", "o": ["1.534 m", "1.669 m", "1.722 m", "1.838 m"], "c": 1, "e": "Die Bodenschneid ist 1.669 m hoch.", "u": "/content/winter/skitouren/bodenschneid.html"}, {"q": "Wann gilt das Betretungsverbot in den Wildschutzgebieten im Rotwandgebiet?", "o": ["1. November – 31. März", "1. Dezember – 14. Juli", "ganzjährig", "nur an Wochenenden"], "c": 1, "e": "Vom 1. Dezember bis 14. Juli – Winter, Balz und Aufzucht. Verstöße kosten bis zu 5.000 €.", "u": "/content/winter/wildschutzgebiete.html"}, {"q": "Welche Vogelart soll das Wildschutzgebiet im Rotwandgebiet vor allem schützen?", "o": ["Steinadler", "Birkhuhn", "Uhu", "Wasseramsel"], "c": 1, "e": "Das Birkhuhn. Ende 2021 wurden dort rund 25 Tiere gezählt.", "u": "/content/winter/wildschutzgebiete.html"}, {"q": "Wann sind die offiziellen Mountainbike-Routen in Tirol freigegeben?", "o": ["ganzjährig", "1. April – 31. Oktober", "1. Mai – 30. September", "nur im Juli und August"], "c": 1, "e": "Vom 1. April bis 31. Oktober. Im Winter ist Radfahren auf Tiroler Forststraßen in der Regel nicht erlaubt.", "u": "/content/gravel/rechtslage-bayern-tirol.html"}, {"q": "Wo darf man in Bayern im Wald Rad fahren?", "o": ["überall", "nur auf Straßen und geeigneten Wegen", "nur auf ausgeschilderten Radwegen", "gar nicht"], "c": 1, "e": "Auf Straßen und geeigneten Wegen (Art. 30 Bayerisches Naturschutzgesetz). Fußgänger haben Vorrang.", "u": "/content/gravel/rechtslage-bayern-tirol.html"}, {"q": "Welche Notrufnummer gilt in den Bergen in Deutschland und Österreich?", "o": ["110", "112", "144", "19222"], "c": 1, "e": "112 – in Bayern alarmiert die Leitstelle die Bergwacht.", "u": "/content/sicherheit/index.html"}, {"q": "Was ist auf Alpenvereinshütten für die Übernachtung Pflicht?", "o": ["eigenes Kopfkissen", "Hüttenschlafsack", "Isomatte", "Bergschuhe im Lager"], "c": 1, "e": "Der Hüttenschlafsack – aus Hygienegründen.", "u": "/packlisten.html#huette"}, {"q": "Seit wann gehört der Landkreis Miesbach zum Münchner Verkehrsverbund (MVV)?", "o": ["2015", "2019", "Dezember 2023", "2026"], "c": 2, "e": "Seit dem 10. Dezember 2023 – ein Fahrschein für Bahn und Bus.", "u": "/anreise.html"}, {"q": "Bis wann war die Straße vom Spitzingsee zur Valepp öffentlich befahrbar?", "o": ["1964", "1984", "2004", "Sie ist es noch heute"], "c": 1, "e": "Bis 1984. Heute ist sie für Autos gesperrt – ideal für Rad und zu Fuß.", "u": "/anreise.html"}, {"q": "Wo liegt der erste Sternenpark der Alpen?", "o": ["Spitzingsee", "Winklmoos-Alm", "Zugspitze", "Wendelstein"], "c": 1, "e": "Auf der Winklmoos-Alm bei Reit im Winkl, seit 2018.", "u": "/content/sternenhimmel/index.html"}, {"q": "Was sollte man tun, wenn Mutterkühe einen angeleinten Hund angreifen?", "o": ["Hund festhalten", "Hund sofort ableinen", "Kühe verscheuchen", "stehen bleiben und warten"], "c": 1, "e": "Hund sofort ableinen – er ist schneller und kann flüchten.", "u": "/content/wandern/mit-hund.html"}, {"q": "Wie lange dauert der Aufstieg vom Spitzingsattel zur Oberen Firstalm ungefähr?", "o": ["10 Minuten", "40–45 Minuten", "2 Stunden", "3 Stunden"], "c": 1, "e": "Rund 40–45 Minuten bei etwa 250 Höhenmetern.", "u": "/content/uebernachten/index.html#anreise"}, {"q": "Was kostet ein Leihschlitten an der Oberen Firstalm?", "o": ["3 €", "7 €", "15 €", "kostenlos"], "c": 1, "e": "7 €. Zurückgegeben wird er am Ende der Rodelstrecke.", "u": "/content/winter/firstalm-rodelbahn.html"}];
+    const RUNDE = 10;
+    let fragen = [], nr = 0, punkte = 0;
+    const $ = id => document.getElementById(id);
+    function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+    function start() {
+        fragen = mischen(ALLE).slice(0, RUNDE).map(f => { const idx = mischen(f.o.map((_, i) => i)); return { q: f.q, o: idx.map(i => f.o[i]), c: idx.indexOf(f.c), e: f.e, u: f.u }; });
+        nr = 0; punkte = 0; zeige();
+    }
+    function zeige() {
+        const f = fragen[nr];
+        $('quizQuestion').textContent = `Frage ${nr + 1} von ${fragen.length}: ${f.q}`;
+        const box = $('quizOptions'); box.innerHTML = '';
+        f.o.forEach((t, i) => {
+            const b = document.createElement('button');
+            b.textContent = t;
+            b.style.cssText = "background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.25);padding:12px 16px;border-radius:8px;text-align:left;cursor:pointer;font-size:1rem;";
+            b.onclick = () => wahl(i);
+            box.appendChild(b);
         });
-        document.getElementById('quizFeedback').innerText = '';
-        document.getElementById('quizNextBtn').style.display = 'none';
+        $('quizFeedback').innerHTML = '';
+        $('quizNextBtn').style.display = 'none';
     }
-    function selectQuizOption(selected) {
-        const q = quizData[currentQuiz];
-        const opts = document.getElementById('quizOptions').children;
-        for(let i=0; i<opts.length; i++) {
-            opts[i].disabled = true;
-            if(i === q.correct) opts[i].style.background = "#2ecc71";
-            else if(i === selected) opts[i].style.background = "#e74c3c";
-        }
-        const fb = document.getElementById('quizFeedback');
-        if(selected === q.correct) { score++; fb.style.color = "#2ecc71"; fb.innerText = q.explanation; }
-        else { fb.style.color = "#e74c3c"; fb.innerText = `Leider falsch. ${q.explanation}`; }
-        document.getElementById('quizNextBtn').style.display = 'inline-block';
+    function wahl(i) {
+        const f = fragen[nr], bs = $('quizOptions').children;
+        for (let k = 0; k < bs.length; k++) { bs[k].disabled = true; if (k === f.c) bs[k].style.background = "#2e7d32"; else if (k === i) bs[k].style.background = "#c62828"; }
+        const ok = i === f.c; if (ok) punkte++;
+        const fb = $('quizFeedback');
+        fb.style.color = ok ? "#86efac" : "#fca5a5";
+        fb.innerHTML = (ok ? '✅ Richtig! ' : '❌ Leider falsch. ') + f.e + ` <a href="${f.u}" style="color:#ffd27a;">Mehr dazu →</a>`;
+        $('quizNextBtn').textContent = nr + 1 < fragen.length ? 'Nächste Frage →' : 'Ergebnis anzeigen →';
+        $('quizNextBtn').style.display = 'inline-block';
     }
-    function nextQuizQuestion() {
-        currentQuiz++;
-        if(currentQuiz < quizData.length) { loadQuiz(); }
-        else { document.getElementById('alpenQuizContainer').innerHTML = `<div style="text-align:center;padding:15px;"><h3 style="font-size:1.4rem;margin-bottom:8px;">Quiz beendet! 🎉</h3><p style="margin-bottom:15px;">Du hast ${score} von ${quizData.length} Fragen richtig beantwortet.</p><button style="background:#f0a500;color:#111;padding:8px 20px;border-radius:20px;border:none;cursor:pointer;font-weight:700;" onclick="location.reload()">Quiz wiederholen</button></div>`; }
-    }
-    document.addEventListener('DOMContentLoaded', loadQuiz);
+    window.nextQuizQuestion = function () {
+        nr++;
+        if (nr < fragen.length) { zeige(); return; }
+        const urteil = punkte >= 9 ? 'Echte Spitzing-Expertin, echter Spitzing-Experte!' : punkte >= 6 ? 'Gut – du kennst dich aus.' : 'Da geht noch was – die Links oben helfen.';
+        $('quizQuestion').textContent = `Quiz beendet: ${punkte} von ${fragen.length} richtig` + (punkte >= 6 ? ' 🎉' : '');
+        $('quizOptions').innerHTML = `<p style="margin:0;">${urteil} Jede Runde mischt ${RUNDE} aus ${ALLE.length} Fragen neu.</p>`;
+        $('quizFeedback').innerHTML = '';
+        const b = $('quizNextBtn'); b.textContent = 'Neue Runde →'; b.style.display = 'inline-block';
+        b.onclick = () => { b.onclick = null; b.setAttribute('onclick', 'nextQuizQuestion()'); start(); };
+    };
+    document.addEventListener('DOMContentLoaded', start);
+    })();
     </script>
 </section>
 </main>
