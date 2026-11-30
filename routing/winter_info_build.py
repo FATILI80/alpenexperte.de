@@ -18,11 +18,12 @@ def _lvl(a):
     if 'mittel' in a and 'leicht' not in a: return 'mittel','#b45309','#fef3c7'
     if 'mittel' in a: return 'leicht mittel','#1d4ed8','#dbeafe'
     return 'leicht','#15803d','#dcfce7'
-OSM_KM={'obere-firstalm':'2,6','hirschberg':'3,9','wallberg':'5,7','blomberg':'3,7'}
+OSM_KM={'rotwandhaus':'4,7','kala-alm':'3,1','obere-firstalm':'2,6','hirschberg':'3,9','wallberg':'5,7','blomberg':'3,7'}
 EXTRA={
  'Obere Firstalm':{'f':[('📏','ca. 2,5 km'),('⛰️','ca. 240–250 Hm'),('🔝','1.375 m'),('🥾','Aufstieg ca. 1 h ab Spitzingsattel'),('💡','Dez.–Mitte März bis 22:30 Uhr beleuchtet'),('🛷','Verleih an der Alm, 7 €')],'map':'obere-firstalm','link':('/content/winter/firstalm-rodelbahn.html','Alles zum Mondscheinrodeln an der Oberen Firstalm →')},
  'Untere Firstalm':{'f':[('🔝','Einkehr auf 1.318 m'),('🛷','Rodelverleih an der Firstalm'),('↘️','relativ flach, lange Geraden, wenige scharfe Kurven')]},
- 'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','660 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')]},
+ 'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','660 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')],'map':'rotwandhaus'},
+ 'Kala Alm (Thiersee)':{'f':[],'map':'kala-alm'},
  'Neureuth → Tegernsee':{'f':[('🔝','1.260 m'),('⬇️','bis ca. 900 m')]},
  'Aueralm (Bad Wiessee)':{'f':[('🔝','1.260 m'),('⛰️','475 Hm bergab')]},
  'Hirschberg (Kreuth)':{'f':[('🔝','Start 1.335 m'),('⛰️','573 Hm bergab'),('🥾','Aufstieg ca. 1:30 h ab Scharling'),('⚠️','nur für versierte Rodler')],'map':'hirschberg'},
@@ -34,8 +35,8 @@ def _details(name):
     if not x: return ''
     h=('<details style="margin-top:10px;border-top:1px dashed #d1d5db;padding-top:8px;"><summary style="cursor:pointer;font-weight:700;color:#14532d;">'
        +('🗺️ Details &amp; Karte' if x.get('map') else 'ℹ️ Details')+'</summary>'
-       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">'
-       +''.join(f'<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;font-size:.85rem;color:#1f2933;">{i} {E(t)}</div>' for i,t in x['f'])+'</div>')
+       +('<div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0;">'
+       +''.join(f'<div style="background:#f8fafc;border:1px solid #e5e7eb;border-radius:8px;padding:6px 8px;font-size:.85rem;color:#1f2933;">{i} {E(t)}</div>' for i,t in x['f'])+'</div>' if x['f'] else '<div style="height:8px"></div>'))
     m=x.get('map')
     if m:
         h+=(f'<div class="mini-karte" data-rodel="{m}" style="height:210px;border-radius:8px;background:#e5e7eb;"></div>'
