@@ -66,3 +66,5 @@ seite('content/kultur_geschichte/spitzing-chronik.html',
       ''.join(b),
       'Chronik Spitzingsee mit Quellen: Forsthaus Valepp 1841, Rotwandhaus 1906/07, Skiabteilung Albert Link 1913, Albert-Link-Hütte 1939/40, Taubensteinhaus 1936, Taubensteinbahn 1971/72, Wildschutzgebiet 2021.',
       'Chronik Spitzingsee', 'Weiter: <a href="/content/kultur_geschichte/index.html">Kultur &amp; Geschichte</a> · <a href="/content/regional/index.html">Region</a> · <a href="/huetten.html">Hüttenführer</a>')
+
+import affiliate_inject; affiliate_inject.main()

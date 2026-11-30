@@ -89,3 +89,5 @@ seite('content/sternenhimmel/sonne-licht.html',
       ''.join(b),
       f'Sonnenaufgang und -untergang an der Oberen Firstalm (1.375 m) für 2027: Dämmerung, Tageslänge, Alpenglühen und Inversion/Nebelmeer – berechnet und mit Quellen.',
       'Sonne & Licht', 'Weiter: <a href="/content/sternenhimmel/index.html">Sternenhimmel</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/wandern/index.html">Wandern</a>')
+
+import affiliate_inject; affiliate_inject.main()

@@ -204,3 +204,5 @@ seite('content/botanik/index.html', 'Pflanzenwelt im Mangfallgebirge – Bergwal
       HERO('alpenblumen.jpg', 'Alpenrosen an einem Bergsee (Symbolbild)'), [('bergwald', '🌲 Bergwald'), ('wiesen', '🌼 Almwiesen'), ('arten', '🌸 Arten'), ('sammeln', '🧺 Sammeln'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Pflanzenwelt im Mangfallgebirge mit Quellen: Bergmischwald, Latschen-Alpenrosengebüsch, Almwiesen, Alpenrosen, Enziane, Arnika, Frauenschuh, Edelweiß – und die Regeln zum Sammeln.', 'Pflanzenwelt',
       'Weiter: <a href="/content/fauna/index.html">Tierwelt</a> · <a href="/content/wandern/index.html">Wandern</a> · <a href="/huetten.html">Hüttenführer</a>')
+
+import affiliate_inject; affiliate_inject.main()

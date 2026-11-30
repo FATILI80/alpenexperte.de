@@ -85,3 +85,5 @@ head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, fla
 tail = tail.replace('</body>', JS + '</body>', 1)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
+
+import affiliate_inject; affiliate_inject.main()

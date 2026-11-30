@@ -223,3 +223,5 @@ for f,body,title,desc in [
         tail=re.sub(pat,'',tail,flags=re.S)
     tail=re.sub(r'(<!-- ===== PARTNER-HUB-BOX \(Allgemein\) ===== -->)+','',tail)
     open(f,'w',encoding='utf-8').write(head+body+tail); print('ok',f)
+
+import affiliate_inject; affiliate_inject.main()

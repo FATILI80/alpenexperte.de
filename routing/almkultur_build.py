@@ -79,3 +79,5 @@ seite('content/almkultur/index.html', 'Almkultur & Brauchtum am Schliersee und T
       ''.join(b),
       'Almkultur & Brauchtum mit Quellen: älteste Leonhardifahrt Bayerns in Kreuth, Leonhardifahrt Fischhausen, Alt-Schlierseer Kirchtag, erster Trachtenverein 1883, Kiem Pauli.',
       'Almkultur', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')
+
+import affiliate_inject; affiliate_inject.main()
