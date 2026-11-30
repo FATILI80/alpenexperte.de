@@ -158,6 +158,6 @@ html = (head.replace("</head>", "") + LOADER.split("<script")[0] + "</head>\n" +
         + '\n<main id="main" class="container" style="max-width:1150px;margin:0 auto;padding:0 16px;">'
         + intro + nav + sek + REGELN + STS.replace('id="sts-scale" hidden', '') + AUSR + "</main>\n"
         + KOMPENDIUM + "\n" + FAQ + "\n" + FOOT
-        + '\n<script src="/js/main.js?v=20260612b" defer></script>\n' + "<script" + LOADER.split("<script", 1)[1] + "\n</body></html>\n")
+        + '\n<script src="/js/main.js?v=20261130a" defer></script><script src="/js/lang.js?v=20261130a" defer></script>\n' + "<script" + LOADER.split("<script", 1)[1] + "\n</body></html>\n")
 (ROOT / "content/mtb/index.html").write_text(html, encoding="utf-8")
 print("Touren", n, {g: len(v) for g, v in gruppen.items()}, "ohne Werte:", [k for k in T if "laenge_km_brouter" not in E.get(k, {})])

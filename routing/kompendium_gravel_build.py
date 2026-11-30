@@ -37,7 +37,7 @@ def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
 <title>{nr}. {titel} | Gravel-Kompendium | Alpen-Experte</title>
 <meta name="description" content="{lead}">
 <link rel="canonical" href="https://www.alpenexperte.de/content/gravel/{slug}.html">
-<link rel="stylesheet" href="/css/style.css?v=20261127a">
+<link rel="stylesheet" href="/css/style.css?v=20261130a">
 {CSS}
 </head><body>
 {HEADER}
@@ -55,7 +55,7 @@ def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
 <p style="margin-top:28px;text-align:center;"><a href="/gravel.html" style="font-weight:700;color:#14532d;">← Zurück zur Gravel-Übersicht</a></p>
 </article></main>
 <footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025-2026 Alpen-Experte. Alle Rechte vorbehalten.</p></div></footer>
-<script src="/js/main.js?v=20260612b" defer></script>
+<script src="/js/main.js?v=20261130a" defer></script><script src="/js/lang.js?v=20261130a" defer></script>
 </body></html>
 """
     (ROOT / f"content/gravel/{slug}.html").write_text(html, encoding="utf-8")
