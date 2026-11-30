@@ -131,7 +131,7 @@ b.append(H2('praxis', '🏔️ Kombinationen für unsere Region')
      ['Winter, Rodeln an der Firstalm', 'lang, warm', 'Fleece + Kunstfaserjacke', 'wind- und wasserdichte Jacke und Hose'],
      ['Skitour Taubenstein', 'dünn, schnell trocknend', 'leichtes Fleece; Isojacke für Abfahrt/Pause', 'Hardshell im Rucksack']])
  + P('Die Tabelle ist eine Orientierung der Redaktion – entscheidend sind Wetter und eigenes Wärmeempfinden. Das aktuelle Bergwetter steht unter <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.')
- + AFF([('Merino-Funktionsshirts', 'Merino+Funktionsshirt'), ('Fleecejacken', 'Fleecejacke+Wandern'), ('Regenjacken 20.000 mm', 'Regenjacke+20000+mm+Wassers%C3%A4ule')]))
+ + AFF([('Merino-Funktionsshirts', 'Merino+Funktionsshirt'), ('Fleecejacken', 'Fleecejacke+Wandern'), ('Regenjacken 20.000 mm', 'Regenjacke+20000+mm+Wassers%C3%A4ule'), ('adidas Terrex Outdoor-Bekleidung', 'terrex+kleidung')]))
 b.append(q.liste())
 seite('content/layering/index.html', 'Layering & Zwiebelprinzip – Baselayer, Midlayer, Shell erklärt',
       '🧅 Layering: das Zwiebelprinzip fürs Bergwandern', 'Merino oder Synthetik, Daune oder Kunstfaser, wie viel Wassersäule und welcher RET-Wert – die drei Schichten verständlich erklärt, mit Quellen und Kombinationen für Touren am Spitzingsee.',
