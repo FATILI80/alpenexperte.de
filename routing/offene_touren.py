@@ -20,12 +20,21 @@ TOUREN = [
     ("GG-AT-02", "gravel", [FIRST, "Forsthaus Valepp", "Ackernalm, Thiersee", "Landl, Thiersee", "Vorderthiersee", "Alpengasthof Schneeberg, Thiersee", "Kala Alm, Thiersee"]),
     ("F21", "gravel", [FIRST, "Gmund am Tegernsee", "Bahnhof Bad Tölz"]),
     ("F22", "gravel", [FIRST, "Bad Aibling", "Bahnhof Rosenheim"]),
-    ("F22R", "gravel", ["Bahnhof Rosenheim", "Bad Aibling", "Bahnhof Miesbach", "Bahnhof Schliersee", "Freudenreichalm", FIRST]),
+    ("F22R", "gravel", ["Bahnhof Rosenheim", "Bad Aibling", "Bahnhof Miesbach", "Bahnhof Schliersee", "Freudenreich-Alm, Schliersee|Freudenreich-Alm|Freudenreichsattel", FIRST]),
     ("F23", "gravel", [FIRST, "Landsberger Straße 80, Inning am Ammersee"]),
 ]
 
 
-def geocode(q):
+def geocode(qs):
+    for q in qs.split("|"):
+        try:
+            return _geocode(q)
+        except SystemExit:
+            continue
+    raise SystemExit(f"Kein Treffer: {qs}")
+
+
+def _geocode(q):
     url = NOMINATIM + "?" + urllib.parse.urlencode({"q": q, "format": "json", "limit": 1, "countrycodes": "de,at"})
     with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=60) as r:
         t = json.loads(r.read().decode())
