@@ -118,6 +118,15 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
    ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')],
    kopf=['Bahn','Länge','Anspruch','Hinweis'])+
  P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird uns von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
+ H2('🏆 Ausflugstipp: Wildkogel – längste beleuchtete Rodelbahn der Welt')+tab([
+   ('Wildkogel → Bramberg (Salzburger Pinzgau)','14 km','mittel, lang','Start auf rund 2.100 m an der Bergstation der Smaragdbahn (Bramberg), ca. 1.300 Hm bergab, Fahrzeit etwa 30–50 Min.; bis 22 Uhr beleuchtet')],
+   kopf=['Bahn','Länge','Anspruch','Hinweis'])+
+ '<ul style="line-height:1.7;color:#1f2933;">'
+ '<li><b>Auffahrt:</b> Smaragdbahn in Bramberg; alternativ Wildkogelbahn in Neukirchen, von deren Bergstation sind es rund 10 Minuten zu Fuß zum Start.</li>'
+ '<li><b>Zeiten laut Bergbahnen:</b> letzte Auffahrt 16:15 Uhr, freitags bei guter Witterung Smaragdbahn bis 18:30 Uhr; die Bahn ist bis 22 Uhr beleuchtet und wird dann gesperrt. Das SalzburgerLand-Magazin nennt montags eine Sperre schon um 18 Uhr – vor der Fahrt aktuell prüfen.</li>'
+ '<li><b>Saison:</b> je nach Schnee etwa Mitte Dezember bis Mitte März. Abendauffahrten sind in der Rodel-Tageskarte enthalten, nicht im Skipass.</li>'
+ '<li><b>Preise:</b> ändern sich jede Saison – aktuell im <a href="https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522" target="_blank" rel="noopener">Ticketshop der Bergbahnen Wildkogel</a>.</li></ul>'+
+ P('Zur Einordnung: Der Wildkogel liegt nicht am Spitzingsee, sondern im Salzburger Pinzgau (Anfahrt z.\u00a0B. über Kufstein, Kitzbühel und den Pass Thurn) – das ist eher ein Ausflug mit Übernachtung als eine Feierabend-Runde. Für den Abend direkt bei uns: das <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln an der Oberen Firstalm</a>.')+
  H2('⚠️ Sicher rodeln')+'<ul style="line-height:1.7;color:#1f2933;"><li>Helm, vor allem für Kinder.</li><li>Beim Aufstieg am Rand gehen – Rodelbahnen sind oft zugleich der Aufstiegsweg.</li><li>Abstand halten, nicht im Auslauf stehen bleiben.</li><li>Zustand der Bahn vorab beim Betreiber oder der Hütte erfragen.</li></ul>'+
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
           ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
@@ -135,6 +144,11 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('karwendel-urlaub.de – Wallberg: 6,5 km, ca. 825 Hm','https://www.karwendel-urlaub.de/?p=2832'),
           ('muenchen.de – Blomberg: eine der längsten Naturrodelbahnen Deutschlands, Bus 9612/9591','https://www.muenchen.de/freizeit/skigebiete/blombergbahn'),
           ('bergtour-online.de – Rodelbahn am Blomberg: rund 550 Hm, Blombergbahn oder zu Fuß','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
+          ('bergwelten.com – Wildkogel–Bramberg: 14 km, 1.350 Hm Abstieg, höchster Punkt 2.095 m','https://www.bergwelten.com/t/r/23027'),
+          ('Bergbahnen Wildkogel (Ticketshop) – letzte Auffahrt 16:15, Fr bis 18:30, beleuchtet bis 22 Uhr, Abendauffahrt nur mit Rodelticket','https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522'),
+          ('SalzburgerLand – längste beleuchtete Rodelbahn der Welt, Smaragdbahn auf 2.100 m','https://www.salzburgerland.com/de/magazin/rodelvergnuegen-in-bramberg-am-wildkogel'),
+          ('SalzburgerLand-Magazin – Rodelregeln: Sperre 22 Uhr, montags 18 Uhr','https://www.salzburgerland.com/de/magazin/?p=182119'),
+          ('mamilade.at – Fahrzeit 30–50 Min., Saison Mitte Dez. bis Mitte März','https://www.mamilade.at/sbg/zell-see/ausflugstipps/winter/14-km-lange-rodelbahn-der-wildkogel-arena'),
           ('kindaling.de – Nachtrodeln am Blomberg meist samstags, Blomberg Blitz ganzjährig','https://www.kindaling.de/sonstiges-stadtleben-ausfluege/nachtrodeln-blombergbahn/wackersberg')]))
 
 EINSTEIGER = page('Skitouren für Einsteiger', '🎿 Skitouren für Einsteiger am Spitzingsee',
