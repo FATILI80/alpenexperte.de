@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Produktvergleich | Alpen-Experte</title>
+<title>Produktsuche Lucky Bike | Alpen-Experte</title>
 <link rel="stylesheet" href="css/style.css?v=20261129a">
 <style>
 .comp-hero{background:linear-gradient(135deg,#1f2a20,#2e3d2f);color:#fff;padding:60px 20px;text-align:center;}
@@ -32,7 +32,7 @@
 </ul></nav>
 </div></header>
 <main>
-<section class="comp-hero"><h1>Live Produktvergleich</h1><p>Hunderte Outdoor- und Sportprodukte direkt aus dem Webgains-Feed.</p></section>
+<section class="comp-hero"><h1>Produktsuche: Lucky Bike</h1><p>Rund 200 Artikel aus dem Sortiment von Lucky Bike, täglich aktualisiert.</p></section><div class="comp-wrap"><p style="background:#f8fafc;border-left:5px solid #94a3b8;border-radius:10px;padding:10px 14px;color:#1f2933;font-size:.9rem;"><strong>Anzeige:</strong> Alle Links sind Partnerlinks (Webgains). Kaufst du darüber, erhalten wir eine Provision; der Preis ändert sich nicht. Preise laut Händler-Feed – verbindlich ist der Preis im Shop.</p></div>
 <div class="comp-wrap">
 <div class="comp-bar">
 <input type="text" id="sInput" class="comp-input" placeholder="Suche nach Produkt oder Marke..." onkeyup="doSearch()">
@@ -55,26 +55,28 @@ async function init() {
         document.getElementById('pGrid').innerHTML = '<p style="grid-column:1/-1;text-align:center;">Fehler beim Laden.</p>';
     }
 }
+const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const preis = p => { const n = parseFloat(String(p).replace(',', '.')); return isNaN(n) ? esc(p) : n.toLocaleString('de-DE', {style:'currency', currency:'EUR'}); };
 function show(arr) {
     document.getElementById('pCount').innerText = `${arr.length} Produkte`;
     const g = document.getElementById('pGrid');
     if(arr.length === 0) { g.innerHTML = '<p style="grid-column:1/-1;text-align:center;">Keine Produkte.</p>'; return; }
     g.innerHTML = arr.map(p => `
         <div class="comp-item">
-            <img src="${p.imageUrl}" alt="${p.title}" class="comp-img" loading="lazy" onerror="this.src='/images/bergpanorama-see.jpg'">
-            <div class="comp-tag">${p.brand}</div>
-            <h3 class="comp-name">${p.title}</h3>
-            <div class="comp-desc">${p.description}</div>
+            <img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="comp-img" loading="lazy" onerror="this.src='/images/bergpanorama-see.jpg'">
+            <div class="comp-tag">${esc(p.brand)}</div>
+            <h3 class="comp-name">${esc(p.title)}</h3>
+            <div class="comp-desc">${esc(p.description)}</div>
             <div class="comp-foot">
-                <span class="comp-pr">${p.price}</span>
-                <a href="${p.affiliateUrl}" target="_blank" rel="sponsored noopener nofollow" class="comp-a">Ansehen →</a>
+                <span class="comp-pr">${preis(p.price)}</span>
+                <a href="${esc(p.affiliateUrl)}" target="_blank" rel="sponsored noopener nofollow" class="comp-a">Zum Shop →</a>
             </div>
         </div>
     `).join('');
 }
 function doSearch() {
     const q = document.getElementById('sInput').value.toLowerCase();
-    show(items.filter(p => p.title.toLowerCase().includes(q) || p.brand.toLowerCase().includes(q)));
+    show(items.filter(p => (p.title||'').toLowerCase().includes(q) || (p.brand||'').toLowerCase().includes(q) || (p.category||'').toLowerCase().includes(q)));
 }
 document.addEventListener('DOMContentLoaded', init);
 </script>
