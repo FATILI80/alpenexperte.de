@@ -4,6 +4,19 @@
   "trailingSlash": false,
   "headers": [
     {
+      "source": "/content/(gravel|wandern)/gpx/(.*)",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/gpx+xml"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
+    },
+    {
       "source": "/images/(.*)",
       "headers": [
         {
