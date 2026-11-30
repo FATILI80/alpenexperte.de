@@ -20,7 +20,7 @@ TOUREN = [
     ("GG-AT-02", "gravel", [FIRST, "Forsthaus Valepp", "Ackernalm, Thiersee", "Landl, Thiersee", "Vorderthiersee", "Alpengasthof Schneeberg, Thiersee", "Kala Alm, Thiersee"]),
     ("F21", "gravel", [FIRST, "Gmund am Tegernsee", "Bahnhof Bad Tölz"]),
     ("F22", "gravel", [FIRST, "Bad Aibling", "Bahnhof Rosenheim"]),
-    ("F22R", "gravel", ["Bahnhof Rosenheim", "Bad Aibling", "Bahnhof Miesbach", "Bahnhof Schliersee", "Freudenreichalm, Schliersee", FIRST]),
+    ("F22R", "gravel", ["Bahnhof Rosenheim", "Bad Aibling", "Bahnhof Miesbach", "Bahnhof Schliersee", "Freudenreichalm", FIRST]),
     ("F23", "gravel", [FIRST, "Landsberger Straße 80, Inning am Ammersee"]),
 ]
 
@@ -56,7 +56,7 @@ def main():
             if w == FIRST:
                 punkte.append(start)
             else:
-                cache.setdefault(w, geocode(w))
+                if w not in cache: cache[w] = geocode(w); print("   ", w, "->", cache[w]["treffer"][:90], flush=True)
                 punkte.append(cache[w])
         print(f"Routing {tid} ({profil}) …", flush=True)
         geo = brouter_multi(punkte, profil)

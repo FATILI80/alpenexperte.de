@@ -5066,12 +5066,12 @@
     },
     {
       "source": "/content/mtb-saisonkalender(/|/index\\.html)?",
-      "destination": "/content/mtb/mtb-saisonkalender.html",
+      "destination": "/content/mtb/",
       "permanent": true
     },
     {
       "source": "/content/muenchen-spitzingsee-mtb(/|/index\\.html)?",
-      "destination": "/content/mtb/muenchen-spitzingsee-mtb.html",
+      "destination": "/content/regional/#anreise",
       "permanent": true
     },
     {
@@ -5231,7 +5231,7 @@
     },
     {
       "source": "/content/schwierigkeits-guide-sts(/|/index\\.html)?",
-      "destination": "/content/mtb/schwierigkeits-guide-sts.html",
+      "destination": "/content/mtb/#sts",
       "permanent": true
     },
     {
@@ -5981,7 +5981,7 @@
     },
     {
       "source": "/mtb-saisonkalender(/|/index\\.html)?",
-      "destination": "/content/mtb/mtb-saisonkalender.html",
+      "destination": "/content/mtb/",
       "permanent": true
     },
     {
@@ -5991,7 +5991,7 @@
     },
     {
       "source": "/muenchen-spitzingsee-mtb(/|/index\\.html)?",
-      "destination": "/content/mtb/muenchen-spitzingsee-mtb.html",
+      "destination": "/content/regional/#anreise",
       "permanent": true
     },
     {
@@ -6176,7 +6176,7 @@
     },
     {
       "source": "/schwierigkeits-guide-sts(/|/index\\.html)?",
-      "destination": "/content/mtb/schwierigkeits-guide-sts.html",
+      "destination": "/content/mtb/#sts",
       "permanent": true
     },
     {
@@ -7357,6 +7357,91 @@
     {
       "source": "/waldkrankheit/zukunft(/|/index\\.html)?",
       "destination": "/content/forstwirtschaft/",
+      "permanent": true
+    },
+    {
+      "source": "/content/wissen/gravel/01-rollwiderstand.html",
+      "destination": "/content/gravel/rollwiderstand.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/wissen/gravel/bikepacking-schwerpunkt.html",
+      "destination": "/content/gravel/bikepacking-schwerpunkt.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/wissen/gravel/funk-schaltungen.html",
+      "destination": "/content/gravel/funk-schaltungen.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/wissen/gravel/geometrien-flare.html",
+      "destination": "/content/gravel/geometrien-flare.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/wissen/gravel/rahmenbau-technologien.html",
+      "destination": "/content/gravel/rahmenbau-technologien.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/gravel/bikepacking-taschen-packliste.html",
+      "destination": "/content/gravel/bikepacking-schwerpunkt.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/gravel/gravelbike-kaufberatung.html",
+      "destination": "/content/gravel/geometrien-flare.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/gravel/gravelbike-reifen-luftdruck.html",
+      "destination": "/content/gravel/rollwiderstand.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/gravel/tubeless-vs-schlauch-gravelbike.html",
+      "destination": "/content/gravel/rollwiderstand.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/gravel/radtouren-tegernsee.html",
+      "destination": "/gravel.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/art-of-line.html",
+      "destination": "/content/mtb/g-kraefte.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/enduro-stage.html",
+      "destination": "/content/mtb/",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/emtb-reichweite-bergtour.html",
+      "destination": "/content/mtb/",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/fahrradhelm-pannenset-tour.html",
+      "destination": "/content/mtb/",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/mtb-saisonkalender.html",
+      "destination": "/content/mtb/",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/muenchen-spitzingsee-mtb.html",
+      "destination": "/content/regional/#anreise",
+      "permanent": true
+    },
+    {
+      "source": "/content/mtb/schwierigkeits-guide-sts.html",
+      "destination": "/content/mtb/#sts",
       "permanent": true
     }
   ]
