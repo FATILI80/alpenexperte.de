@@ -102,6 +102,14 @@ b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenber
 b.append(P('Laut bayerischem Umweltministerium kann inzwischen mehr als die Hälfte der Europäer die Milchstraße nicht mehr sehen; die Himmelshelligkeit nimmt in Europa um 5–6 % pro Jahr zu.' + q(*LEIT)
            + ' Bayern hat zwei Gesetze gegen Lichtverschmutzung, etwa zur Anstrahlung öffentlicher Gebäude.' + q(*ANL)))
 
+LON = ('ScienceDaily / Forschungsverbund Berlin: Counting stars 2.0 – App „Loss of the Night“ für Android und iOS (2014)', 'https://sciencedaily.com/releases/2014/11/141110083358.htm')
+LON2 = ('wissenschaft.de: Handy misst Lichtverschmutzung – Daten gehen an GLOBE at Night (seit 2006)', 'https://wissenschaft.de/artikel/handy-misst-lichtverschmutzung')
+GAN = ('Wikipedia: Globe at Night – Citizen-Science-Projekt, seit 2014 mit Daten aus Loss of the Night und Dark Sky Meter', 'https://en.wikipedia.org/wiki/Globe_at_Night')
+SQM = ('astroshop.eu: Unihedron Sky Quality Meter (Version L)', 'https://www.astroshop.eu/p,20964')
+b.append(H2('messen', '📱 Selbst messen – kostenlos', 'Wie hell der Himmel über deinem Standort ist, kannst du ohne teures Gerät schätzen.'))
+b.append(P('Die kostenlose App „Loss of the Night“ (Android und iOS) wurde in einem deutschen Forschungsprojekt entwickelt.' + q(*LON)
+           + ' Sie führt dich zu einzelnen Sternen und fragt, ob du sie siehst; die Ergebnisse gehen an das Projekt GLOBE at Night, das die Lichtverschmutzung seit 2006 weltweit erfasst.' + q(*LON2) + q(*GAN)))
+b.append(BOX('<strong>So geht’s:</strong> In einer mondlosen, klaren Nacht mindestens 15 Minuten im Dunkeln warten, Handy-Helligkeit ganz herunter, dann die Sterne abfragen lassen. Am besten mehrmals messen – einmal mit und einmal ohne Beleuchtung der Rodelbahn. Wer genauer messen will, braucht ein Sky Quality Meter (Handgerät rund 200 €).' + q(*SQM)))
 b.append(H2('nacht', '🕰️ Wann es richtig dunkel ist', 'Sonnenuntergang reicht nicht: Erst wenn die Sonne 18° unter dem Horizont steht, beginnt die astronomische Nacht.'))
 b.append(P('Die astronomische Dämmerung dauert, bis die Sonne 18° unter dem Horizont steht.' + q(*DAEM) + ' Im Hochsommer bleibt dadurch auf unserer Breite nur eine kurze echte Nacht übrig:'))
 b.append(TAB(['Datum', 'Astronomische Nacht (Ortszeit)', 'Dauer'], naechte) + '<p style="font-size:.84rem;color:#4b5563;margin-top:-6px;">Eigene Berechnung (PyEphem) für die Obere Firstalm.</p>')
@@ -170,7 +178,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-berg.jpg', 'Milchstraße über Bergsilhouette', 'Milchstraße über einer Bergsilhouette (Symbolbild, nicht am Spitzingsee aufgenommen).'),
-      [('dunkel', '🌌 Wie dunkel?'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
+      [('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
