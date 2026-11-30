@@ -1,0 +1,19 @@
+name: Linkcheck
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm i --no-save path-to-regexp@6.2.1
+      - name: Interne Links, Bilder und Sitemap prüfen
+        run: python3 routing/linkcheck.py
+      - name: vercel.json gültig und unter 2048 Routen
+        run: python3 -c "import json;d=json.load(open('vercel.json'));n=len(d.get('redirects',[]))+len(d.get('rewrites',[]))+len(d.get('headers',[]));print(n,'Routen');assert n<2048"
