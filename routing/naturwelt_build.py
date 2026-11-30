@@ -123,6 +123,30 @@ b.append(H2('reptilien', '🦎 Reptilien & Amphibien') + GRID([
        ('Wann sehen', 'meist erst bei Regenwetter' + q('LWF – Merkblatt 49 Amphibien (PDF)', 'https://www.lwf.bayern.de/mam/cms04/service/dateien/mb49_amphibien_rz_web_bf.pdf'))], icon='🦎'),
  CARD('waldeidechse', 'Waldeidechse', 'Zootoca vivipara', 'Bei der LfU-Kartierung im Landkreis Miesbach die am häufigsten beobachtete Eidechse – im ganzen Landkreis verbreitet.' + q('LfU – Pressemitteilung Naturschutzfachkartierung Landkreis Miesbach (2024)', 'https://www.lfu.bayern.de/pressemitteilungen/c/2021871/'), [], icon='☀️')]))
 
+BZ = q('Bergzeit Magazin: Schutzzonen und Wildtiere – mit Florian Bossert, Gebietsbetreuer Mangfallgebirge', 'https://www.bergzeit.de/magazin/schutzzonen-wandern-wildtiere/')
+NTT = q('Naturschutz Tirol / zobodat: Brut- und Balzzeiten alpiner Vogelarten (PDF)', 'https://www.zobodat.at/pdf/Naturschutz-Tirol_24_0001-0016.pdf')
+WW = q('waldwissen.net: Der Alpensalamander (Aktivität bei Gewitterregen)', 'https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/reptilien-amphibien/der-alpensalamander')
+DGHT = q('DGHT: Alpensalamander – Lurch des Jahres 2026 (Poster, PDF)', 'https://dght.de/wp-content/uploads/2026/06/2026-Alpensalamander-Poster.pdf')
+LWFS = q('LWF aktuell: Der Alpensalamander – Fundorte beim LBV melden (PDF)', 'https://www.waldwissen.net/assets/wald/tiere/reptilien_amphibien_fische/lwf_alpensalamander/a158_S24-25_schmidt.pdf')
+AG = q('alpen-guide.de: Hirschbrunft – in den Alpen je nach Höhenlage ab September, Schwerpunkt Oktober', 'https://www.alpen-guide.de/artikel/hirschbrunft-mittelgebirge-alpen')
+GB = q('Tips.at: Gamsbrunft im Nationalpark Kalkalpen (November bis Anfang Dezember)', 'https://www.tips.at/nachrichten/kirchdorf/land-leute/551202-im-sengsengebirge-werben-die-gamsboecke-um-ihre-zukuenftigen')
+JZ = q('§ 19 AVBayJG – Jagdzeiten in Bayern (Gamswild 1.8.–15.12., Hirsche ab 1.9.)', 'https://www.gesetze-bayern.de/Content/Document/BayAVJG-19')
+WSGQ = q('Alpenverein München & Oberland – Wildschutzgebiet Rotwandgebiet', 'https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/wildschutzgebiet-rotwandgebiet')
+zeilen = [
+ ('Dezember – März', '❄️ Winterruhe', 'Raufußhühner und Schalenwild leben von ihren Reserven. Ab 1. Dezember gilt in den Wildschutzgebieten im Rotwandgebiet Betretungsverbot (bis 14. Juli).' + WSGQ),
+ ('Mitte/Ende März – Juni', '🐓 Balz und Brut', 'Das Auerhuhn beginnt ab Ende März zu balzen, das Alpenschneehuhn ab Anfang April.' + NTT + ' Balz- und Brutzeiten dauern bis Mitte Juni; Touren zum Sonnenaufgang sind dann für die Tiere besonders kritisch.' + BZ),
+ ('Ende Mai – Juni', '🥚 Birkhuhn-Gelege', 'Das Birkhuhn legt ab Ende Mai sieben bis zehn Eier in ein verstecktes Nest im Unterholz – auf den Wegen bleiben.' + BZ),
+ ('Mai – Oktober', '🦎 Alpensalamander', 'Nur in dieser Zeit aktiv, vor allem nachts und bei Regen.' + DGHT + ' Die meisten Tiere sieht man während eines Gewitterregens.' + WW + ' Funde kann man beim LBV melden.' + LWFS),
+ ('September – Oktober', '🦌 Hirschbrunft', 'In den Alpen je nach Höhenlage ab September, Schwerpunkt im Oktober.' + AG + ' Ab 1. September ist auch Jagdzeit für Hirsche.' + JZ),
+ ('November – Anfang Dezember', '🐐 Gamsbrunft', 'Die Böcke treiben die Geißen und vertreiben Rivalen – in den Kalkalpen von November bis Anfang Dezember.' + GB + ' Die Jagdzeit auf Gams endet in Bayern am 15. Dezember.' + JZ),
+]
+tab = ('<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.95rem;color:#1f2933;table-layout:fixed;"><colgroup><col style="width:30%"><col style="width:22%"><col></colgroup>'
+       '<tr style="background:#e8f5e9;"><th style="padding:8px;text-align:left;">Zeitraum</th><th style="padding:8px;text-align:left;">Was</th><th style="padding:8px;text-align:left;">Details</th></tr>'
+       + ''.join(f'<tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;font-weight:600;">{a}</td><td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;">{w}</td><td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;overflow-wrap:anywhere;">{d}</td></tr>' for a, w, d in zeilen)
+       + '</table></div>')
+b.append(H2('kalender', '📅 Naturkalender: Wann was passiert', 'Für Beobachtung mit Abstand – und um zu wissen, wann die Tiere besonders empfindlich sind.') + tab
+ + BOX('<strong>Beobachten ohne zu stören:</strong> Fernglas statt Annäherung, auf Wegen bleiben, keine Touren in der Dämmerung durch Raufußhuhn-Lebensräume. Genaue Balz- oder Brutplätze nennen wir hier bewusst nicht.'))
+
 b.append(H2('verhalten', '🤫 Rücksicht unterwegs')
  + UL(['<strong>Wildschutzgebiete einhalten:</strong> Im Landkreis Miesbach gilt dort ein Betretungsverbot vom 1. Dezember bis 14. Juli – im Winter und während Balz, Brut und Aufzucht.' + q('Alpenverein München & Oberland – Wildschutzgebiet Rotwandgebiet', 'https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/wildschutzgebiet-rotwandgebiet') + ' Die Gebiete sind in der App alpenvereinaktiv eingezeichnet.' + q('Alpenverein München & Oberland – Was ist ein Wildschutzgebiet?', 'https://www.alpenverein-muenchen-oberland.de/obacht-geben/wald-wild-schongebiete-und-schutzgebiete-in-den-bergen-erkennen/was-ist-ein-wildschutzgebiet'),
        '<strong>Keine Feierabendtouren in der Dämmerung</strong> durch Raufußhuhn-Lebensräume: Genau dann suchen die Tiere Nahrung.' + q('Alpenverein München & Oberland – Rückzugsräume für Wildtiere', 'https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/rueckzugsraeume-fuer-wildtiere-in-den-alpen-wald-wild-schongebiete-und-wildschutzgebiete-bitte-nicht-betreten'),
@@ -132,7 +156,7 @@ b.append(H2('verhalten', '🤫 Rücksicht unterwegs')
 b.append(q.liste())
 seite('content/fauna/index.html', 'Tierwelt im Mangfallgebirge – Raufußhühner, Steinadler, Gämse & Co.',
       '🦅 Tierwelt im Mangfallgebirge', 'Welche Tiere rund um Spitzingsee und Rotwand wirklich vorkommen, wie gefährdet sie sind und wie du sie nicht störst – belegt mit Managementplan, LfU, DAV und NABU.',
-      HERO('gaemse.jpg', 'Gämse am Steilhang'), [('schutzgebiet', '🗺️ Schutzgebiet'), ('raufusshuehner', '🐓 Raufußhühner'), ('greifvoegel', '🦅 Greifvögel'), ('wald-bach', '🌲 Wald & Bach'), ('saeugetiere', '🦌 Säugetiere'), ('reptilien', '🦎 Reptilien'), ('verhalten', '🤫 Rücksicht'), ('quellen', '📚 Quellen')],
+      HERO('gaemse.jpg', 'Gämse am Steilhang'), [('schutzgebiet', '🗺️ Schutzgebiet'), ('raufusshuehner', '🐓 Raufußhühner'), ('greifvoegel', '🦅 Greifvögel'), ('wald-bach', '🌲 Wald & Bach'), ('saeugetiere', '🦌 Säugetiere'), ('reptilien', '🦎 Reptilien'), ('kalender', '📅 Kalender'), ('verhalten', '🤫 Rücksicht'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Tierwelt im Mangfallgebirge mit Quellen: Birkhuhn im Wildschutzgebiet Rotwand, Auerhuhn, Steinadler, Gämse, Rothirsch, Kreuzotter, Alpensalamander – und warum das Murmeltier hier kaum vorkommt.', 'Tierwelt',
       'Weiter: <a href="/content/botanik/index.html">Pflanzenwelt</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/wandern/index.html">Wandern</a>')
 
