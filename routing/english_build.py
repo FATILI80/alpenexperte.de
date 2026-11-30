@@ -37,6 +37,7 @@ b.append(TAB(['Room', 'Price per night', 'Notes'], [
     ['Holiday flat (Untere Firstalm, ~200 m below)', 'from 110 € for 2', '1 bedroom with double bed, kitchen-living room, shower/WC; extra adult 20 €, child 15 €'],
 ]))
 b.append(P(f'Plus local tourist tax of 2 € per adult and 1 € per child per night. Dogs: 15 € per night. Rooms have shower/WC, TV and Wi-Fi. Kitchen open daily until 9 pm. Rooms are not let for stag or hen parties.{FA}'))
+b.append(P(f'<strong>Events:</strong> a renovated meeting room for up to 25 people (projector, screen, flipchart, pinboard, Wi-Fi), groups up to 50 in separate dining rooms; company events, weddings, Christmas parties and hut evenings with music – organised by the Firstalm on request.{FA}'))
 b.append(P('<a href="https://www.firstalm.de/" target="_blank" rel="noopener"><strong>Book on firstalm.de</strong></a> · phone +49 8026 7302 · info@firstalm.de'))
 
 b.append(H2('hiking', '🥾 Hiking'))

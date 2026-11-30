@@ -33,6 +33,19 @@ b.append(UL(['Rund 200 m (5 Minuten zu Fuß) unterhalb der Oberen Firstalm.' + q
              'Ab 110 € pro Nacht für 2 Personen; je weitere erwachsene Person 20 €, je weiteres Kind 15 €.' + q(*FA),
              'Buchung ebenfalls direkt über <a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a>.']))
 
+FE = ('firstalm.de – Firmenveranstaltungen, Tagungen, Hochzeiten, Hütten- und Weihnachtsfeiern (Stand 30.11.2026)', 'https://www.firstalm.de/')
+b.append(H2('feiern', '🎉 Feiern, Tagen, Heiraten', 'Gruppen, Firmen und Familien – geplant und ausgerichtet von der Oberen Firstalm.'))
+b.append(TAB(['Anlass', 'Was die Firstalm anbietet'], [
+    ('🎄 Weihnachtsfeier', 'Empfang am Lagerfeuer mit hausgemachtem Punsch, Glühwein oder Jagatee, dazu Maronen, Lebkuchen und Weihnachtsgebäck. Programm nach Wunsch – etwa mit Nikolaus oder Krampus, Musik, Rodeln, Schneeschuhwandern oder Fackellauf. Essen als bayerisches Buffet oder weihnachtliches Menü.' + q(*FE)),
+    ('💼 Tagung & Seminar', 'Neu gestalteter Tagungsraum für bis zu 25 Personen mit Beamer, Leinwand, Flipchart, Pinnwand und WLAN. Größere Gruppen bis 50 Personen in abgetrennten Gasträumen. Tagungspauschalen auf Anfrage.' + q(*FE)),
+    ('🏢 Firmenevent', 'Produktpräsentation, Mitarbeiter- oder Kundenevent – Planung, Organisation und Durchführung auf der Alm.' + q(*FE)),
+    ('💍 Hochzeit', 'Feier in der Alm oder im Biergarten; die Firstalm übernimmt die Organisation der Hochzeitsfeier.' + q(*FE)),
+    ('🪕 Hüttenabend', 'Mit zünftiger Musik; dazu Brotzeit, bayerische Buffets oder Spanferkel mit Krautsalat und hausgemachten Knödeln. Bier auf Wunsch aus dem Holzfass zum Selberzapfen.' + q(*FE)),
+    ('🎂 Geburtstag & Familienfeier', 'Zu jeder Jahreszeit, mit passendem Angebot.' + q(*FE)),
+]))
+b.append(BOX('<strong>Gut zu wissen für die Planung:</strong> Die Alm ist nicht mit dem Pkw erreichbar – vom Parkplatz Spitzingsattel sind es zu Fuß rund 40 Minuten. Im Winter führt der Weg über die Rodelbahn. Für Gruppen ab 10 Personen gibt es Menü- und Buffetvorschläge; Übernachtung in den Zimmern ist möglich (siehe oben). Junggesellenabschiede werden nicht aufgenommen.' + q(*FA), '#fff7ed', '#ef6c00'))
+b.append(P('Individuelles Angebot direkt bei der Firstalm anfragen: ' + BTN('Anfrage per E-Mail', 'mailto:info@firstalm.de?subject=Anfrage%20Veranstaltung') + BTN('Anrufen: 08026 7302', 'tel:+4980267302')))
+
 b.append(H2('anreise', '🚶 So kommst du hin'))
 b.append(UL(['Mit dem Auto bis zum Spitzingsattel (Parken ca. 8 € pro Tag), von dort zu Fuß ca. 40 Minuten und 246 Höhenmeter.' + q(*BW),
              'Ohne Auto: mit der BRB bis Schliersee oder Fischhausen-Neuhaus, weiter mit dem Bus 362 bis Spitzingsattel – Details auf <a href="/anreise.html">Anreise &amp; Parken</a>.',
@@ -57,12 +70,12 @@ b.insert(len(b)-1, H2('region', '🏘 Weitere Unterkünfte in der Region', 'Fall
  + WIDGET)
 
 
-seite('content/uebernachten/index.html', 'Übernachten auf der Oberen Firstalm',
-      '🛏 Übernachten am Spitzingsee',
-      'Zimmer und Ferienwohnung der Oberen Firstalm mit allen Preisen – gebucht wird direkt beim Haus.',
+seite('content/uebernachten/index.html', 'Übernachten, Tagen & Feiern auf der Oberen Firstalm',
+      '🛏 Übernachten & Feiern am Spitzingsee',
+      'Zimmer und Ferienwohnung der Oberen Firstalm mit allen Preisen, dazu Tagungen, Weihnachtsfeiern, Hochzeiten und Hüttenabende – gebucht wird direkt beim Haus.',
       FIG('obere-firstalm-terrasse.jpg', 'Obere Firstalm', ''),
-      [('obere-firstalm', '⭐ Obere Firstalm'), ('untere-firstalm', '🏡 Ferienwohnung'), ('anreise', '🚶 Anreise'), ('region', '🏘 Weitere Unterkünfte'), ('quellen', '📚 Quellen')],
+      [('obere-firstalm', '⭐ Obere Firstalm'), ('untere-firstalm', '🏡 Ferienwohnung'), ('feiern', '🎉 Feiern & Tagen'), ('anreise', '🚶 Anreise'), ('region', '🏘 Weitere Unterkünfte'), ('quellen', '📚 Quellen')],
       ''.join(b),
-      'Übernachten auf der Oberen Firstalm (1.375 m): Doppelzimmer 159 €, Familienzimmer ab 163 €, Ferienwohnung an der Unteren Firstalm ab 110 € – direkt buchen, ohne Vermittler.',
+      'Übernachten auf der Oberen Firstalm (1.375 m): Doppelzimmer 159 €, Familienzimmer ab 163 €, Ferienwohnung ab 110 €. Tagungsraum bis 25 Personen, Weihnachtsfeiern, Hochzeiten, Hüttenabende – direkt anfragen.',
       'Übernachten', 'Weiter: <a href="/huetten.html">Hüttenführer</a> · <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a> · <a href="/gravel.html">Gravel ab der Firstalm</a>')
 print('ok')
