@@ -24,17 +24,26 @@ SEITEN = {
 # Persönliche Ausrüstung (nur was Fatih selbst angegeben hat, Stand 1.12.2026)
 ERFAHRUNG = {
  'content/ausruestung/index.html': ('before', r'<h2 id="rucksack"', 'Was Fatih selbst trägt',
-   'Bei Wanderschuhen bleibt Fatih seit Jahren bei <strong>adidas Terrex</strong> – Bedingung ist für ihn immer eine <strong>Gore-Tex-Membran</strong>. Das ist seine persönliche Wahl, kein Test: Welcher Schuh passt, entscheidet am Ende dein Fuß. Probier vor dem Kauf an, am besten nachmittags und mit Wandersocken.',
-   [('adidas Terrex mit Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe')]),
+   'Fatihs komplette Bergausrüstung ist von <strong>adidas Terrex</strong> – Schuhe, Jacken, Hosen. Bei Schuhen ist für ihn eine <strong>Gore-Tex-Membran</strong> Pflicht. Auf der Alm sieht er bei Gästen Terrex am häufigsten, dazu oft <strong>Patagonia</strong>. Das ist persönliche Erfahrung, kein Test: Welcher Schuh passt, entscheidet dein Fuß – anprobieren, am besten nachmittags und mit Wandersocken.',
+   [('Terrex Wanderschuhe Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Jacken','adidas Terrex Jacke'),('Terrex Hosen','adidas Terrex Wanderhose'),('Patagonia','Patagonia Outdoor Jacke')]),
+ 'content/layering/index.html': ('before', r'<h2 id="quellen"', 'Fatihs Schichten',
+   'Alle drei Schichten – Funktionsshirt, Fleece bzw. Isolationsjacke und Hardshell – trägt Fatih von <strong>adidas Terrex</strong>. Bei den Gästen auf der Alm sieht er außerdem oft <strong>Patagonia</strong>. Entscheidend ist nicht die Marke, sondern dass die Schichten zusammen funktionieren.',
+   [('Terrex Funktionsshirt','adidas Terrex Funktionsshirt'),('Terrex Fleece','adidas Terrex Fleecejacke'),('Terrex Hardshell Gore-Tex','adidas Terrex Gore-Tex Jacke'),('Patagonia','Patagonia Fleece Jacke')]),
+ 'content/wandern/index.html': ('before', r'</main>', 'Unterwegs mit Fatih',
+   'Auf all diesen Touren trägt Fatih <strong>adidas Terrex</strong>, die Schuhe immer mit <strong>Gore-Tex</strong>. Bei Gästen sieht er Terrex am häufigsten, dazu oft <strong>Patagonia</strong>.',
+   [('Terrex Wanderschuhe Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Bekleidung','adidas Terrex Outdoor Bekleidung'),('Patagonia','Patagonia Outdoor')]),
  'gravel.html': ('after', r'<h1[^>]*>🚴 Gravel Biking.*?</header>\n', 'Womit Fatih fährt',
-   'Auf seinen Touren fährt Fatih <strong>40 mm breite Reifen</strong> – breit genug für die Schotterabfahrten in die Valepp, schmal genug für die Asphalt-Verbindungen. Eine bestimmte Marke empfehlen wir bewusst nicht.',
+   'Auf seinen Touren fährt Fatih <strong>40 mm breite Reifen</strong> – breit genug für die Schotterabfahrten in die Valepp, schmal genug für die Asphalt-Verbindungen. Eine bestimmte Reifenmarke empfehlen wir bewusst nicht.',
    [('Gravel-Reifen 40 mm','Gravel Reifen 40 mm')]),
  'content/winter/ausruestung-winter.html': ('before', r'<h2[^>]*>Quellen', 'Aus der Praxis an der Firstalm',
-   'Bei <strong>Grödeln</strong> und <strong>Stirnlampen</strong> hat Fatih keine Lieblingsmarke und wechselt ständig: Die Grödel müssen auf dem vereisten Weg greifen, die Stirnlampe muss den Weg ausleuchten – mehr braucht es auf dem Weg zur Alm nicht. Für Skitouren und steiles Gelände gelten strengere Anforderungen.',
-   [('Grödel','Grödel Schuhspikes'),('Stirnlampe','Stirnlampe')]),
+   'Im Winter trägt Fatih <strong>adidas Terrex</strong> von Kopf bis Fuß, die Schuhe mit <strong>Gore-Tex</strong>. Bei <strong>Grödeln</strong> und <strong>Stirnlampen</strong> hat er dagegen keine Lieblingsmarke und wechselt ständig: Die Grödel müssen auf dem vereisten Weg greifen, die Stirnlampe muss den Weg ausleuchten – mehr braucht es auf dem Weg zur Alm nicht. Für Skitouren und steiles Gelände gelten strengere Anforderungen.',
+   [('Terrex Winterschuhe Gore-Tex','adidas Terrex Winterschuhe Gore-Tex'),('Terrex Winterjacke','adidas Terrex Winterjacke'),('Grödel','Grödel Schuhspikes'),('Stirnlampe','Stirnlampe')]),
+ 'content/winter/schneeschuh/index.html': ('before', r'</main>', 'Aus der Praxis an der Firstalm',
+   'Im Schnee trägt Fatih <strong>adidas Terrex</strong> mit <strong>Gore-Tex</strong>-Schuhen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus.',
+   [('Terrex Winterschuhe Gore-Tex','adidas Terrex Winterschuhe Gore-Tex'),('Grödel','Grödel Schuhspikes')]),
  'packlisten.html': ('before', r'<h2[^>]*>[^<]*Quellen', 'Aus Fatihs eigener Ausrüstung',
-   'Wanderschuhe: adidas Terrex, immer mit Gore-Tex. Gravel: 40-mm-Reifen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus.',
-   [('adidas Terrex Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Gravel-Reifen 40 mm','Gravel Reifen 40 mm')]),
+   'Kleidung und Schuhe: komplett <strong>adidas Terrex</strong>, Schuhe immer mit Gore-Tex. Gravel: 40-mm-Reifen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus. Bei Gästen auf der Alm sieht er neben Terrex oft Patagonia.',
+   [('Terrex Gore-Tex Schuhe','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Bekleidung','adidas Terrex Outdoor Bekleidung'),('Gravel-Reifen 40 mm','Gravel Reifen 40 mm'),('Patagonia','Patagonia Outdoor')]),
 }
 def erf_box(titel, text, links):
     return ('<!--ERF--><aside style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #15803d;border-radius:12px;padding:14px 16px;margin:18px auto;max-width:1100px;color:#1f2933;">'

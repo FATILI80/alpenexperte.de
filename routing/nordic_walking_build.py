@@ -131,3 +131,5 @@ open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
 
 import seo_inject; seo_inject.main()
+
+import affiliate_inject; affiliate_inject.main()
