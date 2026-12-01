@@ -14,7 +14,7 @@ def nachruesten(tag, basis):
     pfad = unquote(basis)
     if '-400.webp' not in tag and 'srcset="' in tag and os.path.exists(os.path.join(ROOT, (pfad + '-400.webp').lstrip('/'))):
         tag = tag.replace('srcset="', f'srcset="{basis}-400.webp 400w, ', 1)
-    if re.search(r'position:absolute;inset:0|height:\s*1[0-6]\dpx|silo-card|object-fit:\s*cover;\s*display:block', tag):
+    if re.search(r'position:absolute;inset:0|height:\s*1[0-6]\dpx|height: 100%; object-fit: cover|silo-card|object-fit:\s*cover;\s*display:block', tag):
         tag = tag.replace('sizes="(max-width: 820px) 100vw, 1000px"', 'sizes="(max-width: 600px) 50vw, 360px"')
     return tag
 
@@ -40,7 +40,7 @@ def ersetze(m):
         vor = f'{url_mini} 400w, ' if os.path.exists(os.path.join(ROOT, mini.lstrip('/'))) else ''
         tag = tag.replace(f'src="{url_webp}"', f'src="{url_webp}" srcset="{vor}{url_klein} 800w, {url_webp} 1400w" sizes="(max-width: 820px) 100vw, 1000px"', 1)
     # kleine Kacheln (Grids/Karten): realistische Anzeigebreite statt 100vw
-    if re.search(r'position:absolute;inset:0|height:\s*1[0-6]\dpx|silo-card|object-fit:\s*cover;\s*display:block', tag) and 'sizes="(max-width: 820px) 100vw, 1000px"' in tag:
+    if re.search(r'position:absolute;inset:0|height:\s*1[0-6]\dpx|height: 100%; object-fit: cover|silo-card|object-fit:\s*cover;\s*display:block', tag) and 'sizes="(max-width: 820px) 100vw, 1000px"' in tag:
         tag = tag.replace('sizes="(max-width: 820px) 100vw, 1000px"', 'sizes="(max-width: 600px) 50vw, 360px"')
     return tag
 
