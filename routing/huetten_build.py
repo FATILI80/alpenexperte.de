@@ -20,6 +20,19 @@ def kv(rows):
 def tel(n, show):
     return f'<a href="tel:{n}">{show}</a>'
 
+
+def kopfbild(h, img):
+    """Statt doppelter Symbolfotos: gestalteter Kopf ohne Foto (ehrlich, keine fremde Hütte im Bild)."""
+    at = 'Grenze' in img or h['kopf'].lstrip().startswith('AT')
+    alm = 'alm' in h['name'].lower() or 'Alm' in h['kopf']
+    if at:   farbe, icon = 'linear-gradient(135deg,#fef2f2,#fecaca)', '🏔️'
+    elif alm: farbe, icon = 'linear-gradient(135deg,#f0fdf4,#bbf7d0)', '🐄'
+    else:    farbe, icon = 'linear-gradient(135deg,#eff6ff,#bfdbfe)', '🏠'
+    return (f'<div style="height:96px;background:{farbe};display:flex;align-items:center;gap:12px;padding:0 16px;">'
+            f'<span style="font-size:2.3rem;line-height:1;">{icon}</span>'
+            f'<span style="color:#14532d;font-weight:800;font-size:1.25rem;line-height:1.2;">{E(h["hoehe"])}'
+            f'<br><span style="font-weight:500;font-size:.74rem;color:#4b5563;">noch kein eigenes Foto</span></span></div>')
+
 def karte(h):
     img = h.get('bild', 'huette-alm.jpg')
     sym = h.get('symbol', img in ('huette-alm.jpg', 'huette-berg.jpg', 'huette-berg2.jpg', 'haeuschen-alpen.jpg', 'kleines-sennerhaeuschen.jpg',
@@ -30,8 +43,7 @@ def karte(h):
     rand = '#c2410c' if h.get('top') else '#2e7d32'
     hinweis = f'<p style="margin:0 0 8px;font-size:.84rem;background:#fff7ed;border-left:3px solid #c2410c;padding:5px 8px;color:#7c2d12;">{h["hinweis"]}</p>' if h.get('hinweis') else ''
     return (f'<article id="{h["id"]}" data-tags="{" ".join(tags)}" class="hk" style="background:#fff;border:{"2px" if h.get("top") else "1px"} solid {rand};border-radius:12px;overflow:hidden;scroll-margin-top:140px;">'
-            f'<div style="position:relative;"><img src="/images/{img}" alt="{E(h["name"]) + (" (Symbolbild)" if sym else "")}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">'
-            + ('<span style="position:absolute;right:6px;bottom:6px;background:rgba(0,0,0,.55);color:#fff;font-size:.68rem;padding:2px 6px;border-radius:4px;">Symbolbild</span>' if sym else '') + '</div>'
+            + (kopfbild(h, img) if sym else f'<div style="position:relative;"><img src="/images/{img}" alt="{E(h["name"])}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;"></div>') + ''
             f'<div style="padding:11px 13px;"><div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{E(h["kopf"])}</div>'
             f'<h3 style="margin:3px 0 5px;color:#14532d;font-size:1.04rem;">{E(h["name"])} <span style="font-weight:400;color:#4b5563;font-size:.9rem;">· {h["hoehe"]}</span></h3>'
             f'<div>{badge}</div>{hinweis}<p style="margin:0 0 8px;font-size:.9rem;line-height:1.45;color:#0f2942;">{h["text"]}</p>'
@@ -336,7 +348,7 @@ b.append(H2('quellen', '📚 Quellen') + P('Die Quellen stehen bei jeder Hütte 
          f'<a href="{MU}berghuetten-am-wendelstein" target="_blank" rel="noopener">Wendelstein</a>; <a href="https://www.bergwelten.com" target="_blank" rel="noopener">bergwelten</a>; '
          '<a href="https://www.hoehenrausch.de" target="_blank" rel="noopener">hoehenrausch</a>; Alpenverein München &amp; Oberland; '
          '<a href="https://www.alpenverein.de/artikel/oeffnungstermine-der-dav-huetten-im-sommer-2026_eb1fadf9-64a1-4733-89be-d70d47caa33b" target="_blank" rel="noopener">DAV-Öffnungstermine 2026</a>. '
-         'Obere Firstalm und Lyra Alm: Angaben der Hütte. Bilder ohne Hinweis zeigen die jeweilige Hütte, sonst ist „Symbolbild“ vermerkt.')
+         'Obere Firstalm und Lyra Alm: Angaben der Hütte. Fotos zeigen immer die jeweilige Hütte; wo noch kein eigenes Foto vorliegt, steht statt eines fremden Symbolbilds nur die Höhe.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
 JS = '''<script>
