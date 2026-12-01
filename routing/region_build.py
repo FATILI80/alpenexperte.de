@@ -94,7 +94,7 @@ seite('content/regional/index.html', 'Region Spitzingsee, Schliersee & Tegernsee
       '🗺️ Region Spitzingsee · Schliersee · Tegernsee', 'Drei Seen, die Valepp und ihre Geschichte – vom Kloster am „Slyrse“ über den Wildschütz Jennerwein bis zur Bockerlbahn. Alles mit Quellen, geschrieben von der Oberen Firstalm aus. Hütten und Bahnen im Zeitraffer: <a href="/content/kultur_geschichte/spitzing-chronik.html">Chronik Spitzingsee</a>.',
       HERO('Schliersee.jpg', 'Schliersee mit Ausflugsschiff'), [('vergleich', '🌊 Seen-Vergleich'), ('orte', '📍 Orte'), ('geschichte', '📜 Geschichte'), ('anreise', '🚆 Anreise'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Region Spitzingsee, Schliersee und Tegernsee mit Quellen: Seen-Vergleich, Valepp, Klostergeschichte, Jennerwein, Bockerlbahn, Wasmeier-Museum, Trautwein und Anreise mit MVV.', 'Region',
-      'Weiter: <a href="/huetten.html">Hüttenführer</a> · <a href="/restaurants.html">Restaurants</a> · <a href="/content/fauna/index.html">Tierwelt</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>')
+      'Weiter: <a href="/content/faq/index.html">Häufige Fragen zum Spitzingsee</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/restaurants.html">Restaurants</a> · <a href="/content/fauna/index.html">Tierwelt</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>')
 
 import affiliate_inject; affiliate_inject.main()
 
