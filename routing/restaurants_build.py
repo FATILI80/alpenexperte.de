@@ -88,8 +88,8 @@ HAUSHAM = [
       f=[('Adresse', 'Schlierseer Straße 1, 83734 Hausham')], q=[FA, ('swipein', 'https://www.swipein.restaurant/en/restaurant/zum-griechen-restaurant-fremdenzimmer-hausham')]),
  dict(id='pinocchio-hausham', name='Pizzeria Pinocchio', kopf='Italienisch · Hausham', text='Pizzeria an der Schlierseer Straße in Hausham.', tipp='Der Italiener in Hausham – sehr zu empfehlen.',
       f=[('Adresse', 'Schlierseer Straße 8, 83734 Hausham')], q=[FA, ('Google Maps', MAPS('Pizzeria Pinocchio Schlierseer Str. 8 Hausham'))]),
- dict(id='hazar-miesbach', name='Hazar Kebap Haus', kopf='Döner · Miesbach', text='Kebab-Imbiss in der Miesbacher Altstadt.', tipp='Für Döner in Miesbach meine Adresse.',
-      f=[('Adresse', 'Kirchgasse 8, 83714 Miesbach')], q=[FA, ('Google Maps', MAPS('Hazar Kebap Haus Kirchgasse 8 Miesbach'))]),
+ dict(id='miesbacher-obst-gemuese', name='Miesbacher Obst & Gemüse & Feinkost', kopf='Döner, Pide & Feinkost · Miesbach', text='Obst- und Gemüseladen mit Feinkost in der Miesbacher Innenstadt – und mit eigener Döner- und Pide-Theke.', tipp='Von außen ein Obst- und Gemüseladen, drinnen Döner und Pide vom Feinsten!',
+      f=[('Lage', 'Miesbach, Innenstadt – ' + f'<a href="{MAPS("Miesbacher Obst&Gemüse&Feinkost Miesbach")}" target="_blank" rel="noopener">auf Google Maps</a>')], q=[FA]),
 ]
 LEITZACH = [
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Terrasse und Kinderspielplatz.',
@@ -116,7 +116,7 @@ b.append(H2('einkaufen', '🛒 Einkaufen') + '<ul style="line-height:1.8;color:#
             ('EDEKA', 'Supermarkt in Schliersee', 'EDEKA Schliersee'),
             ('Netto', 'Discounter in Schliersee', 'Netto Schliersee'),
             ('Intersport', 'Sportgeschäft in Schliersee – finde ich richtig cool, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
-         + f'<li><b>Miesbacher Obst &amp; Gemüse &amp; Feinkost</b> – Obst- und Gemüseladen in Miesbach (<a href="{MAPS("Miesbacher Obst Gemüse Feinkost Miesbach")}" target="_blank" rel="noopener">Karte</a>), dazu weitere kleine Obst- und Gemüseläden im Tal – frisch für die Brotzeit.</li></ul>')
+         + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit, etwa der <a href="#miesbacher-obst-gemuese">Miesbacher Obst- und Gemüseladen</a>.</li></ul>')
 b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von mir – ich lebe und arbeite auf der Oberen Firstalm. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 1. Dezember 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
