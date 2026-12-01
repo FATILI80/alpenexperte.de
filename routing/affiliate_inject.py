@@ -21,6 +21,27 @@ SEITEN = {
  'content/regional/index.html': ('Für die Tourenplanung', [('Wanderführer Tegernsee/Schliersee','Wanderführer Tegernsee Schliersee'),('Alpenvereinskarte Mangfallgebirge','Alpenvereinskarte Mangfallgebirge')]),
  'wetter-webcams.html': ('Gegen Wetterumschwünge', [('Regenjacke','Regenjacke wasserdicht Wandern'),('Wanderschirm','Trekkingschirm'),('Uhr mit Höhenmesser/Barometer','Outdoor Uhr Barometer Höhenmesser')]),
 }
+# Persönliche Ausrüstung (nur was Fatih selbst angegeben hat, Stand 1.12.2026)
+ERFAHRUNG = {
+ 'content/ausruestung/index.html': ('before', r'<h2 id="rucksack"', 'Was Fatih selbst trägt',
+   'Bei Wanderschuhen bleibt Fatih seit Jahren bei <strong>adidas Terrex</strong> – Bedingung ist für ihn immer eine <strong>Gore-Tex-Membran</strong>. Das ist seine persönliche Wahl, kein Test: Welcher Schuh passt, entscheidet am Ende dein Fuß. Probier vor dem Kauf an, am besten nachmittags und mit Wandersocken.',
+   [('adidas Terrex mit Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe')]),
+ 'gravel.html': ('after', r'<h1[^>]*>🚴 Gravel Biking.*?</header>\n', 'Womit Fatih fährt',
+   'Auf seinen Touren fährt Fatih <strong>40 mm breite Reifen</strong> – breit genug für die Schotterabfahrten in die Valepp, schmal genug für die Asphalt-Verbindungen. Eine bestimmte Marke empfehlen wir bewusst nicht.',
+   [('Gravel-Reifen 40 mm','Gravel Reifen 40 mm')]),
+ 'content/winter/ausruestung-winter.html': ('before', r'<h2[^>]*>Quellen', 'Aus der Praxis an der Firstalm',
+   'Bei <strong>Grödeln</strong> und <strong>Stirnlampen</strong> hat Fatih keine Lieblingsmarke und wechselt ständig: Die Grödel müssen auf dem vereisten Weg greifen, die Stirnlampe muss den Weg ausleuchten – mehr braucht es auf dem Weg zur Alm nicht. Für Skitouren und steiles Gelände gelten strengere Anforderungen.',
+   [('Grödel','Grödel Schuhspikes'),('Stirnlampe','Stirnlampe')]),
+ 'packlisten.html': ('before', r'<h2[^>]*>[^<]*Quellen', 'Aus Fatihs eigener Ausrüstung',
+   'Wanderschuhe: adidas Terrex, immer mit Gore-Tex. Gravel: 40-mm-Reifen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus.',
+   [('adidas Terrex Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Gravel-Reifen 40 mm','Gravel Reifen 40 mm')]),
+}
+def erf_box(titel, text, links):
+    return ('<!--ERF--><aside style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #15803d;border-radius:12px;padding:14px 16px;margin:18px auto;max-width:1100px;color:#1f2933;">'
+            f'<strong style="color:#14532d;">🏔️ {titel}</strong><p style="margin:6px 0 10px;line-height:1.55;">{text}</p>'
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;"><span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.72rem;font-weight:700;">Anzeige</span>'
+            + ''.join(f'<a href="{AMZ(q)}" target="_blank" rel="sponsored noopener" style="display:inline-block;padding:6px 12px;border-radius:999px;background:#fff;border:1px solid #15803d;color:#14532d;font-weight:600;font-size:.88rem;text-decoration:none;">{t} →</a>' for t,q in links)
+            + '</div></aside><!--/ERF-->')
 def box(titel, links):
     return ('<!--AFF--><aside style="background:#f8fafc;border:1px solid #e2e8f0;border-left:5px solid #f59e0b;border-radius:12px;padding:14px 16px;margin:22px 0;color:#1f2933;">'
             f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.72rem;font-weight:700;">Anzeige</span><strong style="color:#14532d;">🛒 {titel}</strong></div>'
@@ -35,4 +56,16 @@ def main():
         pos=m.start() if m else s.rfind('</main>')
         s=s[:pos]+box(titel,links)+s[pos:]
         open(p,'w',encoding='utf-8').write(s)
+def erfahrung():
+    for rel,(wo,muster,titel,text,links) in ERFAHRUNG.items():
+        p=os.path.join(ROOT,rel); s=open(p,encoding='utf-8').read()
+        s=re.sub(r'<!--ERF-->.*?<!--/ERF-->','',s,flags=re.S)
+        m=re.search(muster,s)
+        if not m: print('ERF: Anker fehlt',rel); continue
+        pos=m.start() if wo=='before' else m.end()
+        s=s[:pos]+erf_box(titel,text,links)+s[pos:]
+        open(p,'w',encoding='utf-8').write(s)
+_main=main
+def main():
+    _main(); erfahrung()
 if __name__=='__main__': main(); print('affiliate ok', len(SEITEN))

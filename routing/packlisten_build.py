@@ -105,3 +105,5 @@ seite('packlisten.html', 'Packlisten zum Abhaken: Wandern, Hütte, Winter, Grave
       'Packlisten', 'Weiter: <a href="/shopping.html">Shop &amp; Deals</a> · <a href="/content/wandern/index.html">Wandern</a> · <a href="/gravel.html">Gravel</a>')
 
 import seo_inject; seo_inject.main()
+
+import affiliate_inject; affiliate_inject.main()

@@ -205,3 +205,5 @@ seite('content/sicherheit/index.html', 'Sicherheit beim Bergwandern – DAV-Empf
       ''.join(b), 'Sicherheit beim Bergwandern mit Quellen: 10 Empfehlungen der Alpenvereine, DAV-Unfallstatistik, Notruf 112, alpines Notsignal, Erste Hilfe.', 'Sicherheit')
 
 import seo_inject; seo_inject.main()
+
+import affiliate_inject; affiliate_inject.main()
