@@ -103,3 +103,5 @@ seite('packlisten.html', 'Packlisten zum Abhaken: Wandern, Hütte, Winter, Grave
       ''.join(b),
       'Packlisten zum Abhaken für Tageswanderung, Hüttenübernachtung (Hüttenschlafsack, Bargeld), Winter und Rodeln, Gravel und Bikepacking – nach DAV-Empfehlungen und eigener Erfahrung.',
       'Packlisten', 'Weiter: <a href="/shopping.html">Shop &amp; Deals</a> · <a href="/content/wandern/index.html">Wandern</a> · <a href="/gravel.html">Gravel</a>')
+
+import seo_inject; seo_inject.main()

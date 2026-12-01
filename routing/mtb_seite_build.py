@@ -128,9 +128,9 @@ intro = f'''<section style="margin:20px 0;">{bild("MTB%20Touren.jpg", "Zwei Moun
 <h1 style="color:#14532d;margin:6px 0;">🚵 MTB-Touren ab der Oberen Firstalm</h1>
 <p style="color:#334155;font-size:1.05rem;">{n} Touren, alle mit Start und Ziel an der Oberen Firstalm (1.375 m) über dem Spitzingsattel. Jede Tour ist mit BRouter berechnet und hat eine Karte. Die Ziele stammen aus veröffentlichten MTB-Tourenbeschreibungen, die bei jeder Tour genannt sind.</p></section>'''
 
-LOADER = '''<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+LOADER = '''<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>
 <style id="mini-karte-fix">.mini-karte{position:relative;isolation:isolate;overflow:hidden;}.mini-karte .leaflet-container{width:100%!important;height:100%!important;}</style>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".mini-karte").forEach(function (el) {
@@ -153,7 +153,7 @@ document.addEventListener("DOMContentLoaded", function () {
 FOOT = '<footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025–2026 Alpen-Experte. Alle Rechte vorbehalten.</p></div></footer>'
 
 import re as _re
-head = _re.sub(r'\s*<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>\s*<style id="mini-karte-fix">.*?</style>', '', head, flags=_re.S)
+head = _re.sub(r'\s*<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>\s*<style id="mini-karte-fix">.*?</style>', '', head, flags=_re.S)
 html = (head.replace("</head>", "") + LOADER.split("<script")[0] + "</head>\n" + body_open + "\n" + HEADER
         + '\n<main id="main" class="container" style="max-width:1150px;margin:0 auto;padding:0 16px;">'
         + intro + nav + sek + REGELN + STS.replace('id="sts-scale" hidden', '') + AUSR + "</main>\n"
@@ -161,3 +161,5 @@ html = (head.replace("</head>", "") + LOADER.split("<script")[0] + "</head>\n" +
         + '\n<script src="/js/main.js?v=20261130a" defer></script><script src="/js/lang.js?v=20261130a" defer></script>\n' + "<script" + LOADER.split("<script", 1)[1] + "\n</body></html>\n")
 (ROOT / "content/mtb/index.html").write_text(html, encoding="utf-8")
 print("Touren", n, {g: len(v) for g, v in gruppen.items()}, "ohne Werte:", [k for k in T if "laenge_km_brouter" not in E.get(k, {})])
+
+import seo_inject; seo_inject.main()

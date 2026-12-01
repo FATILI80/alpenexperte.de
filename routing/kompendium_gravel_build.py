@@ -225,3 +225,5 @@ Für die Auffahrt zur Oberen Firstalm heißt das: Entweder 26 W mehr treten oder
 "Ortlieb Frame-Pack RC – Rahmentasche", "Wasserdichte Rahmentasche für den tiefen Schwerpunkt.", AMZ.format("Ortlieb+Frame+Pack+Rahmentasche"))
 
 print("fertig")
+
+import seo_inject; seo_inject.main()

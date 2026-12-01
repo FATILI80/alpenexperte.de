@@ -188,3 +188,5 @@ seite("shinrin-yoku", 5, "Waldbaden: Was Studien über den Wald und unsere Abweh
 "Klean Kanteen TKWide Thermosflasche", "Isolierflasche für Tee auf langsamen Waldrunden.", AMZ.format("Klean+Kanteen+TKWide+Thermoflasche"))
 
 print("fertig")
+
+import seo_inject; seo_inject.main()

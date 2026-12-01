@@ -241,7 +241,7 @@ b.append(H2('quellen', '📚 Quellen') + P('Die Quellen zu jedem Ziel stehen in 
          '</ul><p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr – Grade, Absicherung und Sperrzeiten vor Ort und im aktuellen Kletterführer prüfen.</p>')
 b.append('</article></main>')
 
-MAPJS = '''<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+MAPJS = '''<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   document.querySelectorAll(".mini-karte").forEach(function (el) {
@@ -265,19 +265,22 @@ document.addEventListener("DOMContentLoaded", function () {
 s = open(F, encoding='utf-8').read()
 a = s.find('<main id="main">'); bb = s.find('</main>') + 7
 head, tail = s[:a], s[bb:]
+head = re.sub(r'<section class="hero"[^>]*>.*?</section>\s*', '', head, count=1, flags=re.S)  # alter Hero mit zweiter H1
 DESC = 'Klettern am Spitzingsee und Tegernsee: Krettenburg über der Oberen Firstalm, Taubenstein-Südgrat, Ruchenköpfe, Brecherspitz-Ostgrat, Roß- und Buchstein, Blankenstein, Leonhardstein – belegt mit Quellen.'
 head = re.sub(r'<title>.*?</title>', '<title>Klettern am Spitzingsee &amp; Tegernsee – Grate, Wände, Steige | alpenexperte.de</title>', head, count=1, flags=re.S)
 for prop in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
     head = re.sub(r'(<meta ' + prop + r'\s+content=")[^"]*(")', lambda m: m.group(1) + html.escape(DESC) + m.group(2), head)
 if 'leaflet.css' not in head:
-    head = head.replace('</head>', '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>\n'
+    head = head.replace('</head>', '<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>\n'
                         '<style id="mini-karte-fix">.mini-karte{position:relative;isolation:isolate;overflow:hidden;}.mini-karte .leaflet-container{width:100%!important;height:100%!important;}</style>\n</head>', 1)
 for pat in [r'\s*<!-- ===== FEEDBACK-BOX.*?</section>', r'<section class="section section--lounge".*?</section>\s*',
             r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*', r'<section class="section section--lounge-alt".*?</section>\s*',
-            r'<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\s*<script>.*?</script>\s*']:
+            r'<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>\s*<script>.*?</script>\s*']:
     tail = re.sub(pat, '', tail, flags=re.S)
 i = tail.find('<footer'); j = tail.find('<div style="background:linear-gradient(135deg,#1c2826')
 if 0 <= j < i: tail = tail[:j] + tail[i:]
 tail = tail.replace('</body>', MAPJS + '</body>', 1)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
+
+import seo_inject; seo_inject.main()

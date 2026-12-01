@@ -115,3 +115,5 @@ tail=re.sub(r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*','',tail
 head=re.sub(r'(<meta name="description"\s+content=")[^"]*(")',lambda m:m.group(1)+'Winter am Spitzingsee: Skitouren, Schneeschuh- und Winterwanderungen, Rodeln, Skigebiet und Loipen – Tourdaten mit Quellen, geschrieben von der Oberen Firstalm.'+m.group(2),head,count=1)
 open(F,'w',encoding='utf-8').write(head+'\n'.join(body)+tail)
 print('ok', len(head+''.join(body)+tail))
+
+import seo_inject; seo_inject.main()

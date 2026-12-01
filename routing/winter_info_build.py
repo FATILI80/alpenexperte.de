@@ -46,9 +46,9 @@ def _details(name):
             f'<a href="/content/winter/gpx/rodel-{m}.gpx" download style="font-weight:700;color:#0369a1;">⬇ GPX</a></p>')
     if x.get('link'): h+=f'<p style="margin:8px 0 0;"><a href="{x["link"][0]}" style="font-weight:700;color:#c2410c;">{x["link"][1]}</a></p>'
     return h+'</details>'
-MINIJS=('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>'
+MINIJS=('<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>'
  '<style>.mini-karte{position:relative;isolation:isolate;overflow:hidden;}.mini-karte img,.mini-karte .leaflet-tile{max-width:none!important;max-height:none!important;width:256px!important;height:256px!important;}</style>'
- '<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>'
+ '<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>'
  '<script>document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll(".mini-karte[data-rodel]").forEach(function(el){var d=el.closest("details"),ok=false;d.addEventListener("toggle",function(){if(!d.open||ok)return;ok=true;var m=L.map(el,{attributionControl:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18}).addTo(m);fetch("/content/winter/geojson/rodel-"+el.dataset.rodel+".geojson").then(function(r){return r.json();}).then(function(g){var l=L.geoJSON(g,{style:{color:"#dc2626",weight:5}}).addTo(m);m.fitBounds(l.getBounds(),{padding:[12,12]});setTimeout(function(){m.invalidateSize();},60);}).catch(function(){el.innerHTML="<div style=\\"padding:8px;font-size:.8rem\\">Karte konnte nicht geladen werden.</div>";});});});});</script>')
 # Daten aus rodelfuehrer.de (Übersicht „Rodelbahnen in Bayern und Oesterreich“, Stand Nov. 2026):
 # Länge km, Talhöhe m, Höhenmeter, Aufstieg min, Abfahrt min, Lift, Beleuchtung, Hütte
@@ -306,3 +306,5 @@ for f,body,title,desc in [
     open(f,'w',encoding='utf-8').write(head+body+tail); print('ok',f)
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

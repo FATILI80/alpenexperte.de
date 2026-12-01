@@ -81,3 +81,5 @@ seite('content/almkultur/index.html', 'Almkultur & Brauchtum am Schliersee und T
       'Almkultur', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

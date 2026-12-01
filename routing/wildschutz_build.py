@@ -56,3 +56,5 @@ seite('content/winter/wildschutzgebiete.html',
       ''.join(b),
       'Wildschutzgebiete im Rotwandgebiet (Lämpersberg, Jägerkamp, Benzingspitz, Wildes Fräulein, Maroldschneid): Betretungsverbot 1.12.–14.7., Bußgeld bis 5.000 €, Ausnahmen, neue Verordnung – mit Quellen.',
       'Wildschutzgebiete', 'Weiter: <a href="/content/winter/skitouren/index.html">Skitouren</a> · <a href="/content/winter/schneeschuh/index.html">Schneeschuh</a> · <a href="/content/winter/index.html">Winter-Guide</a>')
+
+import seo_inject; seo_inject.main()

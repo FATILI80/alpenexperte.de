@@ -86,3 +86,5 @@ seite('content/gravel/rechtslage-bayern-tirol.html',
       ''.join(b),
       'Gravel und Mountainbike auf Forststraßen: Bayern (Art. 28, 30 BayNatSchG) und Tirol (Forstgesetz, Tiroler MTB-Modell, Saison 1.4.–31.10.) im Vergleich – mit Quellen.',
       'Rechtslage Gravel Bayern/Tirol', 'Weiter: <a href="/gravel.html">Gravel ab der Firstalm</a> · <a href="/content/mtb/index.html">Mountainbike</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')
+
+import seo_inject; seo_inject.main()

@@ -74,3 +74,5 @@ s = s.replace('📚 Quellen</h2>', '📚 Sources</h2>')
 s = s.replace('<a href="/">Home</a> › ', '<a href="/">alpenexperte.de</a> › ')
 open(p, 'w', encoding='utf-8').write(s)
 print('lang en ok' if 'lang="en"' in s else 'lang?')
+
+import seo_inject; seo_inject.main()

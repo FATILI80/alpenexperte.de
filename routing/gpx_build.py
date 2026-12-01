@@ -81,3 +81,5 @@ def baue():
 
 if __name__ == "__main__":
     baue()
+
+import seo_inject; seo_inject.main()

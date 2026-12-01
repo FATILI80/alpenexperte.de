@@ -58,15 +58,16 @@ CJ = 'https://www.anrdoezrs.net/click-101928035-13011924?sid=uebernachten&url='
 ORTE = ['Spitzingsee', 'Schliersee', 'Neuhaus (Schliersee)', 'Bayrischzell', 'Fischbachau', 'Miesbach', 'Tegernsee', 'Rottach-Egern', 'Bad Wiessee', 'Kreuth']
 def blink(ort):
     return CJ + quote('https://www.booking.com/searchresults.de.html?ss=' + quote(ort + ', Bayern'), safe='')
-WIDGET = """<script src="https://www.booking.com/affiliate/prelanding_sdk"></script>
-<div id="bookingAffiliateWidget_9afaba33-a14f-401d-bfb3-83611e96d760" style="margin:12px 0;">&nbsp;</div>
-<script>(function(){try{new Booking.AffiliateWidget({"iframeSettings":{"selector":"bookingAffiliateWidget_9afaba33-a14f-401d-bfb3-83611e96d760","responsive":true},"widgetSettings":{"destinationurloverride":"https://www.jdoqocy.com/click-101928035-17319656?sid=uebernachten-widget"}});}catch(e){}})();</script>
-<img src="https://www.lduhtrp.net/image-101928035-17319656" width="1" height="1" alt="" style="border:0;position:absolute;left:0;">"""
+WIDGET = """<div id="bookingAffiliateWidget_9afaba33-a14f-401d-bfb3-83611e96d760" style="margin:12px 0;">
+<div style="background:#f8fafc;border:1px dashed #94a3b8;border-radius:12px;padding:14px 16px;color:#1f2933;">
+<p style="margin:0 0 10px;font-size:.92rem;line-height:1.5;">Die Suchmaske von Booking.com wird erst nach deinem Klick geladen. Dabei werden Daten (u. a. deine IP-Adresse) an Booking.com übertragen – siehe <a href="/datenschutz.html#booking">Datenschutz</a>.</p>
+<button type="button" id="bookingLaden" style="background:#003580;color:#fff;border:0;border-radius:8px;padding:10px 16px;font-weight:700;cursor:pointer;">Booking.com-Suche laden</button></div></div>
+<script>document.getElementById('bookingLaden').addEventListener('click',function(){var b=this;b.disabled=true;b.textContent='Lädt …';var s=document.createElement('script');s.src='https://www.booking.com/affiliate/prelanding_sdk';s.onload=function(){try{document.getElementById('bookingAffiliateWidget_9afaba33-a14f-401d-bfb3-83611e96d760').innerHTML='';new Booking.AffiliateWidget({"iframeSettings":{"selector":"bookingAffiliateWidget_9afaba33-a14f-401d-bfb3-83611e96d760","responsive":true},"widgetSettings":{"destinationurloverride":"https://www.jdoqocy.com/click-101928035-17319656?sid=uebernachten-widget"}});}catch(e){b.textContent='Konnte nicht geladen werden';}};document.body.appendChild(s);});</script>"""
 b.insert(len(b)-1, H2('region', '🏘 Weitere Unterkünfte in der Region', 'Falls die Firstalm ausgebucht ist oder du lieber im Tal wohnst.')
  + BOX('<span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.75rem;font-weight:700;">Anzeige</span> Die folgenden Links führen zu Booking.com (Partnerprogramm über CJ). Buchst du darüber, erhalten wir eine Provision; der Preis ändert sich für dich nicht. Die Obere Firstalm buchst du bitte immer direkt.', '#f8fafc', '#94a3b8')
  + '<div style="display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;">'
  + ''.join(f'<a href="{blink(o)}" target="_blank" rel="sponsored noopener nofollow" style="background:#003580;color:#fff;padding:8px 13px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;">{o} →</a>' for o in ORTE)
- + '</div><img src="https://www.awltovhc.com/image-101928035-13011924" width="1" height="1" alt="" style="border:0;position:absolute;left:0;">'
+ + '</div>'
  + WIDGET)
 
 
@@ -79,3 +80,5 @@ seite('content/uebernachten/index.html', 'Übernachten, Tagen & Feiern auf der O
       'Übernachten auf der Oberen Firstalm (1.375 m): Doppelzimmer 159 €, Familienzimmer ab 163 €, Ferienwohnung ab 110 €. Tagungsraum bis 25 Personen, Weihnachtsfeiern, Hochzeiten, Hüttenabende – direkt anfragen.',
       'Übernachten', 'Weiter: <a href="/huetten.html">Hüttenführer</a> · <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a> · <a href="/gravel.html">Gravel ab der Firstalm</a>')
 print('ok')
+
+import seo_inject; seo_inject.main()

@@ -97,3 +97,5 @@ seite('content/regional/index.html', 'Region Spitzingsee, Schliersee & Tegernsee
       'Weiter: <a href="/huetten.html">Hüttenführer</a> · <a href="/restaurants.html">Restaurants</a> · <a href="/content/fauna/index.html">Tierwelt</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

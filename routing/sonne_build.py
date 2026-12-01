@@ -91,3 +91,5 @@ seite('content/sternenhimmel/sonne-licht.html',
       'Sonne & Licht', 'Weiter: <a href="/content/sternenhimmel/index.html">Sternenhimmel</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/wandern/index.html">Wandern</a>')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

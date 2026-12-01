@@ -67,3 +67,5 @@ seite('content/gravel/tour-einreichen.html', 'Gravel-Tour einreichen', '✉️ D
       'Gravel-Tour einreichen: Selbst gefahrene Touren rund um Spitzingsee, Schliersee und Tegernsee per E-Mail schicken – nach Prüfung mit Karte und GPX auf alpenexperte.de.',
       '<a href="/gravel.html">Gravel</a> › Tour einreichen',
       '← <a href="/gravel.html">Zurück zur Gravel-Seite</a> · <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage Bayern & Tirol</a>')
+
+import seo_inject; seo_inject.main()

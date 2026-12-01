@@ -215,3 +215,5 @@ seite("vertikale-architektur", 5, "Felsästhetik: Warum der Kalk hier so kletter
 "Kletterschuhe", "Präzise Schuhe für Reibung auf Kalk und kleine Tritte.", AMZ.format("Kletterschuhe"))
 
 print("fertig")
+
+import seo_inject; seo_inject.main()

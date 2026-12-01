@@ -104,3 +104,5 @@ seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schli
       'Kultur & Geschichte', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

@@ -99,3 +99,5 @@ i = tail.find('<footer')
 if re.search(r'amazon|awin|urwahn|lucky|digistore', tail[:i], re.I): tail = tail[i:]
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok', len(ALLE))
+
+import seo_inject; seo_inject.main()

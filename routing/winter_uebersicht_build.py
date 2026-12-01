@@ -46,3 +46,5 @@ for f,(crumb,h1,lead,cards,extra) in PAGES.items():
     tail=re.sub(r'(<!-- ===== PARTNER-HUB-BOX \(Allgemein\) ===== -->)+','',tail)
     head=re.sub(r'(<meta name="description"\s+content=")[^"]*(")',lambda m:m.group(1)+html.escape(lead)+m.group(2),head,count=1)
     open(f,'w',encoding='utf-8').write(head+main+tail); print('ok',f)
+
+import seo_inject; seo_inject.main()

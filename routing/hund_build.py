@@ -66,3 +66,5 @@ seite('content/wandern/mit-hund.html',
       'Wandern mit Hund', 'Weiter: <a href="/content/wandern/index.html">Alle Wanderungen</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

@@ -73,11 +73,11 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
 JS = r'''<script>
 (function(){var W={0:'☀️ klar',1:'🌤️ überwiegend klar',2:'⛅ teils bewölkt',3:'☁️ bedeckt',45:'🌫️ Nebel',48:'🌫️ Reifnebel',51:'🌦️ leichter Niesel',53:'🌦️ Niesel',55:'🌧️ starker Niesel',61:'🌧️ leichter Regen',63:'🌧️ Regen',65:'🌧️ starker Regen',66:'🧊 gefrierender Regen',67:'🧊 gefrierender Regen',71:'🌨️ leichter Schneefall',73:'🌨️ Schneefall',75:'❄️ starker Schneefall',77:'🌨️ Schneegriesel',80:'🌦️ Schauer',81:'🌧️ Schauer',82:'⛈️ heftige Schauer',85:'🌨️ Schneeschauer',86:'❄️ starke Schneeschauer',95:'⛈️ Gewitter',96:'⛈️ Gewitter mit Hagel',99:'⛈️ Gewitter mit Hagel'};
 var T=['So','Mo','Di','Mi','Do','Fr','Sa'];
-document.querySelectorAll('.wxk').forEach(function(k){var u='https://api.open-meteo.com/v1/forecast?latitude='+k.dataset.lat+'&longitude='+k.dataset.lon+'&elevation='+k.dataset.ele+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum&hourly=freezing_level_height&forecast_days=3&timezone=Europe%2FBerlin';
+function lade(k){var u='https://api.open-meteo.com/v1/forecast?latitude='+k.dataset.lat+'&longitude='+k.dataset.lon+'&elevation='+k.dataset.ele+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum&hourly=freezing_level_height&forecast_days=3&timezone=Europe%2FBerlin';
 fetch(u).then(function(r){return r.json()}).then(function(d){var c=d.current,h='<div style="font-size:1.6rem;font-weight:700;color:#14532d;">'+Math.round(c.temperature_2m)+' °C</div><div>'+(W[c.weather_code]||'')+' · gefühlt '+Math.round(c.apparent_temperature)+' °C</div><div>Wind '+Math.round(c.wind_speed_10m)+' km/h, Böen '+Math.round(c.wind_gusts_10m)+' km/h</div>';
 var fz=d.hourly&&d.hourly.freezing_level_height?d.hourly.freezing_level_height[new Date().getHours()]:null;if(fz!=null)h+='<div>Nullgradgrenze ca. '+(Math.round(fz/50)*50).toLocaleString('de-DE')+' m</div>';
 h+='<table style="width:100%;margin-top:6px;font-size:.84rem;border-collapse:collapse;">';d.daily.time.forEach(function(t,i){var dt=new Date(t);h+='<tr><td style="padding:3px 0;">'+(i==0?'Heute':T[dt.getDay()])+'</td><td>'+(W[d.daily.weather_code[i]]||'').split(' ')[0]+'</td><td>'+Math.round(d.daily.temperature_2m_min[i])+' / '+Math.round(d.daily.temperature_2m_max[i])+' °C</td><td>'+(d.daily.snowfall_sum[i]>0?d.daily.snowfall_sum[i].toFixed(1)+' cm ❄':d.daily.precipitation_sum[i].toFixed(1)+' mm')+'</td></tr>'});
-k.querySelector('.wxb').innerHTML=h+'</table>';}).catch(function(){k.querySelector('.wxb').textContent='Wetterdaten gerade nicht erreichbar.';});});})();
+k.querySelector('.wxb').innerHTML=h+'</table>';}).catch(function(){if(!k.dataset.retry){k.dataset.retry=1;setTimeout(function(){lade(k);},2500);return;}k.querySelector('.wxb').innerHTML='Die Live-Daten sind gerade nicht erreichbar. Alternativ: <a href="https://www.alpenverein.de/bergwetter" target="_blank" rel="noopener">DAV-Bergwetter</a> · <a href="https://www.dwd.de/" target="_blank" rel="noopener">DWD</a> · <a href="#webcams">Webcams</a>';});}document.querySelectorAll('.wxk').forEach(lade);})();
 </script>
 '''
 s = open(SRC, encoding='utf-8').read()
@@ -95,3 +95,5 @@ open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

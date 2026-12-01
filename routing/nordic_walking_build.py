@@ -116,12 +116,12 @@ head = re.sub(r'<title>.*?</title>', '<title>Nordic Walking am Spitzingsee &amp;
 for prop in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
     head = re.sub(r'(<meta ' + prop + r'\s+content=")[^"]*(")', lambda m: m.group(1) + html.escape(DESC) + m.group(2), head)
 if 'leaflet.css' not in head:
-    head = head.replace('</head>', '<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>\n'
+    head = head.replace('</head>', '<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>\n'
                         '<style id="mini-karte-fix">.mini-karte{position:relative;isolation:isolate;overflow:hidden;}.mini-karte .leaflet-container{width:100%!important;height:100%!important;}</style>\n</head>', 1)
 for pat in [r'\s*<!-- ===== FEEDBACK-BOX.*?</section>', r'<section class="section section--lounge".*?</section>\s*',
             r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*', r'<section class="section section--lounge-alt".*?</section>\s*',
             r'<section class="quellen-section".*?</section>\s*', r'<!-- ===== BRB ECHTZEIT-FAHRPLAN.*?</div>\s*',
-            r'<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>\s*<script>.*?</script>\s*']:
+            r'<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>\s*<script>.*?</script>\s*']:
     tail = re.sub(pat, '', tail, flags=re.S)
 i = tail.find('<footer')
 pre = tail[:i]
@@ -129,3 +129,5 @@ if re.search(r'amazon|awin|urwahn|lucky', pre, re.I): tail = tail[i:]
 tail = tail.replace('</body>', MAPJS + '</body>', 1)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
+
+import seo_inject; seo_inject.main()

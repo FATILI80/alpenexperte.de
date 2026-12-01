@@ -72,3 +72,5 @@ seite('content/almwirtschaft/index.html', 'Almwirtschaft im Mangfallgebirge',
       ''.join(b),
       'Almwirtschaft mit Quellen: 156 Almen im Landkreis Miesbach, rund 1.470 in Bayern, Artenvielfalt und Schwenden, Förderung, 10 Regeln für Wanderer auf der Weide.',
       'Almwirtschaft', 'Weiter: <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/botanik/index.html">Pflanzenwelt</a>')
+
+import seo_inject; seo_inject.main()

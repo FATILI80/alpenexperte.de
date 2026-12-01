@@ -23,3 +23,5 @@ for f in sorted(files):
     zeilen.append(f'  <url><loc>{loc}</loc><lastmod>{d}</lastmod><priority>{prio}</priority></url>')
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + '\n'.join(zeilen) + '\n</urlset>\n')
 print(len(zeilen), 'URLs')
+
+import seo_inject; seo_inject.main()

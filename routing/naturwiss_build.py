@@ -131,3 +131,5 @@ for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
     seite(pfad, titel, h1, intro, hero, nav, ''.join(body), desc, crumb, WEITER)
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

@@ -354,3 +354,5 @@ tail = re.sub(r"<script>\s*\(function\(\)\{var bt=document\.querySelectorAll\('#
 tail = tail.replace('</body>', JS + '</body>', 1)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok', len(ALLE))
+
+import seo_inject; seo_inject.main()

@@ -68,3 +68,5 @@ seite('content/kultur_geschichte/spitzing-chronik.html',
       'Chronik Spitzingsee', 'Weiter: <a href="/content/kultur_geschichte/index.html">Kultur &amp; Geschichte</a> · <a href="/content/regional/index.html">Region</a> · <a href="/huetten.html">Hüttenführer</a>')
 
 import affiliate_inject; affiliate_inject.main()
+
+import seo_inject; seo_inject.main()

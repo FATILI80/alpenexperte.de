@@ -144,3 +144,5 @@ seite("trail-erosion", 3, "Trail-Erosion: Schadet das Bike mehr als der Wandersc
  ("Bayerisches Naturschutzgesetz, Art. 28", "https://www.gesetze-bayern.de/Content/Document/BayNatSchG-28")],
 "Scheibenbremsbeläge MTB", "Gut dosierbare Bremsen – weniger Blockieren, weniger Rinnen.", AMZ.format("MTB+Scheibenbremsbelaege"))
 print("ok")
+
+import seo_inject; seo_inject.main()

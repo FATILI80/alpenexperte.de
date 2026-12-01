@@ -215,3 +215,5 @@ for f,d in TOUREN.items():
     tail=re.sub(r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*', '', tail, flags=re.S)
     open(f,'w',encoding='utf-8').write(head+build_main(d)+tail)
     print('ok',f)
+
+import seo_inject; seo_inject.main()

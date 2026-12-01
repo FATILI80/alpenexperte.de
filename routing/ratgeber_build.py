@@ -203,3 +203,5 @@ seite('content/sicherheit/index.html', 'Sicherheit beim Bergwandern – DAV-Empf
       '🛟 Sicher am Berg', 'Die 10 Empfehlungen der Alpenvereine, was die DAV-Unfallstatistik zeigt, wie Notruf und alpines Notsignal funktionieren und was ins Erste-Hilfe-Set gehört – mit Quellen.',
       IMG('wanderer-bayern.jpg', 'Wanderer auf einer Felsstufe'), [('regeln', '✅ 10 Empfehlungen'), ('unfaelle', '📊 Unfälle'), ('notruf', '🆘 Notruf'), ('erstehilfe', '⛑️ Erste Hilfe'), ('wetter', '⛈️ Wetter'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Sicherheit beim Bergwandern mit Quellen: 10 Empfehlungen der Alpenvereine, DAV-Unfallstatistik, Notruf 112, alpines Notsignal, Erste Hilfe.', 'Sicherheit')
+
+import seo_inject; seo_inject.main()

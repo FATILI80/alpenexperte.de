@@ -143,3 +143,5 @@ for prop in ('name="description"', 'property="og:description"', 'name="twitter:d
     head = re.sub(r'(<meta ' + prop + r'\s+content=")[^"]*(")', lambda m: m.group(1) + html.escape(DESC) + m.group(2), head)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
+
+import seo_inject; seo_inject.main()
