@@ -69,7 +69,7 @@ FIRSTALM = [
       q=[('Angaben der Oberen Firstalm, Stand 30.11.2026', 'https://www.firstalm.de/'), ('hoehenrausch (Lage)', HR + 'untere-firstalm/')]),
 ]
 SPITZING = [
- dict(id='jagahuettn', name="Jagahütt'n am Stümpfling", hoehe='ca. 1.485 m', kopf='Berghütte · Bergstation Stümpflingbahn', bild='jagahuettn.jpg', tags='ewb',
+ dict(id='jagahuettn', name="Jagahütt'n am Stümpfling", hoehe='ca. 1.485 m', kopf='Berghütte · Bergstation Stümpflingbahn', bild='jagahuettn-gaststube.jpg', tags='ewb',
       text='Die Hütte an der Bergstation der Stümpflingbahn – im Winter mitten im Skigebiet, im Sommer mit der Bahn oder zu Fuß erreichbar.',
       f=[('Lage', 'Bergstation Stümpflingbahn (Webcam-Standort 1.486 m, skiresort.info 1.484 m)'), ('Adresse', 'Am Stümpfling, 83727 Schliersee')],
       q=[('skiresort.info – Gastronomie', 'https://www.skiresort.info/ski-resort/spitzingsee-tegernsee/test-result/gastronomy'), ('snow-online Webcam', 'https://www.snow-online.com/ski-resort/spitzingsee/webcam/mountain-hut-jagahuettn-.htm')]),
