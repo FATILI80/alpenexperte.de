@@ -31,6 +31,9 @@ FRAGEN = [
  ('parken', 'Was kostet das Parken am Spitzingsee?',
   'Am Spitzingsattel kostet der Tag 8 € (Stand November 2026, Angabe der Oberen Firstalm). Für die Parkplätze am Ostufer an der Taubensteinbahn nennt ein Reiseblog 5 €.' + Q('phototravellers.de', 'https://phototravellers.de/wanderung-spitzingsee/') +
   ' Preise ändern sich – an schönen Wochenenden sind die Plätze oft früh voll. Mehr auf <a href="/anreise.html">Anreise &amp; Parken</a>.'),
+ ('voll', 'Wann ist am Spitzingsee viel los?',
+  'An Wochenenden und bei schönem Wetter ist viel los – auf der Oberen Firstalm ist die Stimmung dann super, ruhiger wird es unter der Woche. Schlitten zum Leihen gibt es dort rund tausend, die gehen auch an vollen Tagen nicht aus (Angaben der Alm, Stand 1.12.2026). '
+  'Wie voll es typischerweise zu welcher Uhrzeit ist, zeigt Google Maps beim jeweiligen Ort unter „Stoßzeiten“. Tipp: früh anreisen oder mit Bahn und Bus 362 kommen – siehe <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('eis', 'Kann man im Winter auf den zugefrorenen Spitzingsee?',
   'Eine offizielle Freigabe der Eisfläche, auf die wir verweisen könnten, haben wir nicht gefunden. Das Betreten ist auf eigene Gefahr – niemand prüft für dich, ob das Eis trägt. '
   'Bei geschlossener, tragfähiger Eisdecke werden zusätzliche Langlaufloipen auf dem See gespurt.' + Q('Wikivoyage', 'https://en.wikivoyage.org/wiki/Schliersee') +
@@ -44,7 +47,7 @@ FRAGEN = [
   'In Bayern ja, aber nur auf Wegen, die dafür geeignet sind; im angrenzenden Tirol nur auf freigegebenen Mountainbike-Routen. Für den Landkreis Miesbach steht eine 1,5-Meter-Regel im Raum. '
   'Ausführlich mit Quellen: <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage Bayern &amp; Tirol</a>.'),
  ('hund', 'Kann ich meinen Hund mitnehmen?',
-  'Ja, mit Rücksicht: Auf Almen weidet im Sommer Vieh, im Winter gelten die Wildschutzgebiete. Leinenpflicht, Kühe und Regeln: <a href="/content/wandern/mit-hund.html">Wandern mit Hund</a>.'),
+  'Ja. Auf der Oberen Firstalm sind Hunde ausdrücklich willkommen, Wasser und Leckerlis stehen immer bereit. Unterwegs gilt Rücksicht: Auf Almen weidet im Sommer Vieh, im Winter gelten die Wildschutzgebiete. Leinenpflicht, Kühe und Regeln: <a href="/content/wandern/mit-hund.html">Wandern mit Hund</a>.'),
  ('uebernachten', 'Kann man am Spitzingsee auf einer Hütte übernachten?',
   'Ja, zum Beispiel auf der Oberen Firstalm (1.375 m) mit Zimmern und Ferienwohnung; dort sind Hunde für 15 € pro Nacht willkommen. '
   'Mehr: <a href="/content/uebernachten/index.html">Übernachten auf der Oberen Firstalm</a> · <a href="/huetten.html">Hüttenführer</a>.'),
@@ -63,9 +66,9 @@ seite(pfad, 'Spitzingsee: Häufige Fragen – Baden, Parken, Bus, Rodeln',
       'Kurze Antworten auf das, was Gäste uns auf der Oberen Firstalm am häufigsten fragen – jede mit Quelle oder Link zur ausführlichen Seite.',
       FIG('spitzingsee-see.jpg', 'Blick über den Spitzingsee', 'Der Spitzingsee – Foto: Fatih, alpenexperte.de'),
       [(i, f.split(' ')[0] + ' …' if False else {'lage': 'Lage', 'gemeinde': 'Gemeinde', 'baden': 'Baden', 'rundweg': 'Rundweg', 'oepnv': 'Bus & Bahn', 'parken': 'Parken',
-        'eis': 'Eis', 'rodeln': 'Rodeln', 'wild': 'Wildschutz', 'rad': 'Rad', 'hund': 'Hund', 'uebernachten': 'Übernachten'}[i]) for i, f, _ in FRAGEN],
+        'voll': 'Wann voll?', 'eis': 'Eis', 'rodeln': 'Rodeln', 'wild': 'Wildschutz', 'rad': 'Rad', 'hund': 'Hund', 'uebernachten': 'Übernachten'}[i]) for i, f, _ in FRAGEN],
       body,
-      'Spitzingsee – häufige Fragen mit Quellen: Höhe und Größe, Baden, Rundweg mit Kinderwagen, Bus 362, Parken, Eis, Rodeln, Wildschutz, Rad, Hund, Übernachten.',
+      'Spitzingsee – häufige Fragen mit Quellen: Höhe und Größe, Baden, Rundweg mit Kinderwagen, Bus 362, Parken, wann es voll ist, Eis, Rodeln, Wildschutz, Rad, Hund, Übernachten.',
       'Häufige Fragen',
       '← <a href="/">Startseite</a> · <a href="/content/regional/index.html">Region</a> · <a href="/anreise.html">Anreise</a>')
 

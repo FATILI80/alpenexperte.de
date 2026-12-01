@@ -46,7 +46,7 @@ FA = q('firstalm.de – Übernachtung, Preise (Hund 15 € pro Nacht), Stand 29.
 b.append(H2('praxis', '🎒 Praxis am Spitzingsee', 'Eigene Hinweise, kein Gesetzestext.'))
 b.append(UL([
     'Ob Hunde in einer Hütte, Gaststube oder zur Übernachtung erlaubt sind, regelt jedes Haus selbst – vorher anrufen.',
-    f'Auf der Oberen Firstalm kann der Hund mit übernachten; das kostet 15 € pro Nacht.{FA} <a href="/content/uebernachten/index.html">Übernachten auf der Firstalm →</a>',
+    f'Auf der Oberen Firstalm sind Hunde ausdrücklich willkommen – Wasser und Leckerlis stehen immer bereit (Angabe der Alm, Stand 1.12.2026). Übernachten kann der Hund auch; das kostet 15 € pro Nacht.{FA} <a href="/content/uebernachten/index.html">Übernachten auf der Firstalm →</a>',
     'Bergbahnen und Busse haben eigene Regeln zur Hundemitnahme; vor der Fahrt beim Betreiber nachsehen.',
     'Im Sommer werden viele Almen bestoßen: Weidegatter schließen, Hund vor dem Gatter anleinen.',
     'Wasser für den Hund mitnehmen – auf Kammwegen gibt es oft keinen Bach.',
