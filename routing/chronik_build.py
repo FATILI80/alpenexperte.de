@@ -54,7 +54,7 @@ b.append(TAB(['Jahr', 'Was geschah', 'Quelle'], [
     ['2025', 'Das Rotwandhaus wird umfassend modernisiert.', IDB],
 ]))
 b.append(BOX(f'<strong>Forsthaus Valepp heute:</strong> Laut servus-schliersee.de haben Manuel Neuer und Johannes Rabl das jahrelang leerstehende Haus in Erbpacht über 99 Jahre übernommen; geplant ist eine Wiedereröffnung als Berggasthaus.{FV2} Den aktuellen Stand bitte vor dem Besuch prüfen.', '#fff7ed', '#ef6c00'))
-b.append(BOX('<strong>Und die Firstalmen?</strong> Für die Geschichte der Oberen und Unteren Firstalm haben wir noch keine belastbare Quelle. Wer alte Fotos, Urkunden oder Erinnerungen hat: <a href="/kontakt.html">schreib uns</a> – wir ergänzen die Chronik.'))
+b.append(BOX('<strong>Und die Firstalmen?</strong> Ihre Geschichte – vom alten Unterkunftshaus über den Firstalm-Skifasching bis zur Sanierung 2018 – steht auf einer eigenen Seite: <a href="/content/kultur_geschichte/firstalm-geschichte.html">Geschichte der Oberen und Unteren Firstalm</a>.'))
 b.append(q.liste())
 
 seite('content/kultur_geschichte/spitzing-chronik.html',

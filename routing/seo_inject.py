@@ -86,6 +86,7 @@ AUTOR_SEITEN = {
  'content/wandern/index.html': 'Die meisten Wanderrouten rund um den Spitzingsee bin ich selbst gegangen.',
  'huetten.html': 'Viele der Hütten kenne ich von meinen eigenen Touren und aus Gesprächen mit Gästen auf der Alm.',
  'content/winter/firstalm-rodelbahn.html': 'Die Rodelbahn beginnt vor meiner Haustür.',
+ 'content/kultur_geschichte/firstalm-geschichte.html': 'Die Geschichte des Hauses sammle ich aus alten Ansichtskarten, Chroniken und Gesprächen mit Gästen.',
  'content/winter/rodeln-familie.html': 'Die Hausbahn an der Oberen Firstalm erlebe ich jeden Winter aus nächster Nähe.',
  'content/winter/schneeschuh/firstalm.html': 'Den Weg zur Oberen Firstalm gehe ich im Winter fast täglich.',
 }
