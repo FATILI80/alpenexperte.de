@@ -82,6 +82,8 @@ b.append(P('Dogs are welcome at the Obere Firstalm – there is always water and
 b.append(H2('food', '🍽 Eating in the valley – my tips'))
 b.append(UL([
     '<strong>Ratskeller Schliersee</strong> (Augustiner beer) – my favourite inn in the valley.',
+    '<strong>Bräustüberl Tegernsee</strong> – the best potato salad and roast chicken far and wide, worth the trip.',
+    '<strong>Klosterstüberl Fischbachau</strong> – Augustiner inn with a vaulted dining room; <strong>Klosterhof zur Post</strong>, Bayrischzell – the best spare ribs.',
     '<strong>Kebap am See</strong>, Rottach-Egern (Tegernsee) – new döner restaurant with real veal. Highly recommended.',
     '<strong>Pizzeria Pinocchio</strong>, Hausham; <strong>Zum Griechen</strong>, Hausham (Greek); <strong>Miesbacher Obst &amp; Gemüse &amp; Feinkost</strong>, Miesbach – a greengrocer with excellent döner and pide.',
     '<strong>Sapori Italiani</strong>, Neuhaus – pizzeria; <strong>Aqua Bistro &amp; Bar</strong>, Schliersee.',

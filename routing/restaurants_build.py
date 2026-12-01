@@ -65,7 +65,7 @@ SPITZING = [
       f=[('Adresse', 'Roßkopfweg 1, 83727 Spitzingsee')], q=[('speisekarte.de', 'https://www.speisekarte.de/schliersee/restaurant/alte_wurzhuette/bewertung')]),
 ]
 TEGERNSEE = [
- dict(id='braeustueberl-tegernsee', name='Herzogliches Bräustüberl Tegernsee', kopf='Bräustüberl · im Schloss Tegernsee', bild='tegernsee-see.jpg', text='Seit 1675 im ehemaligen Kloster, Bier aus dem benachbarten Herzoglichen Brauhaus. Rund 750 Plätze innen und 760 im Biergarten, Schiffsanleger direkt vor der Tür.',
+ dict(id='braeustueberl-tegernsee', name='Herzogliches Bräustüberl Tegernsee', kopf='Bräustüberl · im Schloss Tegernsee', bild='tegernsee-see.jpg', tipp='Der beste Kartoffelsalat und die besten Hendl weit und breit – absolute Empfehlung, der Ausflug lohnt sich auf jeden Fall!', text='Seit 1675 im ehemaligen Kloster, Bier aus dem benachbarten Herzoglichen Brauhaus. Rund 750 Plätze innen und 760 im Biergarten, Schiffsanleger direkt vor der Tür.',
       f=[('Adresse', 'Schlossplatz 1, 83684 Tegernsee'), ('Geöffnet', 'täglich 10–22 Uhr, warme Küche bis 21:30 Uhr'), ('Reservierung', 'ab 4 Personen'), ('Kontakt', tel('+4980224141', '08022 4141'))],
       q=[('Bräustüberl Tegernsee', 'https://braustuberl.de/en'), ('Schlemmer Atlas', 'https://www.schlemmer-atlas.de/restaurants/deutschland/tegernsee/braeustueberl-tegernsee/'), ('in-muenchen', 'https://www.in-muenchen.de/?p=1105185')]),
  dict(id='schlosswirtschaft-tegernsee', name='Schlosswirtschaft Tegernsee', kopf='Bayerisch · im Schloss Tegernsee', text='Seit April 2023 die „Schwester“ des Bräustüberls, ebenfalls von Peter und Caterina Hubert geführt.',
@@ -83,6 +83,10 @@ TEGERNSEE = [
  dict(id='sassa-bar', name='Sassa Bar', kopf='Bar & Lounge · Tegernsee', text='Bar am Tegernsee, bei OpenTable unter „Bar and lounge“ geführt.',
       f=[('Ort', 'Tegernsee')], q=[('OpenTable', 'https://www.opentable.ie/cuisine/best-bar-and-lounge-restaurants-bavaria-schliersee')]),
 ]
+BAYRISCHZELL = [
+ dict(id='klosterhof-zur-post', name='Klosterhof zur Post', kopf='Hotel & Gasthof · Bayrischzell', text='Gasthof mit Hotel in der Ortsmitte von Bayrischzell; Inhaber ist laut Unterkunftsverzeichnis die Benediktinerabtei zum Hl. Kreuz.', tipp='Mein Lieblingsladen in Bayrischzell – die besten Spareribs. Ich liebe es da!',
+      f=[('Adresse', 'Schulstraße 3, 83735 Bayrischzell')], q=[FA, ('preiswert-uebernachten.de', 'https://www.preiswert-uebernachten.de/bayrischzell/hotel-gasthof-klosterhof-zur-post/7008')]),
+]
 HAUSHAM = [
  dict(id='zum-griechen-hausham', name='Zum Griechen', kopf='Griechisch · Hausham', text='Griechisches Restaurant mit Fremdenzimmern an der Schlierseer Straße.', tipp='Der Grieche in Hausham ist super.',
       f=[('Adresse', 'Schlierseer Straße 1, 83734 Hausham')], q=[FA, ('swipein', 'https://www.swipein.restaurant/en/restaurant/zum-griechen-restaurant-fremdenzimmer-hausham')]),
@@ -92,19 +96,22 @@ HAUSHAM = [
       f=[('Lage', 'Miesbach, Innenstadt – ' + f'<a href="{MAPS("Miesbacher Obst&Gemüse&Feinkost Miesbach")}" target="_blank" rel="noopener">auf Google Maps</a>')], q=[FA]),
 ]
 LEITZACH = [
+ dict(id='klosterstueberl-fischbachau', name='Klosterstüberl Fischbachau', kopf='Bayerisches Wirtshaus · Augustiner · Fischbachau', text='Wirtshaus der Augustiner Brauerei am Fuß des Breitensteins, mit historischen Gewölben in der Gaststube und schattigem Biergarten mit Bergblick.', tipp='Einer meiner Lieblingsläden – hier kann man richtig toll essen.',
+      f=[('Adresse', 'Kirchplatz 9, 83730 Fischbachau'), ('Geöffnet', 'laut smart-travelling Do–Mo 10–22 Uhr, Di/Mi Ruhetag – vorab prüfen'), ('Kontakt', tel('+498028909411', '08028 909411') + ' · klosterstueberl.com')],
+      q=[FA, ('smart-travelling', 'https://www.smart-travelling.net/locations/klosterstueberl-fischbachau'), ('bavaria.travel', 'https://bavaria.travel/accessible-holidays/klosterstueberl-fischbachau')]),
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Terrasse und Kinderspielplatz.',
       f=[('Adresse', 'Leitzachtalstraße 68, 83730 Fischbachau')],
       q=[('speisekarte.de', 'https://www.speisekarte.de/fischbachau/restaurant/cafe_winklstueberl/speisekarte'), ('bridebook', 'https://bridebook.com/de/wedding-venues/caf-winklst-berl-fischbachau-upper-bavaria-deWXRMxK8d')]),
 ]
 SEK = [('schliersee', '🌊 Schliersee', SCHLIERSEE), ('neuhaus', '🥃 Neuhaus', NEUHAUS), ('spitzingsee', '🏔️ Spitzingsee', SPITZING),
-       ('hausham', '🍷 Hausham & Miesbach', HAUSHAM), ('tegernsee', '🏞️ Tegernsee & Rottach-Egern', TEGERNSEE), ('leitzachtal', '🍰 Leitzachtal', LEITZACH)]
+       ('hausham', '🍷 Hausham & Miesbach', HAUSHAM), ('tegernsee', '🏞️ Tegernsee & Rottach-Egern', TEGERNSEE), ('leitzachtal', '🍰 Leitzachtal & Fischbachau', LEITZACH), ('bayrischzell', '⛰️ Bayrischzell', BAYRISCHZELL)]
 NAVX = [('einkaufen', '🛒 Einkaufen')]
 ALLE = [r for _, _, l in SEK for r in l]
 
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Restaurants im Tal</span></nav>',
      f'<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🍽️ Restaurants &amp; Cafés im Tal</h1>'
-     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee und im Leitzachtal – belegt mit Quelle oder als gekennzeichneter persönlicher Tipp von mir. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
+     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee, im Leitzachtal und in Bayrischzell – belegt mit Quelle oder als gekennzeichneter persönlicher Tipp von mir. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
      '<img src="/images/Schliersee.jpg" alt="Schliersee" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px;">',
      '<nav class="kat-nav" aria-label="Orte" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t, _ in SEK) + ''.join(f'<a href="#{i}" style="background:#ea580c;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in NAVX) + '</nav>']
