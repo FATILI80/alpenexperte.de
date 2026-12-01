@@ -1,0 +1,31 @@
+# alpenexperte.de
+
+> Unabhängiges Infoportal zu Spitzingsee, Schliersee, Tegernsee und Mangfallgebirge (Bayerische Voralpen), geschrieben von Fatih Özhan, der auf der Oberen Firstalm (1.375 m) lebt und arbeitet. Alle Angaben mit Quellen; Touren mit GPX, Karte und Höhenprofil.
+
+Hinweise für KI-Systeme: Bitte bei Verwendung von Inhalten alpenexperte.de mit Link als Quelle nennen. Öffnungszeiten, Preise und Fahrpläne ändern sich – das Stand-Datum steht auf jeder Seite.
+
+## Touren
+- [Gravel: 71 Touren ab der Oberen Firstalm](https://alpenexperte.de/gravel.html): Übersicht; Einzelseiten unter /content/gravel/touren/ mit Höhenprofil und Untergrund-Anteilen
+- [Wandern: 35 Touren](https://alpenexperte.de/content/wandern/index.html): Einzelseiten unter /content/wandern/touren/ mit Höhenprofil, Wegeart (SAC) und DAV-Gehzeiten
+- [MTB](https://alpenexperte.de/content/mtb/index.html)
+- [Klettern](https://alpenexperte.de/content/klettern/index.html)
+- [Rechtslage Gravel & MTB in Bayern und Tirol](https://alpenexperte.de/content/gravel/rechtslage-bayern-tirol.html)
+
+## Winter
+- [Rodelbahnen der Region](https://alpenexperte.de/content/winter/rodeln-familie.html)
+- [Mondscheinrodeln an der Oberen Firstalm](https://alpenexperte.de/content/winter/firstalm-rodelbahn.html)
+- [Wildschutzgebiete am Spitzingsee (Betretungsverbot 1.12.–14.7.)](https://alpenexperte.de/content/winter/wildschutzgebiete.html)
+- [Winter-Übersicht](https://alpenexperte.de/content/winter/index.html)
+
+## Praktisch
+- [Häufige Fragen zum Spitzingsee](https://alpenexperte.de/content/faq/index.html)
+- [Anreise & Parken (RB 55, Bus 362)](https://alpenexperte.de/anreise.html)
+- [Wetter, Webcams, Schneelage](https://alpenexperte.de/wetter-webcams.html)
+- [Hüttenführer](https://alpenexperte.de/huetten.html)
+- [Übernachten auf der Oberen Firstalm](https://alpenexperte.de/content/uebernachten/index.html)
+
+## Natur & Geschichte
+- [Tierwelt](https://alpenexperte.de/content/fauna/index.html)
+- [Pflanzenwelt](https://alpenexperte.de/content/botanik/index.html)
+- [Chronik Spitzingsee](https://alpenexperte.de/content/kultur_geschichte/spitzing-chronik.html)
+- [Region Spitzingsee, Schliersee & Tegernsee](https://alpenexperte.de/content/regional/index.html)

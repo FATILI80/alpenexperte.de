@@ -20,6 +20,9 @@ VERLAG = {'@type': 'Organization', 'name': 'alpenexperte.de', 'url': BASE + '/',
           'logo': {'@type': 'ImageObject', 'url': BASE + '/images/logo.svg'}}
 
 
+VORLAGE_BILDER = ['https://alpenexperte.de/images/Schliersee.jpg', 'https://alpenexperte.de/images/obere-firstalm-schnee-nov-2026.jpg']
+
+
 def dateien():
     out = subprocess.run(['git', 'ls-files', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     neu = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.split()
@@ -127,7 +130,23 @@ def main():
             if 'logo' not in m.group(1) and not m.group(1).endswith('.svg'):
                 img = m.group(1)
                 break
-        img = BASE + (img or FALLBACK_IMG).replace(' ', '%20')
+        fb = '/images/Gravel Pause.jpg' if rel.startswith('content/gravel/') else '/images/wandern-brecherspitz.jpg' if rel.startswith('content/wandern/') else FALLBACK_IMG
+        img = BASE + (img or fb).replace(' ', '%20')
+        # Vorlagen-Bild (aus restaurants.html kopiert) durch eigenes Bild ersetzen
+        if rel != 'restaurants.html' and img:
+            for vorlage in VORLAGE_BILDER:
+                if vorlage in s and vorlage != img:
+                    s = s.replace(f'content="{vorlage}"', f'content="{img}"')
+        # LCP: erstes Inhaltsbild nicht verzögert laden
+        mi = s.find('<main')
+        if mi > 0:
+            m1 = re.search(r'<img\b[^>]*>', s[mi:])
+            if m1 and '/images/' in m1.group(0) and 'logo' not in m1.group(0):
+                tag = m1.group(0)
+                neu = tag.replace(' loading="lazy"', '')
+                if 'fetchpriority' not in neu:
+                    neu = neu.replace('<img ', '<img fetchpriority="high" ', 1)
+                s = s[:mi] + s[mi:].replace(tag, neu, 1)
         if 'property="og:image"' not in s:
             s = s.replace('</title>', f'</title>\n<meta property="og:image" content="{img}">', 1)
         else:
@@ -136,6 +155,9 @@ def main():
                 img = m.group(1) if m.group(1).startswith('http') else BASE + m.group(1)
         if 'name="twitter:image"' not in s:
             s = s.replace('</title>', f'</title>\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="{img}">', 1) if 'name="twitter:card"' not in s else s.replace('</title>', f'</title>\n<meta name="twitter:image" content="{img}">', 1)
+        # hreflang DE/EN
+        if rel in ('index.html', 'content/en/index.html') and 'hreflang="x-default"' not in s:
+            s = s.replace('</head>', '<link rel="alternate" hreflang="de" href="https://alpenexperte.de/">\n<link rel="alternate" hreflang="en" href="https://alpenexperte.de/content/en/index.html">\n<link rel="alternate" hreflang="x-default" href="https://alpenexperte.de/">\n</head>', 1)
         # JSON-LD (nur wenn die Seite noch keines hat oder unseres)
         s = re.sub(r'<!--LD-->.*?<!--/LD-->\n?', '', s, flags=re.S)
         if 'application/ld+json' not in s:

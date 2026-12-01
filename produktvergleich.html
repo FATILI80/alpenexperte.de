@@ -69,7 +69,7 @@ function show(arr) {
     if(arr.length === 0) { g.innerHTML = '<p style="grid-column:1/-1;text-align:center;">Keine Produkte.</p>'; return; }
     g.innerHTML = arr.map(p => `
         <div class="comp-item">
-            <img src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="comp-img" loading="lazy" onerror="this.src='/images/bergpanorama-see.jpg'">
+            <img fetchpriority="high" src="${esc(p.imageUrl)}" alt="${esc(p.title)}" class="comp-img" onerror="this.src='/images/bergpanorama-see.jpg'">
             <div class="comp-tag">${esc(p.brand)}</div>
             <h3 class="comp-name">${esc(p.title)}</h3>
             <div class="comp-desc">${esc(p.description)}</div>

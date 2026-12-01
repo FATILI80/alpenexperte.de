@@ -1,7 +1,7 @@
 # robots.txt – AlpenExperte
-# https://www.alpenexperte.de/robots.txt
+# https://alpenexperte.de/robots.txt
 #
-# Stand: Juni 2026
+# Stand: 1. Dezember 2026
 
 User-agent: *
 
@@ -29,5 +29,3 @@ Disallow: /*.md$
 # === SITEMAP ===
 Sitemap: https://alpenexperte.de/sitemap.xml
 
-# === CRAWL-DELAY (für rücksichtsvolle Crawler) ===
-Crawl-Delay: 10
