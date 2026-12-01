@@ -11,7 +11,7 @@ H2 = lambda i, t: f'<h2 id="{i}" style="color:#14532d;margin:34px 0 8px;scroll-m
 P = lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 TD = 'style="padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#1f2933;vertical-align:top;overflow-wrap:anywhere;"'
 BW, HR, MU = 'https://www.bergwelten.com/h/', 'https://www.hoehenrausch.de/huetten/', 'https://www.muenchen.de/freizeit/berge-uebersicht/berghuetten/'
-TAGTXT = {'e': '🍽️ Einkehr', 'u': '🛏 Übernachtung', 'w': '❄️ Winter offen', 's': '☀️ nur Sommer', 'b': '🚡 mit Bahn'}
+TAGTXT = {'e': '🍽️ Einkehr', 'u': '🛏 Übernachtung', 'w': '❄️ Winter offen', 's': '☀️ nur Sommer', 'b': '🚡 mit Bahn', 'r': '🛷 Rodelbahn'}
 
 def kv(rows):
     return ('<table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 8px;table-layout:fixed;">'
@@ -296,6 +296,12 @@ INTRO = {'firstalm': 'Unsere Alm über dem Spitzingsee – und die Schirmbar am 
          'tirol': 'Knapp hinter der Grenze: über Valepp und Blauberge oder mit der Rofanseilbahn erreichbar.',
          'weitere': 'Beliebte Ziele außerhalb des Mangfallgebirges.'}
 ALLE = [h for _, _, l in SEKTIONEN for h in l]
+# Hütten mit Rodelbahn (abgeglichen mit content/winter/rodeln-familie.html; Untere Firstalm bewusst nicht)
+RODEL = {'obere-firstalm', 'rotwandhaus', 'bodenschneidhaus', 'schliersbergalm', 'almbad-huberspitz', 'kesselalm', 'neureuth', 'riederstein',
+         'aueralm', 'hirschberghaus', 'altes-wallberghaus', 'buchsteinhuette', 'kala-alm'}
+for h in ALLE:
+    if h['id'] in RODEL and 'r' not in h['tags']:
+        h['tags'] += 'r'
 
 # ---------------- Seite ----------------
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
@@ -307,7 +313,7 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t, _ in SEKTIONEN)
      + '<a href="#tipps" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">🎒 Hütten-Tipps</a></nav>',
      '<div id="hfilter" style="display:flex;flex-wrap:wrap;gap:6px;margin:0 0 6px;align-items:center;"><span style="font-size:.85rem;color:#4b5563;margin-right:4px;">Filter:</span>'
-     + ''.join(f'<button type="button" data-f="{k}" style="border:1px solid #2e7d32;background:#fff;color:#14532d;border-radius:16px;padding:4px 10px;font-size:.82rem;cursor:pointer;">{v}</button>' for k, v in [('', 'Alle')] + [(k, TAGTXT[k]) for k in 'euwb'])
+     + ''.join(f'<button type="button" data-f="{k}" style="border:1px solid #2e7d32;background:#fff;color:#14532d;border-radius:16px;padding:4px 10px;font-size:.82rem;cursor:pointer;">{v}</button>' for k, v in [('', 'Alle')] + [(k, TAGTXT[k]) for k in 'euwbr'])
      + '</div><p id="hcount" style="font-size:.8rem;color:#4b5563;margin:0 0 6px;"></p>']
 for i, t, l in SEKTIONEN:
     b.append(f'<section class="hsek">{H2(i, t)}{P(INTRO[i])}{GRID}{"".join(karte(h) for h in l)}</div></section>')
