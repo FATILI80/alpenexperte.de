@@ -66,6 +66,7 @@ b.append(GRID([
       [('Denkmal', 'Das 1934–1935 errichtete Fördergerüst des Klenze-Schachts (Architekten Schupp und Kremmer) steht noch' + q(*BWH)),
        ('Ende der Pechkohle', 'Die Stilllegungen begannen 1966; die letzte Tonne oberbayerischer Pechkohle wurde am 31.3.1971 in Peißenberg gefördert' + q(*GEO))], icon='⛏️'),
 ]))
+b.append(P('<a href="/content/kultur_geschichte/bergbau-hausham.html" style="font-weight:700;">→ Ausführlich: Bergwerk Hausham – Geschichte, Schächte, Grubenbrand 1921 und was heute zu sehen ist</a>'))
 
 b.append(H2('verkehr', '🚂 Bahn & Wege', 'Die Bahn kam wegen der Kohle – und brachte die Sommerfrischler.'))
 b.append(GRID([
