@@ -13,7 +13,7 @@ def kv(rows):
             + ''.join(f'<tr><th style="text-align:left;padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#14532d;width:30%;vertical-align:top;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
 from urllib.parse import quote
 MAPS = lambda q: 'https://www.google.com/maps/search/?api=1&amp;query=' + quote(q)
-FA = ('Tipp von Fatih (Obere Firstalm), Stand 1.12.2026', '/about.html')
+FA = ('Mein eigener Tipp (Obere Firstalm), Stand 1.12.2026', '/about.html')
 def karte(r):
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in r['q'])
     img = (f'<img src="/images/{r["bild"]}" alt="{E(r["name"])}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">' if r.get('bild') else '')
@@ -21,7 +21,7 @@ def karte(r):
             f'<div style="padding:11px 13px;"><div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{E(r["kopf"])}</div>'
             f'<h3 style="margin:3px 0 6px;color:#14532d;font-size:1.04rem;">{E(r["name"])}</h3>'
             f'<p style="margin:0 0 8px;font-size:.9rem;line-height:1.45;color:#0f2942;">{r["text"]}</p>'
-            + (f'<p style="margin:0 0 8px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:6px;padding:6px 9px;font-size:.88rem;color:#7c2d12;">⭐ <b>Tipp von Fatih:</b> {r["tipp"]}</p>' if r.get('tipp') else '')
+            + (f'<p style="margin:0 0 8px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:6px;padding:6px 9px;font-size:.88rem;color:#7c2d12;">⭐ <b>Mein Tipp:</b> {r["tipp"]}</p>' if r.get('tipp') else '')
             + f''
             '<details style="background:#f8fafc;padding:7px 9px;border-radius:6px;cursor:pointer;"><summary style="color:#14532d;font-weight:600;font-size:.85rem;">🍽️ Adresse, Zeiten &amp; Quellen</summary>'
             + kv(r['f']) + f'<p style="margin:4px 0 0;font-size:.76rem;color:#4b5563;">Quellen: {q}</p></details></div></article>')
@@ -102,7 +102,7 @@ ALLE = [r for _, _, l in SEK for r in l]
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Restaurants im Tal</span></nav>',
      f'<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🍽️ Restaurants &amp; Cafés im Tal</h1>'
-     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee und im Leitzachtal – belegt mit Quelle oder als gekennzeichneter Tipp von Fatih. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
+     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee und im Leitzachtal – belegt mit Quelle oder als gekennzeichneter persönlicher Tipp von mir. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
      '<img src="/images/Schliersee.jpg" alt="Schliersee" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px;">',
      '<nav class="kat-nav" aria-label="Orte" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t, _ in SEK) + ''.join(f'<a href="#{i}" style="background:#ea580c;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in NAVX) + '</nav>']
@@ -113,9 +113,9 @@ b.append(H2('einkaufen', '🛒 Einkaufen') + '<ul style="line-height:1.8;color:#
             ('REWE', 'Supermarkt in Neuhaus', 'REWE Neuhaus Schliersee'),
             ('EDEKA', 'Supermarkt in Schliersee', 'EDEKA Schliersee'),
             ('Netto', 'Discounter in Schliersee', 'Netto Schliersee'),
-            ('Intersport', 'Sportgeschäft in Schliersee – laut Fatih „cool“, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
-         + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit (Tipp von Fatih).</li></ul>')
-b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von Fatih, der auf der Oberen Firstalm lebt und arbeitet. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
+            ('Intersport', 'Sportgeschäft in Schliersee – finde ich richtig cool, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
+         + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit.</li></ul>')
+b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von mir – ich lebe und arbeite auf der Oberen Firstalm. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 1. Dezember 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
 s = open(F, encoding='utf-8').read()

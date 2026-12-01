@@ -82,19 +82,19 @@ def git_datum(rel):
 
 
 AUTOR_SEITEN = {
- 'gravel.html': 'Gravel ist sein Steckenpferd – die Touren mit dem Vermerk „selbst gefahren“ kennt er aus eigener Erfahrung.',
- 'content/wandern/index.html': 'Die meisten Wanderrouten rund um den Spitzingsee ist er selbst gegangen.',
- 'huetten.html': 'Viele der Hütten kennt er von seinen eigenen Touren und aus Gesprächen mit Gästen auf der Alm.',
- 'content/winter/firstalm-rodelbahn.html': 'Die Rodelbahn beginnt vor seiner Haustür.',
- 'content/winter/rodeln-familie.html': 'Die Hausbahn an der Oberen Firstalm erlebt er jeden Winter aus nächster Nähe.',
- 'content/winter/schneeschuh/firstalm.html': 'Den Weg zur Oberen Firstalm geht er im Winter fast täglich.',
+ 'gravel.html': 'Gravel ist mein Steckenpferd – die Touren mit dem Vermerk „selbst gefahren“ kenne ich aus eigener Erfahrung.',
+ 'content/wandern/index.html': 'Die meisten Wanderrouten rund um den Spitzingsee bin ich selbst gegangen.',
+ 'huetten.html': 'Viele der Hütten kenne ich von meinen eigenen Touren und aus Gesprächen mit Gästen auf der Alm.',
+ 'content/winter/firstalm-rodelbahn.html': 'Die Rodelbahn beginnt vor meiner Haustür.',
+ 'content/winter/rodeln-familie.html': 'Die Hausbahn an der Oberen Firstalm erlebe ich jeden Winter aus nächster Nähe.',
+ 'content/winter/schneeschuh/firstalm.html': 'Den Weg zur Oberen Firstalm gehe ich im Winter fast täglich.',
 }
 
 
 def autorbox(rel):
     return ('<!--AUTOR--><aside style="max-width:1100px;margin:22px auto;padding:14px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;color:#1f2933;display:flex;gap:12px;align-items:flex-start;">'
             '<div style="font-size:1.8rem;line-height:1;">🏔️</div><div style="font-size:.93rem;line-height:1.55;"><strong>Von Fatih, Obere Firstalm (1.375 m)</strong><br>'
-            'Fatih lebt und arbeitet seit einigen Jahren auf der Oberen Firstalm über dem Spitzingsattel. ' + AUTOR_SEITEN[rel] +
+            'Ich lebe und arbeite seit einigen Jahren auf der Oberen Firstalm über dem Spitzingsattel. ' + AUTOR_SEITEN[rel] +
             ' <a href="/about.html" style="color:#15803d;font-weight:700;">Mehr über alpenexperte.de →</a></div></aside><!--/AUTOR-->')
 
 
