@@ -11,6 +11,9 @@ def tel(n, s): return f'<a href="tel:{n}">{s}</a>'
 def kv(rows):
     return ('<table style="width:100%;border-collapse:collapse;font-size:.9rem;margin:6px 0 8px;">'
             + ''.join(f'<tr><th style="text-align:left;padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#14532d;width:30%;vertical-align:top;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
+from urllib.parse import quote
+MAPS = lambda q: 'https://www.google.com/maps/search/?api=1&amp;query=' + quote(q)
+FA = ('Tipp von Fatih (Obere Firstalm), Stand 1.12.2026', '/about.html')
 def karte(r):
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in r['q'])
     img = (f'<img src="/images/{r["bild"]}" alt="{E(r["name"])}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">' if r.get('bild') else '')
@@ -18,12 +21,20 @@ def karte(r):
             f'<div style="padding:11px 13px;"><div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{E(r["kopf"])}</div>'
             f'<h3 style="margin:3px 0 6px;color:#14532d;font-size:1.04rem;">{E(r["name"])}</h3>'
             f'<p style="margin:0 0 8px;font-size:.9rem;line-height:1.45;color:#0f2942;">{r["text"]}</p>'
+            + (f'<p style="margin:0 0 8px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:6px;padding:6px 9px;font-size:.88rem;color:#7c2d12;">⭐ <b>Tipp von Fatih:</b> {r["tipp"]}</p>' if r.get('tipp') else '')
+            + f''
             '<details style="background:#f8fafc;padding:7px 9px;border-radius:6px;cursor:pointer;"><summary style="color:#14532d;font-weight:600;font-size:.85rem;">🍽️ Adresse, Zeiten &amp; Quellen</summary>'
             + kv(r['f']) + f'<p style="margin:4px 0 0;font-size:.76rem;color:#4b5563;">Quellen: {q}</p></details></div></article>')
 GRID = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;">'
 
 SCHLIERSEE = [
- dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten – laut wanderlog einer der beliebtesten Gasthöfe im Ort.',
+ dict(id='kebap-am-see', name='Kebap am See', kopf='Döner · Schliersee · neu', text='Neuer Dönerladen in Schliersee.', tipp='Richtig gut – Döner mit echtem Kalbfleisch, der Inhaber ist ein echter Döner-Profi. Absolute Empfehlung!',
+      f=[('Lage', 'Schliersee – genaue Adresse auf ' + f'<a href="{MAPS("Kebap am See Schliersee")}" target="_blank" rel="noopener">Google Maps</a>')], q=[FA]),
+ dict(id='aqua-bistro', name='Aqua Bistro & Bar', kopf='Bistro · Pizza · Schliersee', text='Bistro und Bar nahe dem Bahnhof Schliersee.', tipp='Gute Pizza – eine meiner Empfehlungen in Schliersee.',
+      f=[('Adresse', 'Bahnhofstraße 2, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Aqua Bistro & Bar Schliersee'))]),
+ dict(id='m1-schliersee', name='M1 food & drinks', kopf='Bar & Restaurant · Ortsmitte', text='Essen, Drinks und abends Barbetrieb.', tipp='Hier kann man schön essen, trinken und abends feiern.',
+      f=[('Adresse', 'Rathausstraße 2, 83727 Schliersee'), ('Geöffnet', 'laut swipein ab 17 Uhr, sonntags geschlossen – vorab prüfen')], q=[FA, ('swipein', 'https://www.swipein.restaurant/en/restaurant/m1-food-drinks-schliersee-bayern')]),
+ dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten – laut wanderlog einer der beliebtesten Gasthöfe im Ort.', tipp='Das Augustiner im Ratskeller ist mein Lieblingswirtshaus im Tal.',
       f=[('Adresse', 'Rathausstraße 1a, 83727 Schliersee'), ('Kontakt', tel('+4980269205800', '08026 9205800') + ' · ratskeller-schliersee.de')],
       q=[('wanderlog', 'https://wanderlog.com/list/geoCategory/202248/')]),
  dict(id='xaver-terofal', name='Xaver Restaurant + Bar im Terofal', kopf='Bayerisch-modern · am Bauerntheater', text='Im Haus von Xaver Terofal, der 1892 mit Konrad Dreher das Schlierseer Bauerntheater gründete. Bayerische Küche neu interpretiert, Stuben, Terrasse und einer der größten Biergärten am See.',
@@ -37,6 +48,8 @@ SCHLIERSEE = [
       q=[('Das Telefonbuch', 'https://adresse.dastelefonbuch.de/Schliersee/1-Cafe-Mesner-Schliersee-Lautererstr.html')]),
 ]
 NEUHAUS = [
+ dict(id='sapori-italiani', name='Sapori Italiani', kopf='Pizzeria · Neuhaus/Fischhausen', text='Italienische Pizzeria an der Neuhauser Straße.', tipp='Meine Pizzeria in Neuhaus/Fischhausen.',
+      f=[('Adresse', 'Neuhauser Straße 44, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Sapori Italiani Neuhauser Str. 44 Schliersee'))]),
  dict(id='zum-wofen', name='Wirtshaus „Zum Wofen“ im Wasmeier-Museum', kopf='Altbayerisches Wirtshaus · Neuhaus', bild='wasmeier-freilichtmuseum.jpg', text='Bauernhaus von 1734 im Markus Wasmeier Freilichtmuseum, heute Wirtshaus mit hauseigener Schöpfbrauerei und großem Biergarten. Bayerische Klassiker und Fisch aus dem See.',
       f=[('Adresse', 'Brunnbichl 5, 83727 Schliersee'), ('Geöffnet', 'Di–So 10–17 Uhr, Montag Ruhetag'), ('Kontakt', tel('+498026929220', '08026 929220'))],
       q=[('servus-schliersee', 'https://servus-schliersee.de/en/eating-out/restaurant-zum-wofen/'), ('museum.com', 'https://www.museum.com/museums/markus-wasmeier-freilichtmuseum-schliersee-schliersee')]),
@@ -45,6 +58,8 @@ NEUHAUS = [
       q=[('servus-schliersee', 'https://servus-schliersee.de/en/sightseeing/slyrs-distillery/'), ('about-drinks – Eröffnung', 'https://www.about-drinks.com/feierliche-neueroeffnung-bei-slyrs/')]),
 ]
 SPITZING = [
+ dict(id='spinnradl', name='Spinnradl', kopf='Kult-Disco · unterhalb der Taubensteinbahn', text='Die Kult-Diskothek am Spitzingsee – laut eigener Beschreibung „bekannt, berühmt und berüchtigt bei jung und alt“.', tipp='Die Mega-Disco am Spitzingsee – auf jeden Fall einen Trip wert!',
+      f=[('Adresse', 'Spitzingstraße 12, 83727 Schliersee-Spitzingsee'), ('Geöffnet', 'Partyabende – aktuelle Termine beim Spinnradl prüfen')], q=[FA, ('OpenTable (Selbstbeschreibung)', 'https://www.opentable.com/r/spinnradl-spitzingsee-schliersee')]),
  dict(id='spitzing-alm', name='Spitzing Alm am See', kopf='Almhütten-Gaststätte · Spitzingsee', bild='spitzingsee-see.jpg', text='Direkt am See auf rund 1.100 m, gehört zum Arabella Alpenhotel. Mittwochs Grill- bzw. Hüttenabend.',
       f=[('Adresse', 'Seeweg 7a, 83727 Spitzingsee'), ('Geöffnet', 'Mi 12–22, Do–So 12–20 Uhr, Mo/Di Ruhetag (Prospekt)')],
       q=[('Spitzing Alm Prospekt', 'https://www.conferencehotelgroup.com/img/hotels/files/7328/Spitzing%20Alm%20Prospekt.pdf'), ('cylex', 'https://web2.cylex.de/firma-home/spitzing-alm-13424849.html')]),
@@ -63,6 +78,16 @@ TEGERNSEE = [
  dict(id='ueberfahrt', name='Restaurant Überfahrt', kopf='Fine Dining · 1 Michelin-Stern · Rottach-Egern', text='Gourmetrestaurant im Althoff Seehotel Überfahrt, Küchenchefin Cornelia Fischer; zwei Menüs mit vier bis sechs Gängen, eines davon vegetarisch.',
       f=[('Adresse', 'Überfahrtstraße 10, 83700 Rottach-Egern'), ('Geöffnet', 'abends; Ruhetage und Zeiten laut Guide Michelin vorab prüfen')],
       q=[('Guide Michelin', 'https://guide.michelin.com/en/bayern/rottach-egern/restaurant/restaurant-uberfahrt')]),
+ dict(id='faehrhuette-14', name='Fährhütte 14', kopf='Restaurant am See · Rottach-Egern', text='Restaurant am Tegernsee-Ufer in Rottach-Egern, im Schlemmer Atlas als „deutsch, weltoffen“ geführt, abends geöffnet.',
+      f=[('Ort', 'Rottach-Egern'), ('Geöffnet', 'abends – Zeiten vorab prüfen')], q=[('Schlemmer Atlas', 'https://www.schlemmer-atlas.de/restaurants/deutschland/schliersee/')]),
+ dict(id='sassa-bar', name='Sassa Bar', kopf='Bar & Lounge · Tegernsee', text='Bar am Tegernsee, bei OpenTable unter „Bar and lounge“ geführt.',
+      f=[('Ort', 'Tegernsee')], q=[('OpenTable', 'https://www.opentable.ie/cuisine/best-bar-and-lounge-restaurants-bavaria-schliersee')]),
+]
+HAUSHAM = [
+ dict(id='zum-griechen-hausham', name='Zum Griechen', kopf='Griechisch · Hausham', text='Griechisches Restaurant mit Fremdenzimmern an der Schlierseer Straße.', tipp='Der Grieche in Hausham ist super.',
+      f=[('Adresse', 'Schlierseer Straße 1, 83734 Hausham')], q=[FA, ('swipein', 'https://www.swipein.restaurant/en/restaurant/zum-griechen-restaurant-fremdenzimmer-hausham')]),
+ dict(id='hazar-miesbach', name='Hazar Dönerhaus', kopf='Döner · Miesbach', text='Dönerhaus in Miesbach.', tipp='Für Döner in Miesbach meine Adresse.',
+      f=[('Lage', 'Miesbach – genaue Adresse auf ' + f'<a href="{MAPS("Hazar Dönerhaus Miesbach")}" target="_blank" rel="noopener">Google Maps</a>')], q=[FA]),
 ]
 LEITZACH = [
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Terrasse und Kinderspielplatz.',
@@ -70,20 +95,28 @@ LEITZACH = [
       q=[('speisekarte.de', 'https://www.speisekarte.de/fischbachau/restaurant/cafe_winklstueberl/speisekarte'), ('bridebook', 'https://bridebook.com/de/wedding-venues/caf-winklst-berl-fischbachau-upper-bavaria-deWXRMxK8d')]),
 ]
 SEK = [('schliersee', '🌊 Schliersee', SCHLIERSEE), ('neuhaus', '🥃 Neuhaus', NEUHAUS), ('spitzingsee', '🏔️ Spitzingsee', SPITZING),
-       ('tegernsee', '🏞️ Tegernsee & Rottach-Egern', TEGERNSEE), ('leitzachtal', '🍰 Leitzachtal', LEITZACH)]
+       ('hausham', '🍷 Hausham & Miesbach', HAUSHAM), ('tegernsee', '🏞️ Tegernsee & Rottach-Egern', TEGERNSEE), ('leitzachtal', '🍰 Leitzachtal', LEITZACH)]
+NAVX = [('einkaufen', '🛒 Einkaufen')]
 ALLE = [r for _, _, l in SEK for r in l]
 
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Restaurants im Tal</span></nav>',
      f'<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🍽️ Restaurants &amp; Cafés im Tal</h1>'
-     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, am Tegernsee und im Leitzachtal – nur Adressen, die sich belegen lassen, jede mit Quelle. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
+     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee und im Leitzachtal – belegt mit Quelle oder als gekennzeichneter Tipp von Fatih. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
      '<img src="/images/Schliersee.jpg" alt="Schliersee" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px;">',
      '<nav class="kat-nav" aria-label="Orte" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
-     + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t, _ in SEK) + '</nav>']
+     + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t, _ in SEK) + ''.join(f'<a href="#{i}" style="background:#ea580c;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in NAVX) + '</nav>']
 for i, t, l in SEK:
     b.append(H2(i, t) + GRID + ''.join(karte(r) for r in l) + '</div>')
-b.append(H2('hinweis', 'ℹ️ Warum so wenige?') + P('Die frühere Liste enthielt viele Lokale, die sich nirgends nachweisen ließen. Hier steht nur, was wir mit einer Quelle belegen können. Weitere Tipps aus der Region nehmen wir gern auf, sobald sie belegt sind.')
-         + '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr.</p></article></main>')
+b.append(H2('einkaufen', '🛒 Einkaufen') + '<ul style="line-height:1.8;color:#1f2933;">'
+         + ''.join(f'<li><b>{n}</b> – {t} (<a href="{MAPS(q)}" target="_blank" rel="noopener">Karte</a>)</li>' for n, t, q in [
+            ('REWE', 'Supermarkt in Neuhaus', 'REWE Neuhaus Schliersee'),
+            ('EDEKA', 'Supermarkt in Schliersee', 'EDEKA Schliersee'),
+            ('Netto', 'Discounter in Schliersee', 'Netto Schliersee'),
+            ('Intersport', 'Sportgeschäft in Schliersee – laut Fatih „cool“, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
+         + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit (Tipp von Fatih).</li></ul>')
+b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von Fatih, der auf der Oberen Firstalm lebt und arbeitet. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
+         + '<p style="font-size:.82rem;color:#4b5563;">Stand: 1. Dezember 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
 s = open(F, encoding='utf-8').read()
 a = s.find('<main'); z = s.find('</main>') + 7
