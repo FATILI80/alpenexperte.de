@@ -63,6 +63,21 @@
   ],
   "redirects": [
     {
+      "source": "/region/tegernsee/geschichte/huetten",
+      "destination": "/huetten.html",
+      "permanent": true
+    },
+    {
+      "source": "/region/tegernsee/geschichte/huetten/index.html",
+      "destination": "/huetten.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/regional/schliersee.html",
+      "destination": "/content/regional/index.html#schliersee",
+      "permanent": true
+    },
+    {
       "source": "/content/wandern/wendelstein.html",
       "destination": "/content/wandern/index.html",
       "permanent": true
