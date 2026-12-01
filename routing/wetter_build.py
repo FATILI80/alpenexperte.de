@@ -25,6 +25,13 @@ CAMS = [
  box('Obere Maxlraineralm', '1.520 m · am Taubenstein', 'Hochfläche unter dem Taubenstein, Fernblick bis in die Zillertaler Alpen.', 'https://en.addicted-sports.com/webcam/spitzingsee/oberemaxlraineralm'),
  box('Schliersee – Café Milchhäusl', 'Seeufer Schliersee', 'Blick vom Südufer über den Schliersee.', 'https://www.windy.com/webcams/1599573286'),
 ]
+SCHNEE = [
+ box('Messstation Spitzingsee', 'Gewässerkundlicher Dienst Bayern · ca. 1.100 m', 'Amtlich gemessene Schneehöhe und Wasseräquivalent am Spitzingsee – laut Landesamt für Umwelt die Referenzstation für die tiefen Lagen der bayerischen Alpen.', 'https://www.gkd.bayern.de/de/meteo/schnee/isar/spitzingsee-freiland-1-42712000/jahreswerte', 'Messwerte öffnen →', top=True),
+ box('Schneebericht Skigebiet Spitzingsee-Tegernsee', 'schneehoehen.de', 'Schneehöhe an Berg- und Talstation, Neuschnee, geöffnete Lifte und Pisten.', 'https://www.schneehoehen.de/skigebiete/schneebericht/spitzingsee-stuempfling-taubenstein', 'Schneebericht öffnen →'),
+ box('Lifte & Pisten', 'Alpenbahnen Spitzingsee (Betreiber)', 'Betriebszeiten und welche Lifte laufen – direkt beim Betreiber des Skigebiets.', 'https://www.alpenbahnen-spitzingsee.de/', 'Zum Betreiber →'),
+ box('Mondscheinrodeln Obere Firstalm', 'Obere Firstalm', 'Ob die Rodelbahn an der Oberen Firstalm offen und beleuchtet ist – aus erster Hand von der Alm.', 'https://mondscheinrodeln.de/', 'Zur Alm-Seite →'),
+ box('Zustand der Rodelbahnen', 'rodelfuehrer.de', 'Zustandsmeldungen von Rodlern für die Naturrodelbahnen in Bayern und Tirol.', 'https://www.rodelfuehrer.de/', 'Meldungen ansehen →'),
+]
 DIENSTE = [
  box('Lawinenlagebericht Bayern', 'Lawinenwarndienst Bayern (LfU)', 'Täglicher Lagebericht im Winter, Region „Bayerische Voralpen Mitte“. Dazu Messdaten von rund 20 automatischen Stationen im 10-Minuten-Takt – eine davon am Spitzingsee (1.100 m). Telefonansage: +49 89 9214-1210.', 'https://www.lawinenwarndienst.bayern.de/', 'Lagebericht öffnen →', top=True),
  box('DAV-Bergwetter', 'Deutscher Alpenverein', 'Bergwetter für die Region „Bayerische Alpen Ost, Österreich Nord“ – mit Gipfelwind, Nullgradgrenze und Gewitterrisiko.', 'https://www.alpenverein.de/bergwetter', 'Bergwetter öffnen →'),
@@ -38,12 +45,13 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      '<p style="font-size:1.08rem;color:#1f2933;margin:0;">Live-Wetter für die Obere Firstalm, die Rotwand und den Schliersee, die Webcams rund um Spitzingsee und Firstalm und die offiziellen Dienste für Bergwetter und Lawinen – alles auf einer Seite.</p></header>',
      '<nav class="kat-nav" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in
-               [('live', '🌡️ Live-Wetter'), ('webcams', '📹 Webcams'), ('dienste', '⚠️ Lawine & Bergwetter'), ('tipps', '🧭 Wetter lesen'), ('foehn', '🌬️ Föhn')]) + '</nav>',
+               [('live', '🌡️ Live-Wetter'), ('schnee', '❄️ Schneelage'), ('webcams', '📹 Webcams'), ('dienste', '⚠️ Lawine & Bergwetter'), ('tipps', '🧭 Wetter lesen'), ('foehn', '🌬️ Föhn')]) + '</nav>',
      H2('live', '🌡️ Live-Wetter') + '<div id="wx" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">'
      + ''.join(f'<div class="wxk" data-lat="{la}" data-lon="{lo}" data-ele="{el}" style="background:#fff;border:{"2px solid #c2410c" if i == "firstalm" else "1px solid #2e7d32"};border-radius:12px;padding:12px 14px;">'
                f'<div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{el:,} m'.replace(',', '.') + f'</div><h3 style="margin:3px 0 6px;color:#14532d;font-size:1rem;">{E(n)}</h3><div class="wxb" style="font-size:.9rem;color:#1f2933;">lädt …</div></div>'
                for i, n, la, lo, el in PUNKTE)
      + '</div><p style="font-size:.78rem;color:#4b5563;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), Modellwerte für die angegebene Höhe – keine Messung vor Ort. Für Touren immer zusätzlich Bergwetter und Lawinenlagebericht prüfen.</p>',
+     H2('schnee', '❄️ Schneelage aktuell') + P('Wir messen den Schnee nicht selbst – hier sind die Stellen, die ihn täglich messen oder melden. Den schnellsten Eindruck gibt die <a href="#webcams">Webcam an der Oberen Firstalm</a>.') + GRID + ''.join(SCHNEE) + '</div>',
      H2('webcams', '📹 Webcams') + P('Die Bilder liegen bei den Betreibern bzw. Portalen – ein Klick öffnet die aktuelle Aufnahme samt Archiv.') + GRID + ''.join(CAMS) + '</div>',
      H2('dienste', '⚠️ Lawinenlage, Bergwetter &amp; Warnungen') + GRID + ''.join(DIENSTE) + '</div>'
      + '<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:12px 16px;border-radius:10px;margin:16px 0;color:#1f2933;"><strong>Notruf 112</strong> – Bergwacht, Rettungsdienst und Feuerwehr. Wichtig: Standort, was passiert ist, wie viele Verletzte.</div>',
