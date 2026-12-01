@@ -46,6 +46,8 @@ SCHLIERSEE = [
       q=[('Das Telefonbuch', 'https://adresse.dastelefonbuch.de/Schliersee/1-Cafe-Mesner-Schliersee-Lautererstr.html')]),
 ]
 NEUHAUS = [
+ dict(id='baeckerei-gritscher', name='Bäckerei Gritscher', kopf='Bäckerei & Konditorei · Josefsthal', text='Familienbäckerei an der Josefstaler Straße, zu der auch das Gästehaus Gritscher gehört.', tipp='Einfach mega! Der beste Käsekuchen – und vor allem der Mandarinen-Schmand-Kuchen. Hmmm!',
+      f=[('Adresse', 'Josefstaler Straße 24, 83727 Schliersee (Angabe des Gästehauses; Bäckerei vor Ort prüfen)')], q=[FA, ('Google Maps', MAPS('Bäckerei Gritscher Schliersee')), ('kayak – Gästehaus Gritscher', 'https://www.kayak.com/Schliersee-Hotels-Gaestehaus-Gritscher.2568247.ksp')]),
  dict(id='sapori-italiani', name='Sapori Italiani', kopf='Pizzeria · Neuhaus/Fischhausen', text='Italienische Pizzeria an der Neuhauser Straße.', tipp='Meine Pizzeria in Neuhaus/Fischhausen.',
       f=[('Adresse', 'Neuhauser Straße 44, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Sapori Italiani Neuhauser Str. 44 Schliersee'))]),
  dict(id='zum-wofen', name='Wirtshaus „Zum Wofen“ im Wasmeier-Museum', kopf='Altbayerisches Wirtshaus · Neuhaus', bild='wasmeier-freilichtmuseum.jpg', text='Bauernhaus von 1734 im Markus Wasmeier Freilichtmuseum, heute Wirtshaus mit hauseigener Schöpfbrauerei und großem Biergarten. Bayerische Klassiker und Fisch aus dem See.',

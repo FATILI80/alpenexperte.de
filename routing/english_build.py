@@ -86,6 +86,7 @@ b.append(UL([
     '<strong>Klosterstüberl Fischbachau</strong> – Augustiner inn with a vaulted dining room; <strong>Klosterhof zur Post</strong>, Bayrischzell – the best spare ribs.',
     '<strong>Kebap am See</strong>, Rottach-Egern (Tegernsee) – new döner restaurant with real veal. Highly recommended.',
     '<strong>Pizzeria Pinocchio</strong>, Hausham; <strong>Zum Griechen</strong>, Hausham (Greek); <strong>Miesbacher Obst &amp; Gemüse &amp; Feinkost</strong>, Miesbach – a greengrocer with excellent döner and pide.',
+    '<strong>Bäckerei Gritscher</strong>, Josefsthal near Neuhaus – the best cheesecake and mandarin-sour-cream cake.',
     '<strong>Sapori Italiani</strong>, Neuhaus – pizzeria; <strong>Aqua Bistro &amp; Bar</strong>, Schliersee.',
     '<strong>M1 food &amp; drinks</strong>, Schliersee – food, drinks and a party in the evening.',
     '<strong>Spinnradl</strong> at the Spitzingsee – the legendary disco, worth the trip.',
