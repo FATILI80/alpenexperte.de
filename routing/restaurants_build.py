@@ -32,7 +32,7 @@ SCHLIERSEE = [
       f=[('Adresse', 'Bahnhofstraße 2, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Aqua Bistro & Bar Schliersee'))]),
  dict(id='m1-schliersee', name='M1 food & drinks', kopf='Bar & Restaurant · Ortsmitte', text='Essen, Drinks und abends Barbetrieb.', tipp='Hier kann man schön essen, trinken und abends feiern.',
       f=[('Adresse', 'Rathausstraße 2, 83727 Schliersee'), ('Geöffnet', 'laut swipein ab 17 Uhr, sonntags geschlossen – vorab prüfen')], q=[FA, ('swipein', 'https://www.swipein.restaurant/en/restaurant/m1-food-drinks-schliersee-bayern')]),
- dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten – laut wanderlog einer der beliebtesten Gasthöfe im Ort.', tipp='Das Augustiner im Ratskeller ist mein Lieblingswirtshaus im Tal.',
+ dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', bild='ratskeller-schliersee-gaststube.jpg', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten – laut wanderlog einer der beliebtesten Gasthöfe im Ort.', tipp='Das Augustiner im Ratskeller ist mein Lieblingswirtshaus im Tal.',
       f=[('Adresse', 'Rathausstraße 1a, 83727 Schliersee'), ('Kontakt', tel('+4980269205800', '08026 9205800') + ' · ratskeller-schliersee.de')],
       q=[('wanderlog', 'https://wanderlog.com/list/geoCategory/202248/')]),
  dict(id='xaver-terofal', name='Xaver Restaurant + Bar im Terofal', kopf='Bayerisch-modern · am Bauerntheater', text='Im Haus von Xaver Terofal, der 1892 mit Konrad Dreher das Schlierseer Bauerntheater gründete. Bayerische Küche neu interpretiert, Stuben, Terrasse und einer der größten Biergärten am See.',
@@ -87,7 +87,7 @@ TEGERNSEE = [
       f=[('Ort', 'Tegernsee')], q=[('OpenTable', 'https://www.opentable.ie/cuisine/best-bar-and-lounge-restaurants-bavaria-schliersee')]),
 ]
 BAYRISCHZELL = [
- dict(id='klosterhof-zur-post', name='Klosterhof zur Post', kopf='Hotel & Gasthof · Bayrischzell', text='Gasthof mit Hotel in der Ortsmitte von Bayrischzell; Inhaber ist laut Unterkunftsverzeichnis die Benediktinerabtei zum Hl. Kreuz.', tipp='Mein Lieblingsladen in Bayrischzell – die besten Spareribs. Ich liebe es da!',
+ dict(id='klosterhof-zur-post', name='Klosterhof zur Post', kopf='Hotel & Gasthof · Bayrischzell', bild='klosterhof-zur-post-spareribs.jpg', text='Gasthof mit Hotel in der Ortsmitte von Bayrischzell; Inhaber ist laut Unterkunftsverzeichnis die Benediktinerabtei zum Hl. Kreuz.', tipp='Mein Lieblingsladen in Bayrischzell – die besten Spareribs. Ich liebe es da!',
       f=[('Adresse', 'Schulstraße 3, 83735 Bayrischzell')], q=[FA, ('preiswert-uebernachten.de', 'https://www.preiswert-uebernachten.de/bayrischzell/hotel-gasthof-klosterhof-zur-post/7008')]),
 ]
 HAUSHAM = [
