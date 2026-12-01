@@ -82,7 +82,8 @@ b.append(P('Dogs are welcome at the Obere Firstalm – there is always water and
 b.append(H2('food', '🍽 Eating in the valley – my tips'))
 b.append(UL([
     '<strong>Ratskeller Schliersee</strong> (Augustiner beer) – my favourite inn in the valley.',
-    '<strong>Kebap am See</strong>, Schliersee – new döner shop with real veal. Highly recommended.',
+    '<strong>Kebap am See</strong>, Rottach-Egern (Tegernsee) – new döner restaurant with real veal. Highly recommended.',
+    '<strong>Pizzeria Pinocchio</strong>, Hausham; <strong>Zum Griechen</strong>, Hausham (Greek); <strong>Hazar Kebap Haus</strong>, Miesbach.',
     '<strong>Sapori Italiani</strong>, Neuhaus – pizzeria; <strong>Aqua Bistro &amp; Bar</strong>, Schliersee.',
     '<strong>M1 food &amp; drinks</strong>, Schliersee – food, drinks and a party in the evening.',
     '<strong>Spinnradl</strong> at the Spitzingsee – the legendary disco, worth the trip.',

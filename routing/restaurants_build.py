@@ -28,8 +28,6 @@ def karte(r):
 GRID = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;">'
 
 SCHLIERSEE = [
- dict(id='kebap-am-see', name='Kebap am See', kopf='Döner · Schliersee · neu', text='Neuer Dönerladen in Schliersee.', tipp='Richtig gut – Döner mit echtem Kalbfleisch, der Inhaber ist ein echter Döner-Profi. Absolute Empfehlung!',
-      f=[('Lage', 'Schliersee – genaue Adresse auf ' + f'<a href="{MAPS("Kebap am See Schliersee")}" target="_blank" rel="noopener">Google Maps</a>')], q=[FA]),
  dict(id='aqua-bistro', name='Aqua Bistro & Bar', kopf='Bistro · Pizza · Schliersee', text='Bistro und Bar nahe dem Bahnhof Schliersee.', tipp='Gute Pizza – eine meiner Empfehlungen in Schliersee.',
       f=[('Adresse', 'Bahnhofstraße 2, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Aqua Bistro & Bar Schliersee'))]),
  dict(id='m1-schliersee', name='M1 food & drinks', kopf='Bar & Restaurant · Ortsmitte', text='Essen, Drinks und abends Barbetrieb.', tipp='Hier kann man schön essen, trinken und abends feiern.',
@@ -78,6 +76,8 @@ TEGERNSEE = [
  dict(id='ueberfahrt', name='Restaurant Überfahrt', kopf='Fine Dining · 1 Michelin-Stern · Rottach-Egern', text='Gourmetrestaurant im Althoff Seehotel Überfahrt, Küchenchefin Cornelia Fischer; zwei Menüs mit vier bis sechs Gängen, eines davon vegetarisch.',
       f=[('Adresse', 'Überfahrtstraße 10, 83700 Rottach-Egern'), ('Geöffnet', 'abends; Ruhetage und Zeiten laut Guide Michelin vorab prüfen')],
       q=[('Guide Michelin', 'https://guide.michelin.com/en/bayern/rottach-egern/restaurant/restaurant-uberfahrt')]),
+ dict(id='kebap-am-see', name='Kebap am See', kopf='Döner · Rottach-Egern · neu', text='Neues Döner-Restaurant an der Nördlichen Hauptstraße in Rottach-Egern, zum Essen vor Ort oder zum Mitnehmen.', tipp='Richtig gut – Döner mit echtem Kalbfleisch, der Inhaber ist ein echter Döner-Profi. Absolute Empfehlung!',
+      f=[('Adresse', 'Nördliche Hauptstraße 32, 83700 Rottach-Egern')], q=[FA, ('Google Maps', MAPS('Kebap am See Nördliche Hauptstraße 32 Rottach-Egern'))]),
  dict(id='faehrhuette-14', name='Fährhütte 14', kopf='Restaurant am See · Rottach-Egern', text='Restaurant am Tegernsee-Ufer in Rottach-Egern, im Schlemmer Atlas als „deutsch, weltoffen“ geführt, abends geöffnet.',
       f=[('Ort', 'Rottach-Egern'), ('Geöffnet', 'abends – Zeiten vorab prüfen')], q=[('Schlemmer Atlas', 'https://www.schlemmer-atlas.de/restaurants/deutschland/schliersee/')]),
  dict(id='sassa-bar', name='Sassa Bar', kopf='Bar & Lounge · Tegernsee', text='Bar am Tegernsee, bei OpenTable unter „Bar and lounge“ geführt.',
@@ -86,8 +86,10 @@ TEGERNSEE = [
 HAUSHAM = [
  dict(id='zum-griechen-hausham', name='Zum Griechen', kopf='Griechisch · Hausham', text='Griechisches Restaurant mit Fremdenzimmern an der Schlierseer Straße.', tipp='Der Grieche in Hausham ist super.',
       f=[('Adresse', 'Schlierseer Straße 1, 83734 Hausham')], q=[FA, ('swipein', 'https://www.swipein.restaurant/en/restaurant/zum-griechen-restaurant-fremdenzimmer-hausham')]),
- dict(id='hazar-miesbach', name='Hazar Dönerhaus', kopf='Döner · Miesbach', text='Dönerhaus in Miesbach.', tipp='Für Döner in Miesbach meine Adresse.',
-      f=[('Lage', 'Miesbach – genaue Adresse auf ' + f'<a href="{MAPS("Hazar Dönerhaus Miesbach")}" target="_blank" rel="noopener">Google Maps</a>')], q=[FA]),
+ dict(id='pinocchio-hausham', name='Pizzeria Pinocchio', kopf='Italienisch · Hausham', text='Pizzeria an der Schlierseer Straße in Hausham.', tipp='Der Italiener in Hausham – sehr zu empfehlen.',
+      f=[('Adresse', 'Schlierseer Straße 8, 83734 Hausham')], q=[FA, ('Google Maps', MAPS('Pizzeria Pinocchio Schlierseer Str. 8 Hausham'))]),
+ dict(id='hazar-miesbach', name='Hazar Kebap Haus', kopf='Döner · Miesbach', text='Kebab-Imbiss in der Miesbacher Altstadt.', tipp='Für Döner in Miesbach meine Adresse.',
+      f=[('Adresse', 'Kirchgasse 8, 83714 Miesbach')], q=[FA, ('Google Maps', MAPS('Hazar Kebap Haus Kirchgasse 8 Miesbach'))]),
 ]
 LEITZACH = [
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Terrasse und Kinderspielplatz.',
@@ -114,7 +116,7 @@ b.append(H2('einkaufen', '🛒 Einkaufen') + '<ul style="line-height:1.8;color:#
             ('EDEKA', 'Supermarkt in Schliersee', 'EDEKA Schliersee'),
             ('Netto', 'Discounter in Schliersee', 'Netto Schliersee'),
             ('Intersport', 'Sportgeschäft in Schliersee – finde ich richtig cool, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
-         + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit.</li></ul>')
+         + f'<li><b>Miesbacher Obst &amp; Gemüse &amp; Feinkost</b> – Obst- und Gemüseladen in Miesbach (<a href="{MAPS("Miesbacher Obst Gemüse Feinkost Miesbach")}" target="_blank" rel="noopener">Karte</a>), dazu weitere kleine Obst- und Gemüseläden im Tal – frisch für die Brotzeit.</li></ul>')
 b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von mir – ich lebe und arbeite auf der Oberen Firstalm. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 1. Dezember 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
