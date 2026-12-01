@@ -88,3 +88,4 @@ seite('content/gravel/rechtslage-bayern-tirol.html',
       'Rechtslage Gravel Bayern/Tirol', 'Weiter: <a href="/gravel.html">Gravel ab der Firstalm</a> · <a href="/content/mtb/index.html">Mountainbike</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

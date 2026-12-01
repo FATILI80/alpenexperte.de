@@ -217,3 +217,4 @@ seite("vertikale-architektur", 5, "Felsästhetik: Warum der Kalk hier so kletter
 print("fertig")
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

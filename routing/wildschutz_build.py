@@ -58,3 +58,4 @@ seite('content/winter/wildschutzgebiete.html',
       'Wildschutzgebiete', 'Weiter: <a href="/content/winter/skitouren/index.html">Skitouren</a> · <a href="/content/winter/schneeschuh/index.html">Schneeschuh</a> · <a href="/content/winter/index.html">Winter-Guide</a>')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

@@ -133,3 +133,4 @@ for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
 import affiliate_inject; affiliate_inject.main()
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

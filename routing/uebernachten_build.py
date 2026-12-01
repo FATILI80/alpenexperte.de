@@ -82,3 +82,4 @@ seite('content/uebernachten/index.html', 'Übernachten, Tagen & Feiern auf der O
 print('ok')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

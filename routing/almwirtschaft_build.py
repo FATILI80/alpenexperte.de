@@ -74,3 +74,4 @@ seite('content/almwirtschaft/index.html', 'Almwirtschaft im Mangfallgebirge',
       'Almwirtschaft', 'Weiter: <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/huetten.html">Hüttenführer</a> · <a href="/content/botanik/index.html">Pflanzenwelt</a>')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

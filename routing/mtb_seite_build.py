@@ -163,3 +163,4 @@ html = (head.replace("</head>", "") + LOADER.split("<script")[0] + "</head>\n" +
 print("Touren", n, {g: len(v) for g, v in gruppen.items()}, "ohne Werte:", [k for k in T if "laenge_km_brouter" not in E.get(k, {})])
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

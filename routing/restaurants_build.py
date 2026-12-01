@@ -101,3 +101,4 @@ open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok', len(ALLE))
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

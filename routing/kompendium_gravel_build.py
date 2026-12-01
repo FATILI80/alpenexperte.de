@@ -227,3 +227,4 @@ Für die Auffahrt zur Oberen Firstalm heißt das: Entweder 26 W mehr treten oder
 print("fertig")
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

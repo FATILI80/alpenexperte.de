@@ -190,3 +190,4 @@ seite("shinrin-yoku", 5, "Waldbaden: Was Studien über den Wald und unsere Abweh
 print("fertig")
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

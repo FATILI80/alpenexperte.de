@@ -66,3 +66,4 @@ seite('content/kultur_geschichte/bergbau-hausham.html', 'Bergwerk Hausham: Pechk
       '← <a href="/content/kultur_geschichte/index.html">Kultur &amp; Geschichte</a> · <a href="/content/kultur_geschichte/spitzing-chronik.html">Chronik Spitzingsee</a>')
 import affiliate_inject; affiliate_inject.main()
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

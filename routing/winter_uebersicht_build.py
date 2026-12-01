@@ -48,3 +48,4 @@ for f,(crumb,h1,lead,cards,extra) in PAGES.items():
     open(f,'w',encoding='utf-8').write(head+main+tail); print('ok',f)
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

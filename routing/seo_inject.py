@@ -127,8 +127,14 @@ def main():
         body = s[s.find('<main'):] if '<main' in s else s
         img = None
         for m in re.finditer(r'<img\b[^>]*src="(/images/[^"?]+)', body):
-            if 'logo' not in m.group(1) and not m.group(1).endswith('.svg'):
-                img = m.group(1)
+            cand = m.group(1)
+            if cand.endswith('.webp'):
+                basis = re.sub(r'-800\.webp$|\.webp$', '', cand)
+                for ext in ('.jpg', '.jpeg', '.png', '.JPG'):
+                    if os.path.exists(os.path.join(ROOT, __import__('urllib.parse').parse.unquote(basis + ext).lstrip('/'))):
+                        cand = basis + ext; break
+            if 'logo' not in cand and not cand.endswith('.svg'):
+                img = cand
                 break
         fb = '/images/Gravel Pause.jpg' if rel.startswith('content/gravel/') else '/images/wandern-brecherspitz.jpg' if rel.startswith('content/wandern/') else FALLBACK_IMG
         img = BASE + (img or fb).replace(' ', '%20')

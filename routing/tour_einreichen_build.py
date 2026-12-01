@@ -69,3 +69,4 @@ seite('content/gravel/tour-einreichen.html', 'Gravel-Tour einreichen', '✉️ D
       '← <a href="/gravel.html">Zurück zur Gravel-Seite</a> · <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage Bayern & Tirol</a>')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

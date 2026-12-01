@@ -76,3 +76,4 @@ open(p, 'w', encoding='utf-8').write(s)
 print('lang en ok' if 'lang="en"' in s else 'lang?')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

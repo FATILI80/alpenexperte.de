@@ -185,3 +185,4 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

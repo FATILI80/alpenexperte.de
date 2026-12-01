@@ -68,3 +68,4 @@ seite('content/wandern/mit-hund.html',
 import affiliate_inject; affiliate_inject.main()
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()

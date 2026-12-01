@@ -146,3 +146,4 @@ seite("trail-erosion", 3, "Trail-Erosion: Schadet das Bike mehr als der Wandersc
 print("ok")
 
 import seo_inject; seo_inject.main()
+import webp_inject; webp_inject.main()
