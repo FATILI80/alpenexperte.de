@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Startseite: Saison-Block, Aus erster Hand, Touren-Teaser, Neu auf der Seite.
+Idempotent zwischen <!--HOME-START--> und <!--HOME-END--> nach dem Abschnitt „Heute am Berg“."""
+import re
+import sys
+sys.path.insert(0, 'routing')
+
+P = 'index.html'
+W = 'max-width:1100px;margin:26px auto;padding:0 16px;'
+H2 = lambda i, t, sub='': (f'<h2 id="{i}" style="color:#14532d;font-size:1.45rem;margin:0 0 4px;">{t}</h2>'
+                           + (f'<p style="margin:0 0 12px;color:#4b5563;">{sub}</p>' if sub else ''))
+GRID = 'display:grid;grid-template-columns:repeat(auto-fit,minmax(195px,1fr));gap:14px;'
+
+
+def bildkarte(href, img, alt, titel, text, badge=''):
+    return (f'<a href="{href}" style="display:block;background:#fff;border:1px solid #d1e7d6;border-radius:14px;overflow:hidden;text-decoration:none;color:#0f2942;box-shadow:0 2px 8px rgba(0,0,0,.05);">'
+            f'<div style="position:relative;"><img src="/images/{img}" alt="{alt}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">'
+            + (f'<span style="position:absolute;left:8px;top:8px;background:#ea580c;color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;">{badge}</span>' if badge else '')
+            + f'</div><div style="padding:11px 13px;"><strong style="color:#14532d;font-size:1.02rem;">{titel}</strong>'
+            f'<p style="margin:5px 0 0;font-size:.9rem;line-height:1.45;">{text}</p></div></a>')
+
+
+def tourkarte(href, art, titel, km, hm, zeit=''):
+    farbe = '#2563eb' if art == 'Gravel' else '#2e7d32'
+    return (f'<a href="{href}" style="display:block;background:#fff;border:1px solid #e5e7eb;border-left:5px solid {farbe};border-radius:10px;padding:11px 13px;text-decoration:none;color:#0f2942;">'
+            f'<span style="font-size:.74rem;font-weight:700;color:{farbe};">{"🚴" if art == "Gravel" else "🥾"} {art}</span><br>'
+            f'<strong style="color:#14532d;">{titel}</strong><br>'
+            f'<span style="font-size:.86rem;color:#374151;">{km} km · ↑ {hm} Hm' + (f' · {zeit}' if zeit else '') + '</span></a>')
+
+
+teile = []
+# 1) Saison-Block Winter
+teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '❄️ Winter am Spitzing', 'Was jetzt geht – direkt von der Oberen Firstalm aus.')
+             + f'<div style="{GRID}">'
+             + bildkarte('/content/winter/firstalm-rodelbahn.html', 'obere-firstalm-schnee-nov-2026.jpg', 'Obere Firstalm im Schnee', '🛷 Rodelbahn Obere Firstalm',
+                         'Rund 1000 Leihschlitten, Tickets an der Kasse oder an zwei QR-Automaten. Mondscheinrodeln mit Öffnungszeiten.', 'Aus erster Hand')
+             + bildkarte('/content/winter/rodeln-familie.html', 'rodelpiste.jpg', 'Rodelbahn im Winter', '🗺️ Rodelbahnen der Region',
+                         'Über 30 Bahnen von Spitzing bis Tirol – mit Schwierigkeit, Länge, Höhenmetern und Mini-Karten.')
+             + bildkarte('/wetter-webcams.html#schnee', 'AusblickWinterunterfirst.jpg', 'Winterlandschaft unter der Firstalm', '🌨️ Schneelage &amp; Webcams',
+                         'Messstation Spitzingsee, Schneeberichte, Live-Wetter und die Webcams rund um den Sattel.')
+             + bildkarte('/content/skigebiete/index.html', 'rotwand-ausblick-im-winter.jpg', 'Winterblick Richtung Rotwand', '⛷️ Skigebiet Spitzingsee',
+                         'Pisten am Stümpfling und Taubenstein, Lifte und Einkehr im Skigebiet.')
+             + bildkarte('/content/winter/schneeschuh/index.html', 'schneeschuh.jpg', 'Schneeschuhwanderer im Wald', '🥾 Schneeschuh ab der Firstalm',
+                         'Ruhige Wintertouren abseits der Pisten – mit Routen und Ausrüstungstipps.')
+             + '</div></section>')
+
+# 2) Aus erster Hand
+teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Ich lebe und arbeite auf der Oberen Firstalm (1.375 m). Das hier kommt nicht aus dem Reiseführer.')
+             + f'<div style="{GRID}">'
+             + bildkarte('/restaurants.html', 'ratskeller-schliersee-gaststube.jpg', 'Gaststube des Ratskellers Schliersee', '🍽️ Meine Lieblingslokale im Tal',
+                         'Vom Augustiner im Ratskeller über Döner mit echtem Kalbfleisch bis zum besten Käsekuchen – 27 Tipps mit Adresse.')
+             + bildkarte('/content/kultur_geschichte/firstalm-geschichte.html', 'firstalmen.jpg', 'Obere und Untere Firstalm', '📜 Geschichte der Firstalm',
+                         'Unterkunftshaus Ehrensberger, alte Ansichtskarten, der berühmte Skifasching und die Sanierung 2018.')
+             + bildkarte('/content/ausruestung/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zur Brecherspitz', '🎒 Was ich selbst trage',
+                         'Meine Ausrüstung für Sommer und Winter – und worauf es auf den Wegen hier wirklich ankommt.')
+             + bildkarte('/content/fauna/index.html#eigene-fotos', 'gimpel-eberesche.jpg', 'Gimpel in einer Eberesche', '📸 Selbst fotografiert',
+                         'Gimpel, Buchfink und Co. – Tiere, die mir rund um die Alm vor die Linse gekommen sind.')
+             + '</div></section>')
+
+# 3) Touren-Teaser
+teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('touren-teaser', '🧭 Touren mit Höhenprofil', '62 Tourenseiten mit Karte, Höhenprofil und GPX – hier ein paar Klassiker.')
+             + f'<div style="{GRID}">'
+             + tourkarte('/content/wandern/touren/w26.html', 'Wandern', 'Stümpfling &amp; Suttenstein', '3,4', '237', 'ca. 1:40 h')
+             + tourkarte('/content/wandern/touren/w02.html', 'Wandern', 'Bodenschneid (1.669 m)', '3,4', '296', 'ca. 2:00 h')
+             + tourkarte('/content/wandern/touren/w01.html', 'Wandern', 'Brecherspitz (1.683 m)', '3,6', '373', 'ca. 2:25 h')
+             + tourkarte('/content/gravel/touren/f02.html', 'Gravel', 'Schliersee: Bahnhof &amp; Seeufer', '14,4', '61')
+             + tourkarte('/content/gravel/touren/f14.html', 'Gravel', 'Bayrischzell &amp; Ursprungtal', '18,9', '78')
+             + tourkarte('/content/gravel/touren/f04.html', 'Gravel', 'Tegernsee: Bahnhof &amp; Ostufer', '21,0', '396')
+             + '</div><p style="margin:12px 0 0;"><a href="/content/wandern/index.html" style="font-weight:700;color:#14532d;">Alle 35 Wanderrouten →</a> &nbsp;·&nbsp; '
+             '<a href="/gravel.html" style="font-weight:700;color:#1d4ed8;">Alle 71 Gravel-Touren →</a> &nbsp;·&nbsp; '
+             '<a href="/content/gravel/tour-einreichen.html" style="font-weight:700;color:#c2410c;">Eigene Tour einreichen →</a></p></section>')
+
+# 4) Neu auf der Seite
+NEU = [('1.12.2026', '/content/kultur_geschichte/firstalm-geschichte.html', 'Geschichte der Oberen und Unteren Firstalm'),
+       ('1.12.2026', '/restaurants.html', 'Restaurants & Cafés: 27 Lokale, viele mit meinem persönlichen Tipp'),
+       ('1.12.2026', '/content/kultur_geschichte/bergbau-hausham.html', 'Bergwerk Hausham 1860–1966'),
+       ('1.12.2026', '/content/faq/index.html', 'FAQ: die häufigsten Fragen zum Spitzingsee'),
+       ('1.12.2026', '/wetter-webcams.html#schnee', 'Schneelage mit Messstation und Schneeberichten'),
+       ('30.11.2026', '/content/winter/rodeln-familie.html', 'Rodelbahnen: 19 neue Bahnen mit Mini-Karten')]
+teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Neu auf der Seite')
+             + '<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
+             + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'
+                       f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU)
+             + '</ul></section>')
+
+BLOCK = '<!--HOME-START-->\n' + '\n'.join(teile) + '\n<!--HOME-END-->'
+
+s = open(P, encoding='utf-8').read()
+s = re.sub(r'\n?<!--HOME-START-->.*?<!--HOME-END-->', '', s, flags=re.S)
+i = s.index('<section id="heute"')
+j = s.index('</section>', i) + len('</section>')
+s = s[:j] + '\n' + BLOCK + s[j:]
+# Newsletter-Platzhalter entfernen (leeres Versprechen)
+s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-title">.*?</section>\s*', '', s, flags=re.S)
+open(P, 'w', encoding='utf-8').write(s)
+print('home ok')
+import webp_inject; webp_inject.main()
