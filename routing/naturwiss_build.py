@@ -56,6 +56,29 @@ b.append(GRID([
        ('Entstehung', 'Vor rund 18.000 Jahren füllte sich ein Gletscherbecken mit Wasser; heute ist der See 6,5 km lang und 1,5 km breit' + q2(*MUC))], icon='🌊'),
 ]))
 b.append(BOX('<strong>Eis ist kein Weg:</strong> Dass der Spitzingsee früh zufriert, heißt nicht, dass das Eis trägt. Zuflüsse und Abfluss halten Stellen offen oder dünn – Eis nur betreten, wenn die Gemeinde es ausdrücklich freigibt.', '#fef2f2', '#b91c1c'))
+TP_SP = ('tourispo – Badesee Spitzingsee', 'https://tourispo.de/badesee/spitzingsee.html')
+MUC_SP = ('muenchen.de – Spitzingsee', 'https://www.muenchen.de/freizeit/seen/spitzingsee')
+TP_W = ('tourispo – wärmste Seen der Alpenregion Tegernsee Schliersee', 'https://tourispo.de/waermste_seen/alpenregion-tegernsee-schliersee')
+MT_SL = ('muenchen.travel – Schliersee', 'https://www.muenchen.travel/pois/berge-seen/schliersee')
+TP_TE = ('tourispo – Badesee Tegernsee', 'https://tourispo.de/badesee/tegernsee.html')
+MUC_TE = ('muenchen.de – Tegernsee', 'https://www.muenchen.de/en/culture-leisure/lakes/tegernsee')
+SV_TE = ('Servus Tegernsee – Badeplätze am Tegernsee', 'https://servus-tegernsee.de/en/magazine/12-spots-for-bathing-and-swimming-around-lake-tegernsee')
+LGL = ('LGL Bayern – Linkliste der EU-Badegewässer', 'https://www.lgl.bayern.de/gesundheit/hygiene/wasserhygiene/badeseen/eu_badestellen_bayern_links.htm')
+LGL2 = ('LGL Bayern – Badegewässerqualität und Hochwasser', 'https://www.lgl.bayern.de/gesundheit/hygiene/wasserhygiene/badeseen/badwasserqualitaet_hochwasser.htm')
+LRA_MB = ('Landratsamt Miesbach – Schutzzonen an Tegernsee, Schliersee, Spitzingsee (PDF)', 'https://www.landkreis-miesbach.de/media/custom/221_590_1.PDF')
+b.append(H2('baden', '🏊 Baden: Wo, wie warm, wie sauber', 'Im Sommer die häufigste Frage der Gäste auf der Alm.'))
+b.append(TAB(['See', 'Kennzahlen', 'Baden'], [
+    ('<b>Spitzingsee</b>', '950 m lang, 300 m breit, bis 16,3 m tief' + q2(*TP_SP), 'wird im Sommer bis zu etwa 18 °C warm' + q2(*MUC_SP) + ' – kühler als der Schliersee, weil er fast 300 m höher liegt' + q2(*TP_SP) + '. Liegeflächen, Tret- und Ruderbootverleih' + q2(*TP_SP) + '.'),
+    ('<b>Schliersee</b>', '2,22 km², bis 44 m tief' + q2(*TP_W), 'Parkstrandbad mit Nichtschwimmerbereich und Badeaufsicht, Aquapark, Sprungturm und Spielplatz' + q2(*MT_SL) + '. Offizielle EU-Badestellen: Strandbad, Fischhausen und Westerberg' + q2(*LGL) + '.'),
+    ('<b>Tegernsee</b>', '8,93 km², bis 73 m tief' + q2(*TP_W), 'Gmund, Bad Wiessee und Rottach-Egern haben eigene Strandbäder; an der Point gibt es einen feinen Sandstrand' + q2(*TP_TE) + '. Familienfreundlich, weil flach: Seeglas und Kaltenbrunn in Gmund' + q2(*MUC_TE) + '.'),
+]))
+b.append(UL([
+    '<b>Wasserqualität:</b> Die offiziellen EU-Badestellen werden in der Badesaison vom 15. Mai bis 15. September einmal im Monat bakteriologisch untersucht' + q2(*LGL2) + '. Die aktuellen Ergebnisse je Badestelle findest du über die Linkliste des LGL' + q2(*LGL) + '.',
+    '<b>Mit Hund:</b> Am Tegernsee gibt es unterhalb von Gut Kaltenbrunn einen kleinen Badestrand und in Rottach eine große Liegewiese für Hunde; in den anderen Strandbädern sind Hunde nicht erlaubt' + q2(*TP_TE) + '.',
+    '<b>Gelbe Bojen:</b> An Tegernsee, Schliersee und Spitzingsee sind Teile von Wasserfläche und Ufer als Schutzzonen ausgewiesen und mit gelben Bojen markiert' + q2(*LRA_MB) + ' – dort nicht baden oder anlanden.',
+    '<b>Kostenlos baden am Tegernsee:</b> mehrere freie Badeplätze, z. B. an der Point (Überfahrtweg 1) oder der Badeplatz Seerose in Bad Wiessee' + q2(*SV_TE) + '.',
+]))
+b.append(BOX('<b>Aus der Alm-Praxis:</b> Bergseen sind auch im Hochsommer kühler, als sie aussehen. Langsam reingehen, nicht nach dem Aufstieg erhitzt hineinspringen – und mit Kindern im flachen Bereich bleiben.'))
 limno = (b, q2)
 
 # ---------------- MOORE ----------------
@@ -116,10 +139,10 @@ for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
      FIG('ausblick-von-der-obere-firstalm-auf-den-brecherspitz.jpg', 'Blick von der Oberen Firstalm auf den Brecherspitz', 'Blick von der Oberen Firstalm zum Brecherspitz.'),
      [('zonen', '🪨 Zonen'), ('eiszeit', '🧊 Eiszeit'), ('quellen', '📚 Quellen')], geologie,
      'Geologie mit Quellen: Faltenmolasse, Flysch (Kalkgraben-Schichten) und Nördliche Kalkalpen, Kössener Mergel und Hangbewegungen am Spitzingsee, Würm-Eiszeit.', 'Geologie'),
-    ('content/limnologie/index.html', 'Seen: Spitzingsee, Schliersee, Tegernsee', '💧 Seen', 'Wie die Seen gespeist werden, warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde.',
+    ('content/limnologie/index.html', 'Seen & Baden: Spitzingsee, Schliersee, Tegernsee', '💧 Seen &amp; Baden', 'Wo man baden kann, wie warm und wie sauber das Wasser ist – und wie die Seen funktionieren: warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde.',
      FIG('spitzingsee-perfekt.jpg', 'Spitzingsee', 'Der Spitzingsee auf 1.084 m.'),
-     [('seen', '💧 Seen'), ('quellen', '📚 Quellen')], limno,
-     'Seen mit Quellen: Spitzingsee (28 ha, Einzugsgebiet, Abfluss Rote Valepp), Tegernsee und Schliersee mit Ringkanalisation.', 'Seen'),
+     [('seen', '💧 Seen'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
+     'Baden am Spitzingsee, Schliersee und Tegernsee: Strandbäder, Wassertemperatur, Wasserqualität (LGL), Hunde, Schutzzonen – und wie die Seen funktionieren. Mit Quellen.', 'Seen & Baden'),
     ('content/moore/index.html', 'Moore im Landkreis Miesbach', '🌿 Moore', '33 Hochmoore im Landkreis, die Moore am Spitzingsee und an der Roten Valepp, ihre Bedeutung fürs Klima und wie Renaturierung funktioniert – mit amtlichen Zahlen.',
      '', [('moore', '🌿 Moore'), ('spitzing', '💧 Am Spitzingsee'), ('quellen', '📚 Quellen')], moore,
      'Moore mit Quellen: 33 Hochmoore mit 238 ha im Landkreis Miesbach, Klimawirkung, Wiedervernässung, Wattersdorfer Moor.', 'Moore'),

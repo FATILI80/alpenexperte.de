@@ -59,7 +59,16 @@ FIG = lambda img, alt, cap: f'<figure style="margin:10px 0 14px;"><img src="/ima
 def AFF(links): return ('<aside style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;font-size:.95rem;color:#1f2933;margin-top:18px;"><span style="font-size:.75rem;text-transform:uppercase;color:#6b7280;">Anzeige</span><br>'
                         + ' · '.join(f'<a href="https://www.amazon.de/s?k={q}&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">{t}</a>' for t, q in links) + ' bei Amazon</aside>')
 
+RTAB_CSS = ('<style>@media (max-width:640px){table.rtab thead{display:none}table.rtab,table.rtab tbody,table.rtab tr,table.rtab td{display:block;width:100%}'
+            'table.rtab tr{background:#fff;border:1px solid #d1e7d6;border-left:5px solid #2e7d32;border-radius:10px;margin:0 0 10px;padding:6px 4px}'
+            'table.rtab td{border:0!important;padding:3px 9px!important}table.rtab td[data-l]:not(:first-child)::before{content:attr(data-l);display:block;font-size:.78rem;font-weight:700;color:#4b5563}'
+            'table.rtab td:first-child{font-size:1rem}}</style>')
+
+
 def TAB(kopf, zeilen):
+    """Tabelle; auf dem Handy werden die Zeilen zu Karten (CSS oben)."""
+    import html as _h
+    lab = [_h.escape(__import__('re').sub(r'<[^>]+>', '', k), quote=True) for k in kopf]
     th = ''.join(f'<th style="text-align:left;padding:7px 9px;background:#e8f5e9;color:#14532d;border-bottom:2px solid #2e7d32;">{k}</th>' for k in kopf)
-    tr = ''.join('<tr>' + ''.join(f'<td style="padding:6px 9px;border-bottom:1px solid #e5e7eb;vertical-align:top;">{c}</td>' for c in z) + '</tr>' for z in zeilen)
-    return f'<div style="overflow-x:auto;margin:10px 0 14px;"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:#1f2933;"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    tr = ''.join('<tr>' + ''.join(f'<td data-l="{lab[i] if i < len(lab) else ""}" style="padding:6px 9px;border-bottom:1px solid #e5e7eb;vertical-align:top;">{c}</td>' for i, c in enumerate(z)) + '</tr>' for z in zeilen)
+    return f'{RTAB_CSS}<div style="overflow-x:auto;margin:10px 0 14px;"><table class="rtab" style="width:100%;border-collapse:collapse;font-size:.92rem;color:#1f2933;"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
