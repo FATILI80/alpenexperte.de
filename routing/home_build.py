@@ -54,7 +54,7 @@ teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-h
              + bildkarte('/content/ausruestung/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zur Brecherspitz', '🎒 Was ich selbst trage',
                          'Meine Ausrüstung für Sommer und Winter – und worauf es auf den Wegen hier wirklich ankommt.')
              + bildkarte('/content/fauna/index.html#eigene-fotos', 'gimpel-eberesche.jpg', 'Gimpel in einer Eberesche', '📸 Selbst fotografiert',
-                         'Gimpel, Buchfink und Co. – Tiere, die mir rund um die Alm vor die Linse gekommen sind.')
+                         'Gimpel, Buchfink und Co. – Tiere, die mir selbst vor die Linse gekommen sind.')
              + '</div></section>')
 
 # 3) Touren-Teaser

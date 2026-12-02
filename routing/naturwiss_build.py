@@ -78,7 +78,7 @@ b.append(UL([
     '<b>Gelbe Bojen:</b> An Tegernsee, Schliersee und Spitzingsee sind Teile von Wasserfläche und Ufer als Schutzzonen ausgewiesen und mit gelben Bojen markiert' + q2(*LRA_MB) + ' – dort nicht baden oder anlanden.',
     '<b>Kostenlos baden am Tegernsee:</b> mehrere freie Badeplätze, z. B. an der Point (Überfahrtweg 1) oder der Badeplatz Seerose in Bad Wiessee' + q2(*SV_TE) + '.',
 ]))
-b.append(BOX('<b>Aus der Alm-Praxis:</b> Bergseen sind auch im Hochsommer kühler, als sie aussehen. Langsam reingehen, nicht nach dem Aufstieg erhitzt hineinspringen – und mit Kindern im flachen Bereich bleiben.'))
+b.append(BOX('<b>Tipp:</b> Der Spitzingsee bleibt auch im Hochsommer eher kühl (siehe oben). Langsam reingehen statt erhitzt hineinspringen – und mit Kindern im flachen Bereich bleiben.'))
 limno = (b, q2)
 
 # ---------------- MOORE ----------------

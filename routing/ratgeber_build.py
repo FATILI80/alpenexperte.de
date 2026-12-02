@@ -198,11 +198,25 @@ b.append(H2('erstehilfe', '⛑️ Erste Hilfe unterwegs')
 b.append(H2('wetter', '⛈️ Wetter &amp; Lawinen')
  + P('Regen, Wind und Kälte erhöhen das Unfallrisiko – der Wetterbericht gehört zu jeder Tourenplanung' + q('AVS – Fit fürs Bergwandern (PDF)', 'https://alpenverein.it/wp-content/uploads/2025/12/avs-cf-bergwandern-1-auflage-anpassung-7.10.2025.pdf') + '. Live-Wetter, Webcams und den Lawinenlagebericht findest du gebündelt unter <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>; für Wintertouren die <a href="/content/winter/lawinenkunde-grundlagen.html">Lawinen-Grundlagen</a>.')
  + AFF([('Erste-Hilfe-Sets Outdoor', 'Erste+Hilfe+Set+Outdoor'), ('Biwaksäcke', 'Biwaksack'), ('Notfallpfeifen', 'Notfallpfeife')]))
+b.append(H2('spitzing', '📍 Am Spitzing: Wer kommt – und wo es heikel wird')
+ + P('Wer im Spitzinggebiet 112 wählt, landet bei der Integrierten Leitstelle Rosenheim; sie ist für die Landkreise Rosenheim und Miesbach zuständig' + q('Stadt Rosenheim – Integrierte Leitstelle', 'https://www.rosenheim.de/en/citizen-service/safety-security/integrated-control-centre-ils')
+     + '. Für Rettungen aus unwegsamem und alpinem Gelände ist in Bayern per Gesetz die Bergwacht zuständig' + q('DAV – Interview Bergwacht Bayern', 'https://www.alpenverein.de/artikel/interview-bergwacht-rettung_d277f37f-07b3-4662-8e4d-246ac670bfaf')
+     + '; vor Ort ist das die Bergwacht Schliersee, deren Station an der Seewiese auch einen Hubschrauberlandeplatz hat' + q('Abendzeitung – Lawine am Spitzing', 'https://www.abendzeitung-muenchen.de/bayern/brecherspitz-lawine-am-spitzing-heli-im-einsatz-art-273719')
+     + '. Feste Hilfsfristen wie in der Stadt gibt es am Berg nicht – Wetter, Lawinen- und Absturzgefahr können Einsätze verzögern' + q('DAV – Interview Bergwacht Bayern', 'https://www.alpenverein.de/artikel/interview-bergwacht-rettung_d277f37f-07b3-4662-8e4d-246ac670bfaf') + '.')
+ + UL(['<strong>Brecherspitz:</strong> Der Anstieg führt über einen steilen Grashang zum Vorgipfel' + q('DAV – Bergerlebnis Spitzing (PDF)', 'https://magazin.alpenverein.de/files/broschueren/bergerlebnis-spitzing_19322.pdf')
+       + '. Am steilen Südhang beim Abstieg Richtung Obere Firstalm ist es schon zu einem tödlichen Absturz gekommen' + q('Aussiedlerbote – Absturz am Brecherspitz (Polizeimeldung)', 'https://aussiedlerbote.de/en/a-hiker-trips-and-falls-500-feet')
+       + '. Der unmarkierte Ostgrat ist nur etwas für trittsichere, schwindelfreie Bergwanderer mit alpiner Erfahrung' + q('tourentipp.com – Brecherspitz Ostgrat (PDF)', 'https://tourentipp.com/portal/touren/735/pdf/get') + '.',
+       '<strong>Lawinen:</strong> Auch an unseren Voralpenbergen gehen Lawinen ab – etwa südlich der Brecherspitz' + q('Abendzeitung – Lawine am Spitzing', 'https://www.abendzeitung-muenchen.de/bayern/brecherspitz-lawine-am-spitzing-heli-im-einsatz-art-273719')
+       + '. Lagebericht vor jeder Wintertour: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>; Wildschutzgebiete beachten: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.',
+       '<strong>Eis auf dem Spitzingsee:</strong> Früh zugefroren heißt nicht tragfähig – Details auf <a href="/content/limnologie/index.html">Seen &amp; Baden</a>.',
+       '<strong>Rodelbahn Obere Firstalm:</strong> nur zu den Öffnungszeiten befahren, abends mit Licht – <a href="/content/winter/firstalm-rodelbahn.html">Infos zur Rodelbahn</a>.',
+       '<strong>Weidevieh:</strong> Abstand halten, Mutterkühe nicht reizen, Hunde an die Leine – <a href="/content/wandern/mit-hund.html">Wandern mit Hund</a>.'])
+ + BOX('<strong>Merke:</strong> Die häufigste Unfallursache beim Wandern ist der Sturz (siehe oben) – gerade beim Abstieg auf nassem Gras zählen gutes Schuhwerk und genug Zeitreserve.'))
 b.append(q.liste())
 seite('content/sicherheit/index.html', 'Sicherheit beim Bergwandern – DAV-Empfehlungen, Notruf, Erste Hilfe',
       '🛟 Sicher am Berg', 'Die 10 Empfehlungen der Alpenvereine, was die DAV-Unfallstatistik zeigt, wie Notruf und alpines Notsignal funktionieren und was ins Erste-Hilfe-Set gehört – mit Quellen.',
-      IMG('wanderer-bayern.jpg', 'Wanderer auf einer Felsstufe'), [('regeln', '✅ 10 Empfehlungen'), ('unfaelle', '📊 Unfälle'), ('notruf', '🆘 Notruf'), ('erstehilfe', '⛑️ Erste Hilfe'), ('wetter', '⛈️ Wetter'), ('quellen', '📚 Quellen')],
-      ''.join(b), 'Sicherheit beim Bergwandern mit Quellen: 10 Empfehlungen der Alpenvereine, DAV-Unfallstatistik, Notruf 112, alpines Notsignal, Erste Hilfe.', 'Sicherheit')
+      IMG('wanderer-bayern.jpg', 'Wanderer auf einer Felsstufe'), [('regeln', '✅ 10 Empfehlungen'), ('unfaelle', '📊 Unfälle'), ('notruf', '🆘 Notruf'), ('erstehilfe', '⛑️ Erste Hilfe'), ('wetter', '⛈️ Wetter'), ('spitzing', '📍 Am Spitzing'), ('quellen', '📚 Quellen')],
+      ''.join(b), 'Sicherheit beim Bergwandern mit Quellen: Leitstelle Rosenheim, Bergwacht Schliersee, Gefahrenstellen am Spitzing, 10 Empfehlungen der Alpenvereine, DAV-Unfallstatistik, Notruf 112, alpines Notsignal, Erste Hilfe.', 'Sicherheit')
 
 import seo_inject; seo_inject.main()
 
