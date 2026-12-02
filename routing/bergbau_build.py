@@ -53,7 +53,7 @@ b.append(BOX('Mit dem Rad hin: Unsere Gravel-Tour <a href="/content/gravel/toure
 b.append(H2('weiter', '🔗 Weiterlesen'))
 b.append(UL(['Ausführliche Ortsgeschichte: Chronik Hausham, Band 1 – Ortsgeschichte und Bergwerksgeschichte (Gemeinde Hausham 2002, S. 181–373).' + q(*WIKI),
              'Wie die Bahn wegen der Kohle kam: <a href="/content/kultur_geschichte/index.html#verkehr">Bahn &amp; Wege</a>.',
-             'Wie die Kohle entstand: <a href="/content/geologie/index.html">Geologie des Mangfallgebirges</a>.']))
+             'Wie die Kohle entstand: <a href="/content/natur/index.html#zonen">Geologie des Mangfallgebirges</a>.']))
 b.append(q.liste())
 
 seite('content/kultur_geschichte/bergbau-hausham.html', 'Bergwerk Hausham: Pechkohle 1860–1966 – Geschichte & Fördergerüst',

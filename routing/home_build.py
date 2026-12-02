@@ -72,14 +72,16 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('2.12.2026', '/content/familie/index.html', 'Mit Kindern: Kinderwagen-Wege, Spielplätze, Rodeln'),
+NEU = [('2.12.2026', '/content/natur/index.html', 'Natur am Spitzing: Gestein, Moore und Bergwald auf einer Seite'),
+       ('2.12.2026', '/content/sicherheit/index.html#spitzing', 'Sicherheit am Spitzing: Bergwacht, Brecherspitz, Eis, Weidevieh'),
+       ('2.12.2026', '/content/limnologie/index.html', 'Seen & Baden: Wasserqualität, Badestellen, Hunde'),
+       ('2.12.2026', '/content/familie/index.html', 'Mit Kindern: Kinderwagen-Wege, Spielplätze, Rodeln'),
        ('2.12.2026', '/content/schlechtwetter/index.html', 'Schlechtwetter-Tipps: Museen, Destillerien, Sauna'),
        ('1.12.2026', '/content/kultur_geschichte/firstalm-geschichte.html', 'Geschichte der Oberen und Unteren Firstalm'),
        ('1.12.2026', '/restaurants.html', 'Restaurants & Cafés: 27 Lokale, viele mit meinem persönlichen Tipp'),
        ('1.12.2026', '/content/kultur_geschichte/bergbau-hausham.html', 'Bergwerk Hausham 1860–1966'),
        ('1.12.2026', '/content/faq/index.html', 'FAQ: die häufigsten Fragen zum Spitzingsee'),
-       ('1.12.2026', '/wetter-webcams.html#schnee', 'Schneelage mit Messstation und Schneeberichten'),
-       ('30.11.2026', '/content/winter/rodeln-familie.html', 'Rodelbahnen: 19 neue Bahnen mit Mini-Karten')]
+       ('1.12.2026', '/wetter-webcams.html#schnee', 'Schneelage mit Messstation und Schneeberichten')]
 teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Neu auf der Seite')
              + '<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
              + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'

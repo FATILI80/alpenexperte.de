@@ -3,7 +3,7 @@
 import sys; sys.path.insert(0, 'routing')
 from kern import Q, CARD, seite, H2, P, BOX, GRID, FIG, UL, TAB
 
-WEITER = 'Weiter: <a href="/content/geologie/index.html">Geologie</a> · <a href="/content/limnologie/index.html">Seen</a> · <a href="/content/moore/index.html">Moore</a> · <a href="/content/forstwirtschaft/index.html">Bergwald</a> · <a href="/wetter-webcams.html">Wetter</a>'
+WEITER = 'Weiter: <a href="/content/natur/index.html">Natur am Spitzing</a> · <a href="/content/limnologie/index.html">Seen &amp; Baden</a> · <a href="/content/botanik/index.html">Pflanzen</a> · <a href="/content/fauna/index.html">Tiere</a> · <a href="/wetter-webcams.html">Wetter</a>'
 
 # ---------------- GEOLOGIE ----------------
 q = Q()
@@ -82,7 +82,7 @@ b.append(BOX('<b>Tipp:</b> Der Spitzingsee bleibt auch im Hochsommer eher kühl 
 limno = (b, q2)
 
 # ---------------- MOORE ----------------
-q3 = Q()
+q3 = q
 LTM = ('Bayerischer Landtag – Drucksache 18/4536: Moore und Moorrenaturierung in Oberbayern (PDF)', 'https://www1.bayern.landtag.de/www/ElanTextAblage_WP18/Drucksachen/Schriftliche%20Anfragen/18_0004536.pdf')
 BNM = ('Bund Naturschutz – Pressemitteilung Moorrenaturierung im Alpenraum (PDF)', 'https://bund-naturschutz.de/fileadmin/_migrated/news_uploads/PM_FA_39_08_Moore_Alpenvorland_ccalps.pdf')
 LRA = ('Landratsamt Bad Tölz – NSG Ellbach- und Kirchseemoor: Hochmoor-Renaturierung (PDF)', 'https://lra-toelz.de/export/download.php?id=3926')
@@ -109,7 +109,7 @@ b.append(BOX('Moore sind trittempfindlich: auf Wegen und Stegen bleiben, Hunde a
 moore = (b, q3)
 
 # ---------------- FORST ----------------
-q4 = Q()
+q4 = q
 BWP = ('Bergwaldprojekt – Dossier Schliersee (PDF)', 'https://bergwaldprojekt.de/sites/default/files/bwp_schliersee_dossier.pdf')
 N2K = ('BaySF – Natura-2000-Gebiete im Forstbetrieb Schliersee (Stand 01.12.2025, PDF)', 'https://www.baysf.de/index.php/system/files/doc/natura-2000-schliersee.pdf')
 SCH = ('BaySF – Schaufütterung Spitzingsee (PDF)', 'https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf')
@@ -135,20 +135,10 @@ b.append(P('Welche Baumarten den Bergmischwald bilden, steht in der <a href="/co
 forst = (b, q4)
 
 for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
-    ('content/geologie/index.html', 'Geologie rund um Spitzingsee und Schliersee', '🪨 Geologie', 'Molasse, Flysch und Kalkalpen auf engstem Raum, die Kössener Mergel am Spitzing und wie die Eiszeit die Seen geformt hat – mit Fachquellen.',
-     FIG('ausblick-von-der-obere-firstalm-auf-den-brecherspitz.jpg', 'Blick von der Oberen Firstalm auf den Brecherspitz', 'Blick von der Oberen Firstalm zum Brecherspitz.'),
-     [('zonen', '🪨 Zonen'), ('eiszeit', '🧊 Eiszeit'), ('quellen', '📚 Quellen')], geologie,
-     'Geologie mit Quellen: Faltenmolasse, Flysch (Kalkgraben-Schichten) und Nördliche Kalkalpen, Kössener Mergel und Hangbewegungen am Spitzingsee, Würm-Eiszeit.', 'Geologie'),
     ('content/limnologie/index.html', 'Seen & Baden: Spitzingsee, Schliersee, Tegernsee', '💧 Seen &amp; Baden', 'Wo man baden kann, wie warm und wie sauber das Wasser ist – und wie die Seen funktionieren: warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde.',
      FIG('spitzingsee-perfekt.jpg', 'Spitzingsee', 'Der Spitzingsee auf 1.084 m.'),
      [('seen', '💧 Seen'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
      'Baden am Spitzingsee, Schliersee und Tegernsee: Strandbäder, Wassertemperatur, Wasserqualität (LGL), Hunde, Schutzzonen – und wie die Seen funktionieren. Mit Quellen.', 'Seen & Baden'),
-    ('content/moore/index.html', 'Moore im Landkreis Miesbach', '🌿 Moore', '33 Hochmoore im Landkreis, die Moore am Spitzingsee und an der Roten Valepp, ihre Bedeutung fürs Klima und wie Renaturierung funktioniert – mit amtlichen Zahlen.',
-     '', [('moore', '🌿 Moore'), ('spitzing', '💧 Am Spitzingsee'), ('quellen', '📚 Quellen')], moore,
-     'Moore mit Quellen: 33 Hochmoore mit 238 ha im Landkreis Miesbach, Klimawirkung, Wiedervernässung, Wattersdorfer Moor.', 'Moore'),
-    ('content/forstwirtschaft/index.html', 'Bergwald und Forstwirtschaft am Spitzingsee', '🌲 Bergwald & Forst', 'Warum der Wald hier vor allem Schutzwald ist, was der Forstbetrieb Schliersee macht und wo man im Winter Rotwild beobachten kann.',
-     '', [('bergwald', '🌲 Bergwald'), ('quellen', '📚 Quellen')], forst,
-     'Bergwald mit Quellen: Schutzwald, Forstbetrieb Schliersee, Natura 2000, Rotwild-Schaufütterung Spitzingsee, Landschaftsschutzgebiet.', 'Bergwald & Forst'),
 ]:
     body.append(qq.liste())
     seite(pfad, titel, h1, intro, hero, nav, ''.join(body), desc, crumb, WEITER)
@@ -157,3 +147,14 @@ import affiliate_inject; affiliate_inject.main()
 
 import seo_inject; seo_inject.main()
 import webp_inject; webp_inject.main()
+
+# ---------- Natur am Spitzing: Geologie + Moore + Bergwald auf einer Seite ----------
+gb, _ = geologie; mb, _ = moore; fb, _ = forst
+body = list(gb) + list(mb) + list(fb) + [q.liste()]
+seite('content/natur/index.html', 'Natur am Spitzing: Gestein, Moore & Bergwald', '🌿 Natur am Spitzing',
+      'Drei Gesteinswelten auf wenigen Kilometern, die Moore am Spitzingsee und an der Roten Valepp, und warum der Wald hier vor allem Schutzwald ist – mit Fach- und Amtsquellen.',
+      FIG('ausblick-von-der-obere-firstalm-auf-den-brecherspitz.jpg', 'Blick von der Oberen Firstalm auf den Brecherspitz', 'Blick von der Oberen Firstalm zum Brecherspitz.'),
+      [('zonen', '🪨 Gestein'), ('eiszeit', '🧊 Eiszeit'), ('moore', '🌿 Moore'), ('spitzing', '💧 Am Spitzingsee'), ('bergwald', '🌲 Bergwald'), ('quellen', '📚 Quellen')],
+      ''.join(body),
+      'Natur am Spitzingsee mit Quellen: Molasse, Flysch, Kalkalpen und Kössener Mergel, Eiszeit, 33 Hochmoore im Landkreis Miesbach, Moore an der Roten Valepp, Schutzwald und Forstbetrieb Schliersee.',
+      'Natur am Spitzing', WEITER)

@@ -72,6 +72,21 @@
   ],
   "redirects": [
     {
+      "source": "/content/forstwirtschaft(/|/index\\.html)?",
+      "destination": "/content/natur/index.html#bergwald",
+      "permanent": true
+    },
+    {
+      "source": "/content/moore(/|/index\\.html)?",
+      "destination": "/content/natur/index.html#moore",
+      "permanent": true
+    },
+    {
+      "source": "/content/geologie(/|/index\\.html)?",
+      "destination": "/content/natur/index.html#zonen",
+      "permanent": true
+    },
+    {
       "source": "/region/tegernsee/geschichte/huetten",
       "destination": "/huetten.html",
       "permanent": true
@@ -4228,7 +4243,7 @@
     },
     {
       "source": "/almwald-beweidung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4403,7 +4418,7 @@
     },
     {
       "source": "/bedeutende-moorgebiete-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -4418,7 +4433,7 @@
     },
     {
       "source": "/bergmischwald-natuerliche-waldgesellschaft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4433,7 +4448,7 @@
     },
     {
       "source": "/bergwald-im-wandel(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4513,7 +4528,7 @@
     },
     {
       "source": "/buche-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4573,7 +4588,7 @@
     },
     {
       "source": "/content/almwald-beweidung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4668,7 +4683,7 @@
     },
     {
       "source": "/content/bedeutende-moorgebiete-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -4683,7 +4698,7 @@
     },
     {
       "source": "/content/bergmischwald-natuerliche-waldgesellschaft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4693,7 +4708,7 @@
     },
     {
       "source": "/content/bergwald-im-wandel(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4758,12 +4773,12 @@
     },
     {
       "source": "/content/buche-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/die-alpidische-gebirgsbildung(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -4788,12 +4803,12 @@
     },
     {
       "source": "/content/erdbeben(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/erdgeschichte-auf-einen-blick(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -4813,7 +4828,7 @@
     },
     {
       "source": "/content/fichte-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4833,7 +4848,7 @@
     },
     {
       "source": "/content/flyschzone(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -4848,27 +4863,27 @@
     },
     {
       "source": "/content/forstliche-foerderprogramme(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwege-management(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/fossilien-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/gefaehrdung-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/geomorphologie(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -4878,12 +4893,12 @@
     },
     {
       "source": "/content/gesteine-spitzingsattel(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/gesteinskreislauf-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -4913,12 +4928,12 @@
     },
     {
       "source": "/content/hochmoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/holzernte-ruecketechniken(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4948,7 +4963,7 @@
     },
     {
       "source": "/content/jagd-und-wald-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -4963,7 +4978,7 @@
     },
     {
       "source": "/content/karst-und-hoehlen(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5038,7 +5053,7 @@
     },
     {
       "source": "/content/mineralien-und-bodenschaetze(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5048,52 +5063,52 @@
     },
     {
       "source": "/content/molassebecken-alpenvorland(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/moor-klima-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moor-wasserhaushalt-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore-archive-naturgeschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore-biodiversitaet-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore-mensch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moorrenaturierung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moorschutz-bayern-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moorvegetation-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -5123,7 +5138,7 @@
     },
     {
       "source": "/content/nachhaltige-waldwirtschaft-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5138,7 +5153,7 @@
     },
     {
       "source": "/content/niedermoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -5148,7 +5163,7 @@
     },
     {
       "source": "/content/noerdliche-kalkalpen(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5223,7 +5238,7 @@
     },
     {
       "source": "/content/schichtstufen-und-reliefentwicklung(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5348,7 +5363,7 @@
     },
     {
       "source": "/content/tanne-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5378,7 +5393,7 @@
     },
     {
       "source": "/content/tektonik(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5398,12 +5413,12 @@
     },
     {
       "source": "/content/tierwelt-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/torfmoose-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -5433,22 +5448,22 @@
     },
     {
       "source": "/content/vergletscherung(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/wald-klimawandel-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/waldboden-humus(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/waldverjuengung-naturverjuengung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5518,7 +5533,7 @@
     },
     {
       "source": "/content/wildbachverbauung-schutzwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5563,7 +5578,7 @@
     },
     {
       "source": "/die-alpidische-gebirgsbildung(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5608,12 +5623,12 @@
     },
     {
       "source": "/erdbeben(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/erdgeschichte-auf-einen-blick(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5638,7 +5653,7 @@
     },
     {
       "source": "/fichte-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5668,7 +5683,7 @@
     },
     {
       "source": "/flyschzone(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5683,22 +5698,22 @@
     },
     {
       "source": "/forstliche-foerderprogramme(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/forstwege-management(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/forstwirtschaft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/fossilien-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5723,17 +5738,17 @@
     },
     {
       "source": "/gefaehrdung-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/geologie(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/geomorphologie(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5743,12 +5758,12 @@
     },
     {
       "source": "/gesteine-spitzingsattel(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/gesteinskreislauf-im-alpenraum(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5778,7 +5793,7 @@
     },
     {
       "source": "/hochmoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -5788,7 +5803,7 @@
     },
     {
       "source": "/holzernte-ruecketechniken(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5818,7 +5833,7 @@
     },
     {
       "source": "/jagd-und-wald-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -5828,7 +5843,7 @@
     },
     {
       "source": "/karst-und-hoehlen(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5943,7 +5958,7 @@
     },
     {
       "source": "/mineralien-und-bodenschaetze(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -5953,57 +5968,57 @@
     },
     {
       "source": "/molassebecken-alpenvorland(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/moor-klima-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moor-wasserhaushalt-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moore(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moore-archive-naturgeschichte-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moore-biodiversitaet-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moore-mensch-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moorrenaturierung-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moorschutz-bayern-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/moorvegetation-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -6043,7 +6058,7 @@
     },
     {
       "source": "/nachhaltige-waldwirtschaft-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -6063,7 +6078,7 @@
     },
     {
       "source": "/niedermoore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -6073,7 +6088,7 @@
     },
     {
       "source": "/noerdliche-kalkalpen(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -6173,7 +6188,7 @@
     },
     {
       "source": "/schichtstufen-und-reliefentwicklung(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -6318,7 +6333,7 @@
     },
     {
       "source": "/tanne-bergwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -6353,7 +6368,7 @@
     },
     {
       "source": "/tektonik(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -6373,12 +6388,12 @@
     },
     {
       "source": "/tierwelt-moore-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/torfmoose-bayerische-voralpen(/|/index\\.html)?",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
@@ -6408,22 +6423,22 @@
     },
     {
       "source": "/vergletscherung(/|/index\\.html)?",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/wald-klimawandel-voralpen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/waldboden-humus(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/waldverjuengung-naturverjuengung(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -6508,7 +6523,7 @@
     },
     {
       "source": "/wildbachverbauung-schutzwald(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -6793,77 +6808,77 @@
     },
     {
       "source": "/content/geologie/erdgeschichte-auf-einen-blick.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/gesteinskreislauf-im-alpenraum.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/gesteine-spitzingsattel.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/tektonik.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/geomorphologie.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/karst-und-hoehlen.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/molassebecken-alpenvorland.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/flyschzone.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/vergletscherung.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/schichtstufen-und-reliefentwicklung.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/fossilien-im-alpenraum.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/mineralien-und-bodenschaetze.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/noerdliche-kalkalpen.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/erdbeben.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
       "source": "/content/geologie/die-alpidische-gebirgsbildung.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -6943,152 +6958,152 @@
     },
     {
       "source": "/content/moore/moore-mensch-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-archive-naturgeschichte-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/niedermoore-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/hochmoore-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/torfmoose-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moorvegetation-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moor-wasserhaushalt-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moorschutz-bayern-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moor-klima-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/tierwelt-moore-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moorrenaturierung-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/gefaehrdung-moore-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/moore-biodiversitaet-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/moore/bedeutende-moorgebiete-bayerische-voralpen.html",
-      "destination": "/content/moore/index.html",
+      "destination": "/content/natur/index.html#moore",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/wald-klimawandel-voralpen.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/holzernte-ruecketechniken.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/waldboden-humus.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/bergmischwald-natuerliche-waldgesellschaft.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/almwald-beweidung.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/fichte-bergwald.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/bergwald-im-wandel.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/tanne-bergwald.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/buche-bergwald.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/forstliche-foerderprogramme.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/waldverjuengung-naturverjuengung.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/wildbachverbauung-schutzwald.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/jagd-und-wald-voralpen.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/nachhaltige-waldwirtschaft-voralpen.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/content/forstwirtschaft/forstwege-management.html",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
@@ -7328,7 +7343,7 @@
     },
     {
       "source": "/content/praxis/geologie.html",
-      "destination": "/content/geologie/index.html",
+      "destination": "/content/natur/index.html#zonen",
       "permanent": true
     },
     {
@@ -7373,27 +7388,27 @@
     },
     {
       "source": "/waldkrankheit(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/ressourcen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/symptome(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/ursachen(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/zukunft(/|/index\\.html)?",
-      "destination": "/content/forstwirtschaft/index.html",
+      "destination": "/content/natur/index.html#bergwald",
       "permanent": true
     },
     {
