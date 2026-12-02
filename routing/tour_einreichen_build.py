@@ -24,6 +24,7 @@ GPX-Datei: hängt an
 
 Fotos: [ ] keine  [ ] hängen an – alle von mir selbst aufgenommen
 Nennung auf der Seite als (Vorname, Spitzname oder „anonym“):
+Optional – ein, zwei Sätze über dich für deine Profilseite:
 
 [ ] Ich bin die Tour selbst gefahren.
 [ ] Die Tour führt nur über Wege, die fürs Rad erlaubt sind (Bayern: geeignete Wege; Tirol: freigegebene MTB-Routen).
@@ -51,6 +52,8 @@ body = (
      f'<b>Keine Schutzgebiete in der Sperrzeit</b> – z. B. die <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a> im Rotwandgebiet.',
      '<b>Region:</b> Start oder Ziel im Raum Spitzingsee, Schliersee, Tegernsee, Mangfallgebirge oder angrenzendes Tirol.',
      '<b>Ehrliche Angaben</b> zu Länge, Höhenmetern, Schotteranteil und schwierigen Stellen (Schiebepassagen, Steilstücke, Furten).']) +
+ H2('profil', '🚴 Deine Profilseite') +
+ P('Jede veröffentlichte Tour steht auf der Gravel-Seite im Block „Von euch gefahren“ und hat eine eigene Seite mit Karte, Höhenprofil und GPX. Mit deinem Namen bekommst du eine Profilseite mit allen deinen Touren. Besucher können dir „folgen“: Ihr Browser merkt sich das und markiert deine neuen Touren beim nächsten Besuch, außerdem gibt es einen RSS-Feed. Für Touren gibt es einen ❤️-Zähler. Dabei speichern wir keine Daten über die Besucher.') +
  H2('fotos', '📷 Fotos') +
  P('Gern – aber nur Bilder, die du selbst aufgenommen hast. Mit dem Einreichen erlaubst du uns, sie zusammen mit der Tour auf alpenexperte.de zu zeigen; wir nennen dich als Fotograf. Bitte keine Fotos, auf denen fremde Personen erkennbar sind, und keine Kennzeichen.') +
  H2('komoot', '🔗 Komoot & Strava') +
