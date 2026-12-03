@@ -103,7 +103,7 @@ SPITZING = [
       q=[('bergwelten', BW + 'rotwandhaus'), ('hoehenrausch', HR + 'rotwandhaus/'), ('muenchen.de', MU + 'spitzingsee')]),
  dict(id='taubensteinhaus', name='Taubensteinhaus', hoehe='1.567 m', kopf='DAV Sektion München · Kategorie II', bild='taubensteinhaus.jpg', tags='eub',
       text='Aussichtsloge zwischen Aiplspitz und Rotwand, 15 Minuten von der Bergstation der Taubensteinbahn. Stützpunkt für Taubenstein, Jägerkamp, Hochmiesing und Rotwand. 2022 von der Sektion Bergbund an die Sektion München übergegangen.',
-      f=[('Geöffnet', 'Sommersaison ab Mitte Mai; 2026 bis 7. November'), ('Übernachtung', '15 Betten, 35 Lagerplätze (bergwelten)'), ('Zustieg', '15 min ab Bergstation; 1:30 h ab Spitzingsee'),
+      f=[('Geöffnet', 'Sommersaison ab Mitte Mai; 2026 bis 7. November. Im Winter geschlossen (laut DAV Sektion München, Stand 12/2026)'), ('Übernachtung', '15 Betten, 35 Lagerplätze (bergwelten)'), ('Zustieg', '15 min ab Bergstation; 1:30 h ab Spitzingsee'),
          ('Kontakt', tel('+491712255033', '0171 2255033') + ' · info@taubensteinhaus.de')],
       q=[('Alpenverein München & Oberland', 'https://www.alpenverein-muenchen-oberland.de/taubensteinhaus'), ('bergwelten', BW + 'taubensteinhaus'),
          ('Saisonende 2026', 'https://www.alpenverein-muenchen-oberland.de/presse/medieninfos-2026/2026-09-10-saisonende-auf-den-huetten-des-alpenvereins-muenchen-oberland')]),
