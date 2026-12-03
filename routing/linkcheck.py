@@ -14,7 +14,7 @@ bad = {}
 
 def pruefe(u, basis, herkunft):
     u = urllib.parse.unquote(u)
-    if re.match(r"(https?:|mailto:|tel:|data:|javascript:|//|\{|\$\{)", u) or not u.strip():
+    if re.match(r"(https?:|mailto:|tel:|data:|javascript:|//|\{|\$\{|/_vercel/)", u) or not u.strip():
         return
     p = u.lstrip("/") if u.startswith("/") else os.path.normpath(os.path.join(basis, u))
     if any(os.path.isfile(c) for c in (p, p + "index.html", os.path.join(p, "index.html"), p + ".html")) or p in ("", "."):
