@@ -101,6 +101,7 @@ def autorbox(rel):
 
 def main():
     import rechtslinks_inject; rechtslinks_inject.main()
+    import breadcrumb_inject; breadcrumb_inject.main()
     for rel in dateien():
         p = os.path.join(ROOT, rel)
         s = open(p, encoding='utf-8').read()
