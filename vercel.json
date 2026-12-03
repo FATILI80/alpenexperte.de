@@ -72,6 +72,11 @@
   ],
   "redirects": [
     {
+      "source": "/alpenaustausch(/|/index\\.html)?",
+      "destination": "/content/gravel/tour-einreichen.html",
+      "permanent": true
+    },
+    {
       "source": "/content/forstwirtschaft(/|/index\\.html)?",
       "destination": "/content/natur/index.html#bergwald",
       "permanent": true

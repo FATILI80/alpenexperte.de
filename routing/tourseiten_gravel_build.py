@@ -169,7 +169,8 @@ for idx, (rid, card, gp, g) in enumerate(touren):
     body += TX.abschnitte(pr['messages'], 'gravel') + TX.anstiege(coords, 'gravel')
     body += H2('hinweise', 'ℹ️ Gut zu wissen') + UL([hinweis,
              'Wetter, Webcams und Schneelage vorab prüfen: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.',
-             'Anreise mit Bahn und Bus zum Spitzingsattel: <a href="/anreise.html">Anreise &amp; Parken</a>.'])
+             'Anreise mit Bahn und Bus zum Spitzingsattel: <a href="/anreise.html">Anreise &amp; Parken</a>.',
+             '<b>Ohne Gewähr:</b> Beschreibung, Zeiten und GPX sind eine unverbindliche Orientierungshilfe. Wetter, Lawinenlage und Sperrungen prüfst du selbst – unterwegs bist du auf eigene Verantwortung.'])
     body += TX.aehnliche(rid, ALLE, '/gravel.html')
     ergebnis.append((rid, slug, name, laenge, hm))
     intro = (f'{kmfmt(laenge)} km und {tsd(hm)} Höhenmeter ab {E(start)}'

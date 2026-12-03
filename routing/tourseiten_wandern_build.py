@@ -166,7 +166,8 @@ for idx, (rid, card, gp, g) in enumerate(touren):
              'Gehzeiten nach DAV-Formel ohne Pausen. Trittsicherheit und Wetter entscheiden mehr als die Zahl – Tipps im <a href="/content/sicherheit/index.html">Sicherheits-Ratgeber</a>.',
              'Im Winter (1.12.–14.7.) gelten im Rotwandgebiet Betretungsverbote abseits der Wege: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.',
              'Einkehr unterwegs: <a href="/huetten.html">Hüttenführer</a> · mit Hund: <a href="/content/wandern/mit-hund.html">Regeln &amp; Tipps</a>.',
-             'Wetter und Webcams vorab: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.'])
+             'Wetter und Webcams vorab: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.',
+             '<b>Ohne Gewähr:</b> Beschreibung, Zeiten und GPX sind eine unverbindliche Orientierungshilfe. Wetter, Lawinenlage und Sperrungen prüfst du selbst – unterwegs bist du auf eigene Verantwortung.'])
     body += TX.aehnliche(rid, ALLE, '/content/wandern/index.html')
     ergebnis.append((rid, slug, name, laenge, hm))
     intro = (f'{fakten[0][1]}, {fakten[1][1]}' + (f', {fakten[2][1]}' if fakten[2][1] != '–' else '') + (f', Schwierigkeit {grad}' if grad else '') + f' – Start: {E(start)}. Mit Karte, Höhenprofil, Wegeart und GPX-Download.')
