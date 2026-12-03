@@ -42,6 +42,8 @@ teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '�
                          'Pisten am Stümpfling und Taubenstein, Lifte und Einkehr im Skigebiet.')
              + bildkarte('/content/winter/schneeschuh/index.html', 'schneeschuh.jpg', 'Schneeschuhwanderer im Wald', '🥾 Schneeschuh ab der Firstalm',
                          'Ruhige Wintertouren abseits der Pisten – mit Routen und Ausrüstungstipps.')
+             + bildkarte('/huetten.html#lyra-alm', 'lyra-alm-terrasse.jpg', 'Terrasse der Lyra Alm Schirmbar', '☂️ Lyra Alm Schirmbar',
+                         'Gehört zur Oberen Firstalm: direkt am Pistenende am Lyralift, nur im Winter – Pizza, Germknödel und unser Chili con carne.')
              + '</div></section>')
 
 # 2) Aus erster Hand
