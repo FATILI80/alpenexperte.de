@@ -13,6 +13,7 @@ import html, json, math, os, re, sys
 sys.path.insert(0, 'routing')
 from bs4 import BeautifulSoup
 from kern import seite, H2, P, BOX, UL
+import tour_extras as TX
 
 E = lambda t: html.escape(t, quote=False)
 ORDNER = 'content/gravel/touren'
@@ -121,6 +122,9 @@ for mk in soup.select('.mini-karte[data-route]'):
     touren.append((rid, card, gp, g))
 
 BLAU = lambda t: f'<span style="display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:.92rem;"><b>{t[0]}</b><br>{t[1]}</span>'
+def _nm(t):
+    return 'Gravel-Tour ' + re.sub(r'^Ziel:\s*', '', t) if t.startswith('Ziel:') else t
+ALLE = [(_r, E(_nm(_c.find(['h3', 'h4']).get_text(' ', strip=True))), int(_g['properties']['track-length']), int(_g['properties']['filtered ascend']), f'/{ORDNER}/{_r.lower()}.html') for _r, _c, _gp, _g in touren]
 ergebnis = []
 for idx, (rid, card, gp, g) in enumerate(touren):
     pr = g['properties']; coords = g['geometry']['coordinates']
@@ -162,15 +166,17 @@ for idx, (rid, card, gp, g) in enumerate(touren):
               'in Bayern nur Wege, die dafür geeignet sind. Details: <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage Bayern &amp; Tirol</a>.'
     if italien:
         hinweis = 'Mehrtagestour über die Alpen: Etappen, Unterkünfte und Rückreise vorher planen. In Österreich und Italien gelten eigene Regeln für Radfahrer auf Forstwegen – ' + hinweis
+    body += TX.abschnitte(pr['messages'], 'gravel') + TX.anstiege(coords, 'gravel')
     body += H2('hinweise', 'ℹ️ Gut zu wissen') + UL([hinweis,
              'Wetter, Webcams und Schneelage vorab prüfen: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.',
              'Anreise mit Bahn und Bus zum Spitzingsattel: <a href="/anreise.html">Anreise &amp; Parken</a>.'])
+    body += TX.aehnliche(rid, ALLE, '/gravel.html')
     ergebnis.append((rid, slug, name, laenge, hm))
     intro = (f'{kmfmt(laenge)} km und {tsd(hm)} Höhenmeter ab {E(start)}'
              + (f' – rund {ug.get("Schotter / Forstweg", 0) + ug.get("Forstweg (Belag nicht erfasst)", 0)} % auf Schotter und Forstwegen.' if ug else '.')
              + ' Mit Karte, Höhenprofil, Untergrund und GPX-Download.')
     seite(pfad, f'{name}: {kmfmt(laenge)} km, {tsd(hm)} Hm, GPX', '🚴 ' + E(name), intro, '',
-          [('beschreibung', 'Verlauf'), ('karte', 'Karte & GPX'), ('profil', 'Höhenprofil'), ('untergrund', 'Untergrund'), ('hinweise', 'Gut zu wissen')],
+          [('beschreibung', 'Verlauf'), ('karte', 'Karte & GPX'), ('profil', 'Höhenprofil'), ('untergrund', 'Untergrund'), ('abschnitte', 'Abschnitte'), ('anstiege', 'Anstiege'), ('hinweise', 'Gut zu wissen')],
           body,
           f'{name}: {kmfmt(laenge)} km, {tsd(hm)} Hm ab {start}. Höhenprofil, Untergrund-Anteile, Karte und GPX-Download.',
           f'<a href="/gravel.html">Gravel</a> › {E(name)}',

@@ -13,6 +13,7 @@ import html, json, math, os, re, sys
 sys.path.insert(0, 'routing')
 from bs4 import BeautifulSoup
 from kern import seite, H2, P, BOX, UL
+import tour_extras as TX
 
 E = lambda t: html.escape(t, quote=False)
 ORDNER = 'content/wandern/touren'
@@ -122,6 +123,7 @@ for mk in soup.select('.mini-karte[data-route]'):
     touren.append((rid, card, gp, g))
 
 BLAU = lambda t: f'<span style="display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:.92rem;"><b>{t[0]}</b><br>{t[1]}</span>'
+ALLE = [(_r, E(_c.find(['h3','h4']).get_text(' ', strip=True)), int(_g['properties']['track-length']), int(_g['properties']['filtered ascend']), f'/{ORDNER}/{_r.lower()}.html') for _r, _c, _gp, _g in touren]
 ergebnis = []
 for idx, (rid, card, gp, g) in enumerate(touren):
     pr = g['properties']; coords = g['geometry']['coordinates']
@@ -159,15 +161,17 @@ for idx, (rid, card, gp, g) in enumerate(touren):
         f'<span style="background:#e5e7eb;border-radius:6px;height:12px;overflow:hidden;"><span style="display:block;height:12px;width:{v}%;background:{"#64748b" if "Asphalt" in k else "#a16207" if "Forst" in k else "#15803d" if "T1" in k or "Pfad" in k else "#ca8a04" if "T2" in k else "#dc2626" if "T3" in k or "T4" in k or "T5" in k or "T6" in k else "#cbd5e1"};"></span></span><b>{v} %</b></div>'
         for k, v in sorted(ug.items(), key=lambda kv: -kv[1])) + '</div>' + \
         '<p style="font-size:.85rem;color:#4b5563;">Ausgewertet aus den OpenStreetMap-Angaben entlang der Strecke (Wegtyp und SAC-Wanderskala). Die Einstufung in OpenStreetMap ist nicht amtlich – maßgeblich sind Beschilderung und deine Einschätzung vor Ort.</p>'
+    body += TX.abschnitte(pr['messages'], 'wandern') + TX.anstiege(coords, 'wandern')
     body += H2('hinweise', 'ℹ️ Gut zu wissen') + UL([
              'Gehzeiten nach DAV-Formel ohne Pausen. Trittsicherheit und Wetter entscheiden mehr als die Zahl – Tipps im <a href="/content/sicherheit/index.html">Sicherheits-Ratgeber</a>.',
              'Im Winter (1.12.–14.7.) gelten im Rotwandgebiet Betretungsverbote abseits der Wege: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.',
              'Einkehr unterwegs: <a href="/huetten.html">Hüttenführer</a> · mit Hund: <a href="/content/wandern/mit-hund.html">Regeln &amp; Tipps</a>.',
              'Wetter und Webcams vorab: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.'])
+    body += TX.aehnliche(rid, ALLE, '/content/wandern/index.html')
     ergebnis.append((rid, slug, name, laenge, hm))
     intro = (f'{fakten[0][1]}, {fakten[1][1]}' + (f', {fakten[2][1]}' if fakten[2][1] != '–' else '') + (f', Schwierigkeit {grad}' if grad else '') + f' – Start: {E(start)}. Mit Karte, Höhenprofil, Wegeart und GPX-Download.')
     seite(pfad, f'{name}: {fakten[0][1]}, {fakten[1][1]}, GPX', '🥾 ' + E(name), intro, '',
-          [('beschreibung', 'Verlauf'), ('karte', 'Karte & GPX'), ('profil', 'Höhenprofil'), ('untergrund', 'Wegeart'), ('hinweise', 'Gut zu wissen')],
+          [('beschreibung', 'Verlauf'), ('karte', 'Karte & GPX'), ('profil', 'Höhenprofil'), ('untergrund', 'Wegeart'), ('abschnitte', 'Abschnitte'), ('anstiege', 'Anstiege'), ('hinweise', 'Gut zu wissen')],
           body,
           f'{name}: {fakten[0][1]}, {fakten[1][1]}, {fakten[2][1]} ab {start}. Höhenprofil, Wegeart, Karte und GPX-Download.',
           f'<a href="/content/wandern/index.html">Wandern</a> › {E(name)}',
