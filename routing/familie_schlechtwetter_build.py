@@ -68,7 +68,7 @@ seite('content/familie/index.html', 'Mit Kindern am Spitzingsee & Schliersee: Ki
       '', [('kinderwagen', 'Kinderwagen'), ('ausflugsziele', 'Ausflugsziele'), ('winter', 'Winter'), ('tipps', 'Tipps'), ('quellen', 'Quellen')],
       ''.join(b),
       'Spitzingsee und Schliersee mit Kindern: kinderwagentaugliche Wege (3–7 km), Schliersbergalm mit Sommerrodelbahn, Spielplätze, Rodeln im Winter – mit Quellen.',
-      'Familie', '→ <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a>')
+      'Familie', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a>')
 
 # ---------- Schlechtwetter ----------
 q = Q('Stand: 2. Dezember 2026. Öffnungszeiten ändern sich – bitte vor dem Besuch beim Anbieter prüfen.')
@@ -113,7 +113,7 @@ seite('content/schlechtwetter/index.html', 'Schlechtwetter-Tipps Schliersee, Spi
       '', [('destillerien', 'Destillerien'), ('museen', 'Museen'), ('wellness', 'Sauna'), ('quellen', 'Quellen')],
       ''.join(b),
       'Regenwetter am Schliersee und Tegernsee: SLYRS, Lantenhammer, Wasmeier-Museum, Heimatmuseum, monte mare Seesauna – Adressen, Öffnungszeiten, Quellen.',
-      'Schlechtwetter-Tipps', '→ <a href="/content/familie/index.html">Mit Kindern</a> · <a href="/restaurants.html">Restaurants &amp; Cafés</a>')
+      'Schlechtwetter-Tipps', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/familie/index.html">Mit Kindern</a> · <a href="/restaurants.html">Restaurants &amp; Cafés</a>')
 import affiliate_inject; affiliate_inject.main()
 import seo_inject; seo_inject.main()
 import webp_inject; webp_inject.main()

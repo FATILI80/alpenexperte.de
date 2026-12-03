@@ -67,10 +67,11 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              + '</div><p style="margin:12px 0 0;"><a href="/content/wandern/index.html" style="font-weight:700;color:#14532d;">Alle 35 Wanderrouten →</a> &nbsp;·&nbsp; '
              '<a href="/gravel.html" style="font-weight:700;color:#1d4ed8;">Alle 71 Gravel-Touren →</a> &nbsp;·&nbsp; '
              '<a href="/content/gravel/tour-einreichen.html" style="font-weight:700;color:#c2410c;">Eigene Tour einreichen →</a></p>'
-             '<p style="margin:8px 0 0;">👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
+             '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('2.12.2026', '/content/natur/index.html', 'Natur am Spitzing: Gestein, Moore und Bergwald auf einer Seite'),
+NEU = [('3.12.2026', '/content/freizeit/index.html', 'Freizeit & Ausflüge: Schifffahrt, Warmbäder, Tandemflug, Kletterwald, Golf'),
+       ('2.12.2026', '/content/natur/index.html', 'Natur am Spitzing: Gestein, Moore und Bergwald auf einer Seite'),
        ('2.12.2026', '/content/sicherheit/index.html#spitzing', 'Sicherheit am Spitzing: Bergwacht, Brecherspitz, Eis, Weidevieh'),
        ('2.12.2026', '/content/limnologie/index.html', 'Seen & Baden: Wasserqualität, Badestellen, Hunde'),
        ('2.12.2026', '/content/familie/index.html', 'Mit Kindern: Kinderwagen-Wege, Spielplätze, Rodeln'),
