@@ -14,7 +14,7 @@ SEITEN = {
  'content/sternenhimmel/sonne-licht.html': ('Für Sonnenaufgang & Alpenglühen', [('Fernglas','Fernglas 8x42'),('Kamerastativ','Kamerastativ'),('Stirnlampe mit Rotlicht','Stirnlampe Rotlicht'),('Thermoskanne','Thermoskanne 1 Liter')]),
  'content/fauna/index.html': ('Zum Beobachten', [('Fernglas','Fernglas 8x42'),('Vogelbestimmungsbuch','Vögel bestimmen Buch'),('Tierspuren-Buch','Tierspuren bestimmen Buch')]),
  'content/botanik/index.html': ('Zum Bestimmen', [('Alpenblumen-Bestimmungsbuch','Alpenblumen bestimmen Buch'),('Einschlaglupe','Einschlaglupe')]),
- 'content/geologie/index.html': ('Zum Nachlesen & Hinschauen', [('Gesteine bestimmen (Buch)','Gesteine bestimmen Buch'),('Geologie der Alpen (Buch)','Geologie der Alpen Buch'),('Einschlaglupe','Einschlaglupe')]),
+ 'content/natur/index.html': ('Zum Nachlesen & Hinschauen', [('Gesteine bestimmen (Buch)','Gesteine bestimmen Buch'),('Geologie der Alpen (Buch)','Geologie der Alpen Buch'),('Einschlaglupe','Einschlaglupe')]),
  'content/kultur_geschichte/spitzing-chronik.html': ('Bücher zur Region', [('Spitzingsee','Spitzingsee Buch'),('Schliersee','Schliersee Geschichte Buch'),('Tegernsee','Tegernsee Geschichte Buch')]),
  'content/kultur_geschichte/index.html': ('Bücher zur Region', [('Schliersee','Schliersee Geschichte Buch'),('Tegernsee','Tegernsee Geschichte Buch'),('Bayerisches Brauchtum','Bayerisches Brauchtum Buch')]),
  'content/almkultur/index.html': ('Zum Weiterlesen', [('Almen in Bayern (Buch)','Almen Bayern Buch'),('Almkochbuch','Almküche Kochbuch')]),

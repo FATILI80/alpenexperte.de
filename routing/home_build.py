@@ -47,14 +47,12 @@ teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '�
 # 2) Aus erster Hand
 teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Ich lebe und arbeite auf der Oberen Firstalm (1.375 m). Das hier kommt nicht aus dem Reiseführer.')
              + f'<div style="{GRID}">'
-             + bildkarte('/restaurants.html', 'ratskeller-schliersee-gaststube.jpg', 'Gaststube des Ratskellers Schliersee', '🍽️ Meine Lieblingslokale im Tal',
+             + bildkarte('/restaurants.html', 'klosterhof-zur-post-spareribs.jpg', 'Spareribs mit Pommes auf der Terrasse des Klosterhofs zur Post in Bayrischzell', '🍽️ Meine Lieblingslokale im Tal',
                          'Vom Augustiner im Ratskeller über Döner mit echtem Kalbfleisch bis zum besten Käsekuchen – 27 Tipps mit Adresse.')
              + bildkarte('/content/kultur_geschichte/firstalm-geschichte.html', 'firstalmen.jpg', 'Obere und Untere Firstalm', '📜 Geschichte der Firstalm',
                          'Unterkunftshaus Ehrensberger, alte Ansichtskarten, der berühmte Skifasching und die Sanierung 2018.')
              + bildkarte('/content/ausruestung/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zur Brecherspitz', '🎒 Was ich selbst trage',
                          'Meine Ausrüstung für Sommer und Winter – und worauf es auf den Wegen hier wirklich ankommt.')
-             + bildkarte('/content/fauna/index.html#eigene-fotos', 'gimpel-eberesche.jpg', 'Gimpel in einer Eberesche', '📸 Selbst fotografiert',
-                         'Gimpel, Buchfink und Co. – Tiere, die mir selbst vor die Linse gekommen sind.')
              + '</div></section>')
 
 # 3) Touren-Teaser
