@@ -29,6 +29,8 @@ GSOTT3 = ('museen-in-bayern.de – Museum im Gsotthaber Hof', 'https://museen-in
 GOLF1 = ('ADAC Maps – Tegernseer Golf-Club Bad Wiessee', 'https://maps.adac.de/poi/tegernseer-golf-club-bad-wiessee-bad-wiessee')
 GOLF2 = ('1golf.eu – Margarethenhof Golfclub am Tegernsee', 'https://www.1golf.eu/club/der-margarethenhof-golf-hotel-am-tegernsee')
 GOLF3 = ('Althoff Seehotel Überfahrt – Golfplätze am Tegernsee', 'https://www.althoffcollection.com/en/althoff-seehotel-ueberfahrt/the-hotel/golf-holidays-at-lake-tegernsee')
+JOS = ('tourentipp.com – Josefstaler Wasserfälle (PDF)', 'https://www.tourentipp.com/portal/touren/1830/pdf/get')
+SOIN = ('Bayerische Schlösserverwaltung – Soinsee', 'https://schloesser.bayern.de/englisch/lakes/objects/soinsee.htm')
 ADAC_W = ('ADAC Südbayern – Winterliche Ausflugstipps', 'https://www.adac.de/der-adac/regionalclubs/suedbayern/news/ausflugstipps-weihnachtsferien-bayern-2025/')
 
 
@@ -72,6 +74,16 @@ b.append(KARTEN([
      'Beheiztes Bad direkt am Tegernsee-Ufer' + q(*WARMBAD2) + ', eines der kinderfreundlichsten Freibäder am See, mit Liegewiese, Kiosk und Duschen' + q(*WARMBAD) + '.'),
     ('Warmfreibad Kreuth', 'sonne', 'Nördliche Hauptstraße 3, Kreuth',
      'Von Mitte Mai bis Mitte September geöffnet – aber nur bei schönem Wetter: Bei Regen oder unter 20 Grad bleibt es zu' + q(*KREUTH) + '. Sommerbad für die ganze Familie' + q(*KREUTH2) + '.'),
+]))
+
+b.append(H2('natur', '🌊 Wasserfälle &amp; Bergseen'))
+b.append(KARTEN([
+    ('Josefsthaler Wasserfälle', 'sonne', 'Ende der Josefstaler Straße, Neuhaus',
+     'Kurze Runde, 3,5 km und rund 150 Hm, etwa 1:30 h – vorbei an Kaskaden und Gumpen, an heißen Tagen schattig und gut für Kinder, aber nicht für den Kinderwagen' + q(*JOS)
+     + '. Unterwegs keine Einkehr. An der Josefstaler Straße gibt es kaum legale Parkplätze; besser der Wanderparkplatz an der Abzweigung zum Spitzingsee oder mit der Bahn bis Fischhausen-Neuhaus' + q(*JOS) + '.'),
+    ('Soinsee', 'sonne', 'östlich der Rotwand, nur zu Fuß',
+     'Kleiner Bergsee in einem vom Gletscher geformten Becken, rund 5 Hektar groß und etwa 12 m tief; er ist sechs bis acht Monate im Jahr zugefroren' + q(*SOIN)
+     + '. Keine Straße, keine Bahn – Zustieg vom Spitzingsee oder von Bayrischzell' + q(*SOIN) + '. Touren zur Rotwand: <a href="/content/wandern/index.html">Wandern</a>.'),
 ]))
 
 b.append(H2('action', '🪂 Bergbahnen &amp; Action'))
@@ -135,7 +147,7 @@ seite('content/freizeit/index.html', 'Freizeit & Ausflugsziele am Schliersee, Sp
       '🎡 Freizeit &amp; Ausflüge rund um Schliersee, Spitzingsee &amp; Tegernsee',
       'Schifffahrt, Warmbäder, Tandemflug vom Wallberg, Kletterwald, Tierpark, Museen, Golf und Winterspaß – jeweils mit Adresse, Schön- oder Schlechtwetter-Hinweis und Quelle.',
       FIG('Schliersee.jpg', 'Blick über den Schliersee', 'Der Schliersee – Ausgangspunkt für viele Ausflüge.'),
-      [('wasser', '🚢 Wasser'), ('action', '🪂 Action'), ('tiere', '🦌 Tiere'), ('kultur', '⛪ Kultur'), ('golf', '⛳ Golf'), ('winter', '❄️ Winter'), ('quellen', '📚 Quellen')],
+      [('wasser', '🚢 Wasser'), ('natur', '🌊 Natur'), ('action', '🪂 Action'), ('tiere', '🦌 Tiere'), ('kultur', '⛪ Kultur'), ('golf', '⛳ Golf'), ('winter', '❄️ Winter'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Ausflugsziele am Schliersee, Spitzingsee und Tegernsee: Schifffahrt, See- und Warmbad Rottach-Egern, Warmfreibad Kreuth, Tandemflug Wallberg, Kletterwald Tegernsee, BergTierPark Blindham, Museen, Golf.',
       'Freizeit & Ausflüge',
