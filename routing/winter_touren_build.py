@@ -117,7 +117,7 @@ TOUREN = {
   route=['Im Ort Spitzingsee starten und dem Uferweg rund um den See folgen.',
          'Am Südende Richtung Valepp liegt die Alte Wurzhütte; wer verlängern will, geht zur Albert-Link-Hütte weiter (Runde dann ca. 4 km, ca. 60 Hm).',
          'Auf der anderen Seeseite zurück zum Ausgangspunkt.'],
-  hinweis='Den zugefrorenen See nur betreten, wenn die Eisfläche offiziell freigegeben ist.',
+  hinweis='Eine offizielle Freigabe der Eisfläche gibt es nicht – wer den zugefrorenen See betritt, tut das auf eigene Gefahr. Mehr unter <a href="/content/sicherheit/index.html#spitzing">Sicherheit am Spitzing</a>.',
   aff=SCHNEESCHUH_AFF, lawine=False,
   quellen=[('hoehenrausch.de – Wanderung rund um den Spitzingsee: 2,8 km, 28 Hm','https://www.hoehenrausch.de/wandern/kinder/spitzingsee/wanderbuch.php'),
            ('phototravellers.de – Spitzingsee Winterwanderung: 3 km, 20 Hm, 1 h','https://phototravellers.de/wanderung-spitzingsee/'),
