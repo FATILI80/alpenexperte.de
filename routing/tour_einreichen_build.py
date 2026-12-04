@@ -11,7 +11,8 @@ VORLAGE = """Hallo Fatih,
 ich möchte folgende Gravel-Tour für alpenexperte.de einreichen:
 
 Name der Tour:
-Start / Ziel:
+Start: Obere Firstalm
+Ziel:
 Länge (km) / Höhenmeter:
 Anteil Schotter ca. (%):
 Selbst gefahren am (Monat/Jahr):
@@ -27,6 +28,7 @@ Nennung auf der Seite als (Vorname, Spitzname oder „anonym“):
 Optional – ein, zwei Sätze über dich für deine Profilseite:
 
 [ ] Ich bin die Tour selbst gefahren.
+[ ] Die Tour beginnt an der Oberen Firstalm.
 [ ] Die Tour führt nur über Wege, die fürs Rad erlaubt sind (Bayern: geeignete Wege; Tirol: freigegebene MTB-Routen).
 [ ] Ich habe die Hinweise unter https://alpenexperte.de/content/gravel/tour-einreichen.html gelesen und bin einverstanden, dass alpenexperte.de Tour, Fotos und die oben genannte Nennung veröffentlicht und dafür kürzt oder anpasst.
 
@@ -41,7 +43,7 @@ body = (
  H2('so', '🧭 So läuft es ab') +
  '<ol style="line-height:1.8;color:#1f2933;">'
  '<li><b>Du schickst</b> uns deine Tour per E-Mail: GPX-Datei, ein paar Eckdaten, gern eigene Fotos.</li>'
- '<li><b>Wir prüfen</b> sie: Ist der Verlauf plausibel, sind die Wege fürs Rad erlaubt, passt sie zur Region?</li>'
+ '<li><b>Wir prüfen</b> sie: Ist der Verlauf plausibel, sind die Wege fürs Rad erlaubt, beginnt sie an der Oberen Firstalm?</li>'
  '<li><b>Wir veröffentlichen</b> sie auf der <a href="/gravel.html">Gravel-Seite</a> – mit Karte, GPX-Download und dem Vermerk „Eingereicht von …“.</li>'
  '<li>Passt etwas nicht, melden wir uns bei dir. Ein Anspruch auf Veröffentlichung besteht nicht.</li></ol>' +
  BTN +
@@ -50,7 +52,7 @@ body = (
      '<b>GPX-Datei</b> der gefahrenen Strecke (Export aus Komoot, Strava, Garmin, Wahoo o. Ä.). Ein Link allein reicht nicht.',
      f'<b>Nur erlaubte Wege.</b> In Bayern dürfen Radfahrer nur auf dafür geeigneten Wegen fahren; in Tirol nur auf freigegebenen Mountainbike-Routen. Details auf unserer Seite zur <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage</a>.',
      f'<b>Keine Schutzgebiete in der Sperrzeit</b> – z. B. die <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a> im Rotwandgebiet.',
-     '<b>Region:</b> Start oder Ziel im Raum Spitzingsee, Schliersee, Tegernsee, Mangfallgebirge oder angrenzendes Tirol.',
+     '<b>Start an der Oberen Firstalm:</b> Jede eingereichte Tour muss an der <a href="https://www.firstalm.de" target="_blank" rel="noopener">Oberen Firstalm</a> (1.375 m, oberhalb des Spitzingsattels) beginnen.',
      '<b>Ehrliche Angaben</b> zu Länge, Höhenmetern, Schotteranteil und schwierigen Stellen (Schiebepassagen, Steilstücke, Furten).']) +
  H2('profil', '🚴 Deine Profilseite') +
  P('Jede veröffentlichte Tour steht auf der Gravel-Seite im Block „Von euch gefahren“ und hat eine eigene Seite mit Karte, Höhenprofil und GPX. Mit deinem Namen bekommst du eine Profilseite mit allen deinen Touren. Besucher können dir „folgen“: Ihr Browser merkt sich das und markiert deine neuen Touren beim nächsten Besuch, außerdem gibt es einen RSS-Feed. Für Touren gibt es einen ❤️-Zähler. Dabei speichern wir keine Daten über die Besucher.') +
@@ -60,14 +62,14 @@ body = (
  P('Einen Link zu deiner Tour auf Komoot oder Strava kannst du gern mitschicken; wir setzen ihn als normalen Link unter die Tour. Die Karte auf unserer Seite erstellen wir selbst aus deiner GPX-Datei – so werden beim Aufruf keine Daten an Komoot oder Strava übertragen.') +
  H2('daten', '🔒 Deine Daten') +
  P('Wir verwenden deine E-Mail nur, um die Tour zu prüfen und dich bei Rückfragen zu erreichen. Veröffentlicht wird nur, was du dafür freigibst: Tour, Fotos und die Nennung, die du wählst – nie deine E-Mail-Adresse. Du kannst die Löschung jederzeit per E-Mail verlangen; dann nehmen wir die Tour von der Seite. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a>.') +
- BOX('Kurz gesagt: selbst gefahren · GPX dabei · nur erlaubte Wege · eigene Fotos. Dann freuen wir uns auf deine Tour!') + BTN
+ BOX('Kurz gesagt: Start an der Oberen Firstalm · selbst gefahren · GPX dabei · nur erlaubte Wege · eigene Fotos. Dann freuen wir uns auf deine Tour!') + BTN
 )
 seite('content/gravel/tour-einreichen.html', 'Gravel-Tour einreichen', '✉️ Deine Gravel-Tour einreichen',
-      'Du fährst selbst Gravel rund um Spitzingsee, Schliersee und Tegernsee? Schick uns deine Tour – nach Prüfung zeigen wir sie auf der Gravel-Seite mit Karte, GPX-Download und deinem Namen.',
+      'Du bist selbst eine Gravel-Tour ab der Oberen Firstalm gefahren? Schick sie uns – nach Prüfung zeigen wir sie auf der Gravel-Seite mit Karte, GPX-Download und deinem Namen.',
       FIG('Gravel Pause.jpg', 'Gravelbike bei einer Pause am Wegrand in den Bayerischen Voralpen', 'Pause auf Schotter – Foto: Fatih, alpenexperte.de'),
       [('so', 'Ablauf'), ('voraussetzungen', 'Voraussetzungen'), ('fotos', 'Fotos'), ('komoot', 'Komoot & Strava'), ('daten', 'Datenschutz')],
       body,
-      'Gravel-Tour einreichen: Selbst gefahrene Touren rund um Spitzingsee, Schliersee und Tegernsee per E-Mail schicken – nach Prüfung mit Karte und GPX auf alpenexperte.de.',
+      'Gravel-Tour einreichen: Selbst gefahrene Touren mit Start an der Oberen Firstalm per E-Mail schicken – nach Prüfung mit Karte und GPX auf alpenexperte.de.',
       '<a href="/gravel.html">Gravel</a> › Tour einreichen',
       '← <a href="/gravel.html">Zurück zur Gravel-Seite</a> · <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage Bayern & Tirol</a>')
 
