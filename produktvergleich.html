@@ -67,7 +67,7 @@ async function init() {
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const preis = p => { const n = parseFloat(String(p).replace(',', '.')); return isNaN(n) ? esc(p) : n.toLocaleString('de-DE', {style:'currency', currency:'EUR'}); };
 function show(arr) {
-    document.getElementById('pCount').innerText = `${arr.length} Produkte`;
+    document.getElementById('pCount').innerText = `${arr.length} Produkte · Preise aus dem täglich aktualisierten Partner-Feed – maßgeblich ist der Preis im Shop, Aktionspreise können niedriger sein.`;
     const g = document.getElementById('pGrid');
     if(arr.length === 0) { g.innerHTML = '<p style="grid-column:1/-1;text-align:center;">Keine Produkte.</p>'; return; }
     g.innerHTML = arr.map(p => `

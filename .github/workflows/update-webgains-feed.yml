@@ -31,6 +31,17 @@ jobs:
               with urllib.request.urlopen(req, timeout=20) as resp:
                   csv_text = resp.read().decode('utf-8', errors='ignore')
               reader = csv.DictReader(io.StringIO(csv_text))
+              print('Feed-Spalten:', reader.fieldnames)
+              def bester_preis(row):
+                  werte = []
+                  for k, v in row.items():
+                      kl = (k or '').lower()
+                      if 'price' in kl and not any(x in kl for x in ('delivery', 'shipping', 'versand', 'rrp', 'old', 'normal', 'base')):
+                          try:
+                              f = float(str(v).replace('EUR', '').replace('€', '').strip().replace(',', '.'))
+                              if f > 0: werte.append(f)
+                          except ValueError: pass
+                  return f'{min(werte):.2f}' if werte else None
               for i, row in enumerate(reader):
                   title, link = row.get('title') or row.get('name'), row.get('link') or row.get('deeplink')
                   if title and link:
@@ -38,7 +49,7 @@ jobs:
                           'id': row.get('id', f'p-{i}'),
                           'title': title[:120],
                           'description': (row.get('description') or 'Outdoor & Sport')[:200],
-                          'price': row.get('sale_price') or row.get('special_price') or row.get('price') or 'Auf Anfrage',
+                          'price': bester_preis(row) or 'Auf Anfrage',
                           'category': row.get('product_type') or 'Outdoor',
                           'imageUrl': row.get('image_link') or row.get('image') or '/images/bergpanorama-see.jpg',
                           'affiliateUrl': link,
