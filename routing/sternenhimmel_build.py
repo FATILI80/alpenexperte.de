@@ -130,6 +130,7 @@ b.append(H2('messen', '📱 Selbst messen – kostenlos', 'Wie hell der Himmel �
 b.append(P('Die kostenlose App „Loss of the Night“ (Android und iOS) wurde in einem deutschen Forschungsprojekt entwickelt.' + q(*LON)
            + ' Sie führt dich zu einzelnen Sternen und fragt, ob du sie siehst; die Ergebnisse gehen an das Projekt GLOBE at Night, das die Lichtverschmutzung seit 2006 weltweit erfasst.' + q(*LON2) + q(*GAN)))
 b.append(BOX('<strong>So geht’s:</strong> In einer mondlosen, klaren Nacht mindestens 15 Minuten im Dunkeln warten, Handy-Helligkeit ganz herunter, dann die Sterne abfragen lassen. Am besten mehrmals messen – einmal mit und einmal ohne Beleuchtung der Rodelbahn. Wer genauer messen will, braucht ein Sky Quality Meter (Handgerät rund 200 €).' + q(*SQM)))
+b.append(AFF([('Sky Quality Meter (Himmelshelligkeit messen)', 'sky+quality+meter+unihedron'), ('Rotlicht-Taschenlampe', 'rotlicht+taschenlampe+astronomie')]))
 b.append(H2('nacht', '🕰️ Wann es richtig dunkel ist', 'Sonnenuntergang reicht nicht: Erst wenn die Sonne 18° unter dem Horizont steht, beginnt die astronomische Nacht.'))
 b.append(P('Die astronomische Dämmerung dauert, bis die Sonne 18° unter dem Horizont steht.' + q(*DAEM) + ' Im Hochsommer bleibt dadurch auf unserer Breite nur eine kurze echte Nacht übrig:'))
 b.append(TAB(['Datum', 'Astronomische Nacht (Ortszeit)', 'Dauer'], naechte) + '<p style="font-size:.84rem;color:#4b5563;margin-top:-6px;">Eigene Berechnung (PyEphem) für die Obere Firstalm.</p>')
@@ -171,7 +172,7 @@ b.append(GRID([
       'Wer still steht und nach oben schaut, kühlt am Berg schnell aus. Wie man dafür richtig schichtet, steht in unserem <a href="/content/layering/index.html">Layering-Ratgeber</a>.',
       [('Licht', 'Stirnlampe mit gedimmtem Rotlicht, damit die Dunkelanpassung erhalten bleibt' + q(*ASTR))], icon='🧥'),
 ]))
-b.append(AFF([('Fernglas 10×50', 'fernglas+10x50'), ('Stirnlampe mit Rotlicht', 'stirnlampe+rotlicht'), ('Drehbare Sternkarte', 'drehbare+sternkarte')]))
+b.append(AFF([('Fernglas 10×50', 'fernglas+10x50'), ('Fernglas-Stativadapter', 'fernglas+stativadapter'), ('Stirnlampe mit Rotlicht', 'stirnlampe+rotlicht'), ('Drehbare Sternkarte', 'drehbare+sternkarte'), ('Sternatlas', 'sternatlas'), ('Campingstuhl mit Rückenlehne', 'campingstuhl+hohe+rueckenlehne'), ('Isolierflasche', 'isolierflasche+1+liter'), ('Handwärmer', 'handwaermer')]))
 
 # 5 – Fotografieren
 b.append(H2('foto', '📸 Milchstraße fotografieren', 'Kamera auf Stativ, lichtstarkes Weitwinkel, mondlose Nacht.'))
@@ -181,6 +182,7 @@ b.append(UL(['Belichtung 10 bis 20 Sekunden mit lichtstarkem Weitwinkel, in eine
              '500er-Regel: 500 ÷ (Brennweite × Crop-Faktor) = maximale Belichtung in Sekunden – für heutige hochauflösende Sensoren meist zu großzügig; die NPF-Regel ist strenger. Bei 14 mm und f/2.8 sind meist 15 bis 20 Sekunden drin' + q(*ZR)]))
 
 # 6 – Orte
+b.append(AFF([('Stabiles Fotostativ', 'fotostativ+stabil'), ('Lichtstarkes Weitwinkel (z. B. 14 mm f/2.8)', 'weitwinkel+objektiv+14mm+f2.8'), ('Objektivheizung gegen Tau', 'objektivheizung+tauschutz'), ('Kabel-/Funkauslöser', 'fernausloeser+kamera'), ('Ersatzakkus', 'kamera+ersatzakku')]))
 b.append(H2('orte', '📍 Wo man in der Nähe noch mehr sieht', 'Wer den wirklich dunklen Himmel erleben will, fährt in den Chiemgau.'))
 b.append(GRID([
  CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
