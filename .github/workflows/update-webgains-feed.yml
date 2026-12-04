@@ -48,6 +48,7 @@ jobs:
                           if f and (not basis or 0.3 * basis <= f <= basis): werte.append(f)
                   return f'{min(werte):.2f}' if werte else None
               for i, row in enumerate(reader):
+                  if 'Grandurance 30' in (row.get('title') or '') and i < 100000: print('DEBUG', {k: v for k, v in row.items() if k and ('price' in k.lower() or 'preis' in k.lower() or 'promo' in k.lower())})
                   title, link = row.get('title') or row.get('name'), row.get('link') or row.get('deeplink')
                   if title and link:
                       products.append({
