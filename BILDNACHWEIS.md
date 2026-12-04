@@ -34,7 +34,7 @@ Alle von Wikimedia Commons bezogenen Bilder stehen unter freien Lizenzen (CC0, C
 | schoenfeldhuette.jpg | Schoenfeldhuette.JPG – FreeriderMuc666 | CC BY-SA 3.0 |
 | see-klar.jpg | Spitzingsee 2025 / Wikimedia Commons | siehe Commons |
 | sicherheit-ausruestung.jpg | Sport Climbing Equipment / Wikimedia Commons | siehe Commons |
-| sternenhimmel-berg.jpg | Milky Way Perseids Oeschinensee / Wikimedia Commons (Giles Laurent) | siehe Commons |
+| sternenhimmel-berg.jpg | 018 Human looking at the stars during Perseids … – © Giles Laurent, gileslaurent.com (Wikimedia Commons), verkleinert | CC BY-SA 4.0 |
 | taubensteinhaus.jpg | Taubensteinhaus des DAV (von oben).JPG – User:Mattes | CC0 |
 | tegernseer-huette.jpg | Tegernseer Huette Sept2011.jpg – Daniel Coral | CC BY 3.0 |
 | tier-fuchs.jpg | Red fox / Wikimedia Commons | siehe Commons |

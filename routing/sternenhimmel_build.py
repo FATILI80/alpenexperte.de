@@ -94,8 +94,12 @@ RUND = ('Tourist-Info Reit im Winkl – Sternenpark-Rundweg', 'https://www.reiti
 VSW = ('muenchen.de – Bayerische Volkssternwarte', 'https://www.muenchen.de/sehenswuerdigkeiten/orte/120489.html')
 VSW2 = ('muenchen.de – Himmelsbeobachtung in München', 'https://www.muenchen.de/freizeit/tipps-fuer-sternengucker-muenchen.html')
 
+M33 = ('ESO – Messier 33 in the northern constellation of Triangulum', 'https://eso.org/public/images/eso1424b')
+RODEL = ('bergtour-online.de – Obere Firstalm Rodeln: beleuchtet bis 22:30', 'https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/')
+
 b = []
 # 0 – Eigene Beobachtung + Live-Box
+b.append(P('Ich arbeite auf der Oberen Firstalm (1.375 m): <a href="https://www.firstalm.de" target="_blank" rel="noopener"><strong>firstalm.de</strong></a>'))
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
          '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js" defer></script>')
@@ -108,7 +112,7 @@ b.append(UL([
     '<b>Orion</b> steht ab dem späten Abend im Südosten – drei Gürtelsterne in einer Reihe. Darunter ein schwacher, verwaschener Fleck: der <b>Orionnebel</b>, eine Gaswolke, in der gerade Sterne entstehen, rund 1.350 Lichtjahre entfernt.',
     'Die Gürtelsterne nach links unten verlängert führen zu <b>Sirius</b>, dem hellsten Stern am Nachthimmel, 8,6 Lichtjahre entfernt. Tief über dem Horizont flackert er oft in allen Farben.',
     'Nach rechts oben führt die Linie zu den <b>Plejaden</b> – sechs bis sieben Sterne, eng beieinander wie eine winzige Schöpfkelle.',
-    'Hoch im Nordosten liegt die <b>Andromedagalaxie</b> als länglicher Nebelfleck: 2,5 Millionen Lichtjahre entfernt und damit das fernste Objekt, das man ohne Hilfsmittel sehen kann.',
+    'Hoch im Nordosten liegt die <b>Andromedagalaxie</b> als länglicher Nebelfleck: 2,5 Millionen Lichtjahre entfernt und für die meisten das fernste Objekt, das man ohne Hilfsmittel sehen kann. Noch weiter weg ist die Dreiecksgalaxie M33 (rund 3 Millionen Lichtjahre) – mit bloßem Auge nur mit guten Augen unter außergewöhnlich dunklem Himmel.' + q(*M33),
     'Sirius, Rigel, Aldebaran, Kapella, Pollux und Prokyon bilden das <b>Wintersechseck</b>, das größte Sternmuster des Winterhimmels.',
     'Den <b>Polarstern</b> findet man über die hintere Kante des Großen Wagens. Er steht fast still, während sich alles andere um ihn dreht.',
     'Planeten erkennt man daran, dass sie ruhig leuchten, während Sterne funkeln – welche heute zu sehen sind, steht oben in der Live-Übersicht.']))
@@ -121,6 +125,8 @@ b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenber
            + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee haben wir nicht gefunden – deshalb nennen wir hier auch keine SQM- oder Bortle-Werte.'))
 b.append(P('Laut bayerischem Umweltministerium kann inzwischen mehr als die Hälfte der Europäer die Milchstraße nicht mehr sehen; die Himmelshelligkeit nimmt in Europa um 5–6 % pro Jahr zu.' + q(*LEIT)
            + ' Bayern hat zwei Gesetze gegen Lichtverschmutzung, etwa zur Anstrahlung öffentlicher Gebäude.' + q(*ANL)))
+
+b.append(BOX('<strong>Im Winter:</strong> Beim <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln</a> ist die Rodelbahn von Dezember bis Mitte März täglich bis 22:30 Uhr beleuchtet.' + q(*RODEL) + ' Für den dunklen Himmel lohnt sich die Zeit danach.', '#eef2ff', '#4338ca'))
 
 LON = ('ScienceDaily / Forschungsverbund Berlin: Counting stars 2.0 – App „Loss of the Night“ für Android und iOS (2014)', 'https://sciencedaily.com/releases/2014/11/141110083358.htm')
 LON2 = ('wissenschaft.de: Handy misst Lichtverschmutzung – Daten gehen an GLOBE at Night (seit 2006)', 'https://wissenschaft.de/artikel/handy-misst-lichtverschmutzung')
@@ -199,7 +205,7 @@ b.append(q.liste())
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
-      FIG('sternenhimmel-berg.jpg', 'Milchstraße über Bergsilhouette', 'Milchstraße über einer Bergsilhouette (Symbolbild, nicht am Spitzingsee aufgenommen).'),
+      FIG('sternenhimmel-berg.jpg', 'Milchstraße über Bergsilhouette', 'Milchstraße über einer Bergsilhouette (Symbolbild, nicht am Spitzingsee aufgenommen: Oeschinensee, Schweiz). Foto: © Giles Laurent, <a href="https://commons.wikimedia.org/wiki/File:018_Human_looking_at_the_stars_during_Perseids_with_the_Milky_Way_in_the_background_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">gileslaurent.com</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleinert.'),
       [('heute', '🔭 Heute Nacht'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
