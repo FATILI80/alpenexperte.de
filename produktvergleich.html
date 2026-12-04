@@ -43,6 +43,7 @@
 <main>
 <section class="comp-hero"><h1>Produktsuche: Lucky Bike</h1><p>Rund 200 Artikel aus dem Sortiment von Lucky Bike, täglich aktualisiert.</p></section><div class="comp-wrap"><p style="background:#f8fafc;border-left:5px solid #94a3b8;border-radius:10px;padding:10px 14px;color:#1f2933;font-size:.9rem;"><strong>Anzeige:</strong> Alle Links sind Partnerlinks (Webgains). Kaufst du darüber, erhalten wir eine Provision; der Preis ändert sich nicht. Preise laut Händler-Feed – verbindlich ist der Preis im Shop.</p></div>
 <div class="comp-wrap">
+<p style="background:#fef9c3;border-left:5px solid #ca8a04;padding:10px 14px;border-radius:8px;margin:0 0 14px;color:#713f12;font-size:.95rem;">💡 <b>Preise:</b> Die Preise kommen aus dem täglichen Händler-Feed von Lucky Bike. Laufende Aktionen stehen dort oft noch nicht drin – im Shop kann der Preis deutlich niedriger sein. Maßgeblich ist immer der Preis beim Händler.</p>
 <div class="comp-bar">
 <input type="text" id="sInput" class="comp-input" placeholder="Suche nach Produkt oder Marke..." onkeyup="doSearch()">
 <div id="pCount" style="font-weight:600;color:#555;">Lade...</div>
@@ -67,7 +68,7 @@ async function init() {
 const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const preis = p => { const n = parseFloat(String(p).replace(',', '.')); return isNaN(n) ? esc(p) : n.toLocaleString('de-DE', {style:'currency', currency:'EUR'}); };
 function show(arr) {
-    document.getElementById('pCount').innerText = `${arr.length} Produkte · Preise laut täglichem Händler-Feed – im Shop sind laufende Aktionen oft günstiger. Maßgeblich ist der Preis beim Händler.`;
+    document.getElementById('pCount').innerText = `${arr.length} Produkte`;
     const g = document.getElementById('pGrid');
     if(arr.length === 0) { g.innerHTML = '<p style="grid-column:1/-1;text-align:center;">Keine Produkte.</p>'; return; }
     g.innerHTML = arr.map(p => `
