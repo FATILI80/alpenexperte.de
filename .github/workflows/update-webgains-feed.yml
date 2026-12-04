@@ -32,15 +32,20 @@ jobs:
                   csv_text = resp.read().decode('utf-8', errors='ignore')
               reader = csv.DictReader(io.StringIO(csv_text))
               print('Feed-Spalten:', reader.fieldnames)
+              def zahl(v):
+                  try:
+                      f = float(str(v).replace('EUR', '').replace('€', '').strip().replace(',', '.'))
+                      return f if f > 0 else None
+                  except ValueError: return None
               def bester_preis(row):
-                  werte = []
+                  basis = zahl(row.get('price'))
+                  werte = [basis] if basis else []
                   for k, v in row.items():
                       kl = (k or '').lower()
-                      if 'price' in kl and not any(x in kl for x in ('delivery', 'shipping', 'versand', 'rrp', 'old', 'normal', 'base')):
-                          try:
-                              f = float(str(v).replace('EUR', '').replace('€', '').strip().replace(',', '.'))
-                              if f > 0: werte.append(f)
-                          except ValueError: pass
+                      if kl != 'price' and ('price' in kl or 'preis' in kl) and not any(x in kl for x in ('delivery', 'shipping', 'versand', 'rrp', 'old', 'normal', 'base', 'effective')):
+                          f = zahl(v)
+                          # Plausibilität: Aktionspreis zwischen 30 % und 100 % des Normalpreises
+                          if f and (not basis or 0.3 * basis <= f <= basis): werte.append(f)
                   return f'{min(werte):.2f}' if werte else None
               for i, row in enumerate(reader):
                   title, link = row.get('title') or row.get('name'), row.get('link') or row.get('deeplink')
