@@ -95,6 +95,26 @@ VSW = ('muenchen.de – Bayerische Volkssternwarte', 'https://www.muenchen.de/se
 VSW2 = ('muenchen.de – Himmelsbeobachtung in München', 'https://www.muenchen.de/freizeit/tipps-fuer-sternengucker-muenchen.html')
 
 b = []
+# 0 – Eigene Beobachtung + Live-Box
+b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
+b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
+         '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js" defer></script>')
+b.append(H2('nachthimmel', '🌌 Der Nachthimmel über der Oberen Firstalm', 'Was ich hier oben in klaren Nächten sehe.'))
+b.append(P('Auf der Oberen Firstalm gibt es nachts kaum künstliches Licht. Die Milchstraße ist hier in klaren Nächten kein besonderes Ereignis, sondern der Normalfall – man sieht sie, sobald man vor die Tür tritt.'))
+b.append(P('Sternschnuppen gehören ebenso dazu. In jeder klaren Nacht zähle ich mindestens eine alle zehn Minuten, unabhängig von der Jahreszeit. Unter dunklem Himmel ist das die übliche Rate, auch ohne einen der bekannten Meteorströme. Im Dezember kommen die Geminiden hinzu, am stärksten in der Nacht vom 13. auf den 14.' + q(*GEM)))
+b.append(P('Im Herbst 2026 sah ich einen grünen Feuerball, der über dem Brecherspitz in zwei Teile zerbrach und erlosch. Und einmal zog vom Gipfel aus eine Kette von Starlink-Satelliten über uns hinweg, eine halbe Minute lang, während wir zwischen den Kühen saßen und Tee tranken.'))
+b.append(P('<strong>Was man im Winter mit bloßem Auge sieht</strong>'))
+b.append(UL([
+    '<b>Orion</b> steht ab dem späten Abend im Südosten – drei Gürtelsterne in einer Reihe. Darunter ein schwacher, verwaschener Fleck: der <b>Orionnebel</b>, eine Gaswolke, in der gerade Sterne entstehen, rund 1.350 Lichtjahre entfernt.',
+    'Die Gürtelsterne nach links unten verlängert führen zu <b>Sirius</b>, dem hellsten Stern am Nachthimmel, 8,6 Lichtjahre entfernt. Tief über dem Horizont flackert er oft in allen Farben.',
+    'Nach rechts oben führt die Linie zu den <b>Plejaden</b> – sechs bis sieben Sterne, eng beieinander wie eine winzige Schöpfkelle.',
+    'Hoch im Nordosten liegt die <b>Andromedagalaxie</b> als länglicher Nebelfleck: 2,5 Millionen Lichtjahre entfernt und damit das fernste Objekt, das man ohne Hilfsmittel sehen kann.',
+    'Sirius, Rigel, Aldebaran, Kapella, Pollux und Prokyon bilden das <b>Wintersechseck</b>, das größte Sternmuster des Winterhimmels.',
+    'Den <b>Polarstern</b> findet man über die hintere Kante des Großen Wagens. Er steht fast still, während sich alles andere um ihn dreht.',
+    'Planeten erkennt man daran, dass sie ruhig leuchten, während Sterne funkeln – welche heute zu sehen sind, steht oben in der Live-Übersicht.']))
+b.append(P('<strong>Im Sommer</strong> ist die Milchstraße heller, weil wir dann zum Zentrum der Galaxie blicken. Sie zieht als breites Band von Süden über den Himmel, mit dunklen Staubstreifen darin. Darüber steht das <b>Sommerdreieck</b> aus Wega, Deneb und Atair; im August kommen die Perseiden dazu.'))
+b.append(P('<strong>Satelliten</strong> sind gleichmäßig ziehende Lichtpunkte ohne Schweif. Am hellsten ist die Internationale Raumstation ISS: Sie überquert den Himmel in wenigen Minuten und leuchtet heller als jeder Stern.'))
+b.append(BOX('Wer das sehen will, braucht eine Nacht ohne Mond, eine halbe Stunde Zeit und keine Taschenlampe.', '#eef2ff', '#4338ca'))
 # 1 – Warum hier
 b.append(H2('dunkel', '🌌 Wie dunkel ist es hier wirklich?', 'Ehrlich gesagt: dunkel genug für die Milchstraße – aber kein Sternenpark.'))
 b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenberg aus sieht man sie deutlich, und auch Richtung Alpen ist dort viel künstliches Licht zu erkennen.' + q(*AZL)
@@ -178,7 +198,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-berg.jpg', 'Milchstraße über Bergsilhouette', 'Milchstraße über einer Bergsilhouette (Symbolbild, nicht am Spitzingsee aufgenommen).'),
-      [('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
+      [('heute', '🔭 Heute Nacht'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
