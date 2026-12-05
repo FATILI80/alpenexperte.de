@@ -11,7 +11,6 @@ BW = ('bergwelten – Obere Firstalm (Zustieg)', 'https://www.bergwelten.com/h/o
 BTN = lambda t, u: f'<a href="{u}" target="_blank" rel="noopener" style="display:inline-block;background:#14532d;color:#fff;font-weight:700;padding:11px 20px;border-radius:9px;text-decoration:none;margin:6px 8px 6px 0;">{t}</a>'
 
 b = []
-b.append(BOX('<strong>Transparenz:</strong> Ich arbeite auf der Oberen Firstalm. Die Links zur Firstalm sind <strong>keine Werbelinks</strong> – gebucht wird direkt beim Haus, ohne Vermittler.', '#fff7ed', '#ef6c00'))
 
 b.append(H2('obere-firstalm', '⭐ Obere Firstalm (1.375 m)', 'Wenn die Tagesgäste gegangen sind, wird es auf der Alm ruhig – und am Morgen gibt es das Frühstück mit Blick über den Spitzingsattel.'))
 b.append(TAB(['Zimmer', 'Preis pro Nacht', 'Hinweis'], [

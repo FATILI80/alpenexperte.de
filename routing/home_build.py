@@ -60,7 +60,7 @@ teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '�
              + '</div></section>')
 
 # 2) Aus erster Hand
-teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Ich lebe und arbeite auf der Oberen Firstalm (1.375 m). Das hier kommt nicht aus dem Reiseführer.')
+teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Das hier kommt nicht aus dem Reiseführer.')
              + f'<div style="{GRID}">'
              + bildkarte('/restaurants.html', 'klosterhof-zur-post-spareribs.jpg', 'Spareribs mit Pommes auf der Terrasse des Klosterhofs zur Post in Bayrischzell', '🍽️ Meine Lieblingslokale im Tal',
                          'Vom Augustiner im Ratskeller über Döner mit echtem Kalbfleisch bis zum besten Käsekuchen – 27 Tipps mit Adresse.')

@@ -129,7 +129,7 @@ b.append(H2('einkaufen', '🛒 Einkaufen') + '<ul style="line-height:1.8;color:#
             ('Netto', 'Discounter in Schliersee', 'Netto Schliersee'),
             ('Intersport', 'Sportgeschäft in Schliersee – finde ich richtig cool, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
          + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit, etwa der <a href="#miesbacher-obst-gemuese">Miesbacher Obst- und Gemüseladen</a>.</li></ul>')
-b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von mir – ich lebe und arbeite auf der Oberen Firstalm. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
+b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was wir belegen können: entweder mit einer Quelle oder als persönlicher, gekennzeichneter Tipp von mir. Für keinen Eintrag wird bezahlt. Die frühere, nicht belegbare Liste haben wir entfernt.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 1. Dezember 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
 s = open(F, encoding='utf-8').read()

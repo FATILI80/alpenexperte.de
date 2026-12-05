@@ -17,7 +17,6 @@ RR = q('radrouting.tirol – official Tyrolean route network', 'https://radrouti
 COW = q('Austrian Ministry of Agriculture: 10 rules for dealing with grazing cattle (in German)', 'https://www.bmluk.gv.at/service/presse/landwirtschaft/2025/10-regeln-fuer-sicheren-umgang-mit-weidevieh-auf-almen-beachten.html')
 
 b = []
-b.append(BOX('<strong>Transparency:</strong> I live and work at the Obere Firstalm. Links to the Firstalm are not affiliate links – you book directly with the hut. Most detail pages on this site are in German; this page sums up the essentials in English.', '#fff7ed', '#ef6c00'))
 
 b.append(H2('where', '📍 Where is it?'))
 b.append(P('The Obere Firstalm (1,375 m) is a mountain inn above the Spitzingsattel pass, about an hour south-east of Munich in the Mangfall Mountains (district of Miesbach, Upper Bavaria). The lake Spitzingsee lies just below the pass. All tours on this site start at the Firstalm.'))

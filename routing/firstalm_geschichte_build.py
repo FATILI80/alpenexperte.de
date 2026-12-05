@@ -46,7 +46,7 @@ b.append(P('Gut belegt sind die alten Ansichtskarten. Darauf heißt das Haus „
            + ' Eine Karte mit dem Haus im Winter ist 1934 gelaufen, mit Briefmarke des Deutschen Reichs.' + q(*IG)
            + ' Auf einer Karte aus den 1950er-Jahren ist der Hüttenstempel „Unterkunftshaus Obere Firstalm, Bes.: H. Ehrensberger, 1345 m“ zu sehen. Die Aufnahme stammt von der Fotomeisterin Lotte Sussmihl aus Neuhaus am Schliersee. Damals galten 1.345 m als Höhe, heute 1.375 m.' + q(*EBAY)
            + ' Auch der Schlierseer Photograph Georg Eitzenberger brachte in dieser Zeit Karten der Oberen Firstalm heraus, etwa „Obere Firstalm gegen Rotwand“.'))
-b.append(BOX('<b>Hast du alte Karten oder Fotos von den Firstalmen?</b> Ich lebe und arbeite auf der Oberen Firstalm und sammle die Geschichte des Hauses. '
+b.append(BOX('<b>Hast du alte Karten oder Fotos von den Firstalmen?</b> Ich sammle die Geschichte des Hauses. '
              'Schreib mir an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>. Veröffentlicht wird nur, was du selbst fotografiert hast oder wofür du die Rechte hast.', '#fff7ed', '#ea580c'))
 
 b.append(H2('fasching', '🎭 Der Firstalm-Skifasching'))

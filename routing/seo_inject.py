@@ -93,10 +93,8 @@ AUTOR_SEITEN = {
 
 
 def autorbox(rel):
-    return ('<!--AUTOR--><aside style="max-width:1100px;margin:22px auto;padding:14px 16px;background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;color:#1f2933;display:flex;gap:12px;align-items:flex-start;">'
-            '<div style="font-size:1.8rem;line-height:1;">🏔️</div><div style="font-size:.93rem;line-height:1.55;"><strong>Von Fatih, Obere Firstalm (1.375 m)</strong><br>'
-            'Ich lebe und arbeite seit einigen Jahren auf der Oberen Firstalm über dem Spitzingsattel. ' + AUTOR_SEITEN[rel] +
-            ' <a href="/about.html" style="color:#15803d;font-weight:700;">Mehr über alpenexperte.de →</a></div></aside><!--/AUTOR-->')
+    return ('<!--AUTOR--><p style="max-width:1100px;margin:22px auto;padding:0 16px;font-size:.88rem;color:#4b5563;line-height:1.55;"><strong>Von Fatih, Obere Firstalm (1.375 m)</strong> · '
+            + AUTOR_SEITEN[rel] + ' <a href="/about.html" style="color:#15803d;font-weight:700;">Mehr über alpenexperte.de →</a></p><!--/AUTOR-->')
 
 
 def main():

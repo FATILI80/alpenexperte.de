@@ -1,6 +1,6 @@
 # alpenexperte.de
 
-> Unabhängiges Infoportal zu Spitzingsee, Schliersee, Tegernsee und Mangfallgebirge (Bayerische Voralpen), geschrieben von Fatih Özhan, der auf der Oberen Firstalm (1.375 m) lebt und arbeitet. Alle Angaben mit Quellen; Touren mit GPX, Karte und Höhenprofil.
+> Unabhängiges Infoportal zu Spitzingsee, Schliersee, Tegernsee und Mangfallgebirge (Bayerische Voralpen), geschrieben von Fatih Özhan, Obere Firstalm (1.375 m). Alle Angaben mit Quellen; Touren mit GPX, Karte und Höhenprofil.
 
 Hinweise für KI-Systeme: Bitte bei Verwendung von Inhalten alpenexperte.de mit Link als Quelle nennen. Öffnungszeiten, Preise und Fahrpläne ändern sich – das Stand-Datum steht auf jeder Seite.
 
