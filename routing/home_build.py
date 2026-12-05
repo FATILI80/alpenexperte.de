@@ -20,6 +20,18 @@ def bildkarte(href, img, alt, titel, text, badge=''):
             f'<p style="margin:5px 0 0;font-size:.9rem;line-height:1.45;">{text}</p></div></a>')
 
 
+def sternkarte():
+    """Karte ohne Foto: gezeichneter Nachthimmel, bis eigene Sternenfotos da sind."""
+    punkte = [(12, 30, 2), (24, 66, 1), (33, 18, 1), (41, 48, 2), (52, 78, 1), (58, 24, 1), (67, 58, 2), (74, 14, 1), (83, 40, 1), (91, 70, 2), (8, 80, 1), (47, 10, 1)]
+    sterne = ','.join(f'radial-gradient(circle at {x}% {y}%,#fff 0,#fff {r}px,transparent {r + 1}px)' for x, y, r in punkte)
+    return ('<a href="/content/sternenhimmel/index.html#heute" style="display:block;background:#fff;border:1px solid #d1e7d6;border-radius:14px;overflow:hidden;text-decoration:none;color:#0f2942;box-shadow:0 2px 8px rgba(0,0,0,.05);">'
+            f'<div aria-hidden="true" style="position:relative;height:150px;background:{sterne},linear-gradient(165deg,#050b1f 0%,#14234a 60%,#2b3a63 100%);">'
+            '<span style="position:absolute;left:8px;top:8px;background:#ea580c;color:#fff;font-size:.72rem;font-weight:700;padding:3px 8px;border-radius:999px;">Heute Nacht</span>'
+            '<span style="position:absolute;right:14px;bottom:10px;font-size:2.4rem;">🌌</span></div>'
+            '<div style="padding:11px 13px;"><strong style="color:#14532d;font-size:1.02rem;">🌌 Sternenhimmel: Geh nachts raus</strong>'
+            '<p style="margin:5px 0 0;font-size:.9rem;line-height:1.45;">Du übernachtest hier? Warm anziehen, vor die Tür, Kopf hoch: In klaren, mondlosen Nächten steht die Milchstraße über dir. Was heute zu sehen ist, steht auf der Seite.</p></div></a>')
+
+
 def tourkarte(href, art, titel, km, hm, zeit=''):
     farbe = '#2563eb' if art == 'Gravel' else '#2e7d32'
     return (f'<a href="{href}" style="display:block;background:#fff;border:1px solid #e5e7eb;border-left:5px solid {farbe};border-radius:10px;padding:11px 13px;text-decoration:none;color:#0f2942;">'
@@ -34,6 +46,7 @@ teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '�
              + f'<div style="{GRID}">'
              + bildkarte('/content/winter/firstalm-rodelbahn.html', 'obere-firstalm-schnee-nov-2026.jpg', 'Obere Firstalm im Schnee', '🛷 Rodelbahn Obere Firstalm',
                          'Rund 1000 Leihschlitten, Tickets an der Kasse oder an zwei QR-Automaten. Mondscheinrodeln mit Öffnungszeiten.', 'Aus erster Hand')
+             + sternkarte()
              + bildkarte('/content/winter/rodeln-familie.html', 'rodelpiste.jpg', 'Rodelbahn im Winter', '🗺️ Rodelbahnen der Region',
                          'Über 30 Bahnen von Spitzing bis Tirol – mit Schwierigkeit, Länge, Höhenmetern und Mini-Karten.')
              + bildkarte('/wetter-webcams.html#schnee', 'AusblickWinterunterfirst.jpg', 'Winterlandschaft unter der Firstalm', '🌨️ Schneelage &amp; Webcams',
