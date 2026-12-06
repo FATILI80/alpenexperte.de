@@ -88,6 +88,10 @@ body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skig
 body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen an den <strong>Valepper Almen</strong>: die Valepper-Almen-Loipe ist rund 6,5 km lang, startet am Roßkopfweg (ca. 1.100 m), ist klassisch und für Skating gespurt und läuft teils entlang der Roten Valepp. Das Langlaufzentrum liegt an der Albert-Link-Hütte. '
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(H2('lawine','⚠️ Lawine &amp; Notruf')+LAW)
+body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
+            '<li><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></li>'
+            '<li><a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a> · <a href="/content/winter/ausruestung-winter.html">Winter-Ausrüstung</a></li>'
+            '<li><a href="/anreise.html">Anreise &amp; Parken</a></li></ul>')
 body.append(H2('ausruestung','🎒 Ausrüstung')+'<ul style="line-height:1.7;color:#1f2933;">'
             '<li><strong>Lawinen-Notfallausrüstung</strong> – LVS, Sonde, Schaufel</li><li><strong>Felle und Harscheisen</strong> für Skitouren</li>'
             '<li><strong>Schneeschuhe</strong> mit Steighilfe oder <strong>Grödel</strong> für gespurte Wege</li><li><strong>Stöcke mit Schneetellern</strong></li>'
@@ -97,10 +101,6 @@ body.append(H2('ausruestung','🎒 Ausrüstung')+'<ul style="line-height:1.7;col
             '<a href="https://www.amazon.de/s?k=Schneeschuhe+Wandern&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Schneeschuhe</a> · '
             '<a href="https://www.amazon.de/s?k=Gr%C3%B6del&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Grödel</a> bei Amazon · '
             '<a href="/content/winter/ausruestung-winter.html">Ausführliche Winter-Ausrüstung</a></aside>')
-body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
-            '<li><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></li>'
-            '<li><a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a> · <a href="/content/winter/ausruestung-winter.html">Winter-Ausrüstung</a></li>'
-            '<li><a href="/anreise.html">Anreise &amp; Parken</a></li></ul>')
 body.append(H2('quellen','📚 Quellen')+'<ul style="line-height:1.7;font-size:.92rem;">'+''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t,u in QUELLEN)+
             '</ul><p style="font-size:.82rem;color:#4b5563;">Stand: 27. November 2026. Alle Angaben ohne Gewähr – Verhältnisse, Liftbetrieb und Hütten-Öffnungszeiten vor Ort prüfen.</p>')
 body.append('</article></main>')

@@ -221,6 +221,13 @@ b.append(H2('klettersteige', '🪢 Klettersteige in der Nähe') +
          '<tr><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;">Roßstein (Kreuth)</td><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;">leicht, kurz</td><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;">drahtseilversichert durch die Südwand zur Tegernseer Hütte; Trittsicherheit und Schwindelfreiheit nötig</td></tr>'
          '<tr><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;">Dr.-Julius-Mayr-Klettersteig (Brünnstein)</td><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;">A/B</td><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;">Start in Mühlau bei Oberaudorf, ca. 5 h; leichte Tour mit kurzer Klettersteig-Einlage</td></tr></table>'
          + P('Größere Klettersteige gibt es erst im Wetterstein, im Karwendel oder in Tirol.'))
+b.append(H2('sicherheit', '⚠️ Sicherheit') + '<ul style="line-height:1.7;color:#1f2933;">'
+         '<li>Bei Gewittergefahr und Nässe nicht einsteigen – Kalk und abgespeckte Rinnen werden glatt.</li>'
+         '<li>Sperrzeiten zum Vogelschutz beachten, z. B. Leonhardstein-Westpfeiler 1. März bis 31. Juli.</li>'
+         '<li>Hütten-Saison prüfen: Rotwandhaus, Taubensteinhaus und Tegernseer Hütte haben eigene Öffnungszeiten; die Taubensteinbahn fährt nur im Sommer.</li>'
+         '<li>Notruf <strong>112</strong> – die Leitstelle alarmiert die Bergwacht.</li></ul>')
+b.append(H2('kompendium', '🔬 Kletter-Kompendium') + GRID + ''.join(
+    f'<a href="{u}" style="display:block;background:#fff;border:1px solid #2e7d32;border-radius:10px;padding:12px 14px;text-decoration:none;color:#0f2942;"><strong style="color:#14532d;">{E(t)} →</strong><br><span style="font-size:.88rem;">{E(d)}</span></a>' for u, t, d in KOMP) + '</div>')
 b.append(H2('ausruestung', '🎒 Ausrüstung') + '<ul style="line-height:1.7;color:#1f2933;">'
          '<li><strong>Helm</strong> – auf allen Touren, wegen Steinschlag</li><li><strong>Gurt, Seil, Expressschlingen</strong> – z. B. 60 m Seil und 12 Expressen am Leonhardstein, 60 m Seil zum Abseilen an Roß- und Buchstein</li>'
          '<li><strong>Abseilgerät und Bandschlingen</strong> – Ruchenköpfe und Blankenstein werden abgeseilt</li><li><strong>Klettersteigset</strong> nur für versicherte Steige</li>'
@@ -229,13 +236,6 @@ b.append(H2('ausruestung', '🎒 Ausrüstung') + '<ul style="line-height:1.7;col
          '<a href="https://www.amazon.de/s?k=Kletterhelm&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Kletterhelme</a> · '
          '<a href="https://www.amazon.de/s?k=Klettergurt&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Klettergurte</a> · '
          '<a href="https://www.amazon.de/s?k=Klettersteigset&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Klettersteigsets</a> bei Amazon</aside>')
-b.append(H2('sicherheit', '⚠️ Sicherheit') + '<ul style="line-height:1.7;color:#1f2933;">'
-         '<li>Bei Gewittergefahr und Nässe nicht einsteigen – Kalk und abgespeckte Rinnen werden glatt.</li>'
-         '<li>Sperrzeiten zum Vogelschutz beachten, z. B. Leonhardstein-Westpfeiler 1. März bis 31. Juli.</li>'
-         '<li>Hütten-Saison prüfen: Rotwandhaus, Taubensteinhaus und Tegernseer Hütte haben eigene Öffnungszeiten; die Taubensteinbahn fährt nur im Sommer.</li>'
-         '<li>Notruf <strong>112</strong> – die Leitstelle alarmiert die Bergwacht.</li></ul>')
-b.append(H2('kompendium', '🔬 Kletter-Kompendium') + GRID + ''.join(
-    f'<a href="{u}" style="display:block;background:#fff;border:1px solid #2e7d32;border-radius:10px;padding:12px 14px;text-decoration:none;color:#0f2942;"><strong style="color:#14532d;">{E(t)} →</strong><br><span style="font-size:.88rem;">{E(d)}</span></a>' for u, t, d in KOMP) + '</div>')
 b.append(H2('quellen', '📚 Quellen') + P('Die Quellen zu jedem Ziel stehen in der jeweiligen Karte unter „Details“. Übergreifend:') + '<ul style="line-height:1.7;font-size:.92rem;">'
          + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in QUELLEN) +
          '</ul><p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr – Grade, Absicherung und Sperrzeiten vor Ort und im aktuellen Kletterführer prüfen.</p>')

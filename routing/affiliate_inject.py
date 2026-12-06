@@ -29,7 +29,7 @@ ERFAHRUNG = {
  'content/layering/index.html': ('before', r'<h2 id="quellen"', 'Meine Schichten',
    'Alle drei Schichten – Funktionsshirt, Fleece bzw. Isolationsjacke und Hardshell – trage ich von <strong>adidas Terrex</strong>. Bei den Gästen auf der Alm sehe ich außerdem oft <strong>Patagonia</strong>. Entscheidend ist nicht die Marke, sondern dass die Schichten zusammen funktionieren.',
    [('Terrex Funktionsshirt','adidas Terrex Funktionsshirt'),('Terrex Fleece','adidas Terrex Fleecejacke'),('Terrex Hardshell Gore-Tex','adidas Terrex Gore-Tex Jacke'),('Patagonia','Patagonia Fleece Jacke')]),
- 'content/wandern/index.html': ('before', r'</main>', 'Womit ich unterwegs bin',
+ 'content/wandern/index.html': ('after', r'<!--ERF-ANKER-->', 'Womit ich unterwegs bin',
    'Auf all diesen Touren trage ich <strong>adidas Terrex</strong>, die Schuhe immer mit <strong>Gore-Tex</strong>. Bei Gästen sehe ich Terrex am häufigsten, dazu oft <strong>Patagonia</strong>.',
    [('Terrex Wanderschuhe Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Bekleidung','adidas Terrex Outdoor Bekleidung'),('Patagonia','Patagonia Outdoor')]),
  'gravel.html': ('after', r'<!--ERF-ANKER-->', 'Womit ich fahre',
