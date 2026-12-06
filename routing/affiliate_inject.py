@@ -32,7 +32,7 @@ ERFAHRUNG = {
  'content/wandern/index.html': ('before', r'</main>', 'Womit ich unterwegs bin',
    'Auf all diesen Touren trage ich <strong>adidas Terrex</strong>, die Schuhe immer mit <strong>Gore-Tex</strong>. Bei Gästen sehe ich Terrex am häufigsten, dazu oft <strong>Patagonia</strong>.',
    [('Terrex Wanderschuhe Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Bekleidung','adidas Terrex Outdoor Bekleidung'),('Patagonia','Patagonia Outdoor')]),
- 'gravel.html': ('after', r'<h1[^>]*>🚴 Gravel Biking.*?</header>\n', 'Womit ich fahre',
+ 'gravel.html': ('after', r'<!--ERF-ANKER-->', 'Womit ich fahre',
    'Auf meinen Touren fahre ich <strong>40 mm breite Reifen</strong> – breit genug für die Schotterabfahrten in die Valepp, schmal genug für die Asphalt-Verbindungen. Eine bestimmte Reifenmarke empfehle ich bewusst nicht.',
    [('Gravel-Reifen 40 mm','Gravel Reifen 40 mm')]),
  'content/winter/ausruestung-winter.html': ('before', r'<h2[^>]*>Quellen', 'Aus der Praxis an der Firstalm',
