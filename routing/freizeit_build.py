@@ -71,7 +71,7 @@ b.append(KARTEN([
     ('Schliersee-Schifffahrt &amp; Insel Wörth', 'sonne', 'Schliersee, Seepromenade',
      'Rundfahrten auf dem Schliersee; die kleine Insel Wörth ist öffentlich zugänglich und gehört seit 1971 dem Freistaat Bayern' + q(*SCHL_SEE) + '. Kontakt der Schifffahrt: 08026 4640' + q(*SCHL_SEE) + '.'),
     ('See- und Warmbad Rottach-Egern', 'sonne', 'Nördliche Hauptstraße 35, Rottach-Egern',
-     'Beheiztes Bad direkt am Tegernsee-Ufer' + q(*WARMBAD2) + ', eines der kinderfreundlichsten Freibäder am See, mit Liegewiese, Kiosk und Duschen' + q(*WARMBAD) + '.'),
+     'Bad direkt am Tegernsee-Ufer mit Sandstrand und Wassertemperaturen bis 33 °C' + q(*WARMBAD2) + ', laut Servus Tegernsee ein besonders kinderfreundliches Freibad mit Wiese, Kiosk und Duschen' + q(*WARMBAD) + '.'),
     ('Warmfreibad Kreuth', 'sonne', 'Nördliche Hauptstraße 3, Kreuth',
      'Von Mitte Mai bis Mitte September geöffnet – aber nur bei schönem Wetter: Bei Regen oder unter 20 Grad bleibt es zu' + q(*KREUTH) + '. Sommerbad für die ganze Familie' + q(*KREUTH2) + '.'),
 ]))
@@ -92,8 +92,8 @@ b.append(KARTEN([
      'Der Wallberg gilt wegen seiner Thermik als Eldorado für Gleitschirm- und Drachenflieger' + q(*WALL) + '. Tandemflüge starten auf rund 1.600 m und landen in Rottach-Egern' + q(*PARA)
      + '; ob geflogen wird, entscheidet das Wetter am Tag. Anbieter listet die Tourist-Info' + q(*PARA_TT) + '.'),
     ('Kletterwald Tegernsee', 'beides', 'Oedberg, Angerlweber 3, Gmund',
-     'Hochseilgarten mit 6 Parcours' + q(*KLW) + '. Kinder ab 5 bzw. 8 Jahren klettern in Begleitung eines Erwachsenen, ab 12 Jahren allein' + q(*KLW)
-     + '. Geschlossen wird nur bei Gewitter, Sturm oder Hagel – die Bäume geben Schatten und etwas Regenschutz' + q(*KLW) + '.'),
+     'Hochseilgarten mit sechs Parcours' + q(*KLW) + '. Kinder klettern ab 5 bzw. 8 Jahren mit erwachsener Begleitung, die genauen Altersregeln stehen beim Betreiber' + q(*KLW)
+     + '. Der Betrieb wird nur bei Gewitter, Sturm oder Hagel eingestellt' + q(*KLW) + '.'),
     ('Schliersbergalm &amp; Sommerrodelbahn', 'sonne', 'Schliersee, Bergbahn ab Dekan-Maier-Weg',
      'Seilbahn, Sommerrodelbahn, Spielplatz und Minigolf über dem Schliersee – alles Weitere auf <a href="/content/familie/index.html#ausflugsziele">Mit Kindern</a>.'),
     ('Bergbahnen am Spitzingsee', 'sonne', 'Taubensteinbahn &amp; Stümpflingbahn, Spitzingsee',
