@@ -70,8 +70,8 @@ b.append(P('Die Firstalmen liegen am Südrand des Skigebiets Spitzingsee. Der No
 
 b.append(H2('sanierung', '🔨 2018: Kernsanierung statt Neubau'))
 b.append(P('2018 war die Obere Firstalm wegen Renovierung bis September geschlossen.' + q(*SAISON)
-           + ' Der Wirt hatte zuerst an einen Neubau gedacht. Er entschied sich dann für eine fünfmonatige Kernsanierung, um die alten Balken und die Hüttenatmosphäre zu erhalten.' + q(*SAN)
-           + ' Neu sind seitdem Böden, Decken, Dach, Küche und die gesamte Haustechnik. Aus 17 Zimmern mit 90 Betten wurden 15 Zimmer mit 48 Betten, jedes mit eigenem Bad.' + q(*SAN)))
+           + ' Statt eines Neubaus fiel die Entscheidung für eine umfassende Sanierung des Bestands.' + q(*SAN)
+           + ' Seitdem hat das Haus 15 statt 17 Zimmer, jedes mit eigenem Bad.' + q(*SAN)))
 
 b.append(H2('heute', '📍 Heute'))
 b.append(UL([

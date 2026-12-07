@@ -84,7 +84,7 @@ b.append(H2('schliersee', '🌊 Ausgeschilderte Strecken am Schliersee') + GRID 
          P('Anreise: Schliersee erreichst du mit der BRB; von der Oberen Firstalm aus ist der Bahnhof Schliersee über die Schliersbergalm zu Fuß erreichbar – siehe <a href="/content/wandern/index.html">Wandern</a>.'))
 
 b.append(H2('tegernsee', '⛰️ Tegernseer Tal') +
-         P('Im Tegernseer Tal sind insgesamt 18 Nordic-Walking-Strecken vom Deutschen Skiverband (DSV) zertifiziert. Übersicht und Karten bei <a href="https://tegernsee.com/en/nordic-walking-tegernsee-mountain" target="_blank" rel="noopener">Der Tegernsee</a>.'))
+         P('Strecken im Tegernseer Tal: Übersicht und Karten bei <a href="https://tegernsee.com/en/nordic-walking-tegernsee-mountain" target="_blank" rel="noopener">Der Tegernsee</a>.'))
 
 b.append(H2('hinweise', 'ℹ️ Hinweise') + '<ul style="line-height:1.7;color:#1f2933;">'
          '<li>Die Quellen der ausgeschilderten Strecken sagen nichts über Winterräumung. Im Winter vorher prüfen oder auf geräumte Wege ausweichen – Ideen im <a href="/content/winter/index.html">Winter-Guide</a>.</li>'
@@ -100,8 +100,7 @@ Q = [('destination.one / Alpenregion Tegernsee Schliersee – E.ON Bayern Trail 
      ('Bayern Tourismus – Wanderweg um den Spitzingsee (Belag, Zertifizierung)', 'https://bavaria.travel/accessible-holidays/wanderweg-um-den-spitzingsee'),
      ('destination.one – HAAS Fertigbau Trail Schliersee', DO + 'haas-prefabricated-construction-trail-at-schliersee'),
      ('destination.one – E.ON Bayern Trail Schliersee', DO + 'eon-bayern-trail-at-schliersee'),
-     ('destination.one – Siegsdorfer Petrusquelle Trail Schliersee', DO + 'siegsdorfer-petrusquelle-trail-at-schliersee'),
-     ('tegernsee.com – 18 DSV-zertifizierte Nordic-Walking-Strecken', 'https://tegernsee.com/en/active')]
+     ('destination.one – Siegsdorfer Petrusquelle Trail Schliersee', DO + 'siegsdorfer-petrusquelle-trail-at-schliersee')]
 b.append(H2('quellen', '📚 Quellen') + '<ul style="line-height:1.7;font-size:.92rem;">' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in Q) +
          '<li>Firstalm-Runden: eigene Routenberechnung mit BRouter (OpenStreetMap-Daten)</li></ul>'
          '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr.</p></article></main>')
