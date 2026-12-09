@@ -45,12 +45,18 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      '<p style="font-size:1.08rem;color:#1f2933;margin:0;">Live-Wetter für die Obere Firstalm, die Rotwand und den Schliersee, die Webcams rund um Spitzingsee und Firstalm und die offiziellen Dienste für Bergwetter und Lawinen – alles auf einer Seite.</p></header>',
      '<nav class="kat-nav" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in
-               [('live', '🌡️ Live-Wetter'), ('schnee', '❄️ Schneelage'), ('webcams', '📹 Webcams'), ('dienste', '⚠️ Lawine & Bergwetter'), ('tipps', '🧭 Wetter lesen'), ('foehn', '🌬️ Föhn')]) + '</nav>',
+               [('live', '🌡️ Live-Wetter'), ('neuschnee', '🌨️ Neuschnee 7 Tage'), ('schnee', '❄️ Schneelage'), ('webcams', '📹 Webcams'), ('dienste', '⚠️ Lawine & Bergwetter'), ('tipps', '🧭 Wetter lesen'), ('foehn', '🌬️ Föhn')]) + '</nav>',
      H2('live', '🌡️ Live-Wetter') + '<div id="wx" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">'
      + ''.join(f'<div class="wxk" data-lat="{la}" data-lon="{lo}" data-ele="{el}" style="background:#fff;border:{"2px solid #c2410c" if i == "firstalm" else "1px solid #2e7d32"};border-radius:12px;padding:12px 14px;">'
                f'<div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{el:,} m'.replace(',', '.') + f'</div><h3 style="margin:3px 0 6px;color:#14532d;font-size:1rem;">{E(n)}</h3><div class="wxb" style="font-size:.9rem;color:#1f2933;">lädt …</div></div>'
                for i, n, la, lo, el in PUNKTE)
      + '</div><p style="font-size:.78rem;color:#4b5563;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), Modellwerte für die angegebene Höhe – keine Messung vor Ort. Für Touren immer zusätzlich Bergwetter und Lawinenlagebericht prüfen.</p>',
+     H2('neuschnee', '🌨️ Neuschnee an der Oberen Firstalm – nächste 7 Tage')
+     + '<div id="ns-box" style="background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:14px 16px;">'
+     '<div id="ns-sum" style="font-size:1.05rem;color:#1f2933;margin-bottom:8px;">lädt …</div>'
+     '<div id="ns-bars" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;min-height:150px;"></div>'
+     '<div id="ns-tiefe" style="font-size:.9rem;color:#1f2933;margin-top:10px;"></div></div>'
+     '<p style="font-size:.78rem;color:#4b5563;">Modellrechnung von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) für 1.375 m, keine Messung vor Ort. Neuschnee-Prognosen schwanken stark: Ob es schneit oder regnet, entscheidet oft die Nullgradgrenze um wenige hundert Meter. Den echten Stand zeigt die <a href="#webcams">Webcam an der Alm</a>.</p>',
      H2('schnee', '❄️ Schneelage aktuell') + P('Wir messen den Schnee nicht selbst – hier sind die Stellen, die ihn täglich messen oder melden. Den schnellsten Eindruck gibt die <a href="#webcams">Webcam an der Oberen Firstalm</a>.') + GRID + ''.join(SCHNEE) + '</div>',
      H2('webcams', '📹 Webcams') + P('Die Bilder liegen bei den Betreibern bzw. Portalen – ein Klick öffnet die aktuelle Aufnahme samt Archiv.') + GRID + ''.join(CAMS) + '</div>',
      H2('dienste', '⚠️ Lawinenlage, Bergwetter &amp; Warnungen') + GRID + ''.join(DIENSTE) + '</div>'
@@ -70,6 +76,22 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      '<li>Die Schulbuch-Erklärung „im Süden regnet es sich aus“ stimmt nicht immer: Föhn kann auch ohne Niederschlag auf der Südseite entstehen.<sup><a href="https://www.srf.ch/meteo/meteo-stories/foehn-fuenf-fakten-zum-warmen-fallwind" target="_blank" rel="noopener">[SRF Meteo]</a></sup></li></ul>'
      '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026.</p></article></main>']
 
+JS2 = r'''<script>
+(function(){var T=['So','Mo','Di','Mi','Do','Fr','Sa'],box=document.getElementById('ns-box');if(!box)return;
+var u='https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&daily=snowfall_sum,precipitation_sum,temperature_2m_max,temperature_2m_min&hourly=snow_depth&forecast_days=7&timezone=Europe%2FBerlin';
+function zeig(d){var dd=d.daily,n=dd.time.length,max=1,sum=0,i;for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0;sum+=v;if(v>max)max=v;}
+var h='';for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0,r=(dd.precipitation_sum[i]||0),dt=new Date(dd.time[i]+'T12:00'),hh=Math.max(3,Math.round(v/max*110));
+var regen=(v<0.5&&r>=1)?'<div style="font-size:.72rem;color:#0369a1;">💧 '+r.toFixed(0)+' mm</div>':'';
+h+='<div style="text-align:center;font-size:.8rem;color:#1f2933;"><div style="font-weight:700;color:#1d4ed8;">'+(v>=0.5?Math.round(v)+' cm':'–')+'</div>'+regen
++'<div style="height:'+(v>=0.5?hh:3)+'px;background:'+(v>=0.5?'linear-gradient(#bfdbfe,#1d4ed8)':'#e5e7eb')+';border-radius:6px 6px 2px 2px;margin:4px 2px;"></div>'
++'<div>'+(i==0?'Heute':T[dt.getDay()])+'</div><div style="color:#4b5563;font-size:.72rem;">'+Math.round(dd.temperature_2m_min[i])+'/'+Math.round(dd.temperature_2m_max[i])+'°</div></div>';}
+document.getElementById('ns-bars').innerHTML=h;
+document.getElementById('ns-sum').innerHTML=sum>=0.5?'<strong style="font-size:1.4rem;color:#1d4ed8;">ca. '+Math.round(sum)+' cm</strong> Neuschnee in den nächsten 7 Tagen (Summe der Modellwerte).':'In den nächsten 7 Tagen erwartet das Modell <strong>keinen nennenswerten Neuschnee</strong>.';
+var sd=d.hourly&&d.hourly.snow_depth;if(sd){var a=sd[new Date().getHours()],z=sd[sd.length-1];if(a!=null&&z!=null)document.getElementById('ns-tiefe').innerHTML='Modellierte Schneehöhe: jetzt ca. <strong>'+Math.round(a*100)+' cm</strong>, in 7 Tagen ca. <strong>'+Math.round(z*100)+' cm</strong>. Wind, Setzung und Pistenpräparierung verändern das vor Ort deutlich.';}}
+function lade(n){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(zeig).catch(function(){if(!n){setTimeout(function(){lade(1)},2500);return;}document.getElementById('ns-sum').innerHTML='Die Vorhersage konnte gerade nicht geladen werden. Alternativ: <a href="https://www.bergfex.de/spitzingsee-tegernsee/wetter/prognose/" target="_blank" rel="noopener">Bergfex-Prognose Spitzingsee</a> · <a href="#webcams">Webcams</a>';});}
+lade(0);})();
+</script>
+'''
 JS = r'''<script>
 (function(){var W={0:'☀️ klar',1:'🌤️ überwiegend klar',2:'⛅ teils bewölkt',3:'☁️ bedeckt',45:'🌫️ Nebel',48:'🌫️ Reifnebel',51:'🌦️ leichter Niesel',53:'🌦️ Niesel',55:'🌧️ starker Niesel',61:'🌧️ leichter Regen',63:'🌧️ Regen',65:'🌧️ starker Regen',66:'🧊 gefrierender Regen',67:'🧊 gefrierender Regen',71:'🌨️ leichter Schneefall',73:'🌨️ Schneefall',75:'❄️ starker Schneefall',77:'🌨️ Schneegriesel',80:'🌦️ Schauer',81:'🌧️ Schauer',82:'⛈️ heftige Schauer',85:'🌨️ Schneeschauer',86:'❄️ starke Schneeschauer',95:'⛈️ Gewitter',96:'⛈️ Gewitter mit Hagel',99:'⛈️ Gewitter mit Hagel'};
 var T=['So','Mo','Di','Mi','Do','Fr','Sa'];
@@ -90,7 +112,7 @@ for prop in ('name="description"', 'property="og:description"', 'name="twitter:d
 head = re.sub(r'(<link rel="canonical" href=")[^"]*(")', r'\1https://alpenexperte.de/wetter-webcams.html\2', head)
 head = re.sub(r'(<meta property="og:url" content=")[^"]*(")', r'\1https://alpenexperte.de/wetter-webcams.html\2', head)
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
-tail = tail.replace('</body>', JS + '</body>', 1)
+tail = tail.replace('</body>', JS + JS2 + '</body>', 1)
 open(F, 'w', encoding='utf-8').write(head + '\n'.join(b) + tail)
 print('ok')
 
