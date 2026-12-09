@@ -144,6 +144,7 @@ b.append(P('<strong>Im Sommer</strong> ist die Milchstraße heller, weil wir dan
 b.append(P('<strong>Satelliten</strong> sind gleichmäßig ziehende Lichtpunkte ohne Schweif. Am hellsten ist die Internationale Raumstation ISS: Sie überquert den Himmel in wenigen Minuten und leuchtet heller als jeder Stern.'))
 b.append(BOX('Wer das sehen will, braucht eine Nacht ohne Mond, eine halbe Stunde Zeit und keine Taschenlampe.', '#eef2ff', '#4338ca'))
 # 1 – Warum hier
+b.append(FIG('sternenhimmel-banner-1.jpg','Sternenfeld über der Oberen Firstalm','Sternenfeld, 8. Dezember 2026, gegen 0:12 Uhr. Foto: Aysel Özhan.'))
 b.append(H2('dunkel', '🌌 Wie dunkel ist es hier wirklich?', 'Ehrlich gesagt: dunkel genug für die Milchstraße – aber kein Sternenpark.'))
 b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenberg aus sieht man sie deutlich, und auch Richtung Alpen ist dort viel künstliches Licht zu erkennen.' + q(*AZL)
            + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee haben wir nicht gefunden.'))
@@ -186,6 +187,7 @@ b.append(GRID([
 ]))
 
 # 3 – Milchstraße
+b.append(FIG('sternenhimmel-banner-2.jpg','Sterne am Nachthimmel über der Oberen Firstalm','Sterne über dem Hang, 8. Dezember 2026, gegen 0:13 Uhr. Foto: Aysel Özhan.'))
 b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))
 b.append(P('Das Band der Milchstraße ist bei dunklem Himmel das ganze Jahr zu sehen, das helle Zentrum im Sternbild Schütze aber nur im Sommerhalbjahr.' + q(*MS)
            + ' Von der Oberen Firstalm aus steigt das galaktische Zentrum höchstens rund 13° über den Südhorizont – die Berge im Süden müssen also niedrig genug sein (berechnet):'))
@@ -225,6 +227,7 @@ b.append(UL(['<b>Handy nicht in der Hand halten.</b> Stativ oder eine feste Flä
              '<b>Vorher planen:</b> Wetter und Mondphase prüfen, einen dunklen Ort suchen und einen Vordergrund für den Maßstab einplanen' + q(*GPX),
              '<b>Mit Licht sparsam sein:</b> Für den Vordergrund reichen kleine Stirn- oder Campinglampen' + q(*GPX)]))
 b.append(P('Bei einem Teil meiner Aufnahmen vom Dezember ziehen die Sterne Striche oder sind unscharf. Das deutet darauf hin, dass sich das Handy während der Belichtung bewegt hat oder die Belichtung zu lang war. Außerdem gilt: Eine Langzeitbelichtung zeigt mehr, als das Auge sieht' + q(*GPX) + '. Ein Foto ist deshalb kein Maß dafür, wie dunkel der Himmel wirklich ist.'))
+b.append(FIG('sternenhimmel-banner-3.jpg','Sterne in einer dunklen Nacht auf der Oberen Firstalm','Dunkler Himmel, 8. Dezember 2026, gegen 0:11 Uhr. Foto: Aysel Özhan.'))
 b.append(H2('orte', '📍 Wo man in der Nähe noch mehr sieht', 'Wer den wirklich dunklen Himmel erleben will, fährt in den Chiemgau.'))
 b.append(GRID([
  CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
@@ -241,7 +244,7 @@ b.append(q.liste())
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
-      FIG('sternenhimmel-hero-eigen.jpg', 'Verschneiter Hang bei Nacht mit Sternenhimmel über der Oberen Firstalm', 'Foto: Aysel Özhan, Obere Firstalm, Dezember 2026 (Smartphone, mehrere Sekunden belichtet; der Lichtschimmer am Horizont ist nicht gemessen).'),
+      FIG('sternenhimmel-hero-eigen.jpg', 'Sternenhimmel über Fichten und verschneitem Hang auf der Oberen Firstalm', 'Sternenhimmel über der Oberen Firstalm, 8. Dezember 2026, gegen 0:14 Uhr (Smartphone, mehrere Sekunden belichtet). Foto: Aysel Özhan.'),
       [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
