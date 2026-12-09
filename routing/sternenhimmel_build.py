@@ -137,7 +137,8 @@ b.append(BOX('Wer das sehen will, braucht eine Nacht ohne Mond, eine halbe Stund
 # 1 – Warum hier
 b.append(H2('dunkel', '🌌 Wie dunkel ist es hier wirklich?', 'Ehrlich gesagt: dunkel genug für die Milchstraße – aber kein Sternenpark.'))
 b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenberg aus sieht man sie deutlich, und auch Richtung Alpen ist dort viel künstliches Licht zu erkennen.' + q(*AZL)
-           + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee haben wir nicht gefunden – deshalb nennen wir hier auch keine SQM- oder Bortle-Werte.'))
+           + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee haben wir nicht gefunden.'))
+b.append(P('<strong>Meine Einschätzung, nicht gemessen:</strong> Nach meinem Seheindruck in klaren, mondlosen Nächten liegt der Himmel auf der Oberen Firstalm etwa bei <strong>Bortle-Klasse 3 bis 4</strong>. Die Bortle-Skala ist eine Sichtschätzung, keine Messung. Einen SQM-Wert in mag/arcsec² nenne ich bewusst nicht: Dafür braucht es ein kalibriertes Messgerät, und aus Smartphone-Fotos lässt er sich nicht ableiten. Ein Messgerät habe ich noch nicht; sobald es Messwerte gibt, stehen sie hier mit Datum und Bedingungen.'))
 b.append(P('Laut bayerischem Umweltministerium kann inzwischen mehr als die Hälfte der Europäer die Milchstraße nicht mehr sehen; die Himmelshelligkeit nimmt in Europa um 5–6 % pro Jahr zu.' + q(*LEIT)
            + ' Bayern hat zwei Gesetze gegen Lichtverschmutzung, etwa zur Anstrahlung öffentlicher Gebäude.' + q(*ANL)))
 
@@ -188,7 +189,7 @@ b.append(GRID([
  CARD('fernglas', 'Fernglas 10×50', 'der ehrliche Einstieg',
       'Für den Sternenhimmel aus der Hand ist 10×50 die richtige Größe: 5 mm Austrittspupille, knapp 7° Bildfeld, unter einem Kilogramm.' + q(*FG),
       [('Was du siehst', 'Andromedagalaxie als länglicher Fleck, Orionnebel als neblige Aufhellung um drei Sterne' + q(*FG)),
-       ('Warum Fernglas', 'aufrechtes Bild, großes Gesichtsfeld, freihändig – ideal zum Aufsuchen am Himmel' + q(*SPF))], img='sternenhimmel-milchstrasse.jpg', alt='Orionnebel (Symbolbild)'),
+       ('Warum Fernglas', 'aufrechtes Bild, großes Gesichtsfeld, freihändig – ideal zum Aufsuchen am Himmel' + q(*SPF))], icon='🔭'),
  CARD('kleidung', 'Warm anziehen', 'auch im Sommer',
       'Wer still steht und nach oben schaut, kühlt am Berg schnell aus. Wie man dafür richtig schichtet, steht in unserem <a href="/content/layering/index.html">Layering-Ratgeber</a>.',
       [('Licht', 'Stirnlampe mit gedimmtem Rotlicht, damit die Dunkelanpassung erhalten bleibt' + q(*ASTR))], icon='🧥'),
@@ -209,7 +210,7 @@ b.append(GRID([
  CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
       'Seit 2018 International Dark Sky Park – der erste in den Alpen und der vierte in Deutschland.' + q(*IDA) + q(*RIW),
       [('Führungen', 'im Sommer öffentliche Sternführungen mit dem Physiker Manuel Philipp, Termine bei der Tourist-Info Reit im Winkl' + q(*RIW)),
-       ('Rundweg', 'Sternenpark-Rundweg ab Parkplatz Winklmoos-Alm, 1,6 km' + q(*RUND))], img='sternenhimmel-berg.jpg', alt='Sternenhimmel über Bergen (Symbolbild)'),
+       ('Rundweg', 'Sternenpark-Rundweg ab Parkplatz Winklmoos-Alm, 1,6 km' + q(*RUND))], icon='🌌'),
  CARD('volkssternwarte', 'Bayerische Volkssternwarte', 'München, Rosenheimer Str. 145h',
       'Mit zwei Spiegel- und zwei Linsenteleskopen, Planetarium und regelmäßigen Abendführungen – geöffnet nur zu Führungen und Sonderveranstaltungen.' + q(*VSW) + q(*VSW2),
       [], icon='🏛️'),
@@ -220,7 +221,7 @@ b.append(q.liste())
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
-      FIG('sternenhimmel-berg.jpg', 'Milchstraße über Bergsilhouette', 'Milchstraße über einer Bergsilhouette (Symbolbild, nicht am Spitzingsee aufgenommen: Oeschinensee, Schweiz). Foto: © Giles Laurent, <a href="https://commons.wikimedia.org/wiki/File:018_Human_looking_at_the_stars_during_Perseids_with_the_Milky_Way_in_the_background_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">gileslaurent.com</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleinert.'),
+      FIG('sternenhimmel-hero-eigen.jpg', 'Verschneiter Hang bei Nacht mit Sternenhimmel über der Oberen Firstalm', 'Eigene Aufnahme von der Oberen Firstalm, Dezember 2026 (Smartphone, mehrere Sekunden belichtet; der Lichtschimmer am Horizont ist nicht gemessen).'),
       [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
