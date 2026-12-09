@@ -9,7 +9,7 @@
   var O = new A.Observer(LAT, LON, 1375);
   var cv = document.getElementById('ausblick-canvas'), ctx = cv.getContext('2d'), txt = document.getElementById('ausblick-text');
   var DATA = '/js/vendor/celestial/data/';
-  var sterne = null, linien = null, az0 = 180, ALT0 = 30, HFOV = 100;
+  var sterne = null, linien = null, az0 = 180, ALT0 = 30, HFOV = 100, handy = false, hook = null;
   var NAMEN = { 0: 'Norden', 90: 'Osten', 180: 'Süden', 270: 'Westen' };
   var PLAN = [['Mercury', 'Merkur', '#d8c9a8'], ['Venus', 'Venus', '#fff6c8'], ['Mars', 'Mars', '#ff8a5c'], ['Jupiter', 'Jupiter', '#ffe0a0'], ['Saturn', 'Saturn', '#e8d49a']];
 
@@ -21,6 +21,8 @@
     var az = Math.atan2(-Math.sin(H) * Math.cos(d), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.sin(p) * Math.cos(H));
     return [alt / RAD, ((az / RAD) % 360 + 360) % 360];
   }
+  window.ausblickSetView = function (a, alt, fov, an) { az0 = a; ALT0 = alt; HFOV = fov; handy = !!an; zeichne(); };
+  window.ausblickHook = function (fn) { hook = fn; };
   window.ausblickAltAz = function (raDeg, decDeg, date) { return altaz(raDeg, decDeg, (A.SiderealTime(date) * 15 + LON) % 360); };
 
   function lade(url) { return fetch(url).then(function (r) { if (!r.ok) throw new Error(url); return r.json(); }); }
@@ -81,8 +83,9 @@
       });
     }
     // Planeten, Mond, Sonne
-    var sichtbar = [];
+    var sichtbar = [], objekte = [];
     function marke(alt, az, farbe, r, name) {
+      if (alt > -1.5) objekte.push([name, alt, az]);
       if (alt < -1.5) return; var p = proj(alt, az); if (!p || p[0] < -10 || p[0] > W + 10 || p[1] < -10 || p[1] > Hh + 10) return;
       ctx.fillStyle = farbe; ctx.beginPath(); ctx.arc(p[0], p[1], r, 0, 6.2832); ctx.fill();
       ctx.font = '600 12px Helvetica,Arial,sans-serif'; ctx.fillStyle = 'rgba(255,255,255,0.92)'; ctx.fillText(name, p[0] + r + 4, p[1] + 4);
@@ -95,14 +98,17 @@
     var ill = Math.round(A.Illumination('Moon', jetzt).phase_fraction * 100);
     marke(mAa[0], mAa[1], '#f3f1e2', 7, 'Mond');
     marke(sun[0], sun[1], '#ffd84a', 8, 'Sonne');
+    if (hook && handy) hook({ ctx: ctx, proj: proj, altaz: altaz, lst: lst, jetzt: jetzt, W: W, H: Hh, objekte: objekte, az0: az0, alt0: ALT0, sicht: sicht, sunAlt: sa });
     // Boden und Horizont
     var pts = [];
     for (var d = -150; d <= 150; d += 3) { var q = proj(0, az0 + d); if (q) pts.push(q); }
-    if (pts.length > 1) {
+    if (pts.length > 1 && !handy) {
       ctx.beginPath(); ctx.moveTo(pts[0][0], Hh + 20);
       pts.forEach(function (q) { ctx.lineTo(q[0], q[1]); });
       ctx.lineTo(pts[pts.length - 1][0], Hh + 20); ctx.closePath();
       ctx.fillStyle = '#04060d'; ctx.fill();
+    }
+    if (pts.length > 1) {
       ctx.beginPath(); pts.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
       ctx.strokeStyle = 'rgba(160,185,235,0.55)'; ctx.lineWidth = 1.2; ctx.stroke();
     }
@@ -116,7 +122,7 @@
     var t = 'Blick nach ' + (NAMEN[az0] || '') + ', Stand ' + zeit + ' Uhr. Mond ' + ill + ' % beleuchtet' + (mAa[0] > 0 ? ', über dem Horizont' : ', unter dem Horizont') + '.';
     if (sa > -6) t += ' Die Sonne steht ' + (sa > 0 ? 'über dem Horizont' : 'knapp darunter') + ': Sterne sind jetzt nicht oder kaum zu sehen.';
     else if (sa > -12) t += ' Die Dämmerung läuft noch, nur die hellsten Sterne sind zu sehen.';
-    txt.textContent = t;
+    if (!handy) txt.textContent = t;
   }
 
   function knopf(az) {
@@ -129,6 +135,7 @@
   box.querySelectorAll('.ausblick-knopf').forEach(function (b) { b.addEventListener('click', function () { knopf(parseInt(b.getAttribute('data-az'), 10)); }); });
 
   var gestartet = false;
+  window.ausblickStart = function () { start(); };
   function start() {
     if (gestartet) return; gestartet = true;
     Promise.all([lade(DATA + 'stars.6.json'), lade(DATA + 'constellations.lines.json')]).then(function (r) {
