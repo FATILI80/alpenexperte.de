@@ -54,6 +54,8 @@
       horizon: { show: true, stroke: '#cccccc', width: 1.2, fill: '#000000', opacity: 0.55 },
       daylight: { show: false }
     });
+    var cv = box.querySelector('canvas');
+    if (cv) { cv.style.width = breite + 'px'; cv.style.height = 'auto'; cv.style.maxWidth = '100%'; cv.style.display = 'block'; cv.style.margin = '0 auto'; }
     jetzt();
     Celestial.apply({ constellations: { names: false } });
     var tg = document.getElementById('sternenkarte-namen');

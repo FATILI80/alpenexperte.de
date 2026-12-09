@@ -205,6 +205,17 @@ b.append(UL(['Belichtung 10 bis 20 Sekunden mit lichtstarkem Weitwinkel, in eine
 
 # 6 – Orte
 b.append(AFF([('Stabiles Fotostativ', 'fotostativ+stabil'), ('Lichtstarkes Weitwinkel (z. B. 14 mm f/2.8)', 'weitwinkel+objektiv+14mm+f2.8'), ('Objektivheizung gegen Tau', 'objektivheizung+tauschutz'), ('Kabel-/Funkauslöser', 'fernausloeser+kamera'), ('Ersatzakkus', 'kamera+ersatzakku')]))
+GPX = ('Google Store: Fotos von Mond und Sternen mit Night Sight (Pixel)', 'https://store.google.com/us/magazine/astrophotography-how-to-take-photos-of-the-moon-and-stars?hl=en-US&pli=1')
+GPX2 = ('Google Store: Astrofotografie mit dem Pixel (Nachtsicht, ruhende Kamera)', 'https://store.google.com/intl/de/ideas/articles/astrophotography-with-pixel-fold/')
+SAM1 = ('Samsung Support: Professionelle Fotografie mit der Expert RAW-App', 'https://www.samsung.com/sa_en/support/mobile-devices/professional-photography-with-galaxy-expert-raw-app/')
+SAM2 = ('Samsung Community (CamCyclopedia): Astrophotography', 'https://r2.community.samsung.com/t5/CamCyclopedia/Astrophotography/ba-p/13150695')
+b.append(H2('handy-foto', '📱 Nachtaufnahmen mit dem Handy', 'Was die Hersteller selbst empfehlen, und was bei meinen Bildern schiefging.'))
+b.append(UL(['<b>Handy nicht in der Hand halten.</b> Stativ oder eine feste Fläche; die Hersteller beschreiben ihre Sternenmodi mit aufgestelltem Gerät' + q(*GPX) + q(*SAM2),
+             '<b>Pixel:</b> Die Nachtsicht-Funktion schaltet den Astro-Modus automatisch ein, wenn die Kamera ruhig steht und es dunkel ist; die Aufnahme dauert mehrere Minuten' + q(*GPX2),
+             '<b>Samsung Galaxy:</b> Mit der kostenlosen App Expert RAW aus dem Galaxy Store gibt es einen Astrofoto-Modus (ab Galaxy S20, laut Samsung nicht auf jedem Modell). Alternativ der Nachtmodus oder der Pro-Modus der Kamera-App' + q(*SAM1) + q(*SAM2),
+             '<b>Vorher planen:</b> Wetter und Mondphase prüfen, einen dunklen Ort suchen und einen Vordergrund für den Maßstab einplanen' + q(*GPX),
+             '<b>Mit Licht sparsam sein:</b> Für den Vordergrund reichen kleine Stirn- oder Campinglampen' + q(*GPX)]))
+b.append(P('Bei einem Teil meiner Aufnahmen vom Dezember ziehen die Sterne Striche oder sind unscharf. Das deutet darauf hin, dass sich das Handy während der Belichtung bewegt hat oder die Belichtung zu lang war. Außerdem gilt: Eine Langzeitbelichtung zeigt mehr, als das Auge sieht' + q(*GPX) + '. Ein Foto ist deshalb kein Maß dafür, wie dunkel der Himmel wirklich ist.'))
 b.append(H2('orte', '📍 Wo man in der Nähe noch mehr sieht', 'Wer den wirklich dunklen Himmel erleben will, fährt in den Chiemgau.'))
 b.append(GRID([
  CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
@@ -223,7 +234,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-hero-eigen.jpg', 'Verschneiter Hang bei Nacht mit Sternenhimmel über der Oberen Firstalm', 'Eigene Aufnahme von der Oberen Firstalm, Dezember 2026 (Smartphone, mehrere Sekunden belichtet; der Lichtschimmer am Horizont ist nicht gemessen).'),
       [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
-       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
+       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
       'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')
