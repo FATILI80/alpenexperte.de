@@ -103,6 +103,17 @@ b.append(P('Obere Firstalm (1.375 m): <a href="https://www.firstalm.de" target="
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
          '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js" defer></script>')
+b.append(H2('sternkarte', '🗺️ Sternkarte: der Himmel über der Alm', 'Der ganze Himmel für den Moment, in dem du die Seite öffnest.'))
+b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Mit zwei Fingern lässt sich zoomen, mit einem verschieben. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))
+b.append('<div id="sternenkarte" style="position:relative;max-width:720px;margin:10px auto;padding:22px 22px;background:#0b1230;border-radius:12px;color:#c9c9a0;font:600 14px Helvetica,Arial,sans-serif;">'
+         '<span style="position:absolute;top:3px;left:50%;transform:translateX(-50%);">N</span>'
+         '<span style="position:absolute;bottom:3px;left:50%;transform:translateX(-50%);">S</span>'
+         '<span style="position:absolute;left:7px;top:50%;transform:translateY(-50%);">O</span>'
+         '<span style="position:absolute;right:7px;top:50%;transform:translateY(-50%);">W</span>'
+         '<div id="celestial-map"></div>'
+         '<noscript><p style="color:#fff;">Für die Sternkarte bitte JavaScript aktivieren.</p></noscript></div>'
+         '<script src="/js/sternenkarte.js" defer></script>')
+b.append(P('<small>Karte: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> von Olaf Frohn (BSD-3-Lizenz, <a href="/js/vendor/celestial/LICENSE" target="_blank">Lizenztext</a>; Hinweise zu d3 in der <a href="/js/vendor/celestial/NOTICE.txt" target="_blank">NOTICE</a>). Sterndaten nach XHIP (Hipparcos), Sternbild- und Planetendaten wie in D3-Celestial angegeben. Die Karte rechnet vollständig in deinem Browser, es werden keine Daten an Dritte gesendet und dein Standort wird nicht abgefragt.</small>'))
 b.append(H2('nachthimmel', '🌌 Der Nachthimmel über der Oberen Firstalm', 'Was ich hier oben in klaren Nächten sehe.'))
 b.append(P('Auf der Oberen Firstalm gibt es nachts kaum künstliches Licht. Die Milchstraße ist hier in klaren Nächten kein besonderes Ereignis, sondern der Normalfall – man sieht sie, sobald man vor die Tür tritt.'))
 b.append(P('Sternschnuppen gehören ebenso dazu. In jeder klaren Nacht zähle ich mindestens eine alle zehn Minuten, unabhängig von der Jahreszeit. Unter dunklem Himmel ist das die übliche Rate, auch ohne einen der bekannten Meteorströme. Im Dezember kommen die Geminiden hinzu, am stärksten in der Nacht vom 13. auf den 14.' + q(*GEM)))
@@ -206,7 +217,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-berg.jpg', 'Milchstraße über Bergsilhouette', 'Milchstraße über einer Bergsilhouette (Symbolbild, nicht am Spitzingsee aufgenommen: Oeschinensee, Schweiz). Foto: © Giles Laurent, <a href="https://commons.wikimedia.org/wiki/File:018_Human_looking_at_the_stars_during_Perseids_with_the_Milky_Way_in_the_background_Photo_by_Giles_Laurent.jpg" target="_blank" rel="noopener">gileslaurent.com</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>, verkleinert.'),
-      [('heute', '🔭 Heute Nacht'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
+      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
