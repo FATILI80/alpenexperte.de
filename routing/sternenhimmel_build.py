@@ -241,7 +241,7 @@ b.append(q.liste())
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
-      FIG('sternenhimmel-hero-eigen.jpg', 'Sternenhimmel über Fichten und verschneitem Hang auf der Oberen Firstalm', 'Sternenhimmel über der Oberen Firstalm, 8. Dezember 2026, gegen 0:14 Uhr (Smartphone, mehrere Sekunden belichtet). Foto: Aysel Özhan.'),
+      FIG('sternenhimmel-titel-1209.jpg', 'Sternenhimmel über Fichten und verschneitem Hang auf der Oberen Firstalm', 'Sternenhimmel über der Oberen Firstalm, 8. Dezember 2026, gegen 0:14 Uhr (Smartphone, mehrere Sekunden belichtet). Foto: Aysel Özhan.'),
       [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),

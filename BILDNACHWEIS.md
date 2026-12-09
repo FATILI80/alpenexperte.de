@@ -45,4 +45,4 @@ Alle von Wikimedia Commons bezogenen Bilder stehen unter freien Lizenzen (CC0, C
 | wetter-gewitter.jpg | Cumulonimbus visualization / Wikimedia Commons / CC BY-SA 4.0 | siehe Commons |
 | wetter-wolken.jpg | Anvil shaped cumulus / Wikimedia Commons / GFDL 1.2 | siehe Commons |
 | winter-landschaft.jpg | Alps satellite in winter / Wikimedia Commons | siehe Commons |
-| sternenhimmel-eigen-1 bis -7, sternenhimmel-hero-eigen | Eigene Smartphone-Aufnahmen von der Oberen Firstalm, Dezember 2026 – Foto: Aysel Özhan | Eigenes Werk |
+| sternenhimmel-eigen-1 bis -7, sternenhimmel-titel-1209 | Eigene Smartphone-Aufnahmen von der Oberen Firstalm, Dezember 2026 – Foto: Aysel Özhan | Eigenes Werk |
