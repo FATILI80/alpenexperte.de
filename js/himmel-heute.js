@@ -68,6 +68,43 @@
   h += k('🪐 Planeten mit bloßem Auge', pz.length ? '<ul style="margin:0;padding-left:18px;">' + pz.join('') + '</ul>' : 'Heute Nacht steht kein heller Planet hoch genug.');
   h += k('🌠 Sternschnuppen', (aktiv.length ? 'Gerade aktiv: ' + aktiv.join(', ') : 'Gerade kein großer Strom aktiv – einzelne Sternschnuppen gibt es trotzdem jede Nacht.') + (naechster ? '<br>Nächster Höhepunkt: ' + naechster.n + ', um den ' + datum(naechster.p) : ''));
   h += k('✨ Zentrum der Milchstraße', ms ? 'Über 10° von ' + zeit(ms.von) + ' bis ' + zeit(ms.bis) + ', höchstens ' + Math.round(ms.best.alt) + '° im ' + richtung(ms.best.az) + ' – Berge im Süden können es verdecken.' : 'Heute Nacht nicht sichtbar (steht nur im Sommerhalbjahr nachts über dem Horizont). Das schwächere Band der Milchstraße siehst du trotzdem.');
+  // Lohnt es sich heute Nacht? Mond (berechnet) + Wolken (Open-Meteo, vom Browser geladen)
+  var mondUeber = 0, nProben = 0;
+  for (var tt = dunkelA.getTime(); tt <= dunkelE.getTime(); tt += 10 * 60000) {
+    var dd = new Date(tt), me = A.Equator('Moon', dd, O, true, true), mh = A.Horizon(dd, O, me.ra, me.dec, 'normal');
+    nProben++; if (mh.altitude > 0) mondUeber++;
+  }
+  var mondAnteil = nProben ? mondUeber / nProben : 0;
+  var illD = Math.round(A.Illumination('Moon', new Date((dunkelA.getTime() + dunkelE.getTime()) / 2)).phase_fraction * 100);
+  var mondStoert = mondAnteil > 0.25 && illD > 25;
+  var mondText = mondAnteil === 0 ? 'Der Mond steht während der Dunkelheit unter dem Horizont.' : 'Der Mond ist zu ' + illD + ' % beleuchtet und ' + Math.round(mondAnteil * 100) + ' % der Dunkelheit über dem Horizont' + (mondStoert ? ': er hellt den Himmel merklich auf.' : '.');
+  h += k('✅ Lohnt es sich heute Nacht?', '<div id="hn-urteil">Die Wolkenprognose wird geladen …</div><div style="font-size:.78rem;color:#94a3b8;margin-top:6px;">Regel: Ja = im Schnitt unter 30 % Wolken und kein störender Mond; eher nicht = über 60 % Wolken.</div>');
   h += '</div><p style="font-size:.8rem;color:#64748b;margin-top:8px;">Für die Nacht vom ' + datum(basis, true) + ' – live in deinem Browser berechnet für die Obere Firstalm (47,670° N, 11,854° O, 1.375 m) mit der Bibliothek astronomy-engine. Freier Horizont angenommen; Berge verdecken tief stehende Objekte. Meteorstrom-Daten: typische Werte nach IMO, Höhepunkte schwanken um ±1 Tag.</p>';
   box.innerHTML = h;
+  var urteil = document.getElementById('hn-urteil');
+  function zeigeUrteil(wolken) {
+    var farbe, kopf, grund = [mondText];
+    if (wolken === null) { kopf = '🟡 Wolken unbekannt'; grund.push('Die Wolkenprognose konnte nicht geladen werden: bitte die <a href="/wetter-webcams.html" style="color:#93c5fd;">Wetterseite</a> prüfen.'); }
+    else {
+      grund.push('Wolken im Schnitt ' + Math.round(wolken) + ' % während der Dunkelheit (Modellprognose, <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:#93c5fd;">Open-Meteo</a>).');
+      if (wolken < 30 && !mondStoert) kopf = '🟢 Ja, es lohnt sich.';
+      else if (wolken > 60) kopf = '🔴 Eher nicht: zu viele Wolken.';
+      else kopf = '🟡 Bedingt' + (wolken >= 30 ? ' (Wolken)' : '') + (mondStoert ? ' (Mond)' : '') + '.';
+    }
+    urteil.innerHTML = '<strong>' + kopf + '</strong><br>' + grund.join('<br>');
+  }
+  var fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
+  function schluessel(d) { var s = fmt.format(d); return s.replace(' ', 'T').slice(0, 13) + ':00'; }
+  var gesamtDunkel = (dunkelE.getTime() - dunkelA.getTime()) / 3600e3;
+  if (!(gesamtDunkel > 0)) { urteil.textContent = 'Heute Nacht wird es nicht richtig dunkel.'; }
+  else if (typeof fetch === 'function') {
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&forecast_days=3')
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (j) {
+        var idx = {}; (j.hourly.time || []).forEach(function (t, i) { idx[t] = j.hourly.cloud_cover[i]; });
+        var sum = 0, n = 0;
+        for (var t = dunkelA.getTime(); t <= dunkelE.getTime(); t += 3600e3) { var v = idx[schluessel(new Date(t))]; if (typeof v === 'number') { sum += v; n++; } }
+        zeigeUrteil(n ? sum / n : null);
+      }).catch(function () { zeigeUrteil(null); });
+  } else zeigeUrteil(null);
 })();

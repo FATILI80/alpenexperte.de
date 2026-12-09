@@ -37,6 +37,40 @@ for tag, label in [('2026/12/21', '21. Dezember'), ('2027/03/20', '20. März'), 
     h = (b - a) * 24
     naechte.append((label, f'{lokal(a, True)} – {lokal(b, True)}', f'{int(h)} h {round((h - int(h)) * 60):02d} min'))
 
+
+# --- Planeten-Kalender Dez 2026 – Dez 2027 (>10° Höhe, Sonne mehr als 6° unter dem Horizont)
+def planeten_zeilen():
+    import collections
+    pls = [('Venus', ephem.Venus), ('Mars', ephem.Mars), ('Jupiter', ephem.Jupiter), ('Saturn', ephem.Saturn)]
+    monate = [(2026, 12)] + [(2027, m) for m in range(1, 13)]
+    MN = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+    zeilen = []
+    for (y, m) in monate:
+        votes = {n: [] for n, _ in pls}
+        for tag in (1, 8, 15, 22):
+            o = obs(f'{y}/{m}/{tag} 12:00'); sun = ephem.Sun(); dunkel = []
+            for i in range(0, 48):
+                o.date = ephem.Date(ephem.Date(f'{y}/{m}/{tag} 12:00') + i / 48.0); sun.compute(o)
+                if math.degrees(sun.alt) < -6: dunkel.append(o.date)
+            if not dunkel:
+                for n, _ in pls: votes[n].append('–')
+                continue
+            half = len(dunkel) // 2
+            for n, cls in pls:
+                pl = cls(); sehen = []
+                for k, dd in enumerate(dunkel):
+                    o.date = dd; pl.compute(o)
+                    if math.degrees(pl.alt) > 10: sehen.append(k)
+                a = any(k < half for k in sehen); mo = any(k >= half for k in sehen)
+                votes[n].append('Nacht' if a and mo else 'Abend' if a else 'Morgen' if mo else '–')
+        row = [f'{MN[m - 1]} {y}']
+        for n, _ in pls:
+            c = collections.Counter(votes[n]).most_common()
+            top = [x for x in c if x[1] == c[0][1]]
+            row.append(top[-1][0] if len(top) == 1 else ' / '.join(sorted({x[0] for x in top})))
+        zeilen.append(row)
+    return zeilen
+PLANETEN = planeten_zeilen()
 # --- Milchstraßen-Zentrum (Sgr A*): höchster Stand während astronomischer Nacht, je Monatsmitte 2027
 gz = ephem.FixedBody(); gz._ra, gz._dec, gz._epoch = '17:45:40', '-29:00:28', ephem.J2000
 zentrum = []
@@ -97,9 +131,17 @@ VSW2 = ('muenchen.de – Himmelsbeobachtung in München', 'https://www.muenchen.
 M33 = ('ESO – Messier 33 in the northern constellation of Triangulum', 'https://eso.org/public/images/eso1424b')
 RODEL = ('bergtour-online.de – Obere Firstalm Rodeln: beleuchtet bis 22:30', 'https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/')
 
+
+NASA_STS = ('NASA: Spot the Station – Sichtungen der ISS für deinen Ort', 'https://spotthestation.nasa.gov/')
+NASA_FAQ = ('NASA: Spot the Station – häufige Fragen', 'https://www.nasa.gov/general/spot-the-station-frequently-asked-questions/')
+KP1 = ('NOAA SWPC: Planetarer K-Index', 'https://www.swpc.noaa.gov/products/planetary-k-index')
+KP2 = ('web.de: Polarlichter in Deutschland, Kp-Index 7 bis 8', 'https://web.de/magazine/wissen/weltraum/deutschland-polarlichter-41862758')
+KP3 = ('Heidelberg24: Polarlichter beobachten, Kp 8 oder 9 in Süddeutschland', 'https://www.heidelberg24.de/welt/so-beobachten-und-fotografieren-sie-polarlicht-zr-94034873.html')
 b = []
 # 0 – Eigene Beobachtung + Live-Box
 b.append(P('Obere Firstalm (1.375 m): <a href="https://www.firstalm.de" target="_blank" rel="noopener"><strong>firstalm.de</strong></a>'))
+b.append('<p style="text-align:right;margin:4px 0 0;"><button id="rotlicht-knopf" type="button" style="padding:8px 14px;border-radius:8px;border:1px solid #7f1d1d;background:#fff;color:#7f1d1d;font-weight:600;cursor:pointer;">🔴 Rotlicht-Modus</button></p>'
+         '<script src="/js/rotlicht.js?v=20261209" defer></script>')
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
          '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js" defer></script>')
@@ -123,10 +165,30 @@ b.append(UL([
     '<b>Planetensymbole:</b> ☿ Merkur, ♀ Venus, ♂ Mars, ♃ Jupiter, ♄ Saturn. Was unter dem Horizont steht, ist nicht eingezeichnet.',
     '<b>Blick nach Süden:</b> Dann liegt der untere Kartenrand vor dir, die Kartenmitte ist senkrecht über dir.',
     '<b>Tagsüber</b> zeigt die Karte trotzdem alle Sterne, weil sie den Himmel in diesem Moment berechnet. Sehen kannst du sie dann nicht, denn die Sonne überstrahlt sie. Für die Nacht lohnt sich ein Blick nach Sonnenuntergang.']))
-b.append(P('<small>Karte: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> von Olaf Frohn (BSD-3-Lizenz, <a href="/js/vendor/celestial/LICENSE" target="_blank">Lizenztext</a>; Hinweise zu d3 in der <a href="/js/vendor/celestial/NOTICE.txt" target="_blank">NOTICE</a>). Sterndaten nach XHIP (Hipparcos), Sternbild- und Planetendaten wie in D3-Celestial angegeben. Die Karte rechnet vollständig in deinem Browser, es werden keine Daten an Dritte gesendet und dein Standort wird nicht abgefragt.</small>'))
+b.append(P('<small>Karte: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> von Olaf Frohn (BSD-3-Lizenz, <a href="/js/vendor/celestial/LICENSE" target="_blank">Lizenztext</a>; Hinweise zu d3 in der <a href="/js/vendor/celestial/NOTICE.txt" target="_blank">NOTICE</a>). Sterndaten nach XHIP (Hipparcos), Sternbild- und Planetendaten wie in D3-Celestial angegeben. Die Karte selbst rechnet vollständig in deinem Browser und fragt deinen Standort nicht ab. Nur der Kasten „Lohnt es sich heute Nacht?“ (Open-Meteo) und der Polarlicht-Hinweis (NOAA) rufen Daten von außen ab; dabei wird technisch bedingt deine IP-Adresse übertragen (<a href="/datenschutz.html">Datenschutz</a>).</small>'))
+
+b.append(H2('ausblick', '🧭 Ausblick: Blick in eine Himmelsrichtung', 'Wie der Himmel aussieht, wenn du nach Süden, Westen, Norden oder Osten schaust.'))
+b.append(P('Die runde Karte oben zeigt den ganzen Himmel auf einmal. Hier siehst du nur einen Ausschnitt, wie mit dem Blick über die Berge: unten der Horizont, oben der Himmel. Sonne, Mond und Planeten werden für den Moment berechnet, in dem du die Seite öffnest; Sterne siehst du erst, wenn die Sonne weit genug unter dem Horizont steht.'))
+b.append('<div id="ausblick-box" style="max-width:720px;margin:10px auto;">'
+         '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:8px;">'
+         '<button type="button" data-az="180" class="ausblick-knopf" style="padding:8px 14px;border-radius:8px;border:1px solid #1f5130;background:#1f5130;color:#fff;font-weight:600;cursor:pointer;">Süden</button>'
+         '<button type="button" data-az="270" class="ausblick-knopf" style="padding:8px 14px;border-radius:8px;border:1px solid #1f5130;background:#fff;color:#1f5130;font-weight:600;cursor:pointer;">Westen</button>'
+         '<button type="button" data-az="0" class="ausblick-knopf" style="padding:8px 14px;border-radius:8px;border:1px solid #1f5130;background:#fff;color:#1f5130;font-weight:600;cursor:pointer;">Norden</button>'
+         '<button type="button" data-az="90" class="ausblick-knopf" style="padding:8px 14px;border-radius:8px;border:1px solid #1f5130;background:#fff;color:#1f5130;font-weight:600;cursor:pointer;">Osten</button></div>'
+         '<canvas id="ausblick-canvas" style="width:100%;height:auto;display:block;border-radius:12px;background:#0b1230;" aria-label="Sternhimmel in der gewählten Himmelsrichtung"></canvas>'
+         '<p id="ausblick-text" style="font-size:.86rem;color:#4b5563;margin:6px 2px 0;">Wird geladen …</p>'
+         '<noscript><p>Für diese Ansicht bitte JavaScript aktivieren.</p></noscript></div>'
+         '<script src="/js/ausblick.js?v=20261209" defer></script>')
 b.append(H2('eigene-fotos', '📷 Eigene Aufnahmen von der Firstalm', 'Dezember 2026, mit dem Smartphone. Zum Durchblättern nach links wischen.'))
 b.append('<div style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:10px 0;"><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-1.jpg" alt="Sternenhimmel über der Oberen Firstalm mit den Plejaden links oben" width="800" height="1732" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Sternenfeld; links oben der Sternhaufen der Plejaden. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-2.jpg" alt="Sternenfeld über der Oberen Firstalm mit einem hellen Stern" width="800" height="1732" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Sternenfeld im Dezember 2026. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-3.jpg" alt="Sternenfeld über der Oberen Firstalm mit Sternhaufen" width="800" height="1732" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Weiteres Sternenfeld, gleiche Nacht-Serie. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-4.jpg" alt="Verschneiter Hang und Sternenhimmel mit Lichtschimmer am Horizont" width="800" height="1732" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Hang bei Nacht. Am Horizont ein Lichtschimmer; woher er kommt, habe ich nicht gemessen. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-5.jpg" alt="Sternenfeld über der Oberen Firstalm, Sterne leicht unscharf" width="800" height="1421" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Sternenfeld mit hellem Stern in der Bildmitte, 8. Dezember 2026, gegen 0:11 Uhr. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-6.jpg" alt="Verschneiter Hang bei Nacht mit Sternen darüber" width="800" height="1421" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Verschneiter Hang, darüber Sterne; unten ein bläulicher Lichtfleck. 8. Dezember 2026, gegen 0:14 Uhr. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-7.jpg" alt="Sternenhimmel über Fichten und verschneitem Hang auf der Oberen Firstalm" width="800" height="1421" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Sternenhimmel über Fichten und Schneehang, 8. Dezember 2026, gegen 0:14 Uhr. Foto: Aysel Özhan.</figcaption></figure><figure style="margin:0;flex:0 0 min(78%,320px);scroll-snap-align:start;"><img src="/images/sternenhimmel-eigen-8.jpg" alt="Sternenfeld über der Oberen Firstalm mit hellem Stern" width="800" height="1421" loading="lazy" style="width:100%;height:auto;aspect-ratio:3/5;object-fit:cover;border-radius:10px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Sternenfeld mit hellem Stern, 8. Dezember 2026, gegen 0:12 Uhr. Foto: Aysel Özhan.</figcaption></figure></div>')
 b.append(P('<small>Alle Bilder in dieser Reihe und das Titelbild sind Smartphone-Aufnahmen von Aysel Özhan von der Oberen Firstalm. Die Aufnahmen vom 8. Dezember 2026 (gegen 0:11 bis 0:14 Uhr Ortszeit) entstanden bei Neumond: Mond und Sonne standen nach Berechnung für die Alm weit unter dem Horizont (Mond etwa 65° darunter), es gab kein Mondlicht; am Boden lag Schnee. Das Handy belichtet mehrere Sekunden und verstärkt Helligkeit und Farben: Die Bilder zeigen, was am Himmel zu sehen ist, aber nicht, wie hell er in Zahlen ist und was das Auge direkt sieht. Die Sterne sind teils unscharf, weil nicht auf unendlich scharf gestellt war.</small>'))
+
+b.append(H2('tagebuch', '📓 Beobachtungstagebuch', 'Nur, was wir selbst notiert haben. Die Mondwerte sind berechnet, der Rest ist unsere Beobachtung.'))
+b.append(TAB(['Datum', 'Uhrzeit', 'Mond (berechnet)', 'Notiert', 'Bilder'], [
+    ['6. Dezember 2026', 'gegen 23:29 Uhr', '4 % beleuchtet, unter dem Horizont', 'Fünf Smartphone-Aufnahmen, sehr dunkel, kaum Sterne zu erkennen. Wetter: nicht notiert.', 'Foto: Aysel Özhan'],
+    ['8. Dezember 2026', '0:11 bis 0:14 Uhr', '1 % beleuchtet (Neumond), unter dem Horizont', 'Sternenfeld über dem Hang, Schnee am Boden. Wetter: nicht notiert.', '<a href="#eigene-fotos">Galerie</a> · Foto: Aysel Özhan'],
+]))
+b.append(P('<small>Neue Einträge kommen mit Datum, Uhrzeit, Wetter und dem, was wir gesehen haben. Dinge, die wir nicht notiert haben, stehen hier nicht.</small>'))
 b.append(H2('nachthimmel', '🌌 Der Nachthimmel über der Oberen Firstalm', 'Was ich hier oben in klaren Nächten sehe.'))
 b.append(P('Auf der Oberen Firstalm gibt es nachts kaum künstliches Licht. Die Milchstraße ist hier in klaren Nächten kein besonderes Ereignis, sondern der Normalfall – man sieht sie, sobald man vor die Tür tritt.'))
 b.append(P('Sternschnuppen gehören ebenso dazu. In jeder klaren Nacht zähle ich mindestens eine alle zehn Minuten, unabhängig von der Jahreszeit. Unter dunklem Himmel ist das die übliche Rate, auch ohne einen der bekannten Meteorströme. Im Dezember kommen die Geminiden hinzu, am stärksten in der Nacht vom 13. auf den 14.' + q(*GEM)))
@@ -144,6 +206,45 @@ b.append(P('<strong>Im Sommer</strong> ist die Milchstraße heller, weil wir dan
 b.append(P('<strong>Satelliten</strong> sind gleichmäßig ziehende Lichtpunkte ohne Schweif. Am hellsten ist die Internationale Raumstation ISS: Sie überquert den Himmel in wenigen Minuten und leuchtet heller als jeder Stern.'))
 b.append(BOX('Wer das sehen will, braucht eine Nacht ohne Mond, eine halbe Stunde Zeit und keine Taschenlampe.', '#eef2ff', '#4338ca'))
 # 1 – Warum hier
+
+b.append(H2('sternbilder', '⭐ Sternbilder zum Finden', 'Schritt für Schritt, mit Richtung und Höhe für die Obere Firstalm (berechnet, jeweils am 15. des Monats).'))
+b.append(P('<strong>Immer da: Polarstern, Großer Wagen, Kassiopeia</strong>'))
+b.append(UL([
+    '<b>Polarstern:</b> Er steht das ganze Jahr im Norden, etwa 48° über dem Horizont (so hoch wie die geografische Breite der Alm). Er bewegt sich kaum, alles andere dreht sich um ihn.',
+    '<b>Großer Wagen:</b> Sieben helle Sterne in Form eines Wagens. Verlängere die hintere Kante des „Kastens“ (die beiden Sterne, die von der Deichsel am weitesten weg sind) etwa fünfmal: Dort steht der Polarstern.',
+    '<b>Kassiopeia:</b> Ein „W“ aus fünf hellen Sternen, auf der anderen Seite des Polarsterns vom Großen Wagen aus gesehen. Wenn der Wagen tief steht, steht sie hoch, und umgekehrt.']))
+b.append(P('<strong>Winter</strong> (Dezember, gegen 21 Uhr)'))
+b.append(UL([
+    '<b>Orion:</b> Drei Gürtelsterne in einer Reihe, im Südosten, noch tief (etwa 25° hoch). Er steigt im Lauf der Nacht und steht später im Süden.',
+    '<b>Plejaden:</b> Sechs bis sieben Sterne eng beieinander, hoch im Südosten (etwa 60°). Oben rechts vom Orion-Gürtel zu finden.',
+    '<b>Kassiopeia</b> steht im Dezember abends hoch im Nordwesten (etwa 70°).']))
+b.append(P('<strong>Frühling</strong> (März, gegen 22 Uhr)'))
+b.append(UL([
+    '<b>Großer Wagen</b> steht jetzt hoch im Nordosten (etwa 70°): der beste Zeitpunkt, ihn und den Polarstern zu finden.',
+    '<b>Löwe:</b> Der helle Stern Regulus steht im Süden-Südosten, etwa 50° hoch.',
+    '<b>Arktur:</b> Folge dem Bogen der Wagen-Deichsel („Bogen zum Arktur“): Er steht im Osten, etwa 25° hoch (er steigt noch).']))
+b.append(P('<strong>Sommer</strong> (Juni, gegen 23 Uhr)'))
+b.append(UL([
+    '<b>Sommerdreieck:</b> Wega steht im Osten (etwa 55° hoch), Deneb im Nordosten (etwa 40°), Atair im Osten, aber noch tief (etwa 20°). Wega ist der hellste der drei.',
+    '<b>Arktur</b> steht hoch im Südwesten (etwa 60°).',
+    '<b>Großer Wagen</b> steht im Nordwesten, mittelhoch.']))
+b.append(P('<strong>Herbst</strong> (September, gegen 22 Uhr)'))
+b.append(UL([
+    '<b>Deneb</b> steht fast senkrecht über dir, Wega im Westen (etwa 70°), Atair im Süden (etwa 50°).',
+    '<b>Pegasus-Viereck:</b> Ein großes Viereck im Osten bis Südosten, etwa 45° hoch.',
+    '<b>Kassiopeia</b> steht im Nordosten, etwa 50° hoch.']))
+b.append(P('<small>Die Höhen sind gerundet und gelten für freien Horizont; Berge im Süden verdecken tiefe Sterne. Genaue Werte für den Moment, in dem du die Seite öffnest, zeigt die Sternkarte oben.</small>'))
+
+b.append(H2('ueberfluege', '🛰️ Satelliten und ISS', 'Gleichmäßig ziehende Lichtpunkte ohne Schweif.'))
+b.append(P('Die Internationale Raumstation lässt sich nur kurz nach Sonnenuntergang oder vor Sonnenaufgang sehen, wenn sie vom Sonnenlicht getroffen wird und der Boden schon dunkel ist. Wie oft das passiert, hängt vom Ort ab: von einmal im Monat bis zu mehrmals pro Woche.' + q(*NASA_FAQ)
+           + ' Die Zeiten für deinen Standort berechnet die NASA, auf dieser Seite gibt es keine eigene Vorhersage: <a href="https://spotthestation.nasa.gov/" target="_blank" rel="noopener">Spot the Station</a>' + q(*NASA_STS) + '.'))
+b.append(P('Auch eine Kette von Starlink-Satelliten haben wir hier oben schon gesehen. Für sie gibt es keine feste Vorhersage auf dieser Seite.'))
+b.append(H2('polarlicht', '🌌 Polarlicht: wann es in Bayern möglich ist', 'Selten, und nur bei sehr starken Sonnenstürmen.'))
+b.append(P('Bayern liegt weit südlich der üblichen Polarlichtzonen. Sichtbar wird es nur bei starken geomagnetischen Stürmen, etwa ab Kp 7 bis 8, in sehr starken Fällen bei Kp 8 bis 9.' + q(*KP2) + q(*KP3)
+           + ' Der Kp-Index geht von 0 bis 9; die NOAA ordnet Kp 5 als Sturmstufe G1 ein.' + q(*KP1) + ' Dazu braucht es klaren Himmel und freie Sicht nach Norden; Smartphone-Kameras zeigen schwaches Licht oft früher als das Auge.'))
+b.append('<div id="polarlicht-live" style="margin:8px 0;padding:10px 14px;border-radius:10px;background:#f3f4f6;color:#1f2933;font-size:.92rem;line-height:1.55;">Die Vorhersage wird geladen …</div>'
+         '<script src="/js/polarlicht.js?v=20261209" defer></script>')
+b.append(P('<small>Der Hinweis lädt die Kp-Vorhersage direkt von der NOAA (services.swpc.noaa.gov). Dabei erfährt die NOAA deine IP-Adresse. Er erscheint als Warnung nur, wenn die Vorhersage für die nächsten 48 Stunden Kp 7 oder mehr zeigt.</small>'))
 b.append(H2('dunkel', '🌌 Wie dunkel ist es hier wirklich?', 'Ehrlich gesagt: dunkel genug für die Milchstraße – aber kein Sternenpark.'))
 b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenberg aus sieht man sie deutlich, und auch Richtung Alpen ist dort viel künstliches Licht zu erkennen.' + q(*AZL)
            + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee haben wir nicht gefunden.'))
@@ -185,6 +286,10 @@ b.append(GRID([
       [], icon='🌕'),
 ]))
 
+
+b.append(H2('planeten', '🪐 Planeten-Kalender Dezember 2026 – Dezember 2027', 'Wann welcher Planet am Nachthimmel steht (eigene Berechnung für die Alm).'))
+b.append(TAB(['Monat', 'Venus', 'Mars', 'Jupiter', 'Saturn'], PLANETEN))
+b.append(P('<small>Gezählt wird, wenn der Planet mehr als 10° über dem Horizont steht und die Sonne mehr als 6° darunter. „Abend“ heißt: in der ersten Hälfte der Nacht sichtbar, „Morgen“: in der zweiten, „Nacht“: beides, „–“: nicht sichtbar. Je Monat sind vier Tage ausgewertet (der 1., 8., 15. und 22.); wechseln die Werte, stehen beide da. Merkur steht nur tief in der Dämmerung und fehlt hier. Freier Horizont angenommen; Berge im Süden verdecken tiefe Planeten.</small>'))
 # 3 – Milchstraße
 b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))
 b.append(P('Das Band der Milchstraße ist bei dunklem Himmel das ganze Jahr zu sehen, das helle Zentrum im Sternbild Schütze aber nur im Sommerhalbjahr.' + q(*MS)
@@ -225,6 +330,10 @@ b.append(UL(['<b>Handy nicht in der Hand halten.</b> Stativ oder eine feste Flä
              '<b>Vorher planen:</b> Wetter und Mondphase prüfen, einen dunklen Ort suchen und einen Vordergrund für den Maßstab einplanen' + q(*GPX),
              '<b>Mit Licht sparsam sein:</b> Für den Vordergrund reichen kleine Stirn- oder Campinglampen' + q(*GPX)]))
 b.append(P('Bei einem Teil meiner Aufnahmen vom Dezember ziehen die Sterne Striche oder sind unscharf. Das deutet darauf hin, dass sich das Handy während der Belichtung bewegt hat oder die Belichtung zu lang war. Außerdem gilt: Eine Langzeitbelichtung zeigt mehr, als das Auge sieht' + q(*GPX) + '. Ein Foto ist deshalb kein Maß dafür, wie dunkel der Himmel wirklich ist.'))
+
+b.append(H2('zum-mitnehmen', '🖨️ Zum Mitnehmen', 'Für die Zimmer und den Rucksack.'))
+b.append(UL(['<a href="/downloads/sternenhimmel-infoblatt.pdf">Infoblatt als PDF</a>: wann, wohin, was anziehen, Rücksicht auf Wildtiere, mit QR-Code zu dieser Seite.',
+             '<a href="/content/sternenhimmel/sternenjagd.html">Sternenjagd für Kinder</a>: Suchaufgaben zum Ausdrucken.']))
 b.append(H2('orte', '📍 Wo man in der Nähe noch mehr sieht', 'Wer den wirklich dunklen Himmel erleben will, fährt in den Chiemgau.'))
 b.append(GRID([
  CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
@@ -241,9 +350,9 @@ b.append(q.liste())
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
-      FIG('sternenhimmel-titel-1209.jpg', 'Sternenhimmel über Fichten und verschneitem Hang auf der Oberen Firstalm', 'Sternenhimmel über der Oberen Firstalm, 8. Dezember 2026, gegen 0:14 Uhr (Smartphone, mehrere Sekunden belichtet). Foto: Aysel Özhan.'),
-      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('nachthimmel', '🌌 Was man sieht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('milchstrasse', '✨ Milchstraße'),
-       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
+      FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet). Foto: Aysel Özhan.'),
+      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('milchstrasse', '✨ Milchstraße'),
+       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
       'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')
