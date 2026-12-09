@@ -6,7 +6,7 @@
   var box = document.getElementById('sternenkarte');
   if (!box) return;
   var B = '/js/vendor/celestial/', started = false;
-  var LAT = 47.6701, LON = 11.8540;
+  var LAT = 47.6701, LON = 11.8540, names = false;
 
   function laden(src, cb) {
     var s = document.createElement('script');
@@ -35,7 +35,7 @@
       location: true,
       form: false,
       controls: false,
-      interactive: true,
+      interactive: false,
       zoomlevel: null,
       zoomextend: 4,
       container: 'celestial-map',
@@ -43,9 +43,9 @@
       culture: 'de',
       lang: 'de',
       background: { fill: '#0b1230', opacity: 1, stroke: '#cccccc', width: 1 },
-      stars: { show: true, limit: 5.5, colors: false, style: { fill: '#ffffff', opacity: 0.95 }, names: false, proper: false, size: 5, data: 'stars.6.json' },
+      stars: { show: true, limit: 4.8, colors: false, style: { fill: '#ffffff', opacity: 0.95 }, names: false, proper: false, size: 5, data: 'stars.6.json' },
       dsos: { show: false },
-      constellations: { show: true, names: true, desig: false, lines: true,
+      constellations: { show: true, names: false, desig: false, lines: true,
         namestyle: { fill: '#c9c9a0', font: '12px Helvetica, Arial, sans-serif', align: 'center', baseline: 'middle' },
         linestyle: { stroke: '#7f8fb8', width: 1, opacity: 0.6 }, bounds: false },
       mw: { show: true, style: { fill: '#ffffff', opacity: 0.14 } },
@@ -55,6 +55,13 @@
       daylight: { show: false }
     });
     jetzt();
+    Celestial.apply({ constellations: { names: false } });
+    var tg = document.getElementById('sternenkarte-namen');
+    if (tg) tg.addEventListener('click', function () {
+      names = !names;
+      Celestial.apply({ constellations: { names: names } });
+      tg.textContent = names ? 'Sternbild-Namen ausblenden' : 'Sternbild-Namen einblenden';
+    });
   }
   function jetzt() {
     var d = new Date();

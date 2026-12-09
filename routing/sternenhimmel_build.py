@@ -104,7 +104,7 @@ b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
          '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js" defer></script>')
 b.append(H2('sternkarte', '🗺️ Sternkarte: der Himmel über der Alm', 'Der ganze Himmel für den Moment, in dem du die Seite öffnest.'))
-b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Mit zwei Fingern lässt sich zoomen, mit einem verschieben. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))
+b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Die Karte ist fest und lässt sich nicht verschieben, damit sie beim Scrollen stehen bleibt. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))
 b.append('<div id="sternenkarte" style="position:relative;max-width:720px;margin:10px auto;padding:22px 22px;background:#0b1230;border-radius:12px;color:#c9c9a0;font:600 14px Helvetica,Arial,sans-serif;">'
          '<span style="position:absolute;top:3px;left:50%;transform:translateX(-50%);">N</span>'
          '<span style="position:absolute;bottom:3px;left:50%;transform:translateX(-50%);">S</span>'
@@ -112,6 +112,7 @@ b.append('<div id="sternenkarte" style="position:relative;max-width:720px;margin
          '<span style="position:absolute;right:7px;top:50%;transform:translateY(-50%);">W</span>'
          '<div id="celestial-map"></div>'
          '<noscript><p style="color:#fff;">Für die Sternkarte bitte JavaScript aktivieren.</p></noscript></div>'
+         '<p style="text-align:center;"><button id="sternenkarte-namen" type="button" style="padding:8px 14px;border-radius:8px;border:1px solid #1f5130;background:#fff;color:#1f5130;font-weight:600;cursor:pointer;">Sternbild-Namen einblenden</button></p>'
          '<script src="/js/sternenkarte.js" defer></script>')
 b.append(P('<small>Karte: <a href="https://github.com/ofrohn/d3-celestial" target="_blank" rel="noopener">D3-Celestial</a> von Olaf Frohn (BSD-3-Lizenz, <a href="/js/vendor/celestial/LICENSE" target="_blank">Lizenztext</a>; Hinweise zu d3 in der <a href="/js/vendor/celestial/NOTICE.txt" target="_blank">NOTICE</a>). Sterndaten nach XHIP (Hipparcos), Sternbild- und Planetendaten wie in D3-Celestial angegeben. Die Karte rechnet vollständig in deinem Browser, es werden keine Daten an Dritte gesendet und dein Standort wird nicht abgefragt.</small>'))
 b.append(H2('nachthimmel', '🌌 Der Nachthimmel über der Oberen Firstalm', 'Was ich hier oben in klaren Nächten sehe.'))
