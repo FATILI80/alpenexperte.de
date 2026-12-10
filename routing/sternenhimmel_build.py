@@ -509,6 +509,11 @@ for _id, _t, _inhalt, _ids, _offen in KAPITEL:
                  f'<summary style="cursor:pointer;list-style:none;padding:14px 16px;background:#1e1b4b;color:#fff;border-radius:13px;display:flex;align-items:center;gap:10px;">'
                  f'<span style="flex:1;"><span style="font-size:1.15rem;font-weight:800;display:block;">{_t}</span><span style="font-size:.84rem;color:#c7d2fe;">{_inhalt}</span></span>'
                  f'<span class="k-pfeil" aria-hidden="true" style="font-size:1.2rem;">▾</span></summary><div style="padding:0 14px 14px;">')
+    _sprung = []
+    for _i in _ids:
+        _m2 = re.match(r'<h2 id="[^"]+"[^>]*>(.*?)</h2>', (_chunks.get(_i) or [''])[0])
+        if _m2: _sprung.append(f'<a href="#{_i}" style="display:inline-block;background:#eef2ff;color:#1e1b4b;border:1px solid #c7d2fe;border-radius:999px;padding:5px 11px;margin:3px 4px 3px 0;font-size:.84rem;font-weight:600;text-decoration:none;">{_m2.group(1)}</a>')
+    if len(_sprung) > 1: _html.append('<div style="margin:12px 0 0;"><span style="font-size:.8rem;color:#4b5563;margin-right:4px;">In diesem Kapitel:</span>' + ''.join(_sprung) + '</div>')
     for _i in _ids: _html.extend(_chunks.get(_i, []))
     _html.append('</div></details>')
 for _i in _rest: _html.extend(_chunks[_i])
