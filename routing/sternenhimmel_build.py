@@ -71,6 +71,35 @@ def planeten_zeilen():
         zeilen.append(row)
     return zeilen
 PLANETEN = planeten_zeilen()
+
+# --- Meteorströme (Maxima laut IMO, Mond berechnet) ---
+IMO27 = ('IMO: Meteor Shower Calendar 2027 (J. Rendtel)', 'https://imo.net/files/meteor-shower/cal2027.pdf')
+IMO26 = ('IMO: Meteor Shower Calendar 2026 (J. Rendtel)', 'https://www.imo.net/files/meteor-shower/cal2026.pdf')
+NPF = ('PetaPixel: The NPF Rule – A Formula for Sharp Star Photos', 'https://petapixel.com/2017/04/07/npf-rule-formula-sharp-star-photos-every-time')
+def _meteore():
+    import datetime as _dt
+    L = [('Geminiden', 2026, 12, 14, 14, 150, IMO26), ('Ursiden', 2026, 12, 22, 22, 10, IMO26),
+         ('Quadrantiden', 2027, 1, 4, 3.4, 80, IMO27), ('Lyriden', 2027, 4, 23, 1.7, 18, IMO27),
+         ('Eta-Aquariiden*', 2027, 5, 6, 9, 50, IMO27), ('Südliche Delta-Aquariiden*', 2027, 7, 31, None, 25, IMO27),
+         ('Perseiden', 2027, 8, 13, 9, 110, IMO27), ('Draconiden', 2027, 10, 9, 7, 5, IMO27),
+         ('Orioniden', 2027, 10, 22, None, 20, IMO27), ('Leoniden', 2027, 11, 18, 6, 15, IMO27),
+         ('Geminiden', 2027, 12, 14, 20, 150, IMO27), ('Ursiden', 2027, 12, 23, 4, 10, IMO27)]
+    o = ephem.Observer(); o.lat, o.lon, o.elevation = '47.6701', '11.854', 1375
+    rows = []
+    for n, y, m, d, h, zhr, src in L:
+        t = _dt.datetime(y, m, d, 12) if h is None else _dt.datetime(y, m, d) + _dt.timedelta(hours=h)
+        abend = (t.date() - _dt.timedelta(days=1)) if t.hour < 12 else t.date()
+        off = 2 if 3 < m < 10 or (m == 3 and d >= 28) else 1
+        up = 0; ill = None
+        for hh in range(22, 30):
+            lt = _dt.datetime(abend.year, abend.month, abend.day) + _dt.timedelta(hours=hh)
+            o.date = lt - _dt.timedelta(hours=off); mo = ephem.Moon(o)
+            if ill is None: ill = round(mo.phase)
+            if mo.alt > 0: up += 1
+        urteil = '🟢 gut' if ill <= 30 or up <= 2 else ('🔴 Mond stört' if ill >= 70 and up >= 5 else '🟡 teils Mond')
+        folge = abend + _dt.timedelta(days=1)
+        rows.append([n + q(*src), (f'{abend.day}./{folge.day}.{folge.month}.{folge.year}' if abend.month == folge.month else f'{abend.day}.{abend.month}./{folge.day}.{folge.month}.{folge.year}'), str(zhr), f'{ill} %', f'{up} von 8 h', urteil])
+    return rows
 # --- Milchstraßen-Zentrum (Sgr A*): höchster Stand während astronomischer Nacht, je Monatsmitte 2027
 gz = ephem.FixedBody(); gz._ra, gz._dec, gz._epoch = '17:45:40', '-29:00:28', ephem.J2000
 zentrum = []
@@ -297,6 +326,10 @@ b.append(GRID([
 b.append(H2('planeten', '🪐 Planeten-Kalender Dezember 2026 – Dezember 2027', 'Wann welcher Planet am Nachthimmel steht (eigene Berechnung für die Alm).'))
 b.append(TAB(['Monat', 'Venus', 'Mars', 'Jupiter', 'Saturn'], PLANETEN))
 b.append(P('<small>Gezählt wird, wenn der Planet mehr als 10° über dem Horizont steht und die Sonne mehr als 6° darunter. „Abend“ heißt: in der ersten Hälfte der Nacht sichtbar, „Morgen“: in der zweiten, „Nacht“: beides, „–“: nicht sichtbar. Je Monat sind vier Tage ausgewertet (der 1., 8., 15. und 22.); wechseln die Werte, stehen beide da. Merkur steht nur tief in der Dämmerung und fehlt hier. Freier Horizont angenommen; Berge im Süden verdecken tiefe Planeten.</small>'))
+b.append(H2('meteore', '☄️ Sternschnuppen-Kalender', 'Die großen Meteorströme bis Ende 2027: wann das Maximum ist und ob der Mond stört.'))
+METEORE = _meteore()
+b.append(TAB(['Strom', 'Beste Nacht', 'ZHR (IMO)', 'Mond beleuchtet', 'Mond über dem Horizont (22–6 Uhr)', 'Einschätzung'], METEORE))
+b.append(P('<small>Maximum und ZHR laut Kalender der International Meteor Organization. Die ZHR ist eine Rechengröße für ideale Bedingungen mit dem Radianten im Zenit; tatsächlich sieht man meist deutlich weniger. Mond: eigene Berechnung (PyEphem) für die Obere Firstalm, Beleuchtung um 22 Uhr. Bei einem Maximum am Tag ist die Nacht angegeben, die dem Maximum am nächsten liegt; die Nacht davor oder danach lohnt sich oft genauso. * Bei diesen Strömen steht der Radiant von hier aus tief im Süden, man sieht also nur wenige.</small>'))
 # 3 – Milchstraße
 b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))
 b.append(P('Das Band der Milchstraße ist bei dunklem Himmel das ganze Jahr zu sehen, das helle Zentrum im Sternbild Schütze aber nur im Sommerhalbjahr.' + q(*MS)
@@ -324,6 +357,15 @@ b.append(UL(['Belichtung 10 bis 20 Sekunden mit lichtstarkem Weitwinkel, in eine
              'Manueller Modus, offene Blende, ISO 1600 bis 3200' + q(*EINST),
              '500er-Regel: 500 ÷ (Brennweite × Crop-Faktor) = maximale Belichtung in Sekunden – für heutige hochauflösende Sensoren meist zu großzügig; die NPF-Regel ist strenger. Bei 14 mm und f/2.8 sind meist 15 bis 20 Sekunden drin' + q(*ZR)]))
 
+b.append('<div id="kamera-rechner" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin:12px 0;"><strong style="color:#14532d;">🧮 Belichtungs-Rechner: Wie lange, bevor Sterne zu Strichen werden?</strong>'
+         '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px;">'
+         '<label style="font-size:.82rem;color:#334155;">Sensor<br><select id="kr-sensor" style="width:100%;padding:7px;border-radius:8px;border:1px solid #94a3b8;"><option value="36|1|1.5">Vollformat</option><option value="23.5|1.5|1.5" selected>APS-C (Faktor 1,5)</option><option value="22.3|1.6|1.5">APS-C Canon (Faktor 1,6)</option><option value="17.3|2|1.333">Micro Four Thirds</option></select></label>'
+         '<label style="font-size:.82rem;color:#334155;">Megapixel<br><input id="kr-mp" type="number" min="6" max="100" value="24" style="width:100%;padding:7px;border-radius:8px;border:1px solid #94a3b8;"></label>'
+         '<label style="font-size:.82rem;color:#334155;">Brennweite (mm, am Objektiv)<br><input id="kr-f" type="number" min="7" max="200" value="16" style="width:100%;padding:7px;border-radius:8px;border:1px solid #94a3b8;"></label>'
+         '<label style="font-size:.82rem;color:#334155;">Blende f/<br><input id="kr-n" type="number" min="1" max="8" step="0.1" value="2.8" style="width:100%;padding:7px;border-radius:8px;border:1px solid #94a3b8;"></label></div>'
+         '<div id="kr-out" style="margin-top:8px;font-size:.95rem;color:#1f2933;"></div>'
+         '<small style="color:#4b5563;">500er-Regel: 500 ÷ (Brennweite × Crop-Faktor). NPF-Regel in der vereinfachten Form (35 × Blende + 30 × Pixelgröße in µm) ÷ Brennweite; die Pixelgröße wird aus Sensorbreite und Megapixeln geschätzt.' + q(*NPF) + q(*ZR) + ' Gilt nicht für Handys mit Nachtmodus: die stapeln viele kurze Aufnahmen.</small></div>'
+         '<script>(function(){function $(i){return document.getElementById(i)}function r(){var s=$("kr-sensor").value.split("|"),b=+s[0],c=+s[1],ar=+s[2],mp=+$("kr-mp").value,f=+$("kr-f").value,n=+$("kr-n").value;if(!(mp>0&&f>0&&n>0)){$("kr-out").textContent="";return}var px=Math.sqrt(mp*1e6*ar),p=b*1000/px,t5=500/(f*c),tn=(35*n+30*p)/f;$("kr-out").innerHTML="500er-Regel: <strong>"+t5.toFixed(0)+" s</strong> · NPF-Regel (strenger): <strong>"+tn.toFixed(0)+" s</strong> <span style=\\"color:#4b5563;font-size:.85rem\\">(Pixelgröße ca. "+p.toFixed(1).replace(".",",")+" µm)</span>"}["kr-sensor","kr-mp","kr-f","kr-n"].forEach(function(i){$(i).addEventListener("input",r)});r()})();</script>')
 # 6 – Orte
 b.append(AFF([('Stabiles Fotostativ', 'fotostativ+stabil'), ('Lichtstarkes Weitwinkel (z. B. 14 mm f/2.8)', 'weitwinkel+objektiv+14mm+f2.8'), ('Objektivheizung gegen Tau', 'objektivheizung+tauschutz'), ('Kabel-/Funkauslöser', 'fernausloeser+kamera'), ('Ersatzakkus', 'kamera+ersatzakku')]))
 GPX = ('Google Store: Fotos von Mond und Sternen mit Night Sight (Pixel)', 'https://store.google.com/us/magazine/astrophotography-how-to-take-photos-of-the-moon-and-stars?hl=en-US&pli=1')
@@ -358,7 +400,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet).'),
-      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('milchstrasse', '✨ Milchstraße'),
+      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
