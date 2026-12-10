@@ -22,13 +22,13 @@ P=lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 
 ski=[card('rotwand-ausblick-im-winter.jpg','Rotwand im Winter','1.884 m · ca. 800 Hm direkt · Reibn 1.200–1.300 Hm · mittel','Rotwand & Rotwand-Reibn',
           'Über die Forststraße zum Rotwandhaus – oder die große Runde über Auerspitz und Miesingsattel.','/content/winter/skitouren/rotwand.html'),
-     card('winter-landschaft.jpg','Verschneite Hänge am Taubenstein','1.692 m · ca. 600 Hm · leicht','Taubenstein',
+     card('AusblickWinterunterfirst.jpg','Verschneite Hänge am Taubenstein','1.692 m · ca. 600 Hm · leicht','Taubenstein',
           'Auf der stillgelegten Taubenstein-Piste zum Sattel; der Gipfel ist ein kurzer Felsaufbau.','/content/winter/skitouren/taubenstein.html'),
      card('AusblickWinterunterfirst.jpg','Winterblick von der Unteren Firstalm','ca. 1.630 m Westgipfel · ca. 500 Hm · leicht','Brecherspitz-Westgipfel',
           'Die kurze Tour über Untere und Obere Firstalm – ab unserer Alm nur rund 255 Hm.','/content/winter/skitouren/brecherspitz.html'),
      card('winter-1.jpeg','Winterwald','1.669 m · 560–810 Hm · mittel bis steil','Bodenschneid',
           'Klassisch von Neuhaus übers Bodenschneidhaus oder steil über Firstalm und Bital.','/content/winter/skitouren/bodenschneid.html')]
-schuh=[card('schneeschuh.jpg','Schneeschuhwanderer','ca. 3 km · 20–30 Hm · 1 h · leicht','Spitzingsee-Runde',
+schuh=[card('rotwand-ausblick-im-winter.jpg','Schneeschuhwanderer','ca. 3 km · 20–30 Hm · 1 h · leicht','Spitzingsee-Runde',
             'Flach um den See, gut mit Kindern – Schneeschuhe nur nach viel Neuschnee nötig.','/content/winter/schneeschuh/spitzingsee-runde.html'),
        card('rodelpiste.jpg','Weg zur Oberen Firstalm','ca. 250 Hm · 45 min · leicht','Obere Firstalm',
             'Vom Spitzingsattel auf dem Trautweinweg – Verlängerung zum Brecherspitz-Westgipfel möglich.','/content/winter/schneeschuh/firstalm.html'),

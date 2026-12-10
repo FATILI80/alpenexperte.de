@@ -46,7 +46,7 @@ def karte(id_, img, kopf, titel, text, fakten, hinweis, quellen, zu=None):
                    f'<td style="padding:5px 8px;border-bottom:1px solid #e5e7eb;">{E(b)}</td></tr>' for a, b in fakten)
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in quellen)
     return (f'<article id="{id_}" style="background:#fff;border:1px solid #2e7d32;border-radius:12px;overflow:hidden;scroll-margin-top:140px;">'
-            f'<img src="/images/{img}" alt="{E(titel)}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">'
+            + (f'<img src="/images/{img}" alt="{E(titel)}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">' if img else '') +
             f'<div style="padding:12px 14px;"><div style="font-size:.8rem;color:#1d4ed8;font-weight:700;">{E(kopf)}</div>'
             f'<h3 style="margin:4px 0 6px;color:#14532d;font-size:1.05rem;">{E(titel)}</h3>'
             f'<p style="margin:0 0 8px;font-size:.9rem;line-height:1.45;color:#0f2942;">{E(text)}</p>'
@@ -92,7 +92,7 @@ SPITZING = [
         ('via-ferrata.de', 'https://www.via-ferrata.de/touren/gps/taubenstein-suedgrat'),
         ('summitpost (IG Klettern saniert die Routen)', 'https://summitpost.org/taubenstein/463663')],
        zu=('K02', 'Wanderweg zum Taubenstein', 'W25')),
- karte('ruchenkoepfe', 'klettern-wand.jpg', 'Ruchenköpfe 1.805 m · III bis IX · 90 Routen · bis 80 m Wandhöhe',
+ karte('ruchenkoepfe', None, 'Ruchenköpfe 1.805 m · III bis IX · 90 Routen · bis 80 m Wandhöhe',
        'Ruchenköpfe', 'Das Klettergebiet am Spitzingsee: eine Felsbastion zwischen Rotwand und Auerspitz, bei Münchner Kletterern seit Jahrzehnten ein Klassiker – vom leichten Westgrat bis zu modernen Sportkletterrouten.',
        [('Westgrat', 'IV (eine kurze Stelle), meist um II; alpin abgesichert'),
         ('Neue Südwand (Göttner)', 'IV, meist III; Bohrhaken an den schweren Stellen'),
@@ -109,7 +109,7 @@ SPITZING = [
         ('via-ferrata.de – Dülferriss', 'https://www.via-ferrata.de/touren/gps/ruchenkoepfe-westgrat?tab=reviews'),
         ('Panico Topo des Monats 6/2026 (PDF)', 'https://www.panico.de/media/wysiwyg/PDF/TopoDMonats/Topo%20des%20Monats-06-2026.pdf')],
        zu=('K03', 'über Spitzingsee und Rotwandhaus zum Wandfuß', 'W23')),
- karte('brecherspitz-ostgrat', 'klettersteig-blick.jpg', 'Brecherspitz 1.683 m · alpine Bergtour · 4 von 6 · 580 Hm · 3 h',
+ karte('brecherspitz-ostgrat', 'ausblick-von-der-obere-firstalm-auf-den-brecherspitz.jpg', 'Brecherspitz 1.683 m · alpine Bergtour · 4 von 6 · 580 Hm · 3 h',
        'Brecherspitz-Ostgrat', 'Kein Klettersteig, sondern ein unmarkierter, ausgesetzter Grat mit kurzen, leichten Felsstufen – direkt über der Oberen Firstalm. Nur für trittsichere, schwindelfreie Bergsteiger mit alpiner Erfahrung.',
        [('Schwierigkeit', '4 von 6 (tourentipp); ausgesetzt, klettertechnisch einfach'),
         ('Höhenmeter / Zeit', 'ca. 580 Hm, insgesamt ca. 3 h'),
@@ -121,7 +121,7 @@ SPITZING = [
        zu=('K04', 'Normalweg Firstalm – Brecherspitz (Abstiegsroute)', 'W01')),
 ]
 TEGERNSEE = [
- karte('ross-buchstein', 'klettern-klettersteig.jpg', 'Roß- und Buchstein 1.698 / 1.701 m · II bis 7- · Tegernseer Hütte 1.650 m',
+ karte('ross-buchstein', None, 'Roß- und Buchstein 1.698 / 1.701 m · II bis 7- · Tegernseer Hütte 1.650 m',
        'Roß- und Buchstein', 'Wander-, Kletter- und Klettersteigziel in einem: Zum Roßstein führt ein kurzer, drahtseilversicherter Steig, der Buchstein verlangt Kletterei – dazwischen thront die Tegernseer Hütte.',
        [('Roßstein', 'kurzer, leichter, drahtseilversicherter Steig zur Tegernseer Hütte; Ausweichroute für Wanderer über die Nordseite'),
         ('Buchstein-Normalweg', 'II, steile und abgespeckte Felsrinne'),
@@ -137,7 +137,7 @@ TEGERNSEE = [
         ('tourentipp.com – Tegernseer Hütte (PDF)', 'https://www.tourentipp.com/portal/huetten/5/pdf/get'),
         ('bergfex – Anreise Bayerwald', 'https://www.bergfex.com/sommer/bayern/touren/wanderung/59503,ross-und-buchstein')],
        zu=('K05', 'zu Fuß zur Tegernseer Hütte')),
- karte('blankenstein', 'felsformation.jpg', 'Blankenstein 1.768 m · II+ bis IV+ · Direkter Ostgrat 5 SL',
+ karte('blankenstein', None, 'Blankenstein 1.768 m · II+ bis IV+ · Direkter Ostgrat 5 SL',
        'Blankenstein (Plankenstein)', 'Einer der wenigen richtig felsigen Berge der Bayerischen Voralpen, südlich des Tegernsees zwischen Wallberg und Risserkogel.',
        [('Normalweg', 'II+ (eine Stelle in der 17 m langen Kaminrinne), sonst leichter; stark abgespeckt'),
         ('Direkter Ostgrat', 'IV+ (eine Stelle), 5 Seillängen, ca. 140 m; gut mit Normal- und Bohrhaken gesichert'),
@@ -149,7 +149,7 @@ TEGERNSEE = [
         ('via-ferrata.de – Blankenstein', 'https://www.via-ferrata.de/gipfeldatenbank/bergtour/blankenstein'),
         ('climbing.place – 140 m', 'https://climbing.place/climbing/detail/blankenstein/direkter-ostgrat-blankenstein-plankenstein-114023')],
        zu=('K06', 'zu Fuß zum Blankenstein')),
- karte('leonhardstein', 'klettersteig-seil.jpg', 'Leonhardstein 1.452 m · Sportklettern 6 bis 7- · Kreuth',
+ karte('leonhardstein', None, 'Leonhardstein 1.452 m · Sportklettern 6 bis 7- · Kreuth',
        'Leonhardstein', 'Markanter Felszacken über Kreuth: als Gipfel eine kurze, spritzige Bergtour, in der Südwand gut gebohrte Mehrseillängen im VI. Grad.',
        [('Gipfel zu Fuß', 'ca. 700 Hm, 3:20–3:30 h, Schwierigkeit 3 von 6; Kraxelei am Gipfel'),
         ('Kletterrouten', 'u. a. Flora Bohra 6/6+, Für Andi 6, Hey Leoni 6, Überholspur 7-'),

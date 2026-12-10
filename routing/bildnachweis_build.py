@@ -34,9 +34,9 @@ for z in open('BILDNACHWEIS.md', encoding='utf-8'):
 
 body = (P('Viele Fotos auf alpenexperte.de habe ich selbst aufgenommen. Die Nachthimmel-Fotos auf der Sternenseite stammen von Aysel Özhan. '
           'Einige Bilder stammen von Wikimedia Commons und stehen unter freien Lizenzen; hier stehen Urheber und Lizenz. '
-          'Vereinzelt nutze ich Fotos von Unsplash nach der <a href="https://unsplash.com/de/lizenz" target="_blank" rel="noopener">Unsplash-Lizenz</a>. '
+          'Einige Symbolbilder (vor allem Tiere, Klettern und Panoramen) sind frei lizenzierte Stockfotos nach der <a href="https://unsplash.com/de/lizenz" target="_blank" rel="noopener">Unsplash-Lizenz</a>. '
           'Grafiken wie Logo und Icons sind teils mit KI erstellt.')
-        + H2('fremdbilder', '📷 Bilder von Wikimedia Commons und eigene Aufnahmen', 'Dateiname auf dieser Website, Quelle bzw. Urheber und Lizenz.')
+        + H2('fremdbilder', '📷 Alle Bilder dieser Website', 'Dateiname, Quelle bzw. Urheber und Lizenz.')
         + TAB(['Datei', 'Quelle / Urheber', 'Lizenz'], zeilen)
         + P('<small>Bilder mit CC-BY-SA-Lizenz wurden für diese Website zugeschnitten, verkleinert und ins WebP-Format umgewandelt. Diese bearbeiteten Fassungen stehen unter derselben Lizenz wie das Original. '
             'Alle Bilder werden von unserem eigenen Server ausgeliefert; beim Ansehen werden keine Daten an Wikimedia oder Unsplash übertragen. '

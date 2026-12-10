@@ -16,7 +16,7 @@ MAPS = lambda q: 'https://www.google.com/maps/search/?api=1&amp;query=' + quote(
 FA = ('Mein eigener Tipp (Obere Firstalm), Stand 1.12.2026', '/about.html')
 def karte(r):
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in r['q'])
-    img = (f'<img src="/images/{r["bild"]}" alt="{E(r["name"])}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">' if r.get('bild') else '')
+    img = (f'<img src="/images/{r["bild"]}" alt="{E(r.get("bildalt", r["name"]))}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">' if r.get('bild') else '')
     return (f'<article id="{r["id"]}" style="background:#fff;border:1px solid #2e7d32;border-radius:12px;overflow:hidden;scroll-margin-top:140px;">{img}'
             f'<div style="padding:11px 13px;"><div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{E(r["kopf"])}</div>'
             f'<h3 style="margin:3px 0 6px;color:#14532d;font-size:1.04rem;">{E(r["name"])}</h3>'
@@ -40,7 +40,7 @@ SCHLIERSEE = [
  dict(id='xaver-terofal', name='Xaver Restaurant + Bar im Terofal', kopf='Bayerisch-modern · am Bauerntheater', text='Im Haus von Xaver Terofal, der 1892 mit Konrad Dreher das Schlierseer Bauerntheater gründete. Bayerische Küche neu interpretiert, Stuben, Terrasse und einer der größten Biergärten am See.',
       f=[('Adresse', 'Xaver-Terofal-Platz 2, 83727 Schliersee'), ('Kontakt', tel('+498026929210', '08026 929210')), ('Parken', 'kostenlos, vier Parkplätze rund um den Platz')],
       q=[('Terofal Schliersee', 'https://www.terofal-schliersee.de/en/xaver-restaurant-schliersee'), ('ADAC – Bauerntheater', 'https://maps.adac.de/poi/schlierseer-bauerntheater-gemeinde-schliersee')]),
- dict(id='cafe-milchhaeusl', name='Café Milchhäusl am See', kopf='Café · Seeufer', bild='cafe-milchhaeusl-schliersee.jpg', text='Direkt am Ufer, aus einer Hütte von 1923 entstanden, Café seit 1937. Kuchen, Brotzeiten, mittags Kasspatz’n und Bauerngröstl – klassische Einkehr bei der Seerunde.',
+ dict(id='cafe-milchhaeusl', name='Café Milchhäusl am See', kopf='Café · Seeufer', bild='Schliersee.jpg', bildalt='Schliersee (Symbolbild)', text='Direkt am Ufer, aus einer Hütte von 1923 entstanden, Café seit 1937. Kuchen, Brotzeiten, mittags Kasspatz’n und Bauerngröstl – klassische Einkehr bei der Seerunde.',
       f=[('Adresse', 'Kurweg 4, 83727 Schliersee'), ('Geöffnet', 'laut Gelbe Seiten Mo–Do ab 10:30 Uhr – aktuell beim Café prüfen'), ('Kontakt', tel('+4980264676', '08026 4676') + ' · milchhaeusl-schliersee.de')],
       q=[('komoot', 'https://www.komoot.com/highlight/6055453'), ('smart-travelling', 'https://smart-travelling.net/locations/cafe-milchhaeusl')]),
  dict(id='cafe-mesner', name='Café Mesner', kopf='Café · Ortsmitte', text='Traditionscafé mit Kaffee, Kuchen und Gebäck.',
@@ -53,7 +53,7 @@ NEUHAUS = [
       q=[FA, ('Schliersee Magazin – Bäckerei Gritscher', 'https://magazin.schliersee.de/baeckerei-gritscher-schlierseer-baeckerei-mit-tradition-und-leidenschaft/'), ('Bäckerei Jakob Gritscher', 'http://www.baeckerei-gritscher.de/index.html'), ('Deutsches Brotinstitut', 'https://www.brotinstitut.de/baeckerfinder/baecker/7003-baeckerei-gritscher')]),
  dict(id='sapori-italiani', name='Sapori Italiani', kopf='Pizzeria · Neuhaus/Fischhausen', text='Italienische Pizzeria an der Neuhauser Straße.', tipp='Meine Pizzeria in Neuhaus/Fischhausen.',
       f=[('Adresse', 'Neuhauser Straße 44, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Sapori Italiani Neuhauser Str. 44 Schliersee'))]),
- dict(id='zum-wofen', name='Wirtshaus „Zum Wofen“ im Wasmeier-Museum', kopf='Altbayerisches Wirtshaus · Neuhaus', bild='wasmeier-freilichtmuseum.jpg', text='Bauernhaus von 1734 im Markus Wasmeier Freilichtmuseum, heute Wirtshaus mit hauseigener Schöpfbrauerei und großem Biergarten. Bayerische Klassiker und Fisch aus dem See.',
+ dict(id='zum-wofen', name='Wirtshaus „Zum Wofen“ im Wasmeier-Museum', kopf='Altbayerisches Wirtshaus · Neuhaus', bild='schliersee-see.jpg', bildalt='Schliersee (Symbolbild)', text='Bauernhaus von 1734 im Markus Wasmeier Freilichtmuseum, heute Wirtshaus mit hauseigener Schöpfbrauerei und großem Biergarten. Bayerische Klassiker und Fisch aus dem See.',
       f=[('Adresse', 'Brunnbichl 5, 83727 Schliersee'), ('Geöffnet', 'Di–So 10–17 Uhr, Montag Ruhetag'), ('Kontakt', tel('+498026929220', '08026 929220'))],
       q=[('servus-schliersee', 'https://servus-schliersee.de/en/eating-out/restaurant-zum-wofen/'), ('museum.com', 'https://www.museum.com/museums/markus-wasmeier-freilichtmuseum-schliersee-schliersee')]),
  dict(id='slyrs-caffee', name='SLYRS Caffee & Lunchery', kopf='Café & Lunch · Whisky-Destillerie', bild='Slyrs%20Whiskey%20Tasting.jpg', text='Café der SLYRS-Destillerie am Ortsende von Neuhaus, mit Seeblick. Fisch von der Fischerei Schliersee, Nudeln und Marmeladen vom Hennererhof, Mehl aus der Leitzachmühle.',
@@ -63,7 +63,7 @@ NEUHAUS = [
 SPITZING = [
  dict(id='spinnradl', name='Spinnradl', kopf='Kult-Disco · unterhalb der Taubensteinbahn', text='Die Kult-Diskothek am Spitzingsee – laut eigener Beschreibung „bekannt, berühmt und berüchtigt bei jung und alt“.', tipp='Die Mega-Disco am Spitzingsee – auf jeden Fall einen Trip wert!',
       f=[('Adresse', 'Spitzingstraße 12, 83727 Schliersee-Spitzingsee'), ('Geöffnet', 'Partyabende – aktuelle Termine beim Spinnradl prüfen')], q=[FA, ('OpenTable (Selbstbeschreibung)', 'https://www.opentable.com/r/spinnradl-spitzingsee-schliersee')]),
- dict(id='spitzing-alm', name='Spitzing Alm am See', kopf='Almhütten-Gaststätte · Spitzingsee', bild='spitzingsee-see.jpg', text='Direkt am See auf rund 1.100 m, gehört zum Arabella Alpenhotel. Mittwochs Grill- bzw. Hüttenabend.',
+ dict(id='spitzing-alm', name='Spitzing Alm am See', kopf='Almhütten-Gaststätte · Spitzingsee', bild='spitzingsee-perfekt.jpg', bildalt='Spitzingsee (Symbolbild)', text='Direkt am See auf rund 1.100 m, gehört zum Arabella Alpenhotel. Mittwochs Grill- bzw. Hüttenabend.',
       f=[('Adresse', 'Seeweg 7a, 83727 Spitzingsee'), ('Geöffnet', 'Mi 12–22, Do–So 12–20 Uhr, Mo/Di Ruhetag (Prospekt)')],
       q=[('Spitzing Alm Prospekt', 'https://www.conferencehotelgroup.com/img/hotels/files/7328/Spitzing%20Alm%20Prospekt.pdf'), ('cylex', 'https://web2.cylex.de/firma-home/spitzing-alm-13424849.html')]),
  dict(id='alte-wurzhuette', name='Alte Wurzhütte', kopf='Gasthof · Südufer Spitzingsee', text='Historischer Gasthof von 1720, früher Enzianbrennerei. Mehr im <a href="/huetten.html#wurzhuette">Hüttenführer</a>.',

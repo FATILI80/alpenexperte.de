@@ -64,7 +64,7 @@ pfad = 'content/faq/index.html'
 seite(pfad, 'Spitzingsee: Häufige Fragen – Baden, Parken, Bus, Rodeln',
       '❓ Spitzingsee – häufige Fragen',
       'Kurze Antworten auf das, was Gäste uns auf der Oberen Firstalm am häufigsten fragen – jede mit Quelle oder Link zur ausführlichen Seite.',
-      FIG('spitzingsee-see.jpg', 'Blick über den Spitzingsee', 'Der Spitzingsee – Foto: Fatih, alpenexperte.de'),
+      FIG('spitzingsee-perfekt.jpg', 'Blick über den Spitzingsee', 'Der Spitzingsee – Foto: Fatih, alpenexperte.de'),
       [(i, f.split(' ')[0] + ' …' if False else {'lage': 'Lage', 'gemeinde': 'Gemeinde', 'baden': 'Baden', 'rundweg': 'Rundweg', 'oepnv': 'Bus & Bahn', 'parken': 'Parken',
         'voll': 'Wann voll?', 'eis': 'Eis', 'rodeln': 'Rodeln', 'wild': 'Wildschutz', 'rad': 'Rad', 'hund': 'Hund', 'uebernachten': 'Übernachten'}[i]) for i, f, _ in FRAGEN],
       body,

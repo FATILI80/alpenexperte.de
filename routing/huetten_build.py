@@ -37,7 +37,7 @@ def kopfbild(h, img):
 def karte(h):
     img = h.get('bild', 'huette-alm.jpg')
     sym = h.get('symbol', img in ('huette-alm.jpg', 'huette-berg.jpg', 'huette-berg2.jpg', 'haeuschen-alpen.jpg', 'kleines-sennerhaeuschen.jpg',
-                                  'alm-weide.jpg', 'almwirtschaft.jpg', 'Grenze%20%C3%96sterreich.jpg', 'tegernsee-see.jpg', 'spitzingsee-see.jpg', 'Alm-Restaurants.jpg'))
+                                  'alm-weide.jpg', 'almwirtschaft.jpg', 'Grenze%20%C3%96sterreich.jpg', 'tegernsee-see.jpg', 'spitzingsee-perfekt.jpg', 'Alm-Restaurants.jpg'))
     tags = h['tags']
     badge = ''.join(f'<span style="display:inline-block;font-size:.72rem;background:#e8f5e9;color:#14532d;border-radius:5px;padding:2px 6px;margin:0 4px 4px 0;">{TAGTXT[t]}</span>' for t in tags)
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' if u.startswith('http') else f'<a href="{u}">{E(n)}</a>' for n, u in h['q'])
@@ -125,7 +125,7 @@ SPITZING = [
       text='Leicht erhöht über dem Nordende des Sees, für Gruppen, Familien und Schulklassen. Selbstversorgung; Essen auf Wunsch von der Albert-Link-Hütte.',
       f=[('Geöffnet', 'ganzjährig; Hüttenruhe 8.11.–13.12.2026'), ('Übernachtung', 'Mehrbett-, Doppel- und Familienzimmer'), ('Kontakt', tel('+4980269209349', '08026 9209349'))],
       q=[('Alpenverein München & Oberland', 'https://www.alpenverein-muenchen-oberland.de/selbstversorgerhuetten/haus-spitzingsee'), ('bergwelten', BW + 'dav-haus-spitzingsee')]),
- dict(id='wurzhuette', symbol=True, name='Alte Wurzhütte', hoehe='ca. 1.100 m', kopf='Gasthof · Südufer Spitzingsee', bild='region-spitzingsee.jpg', tags='euw',
+ dict(id='wurzhuette', symbol=True, name='Alte Wurzhütte', hoehe='ca. 1.100 m', kopf='Gasthof · Südufer Spitzingsee', bild='wandern-brecherspitz.jpg', tags='euw',
       text='Der historische Gasthof am Südufer, 1720 errichtet und früher Enzianbrennerei – Ausgangspunkt für Rotwand, Maxlraineralm und die Valepp.',
       f=[('Adresse', 'Roßkopfweg 1, 83727 Spitzingsee'), ('Übernachtung', 'Hotelzimmer')],
       q=[('Marriott – Geschichte Spitzingsee', 'https://www.marriott.com/hotels/travel/mucsb/'), ('speisekarte.de', 'https://www.speisekarte.de/schliersee/restaurant/alte_wurzhuette/bewertung')]),
@@ -171,7 +171,7 @@ BAYRISCHZELL = [
       f=[('Geöffnet', 'ganzjährig; Mo/Di Ruhetag, So ab 17 Uhr geschlossen'), ('Übernachtung', 'bis 55 Plätze in Zimmern und Lagern'), ('Zustieg', 'ca. 1:30 h ab Brannenburg-St. Margarethen'),
          ('Kontakt', tel('+4980342760', '08034 2760'))],
       q=[('muenchen.de', MU + 'berghuetten-am-wendelstein'), ('bergwelten', BW + 'mitteralm')]),
- dict(id='wendelsteinalm', symbol=True, name='Wendelsteinalm', hoehe='ca. 1.420 m', kopf='Alm · privat', bild='wandern-motiv2.jpg', tags='es',
+ dict(id='wendelsteinalm', symbol=True, name='Wendelsteinalm', hoehe='ca. 1.420 m', kopf='Alm · privat', bild='wanderweg-mit-gipfelkreuz.jpg', tags='es',
       text='1923 erbaut, nur zur Almsaison bewirtschaftet; am kürzesten vom Sudelfeldpass.',
       f=[('Übernachtung', 'nein')], q=[('muenchen.de', MU + 'berghuetten-am-wendelstein')]),
  dict(id='walleralm', symbol=True, name='Walleralm', hoehe='1.412 m', kopf='Berggasthof · Oberes Sudelfeld', bild='haeuschen-in-den-alpen.jpg', tags='ew',
@@ -253,7 +253,7 @@ TIROL = [
       text='Kleine Alm knapp hinter der Grenze; Bio-Käse und Speck aus eigener Herstellung. Aufstieg von Wildbad Kreuth durch die Wolfsschlucht (Trittsicherheit, Schwindelfreiheit).',
       f=[('Geöffnet', 'Ende Mai bis Anfang Oktober'), ('Übernachtung', 'nach Reservierung'), ('Zustieg', 'ca. 2:30 h ab Wildbad Kreuth, 760 Hm'), ('Kontakt', tel('+436642306719', '+43 664 2306719'))],
       q=[('hoehenrausch', HR + 'blaubergalm/'), ('Alpenverein München & Oberland – Tourenblatt', 'https://www.alpenverein-muenchen-oberland.de/uploads/images/tcS7233ibeQMmade4jtI0A/blaubergalm.pdf')]),
- dict(id='kala-alm', symbol=True, name='Kala Alm', hoehe='1.426 m', kopf='🇦🇹 Thiersee · Pendling · mit Rodelbahn', bild='schneeschuh.jpg', tags='euw',
+ dict(id='kala-alm', symbol=True, name='Kala Alm', hoehe='1.426 m', kopf='🇦🇹 Thiersee · Pendling · mit Rodelbahn', bild='rotwand-ausblick-im-winter.jpg', tags='euw',
       text='2012 neu gebaute Alm südwestlich des Pendling über Thiersee, Sonnenterrasse mit Blick auf den Thiersee und die Bayerischen Voralpen. Im Winter einer der Rodelklassiker im Raum Kufstein: beleuchtete Naturrodelbahn von rund 3 km ab dem Alpengasthof Schneeberg.',
       f=[('Geöffnet', 'saisonal; laut almenrausch Mi–Sa 9–23, So 9–19 Uhr, Mo/Di Ruhetag – vorher prüfen'), ('Rodelbahn', 'ca. 3 km, rund 390–424 Hm, Aufstieg ca. 1–1¼ h auf der Bahn, beleuchtet, Rodelverleih an der Alm'),
          ('Start', 'Alpengasthof Schneeberg, Schneeberg 50, 6335 Thiersee (Parkplatz kostenpflichtig)'), ('Ab Oberer Firstalm', 'mit dem Gravelbike über Valepp, Landl und Thiersee rund 49 km und 1.730 Hm (BRouter): <a href="/gravel.html#sec-tirol">Grenzgänger-Tour GG-AT-02</a>'), ('Adresse', 'Schneeberg 50a, 6335 Thiersee')],
@@ -263,7 +263,7 @@ TIROL = [
       text='Die historische Triftklause an der Brandenberger Ache, über die Valepp mit Rad oder zu Fuß erreichbar; im Winter geschlossen.',
       f=[('Zustieg', 'aus der Valepp bzw. von Brandenberg (Kaiserhaus) ca. 7,5 km')],
       q=[('hoehenrausch', HR + 'erzherzog-johann-klause/'), ('Alpbachtal', 'https://www.alpbachtal.at/en/summer/hiking/huts/erzherzog-johann-klause_az_9110'), ('Achensee', 'https://www.achensee.com/en/map-detail/jausenstation-erzherzog-johann-klause-122258381/')]),
- dict(id='gufferthuette', symbol=True, name='Gufferthütte', hoehe='1.475 m', kopf='🇦🇹 DAV Sektion Mühldorf · Brandenberger Alpen', bild='bergpanorama-see.jpg', tags='eus',
+ dict(id='gufferthuette', symbol=True, name='Gufferthütte', hoehe='1.475 m', kopf='🇦🇹 DAV Sektion Mühldorf · Brandenberger Alpen', bild='Bergaussicht.jpg', tags='eus',
       text='Auf Almwiesen zwischen Blaubergen und Rofan, Umweltgütesiegel und „So schmecken die Berge“. Seit 2014 bzw. 2024 bei der Sektion Mühldorf.',
       f=[('Geöffnet', 'Mitte Mai bis Ende Oktober'), ('Übernachtung', 'Zimmer und Lager (rund 57–64 Plätze), Winterraum 6'), ('Zustieg', 'ab Steinberg am Rofan bzw. Köglboden nördlich des Achensees, ca. 2:30 h')],
       q=[('hoehenrausch', HR + 'gufferthuette/'), ('Tirol Werbung', 'https://www.tirol.at/reisefuehrer/sport/wandern/alpenvereinshuetten/a-gufferthuette')]),
@@ -272,7 +272,7 @@ TIROL = [
       f=[('Geöffnet', 'Sommer und Winter (Zeiten auf der Hütten-Website)'), ('Übernachtung', '26 Betten, 58 Lager (Tirol Werbung)'), ('Zustieg', 'Rofanseilbahn ab Maurach oder ca. 2:15 h zu Fuß'),
          ('Kontakt', tel('+4352435517', '+43 5243 5517'))],
       q=[('Tirol Werbung', 'https://www.tirol.at/aktivitaeten/sport/wandern/av-huetten/alle-huetten/erfurter-huette'), ('hoehenrausch', HR + 'erfurter-huette/')]),
- dict(id='dalfazalm', symbol=True, name='Dalfazalm', hoehe='1.693 m', kopf='🇦🇹 Alm · Rofan über dem Achensee', bild='see-klar.jpg', tags='eus',
+ dict(id='dalfazalm', symbol=True, name='Dalfazalm', hoehe='1.693 m', kopf='🇦🇹 Alm · Rofan über dem Achensee', bild='spitzingsee-perfekt.jpg', tags='eus',
       text='Urige Alm mit Kühen, Schafen und Achensee-Blick, seit vier Generationen von Familie Moser bewirtschaftet. Rund 45 Minuten von der Rofanseilbahn.',
       f=[('Geöffnet', 'Mitte Mai bis Anfang November'), ('Übernachtung', 'ja (Lager und Betten)'), ('Kontakt', tel('+436649159807', '+43 664 9159807'))],
       q=[('bergwelten', BW + 'dalfaz-alm'), ('hoehenrausch', HR + 'dalfazalm/')]),
