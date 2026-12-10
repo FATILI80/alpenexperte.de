@@ -56,7 +56,7 @@ GRID = '<div class="hgrid" style="display:grid;grid-template-columns:repeat(auto
 # ---------------- Daten ----------------
 FIRSTALM = [
  dict(id='obere-firstalm', top=True, name='Obere Firstalm', hoehe='1.375 m', kopf='⭐ Unsere Alm · Berggasthof · Spitzingsee', bild='obere-firstalm-terrasse.jpg', tags='euwb',
-      text='Der Berggasthof oberhalb des Spitzingsees, direkt an der beleuchteten 2,5-km-Rodelbahn. Bayerische Küche, Übernachtung in Doppel- und Familienzimmern oder in der Ferienwohnung, im Winter Mondscheinrodeln bis 22:30 Uhr. <a href="/content/kultur_geschichte/firstalm-geschichte.html">Zur Geschichte der Firstalm →</a>',
+      text='Der Berggasthof oberhalb des Spitzingsees, direkt an der beleuchteten 2,5-km-Rodelbahn. Bayerische Küche, dazu Reindl, Käsefondue und heißer Stein – Fondue nur mit Vorbestellung bei der Tischreservierung (Angabe der Alm, 12/2026). Übernachtung in Doppel- und Familienzimmern oder in der Ferienwohnung, im Winter Mondscheinrodeln bis 22:30 Uhr. <a href="/content/kultur_geschichte/firstalm-geschichte.html">Zur Geschichte der Firstalm →</a>',
       f=[('Geöffnet', 'täglich 8–22 Uhr (Frühstück 8–10 Uhr), ab 22 Uhr Hüttenruhe; Küche bis 21 Uhr'), ('Frühstück', '8–10 Uhr, 17,50 € pro Person; bei Übernachtung im Zimmerpreis enthalten'),
          ('Doppelzimmer', '159 € pro Nacht inkl. Frühstück; 30 % Ermäßigung als Einzelzimmer'),
          ('Vierbett- & Familienzimmer', 'ab 163 € pro Nacht inkl. Frühstück für 2 Personen; je weitere erwachsene Person 51,50 €, je weiteres Kind 33 €'),
