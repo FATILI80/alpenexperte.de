@@ -2,7 +2,7 @@
 """Sternenhimmel (content/sternenhimmel/index.html).
 Himmelsdaten (Neumonde, Nachtlängen, Milchstraßen-Zentrum, Mond bei Meteorströmen, Sonnenfinsternis 2027)
 werden hier mit PyEphem für die Obere Firstalm (47.6701 N, 11.8540 E, 1.375 m) berechnet – freier Horizont angenommen."""
-import sys, math
+import sys, math, re
 from datetime import datetime, timedelta, timezone
 import ephem
 sys.path.insert(0, 'routing')
@@ -482,12 +482,54 @@ b.append(GRID([
 b.append(BOX('<strong>Rücksicht in der Nacht:</strong> Im Winter sind Wildtiere wie die Raufußhühner auf Ruhe angewiesen – nachts bitte auf Wegen und freien Flächen bleiben. Mehr dazu auf unserer Seite <a href="/content/fauna/index.html#raufusshuehner">Tierwelt</a>. Und vor jeder Nacht am Berg: <a href="/wetter-webcams.html">Wetter prüfen</a>.', '#eef2ff', '#4338ca'))
 b.append(q.liste())
 
+# ---- Gliederung in aufklappbare Kapitel (nichts entfernt, nur gruppiert) ----
+KAPITEL = [
+    ('k-heute', '🔭 Heute Nacht', 'Live-Prognose, Stunde für Stunde, Sternkarte, Handy-Ausblick', ['heute', 'sternkarte', 'ausblick'], True),
+    ('k-planen', '📅 Planen: Kalender &amp; Termine', 'Nachtlänge, Neumonde, Planeten, Sternschnuppen, Mondphasen', ['nacht', 'kalender', 'planeten', 'meteore', 'mondphasen'], False),
+    ('k-sehen', '⭐ Beobachten &amp; verstehen', 'Was man sieht, Sternbilder, Milchstraße, ISS, Polarlicht', ['nachthimmel', 'sternbilder', 'milchstrasse', 'ueberfluege', 'polarlicht'], False),
+    ('k-foto', '📸 Fotografieren &amp; Ausrüstung', 'Fernglas statt Teleskop, Kamera, Handy-Fotos', ['ausruestung', 'foto', 'handy-foto'], False),
+    ('k-dunkel', '🌌 Dunkelheit &amp; Nachtschutz', 'Wie dunkel ist es, Satellitendaten, selbst messen, gutes Licht, unser Ziel', ['dunkel', 'satellit', 'messen', 'licht', 'projekt'], False),
+    ('k-unterwegs', '🔦 Unterwegs &amp; zum Mitnehmen', 'Rückweg und Packliste, Abend an der Alm planen, Infoblatt, Sternenpark in der Nähe', ['sicher-nachts', 'abend', 'zum-mitnehmen', 'orte'], False),
+    ('k-unsere', '📷 Unsere Nächte', 'Eigene Fotos und Beobachtungstagebuch', ['eigene-fotos', 'tagebuch'], False),
+]
+_kopf, _chunks, _akt = [], {}, None
+for _x in b:
+    _m = re.match(r'<h2 id="([^"]+)"', _x)
+    if _m: _akt = _m.group(1); _chunks[_akt] = [_x]; continue
+    if 'id="abend"' in _x: _chunks['abend'] = [_x]; continue
+    (_chunks[_akt] if _akt else _kopf).append(_x)
+_alle = [i for k in KAPITEL for i in k[3]]
+_rest = [k for k in _chunks if k not in _alle]
+assert set(_rest) <= {'quellen'}, f'Nicht zugeordnete Abschnitte: {_rest}'
+_html = list(_kopf)
+_html.append('<div style="display:flex;justify-content:flex-end;gap:8px;margin:8px 0 4px;">'
+             '<button type="button" id="k-alle" style="padding:6px 12px;border-radius:8px;border:1px solid #1e3a8a;background:#fff;color:#1e3a8a;font-weight:700;cursor:pointer;font-size:.85rem;">Alle Kapitel aufklappen</button></div>')
+for _id, _t, _inhalt, _ids, _offen in KAPITEL:
+    _html.append(f'<details class="kapitel" id="{_id}"{" open" if _offen else ""} style="margin:12px 0;border:1px solid #c7d2fe;border-radius:14px;background:#fff;scroll-margin-top:140px;">'
+                 f'<summary style="cursor:pointer;list-style:none;padding:14px 16px;background:#1e1b4b;color:#fff;border-radius:13px;display:flex;align-items:center;gap:10px;">'
+                 f'<span style="flex:1;"><span style="font-size:1.15rem;font-weight:800;display:block;">{_t}</span><span style="font-size:.84rem;color:#c7d2fe;">{_inhalt}</span></span>'
+                 f'<span class="k-pfeil" aria-hidden="true" style="font-size:1.2rem;">▾</span></summary><div style="padding:0 14px 14px;">')
+    for _i in _ids: _html.extend(_chunks.get(_i, []))
+    _html.append('</div></details>')
+for _i in _rest: _html.extend(_chunks[_i])
+_html.append('<style>details.kapitel>summary::-webkit-details-marker{display:none}details.kapitel:not([open])>summary{border-radius:13px}details.kapitel>div>h2:first-child{margin-top:16px!important}'
+             'details.kapitel:not([open]) .k-pfeil{transform:rotate(-90deg)}@media print{details.kapitel>div{display:block!important}}</style>'
+             '<script>(function(){function oeffne(h){if(!h)return;var el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return;var d=el.closest("details.kapitel");'
+             'if(d&&!d.open){d.open=true;}setTimeout(function(){el.scrollIntoView({block:"start"});},30);}'
+             'window.addEventListener("hashchange",function(){oeffne(location.hash);});'
+             'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\\"#\\"]");if(a&&a.getAttribute("href").length>1){oeffne(a.getAttribute("href"));}});'
+             'var k=document.getElementById("k-alle");if(k)k.addEventListener("click",function(){var ds=document.querySelectorAll("details.kapitel"),zu=[].some.call(ds,function(d){return!d.open});'
+             '[].forEach.call(ds,function(d){d.open=zu;});k.textContent=zu?"Alle Kapitel zuklappen":"Alle Kapitel aufklappen";});'
+             'window.addEventListener("beforeprint",function(){[].forEach.call(document.querySelectorAll("details.kapitel"),function(d){d.open=true;});});'
+             'if(location.hash)oeffne(location.hash);})();</script>')
+b = _html
+KNAV = [(k[0], k[1].replace('&amp;', '&')) for k in KAPITEL]
+
 seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und Mangfallgebirge',
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet).'),
-      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('satellit', '🛰️ Satellit'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('mondphasen', '🌙 Mondphasen'), ('milchstrasse', '✨ Milchstraße'),
-       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('sicher-nachts', '🔦 Nachts unterwegs'), ('licht', '💡 Gutes Licht'), ('projekt', '🔭 Unser Ziel'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
+      KNAV + [('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
       'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')
