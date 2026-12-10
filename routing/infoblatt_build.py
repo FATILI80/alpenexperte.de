@@ -55,7 +55,7 @@ block('Sicher zurück', ['Den Rückweg vorher bedenken und eine Stirnlampe dabei
 qr = segno.make(URL, error='m'); buf = io.BytesIO(); qr.save(buf, kind='png', scale=8, border=1); buf.seek(0)
 q = 38 * mm
 c.drawImage(ImageReader(buf), W - 15 * mm - q, 18 * mm, q, q)
-c.setFillColor(TEXT); c.setFont('Helvetica-Bold', 11); c.drawString(15 * mm, 38 * mm, 'Aysels Sternkarte, heute Nacht und Planeten:')
+c.setFillColor(TEXT); c.setFont('Helvetica-Bold', 11); c.drawString(15 * mm, 38 * mm, 'Sternkarte, heute Nacht und Planeten:')
 c.setFont('Helvetica', 10.5); c.drawString(15 * mm, 31 * mm, 'QR-Code scannen oder alpenexperte.de/content/sternenhimmel/ öffnen.')
 c.setFont('Helvetica', 8.5); c.setFillColor(GRAU); c.drawString(15 * mm, 9 * mm, 'Infoblatt von alpenexperte.de. Die Karte rechnet im Browser; Mond- und Planetenzeiten sind berechnet, freier Horizont angenommen.')
 c.showPage(); c.save()
