@@ -2,6 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://alpenexperte.de/about.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/anreise.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
+  <url><loc>https://alpenexperte.de/bildnachweis.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/advent/index.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/almkultur/index.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/almwirtschaft/index.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
@@ -73,7 +74,7 @@
   <url><loc>https://alpenexperte.de/content/sternenhimmel/sonne-licht.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/sternenhimmel/sternenjagd.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/uebernachten/index.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://alpenexperte.de/content/wandern/index.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://alpenexperte.de/content/wandern/index.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/wandern/ley-lines-kraftorte.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/wandern/mit-hund.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/wandern/shinrin-yoku.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -116,7 +117,7 @@
   <url><loc>https://alpenexperte.de/content/wandern/touren/w34.html</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/content/wandern/vagustonus-hrv.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/winter/ausruestung-winter.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://alpenexperte.de/content/winter/firstalm-rodelbahn.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://alpenexperte.de/content/winter/firstalm-rodelbahn.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/winter/index.html</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/content/winter/langlauf/index.html</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/content/winter/lawinenkunde-grundlagen.html</loc><lastmod>2026-12-03</lastmod><priority>0.8</priority></url>
@@ -132,11 +133,12 @@
   <url><loc>https://alpenexperte.de/content/winter/skitouren/rotwand.html</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/content/winter/skitouren/taubenstein.html</loc><lastmod>2026-12-03</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/content/winter/wildschutzgebiete.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
-  <url><loc>https://alpenexperte.de/datenschutz.html</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/datenschutz.html</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/entdecken.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/gravel.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/haftungsausschluss.html</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/huetten.html</loc><lastmod>2026-12-07</lastmod><priority>0.8</priority></url>
-  <url><loc>https://alpenexperte.de/impressum.html</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/impressum.html</loc><lastmod>2026-12-10</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/</loc><lastmod>2026-12-09</lastmod><priority>1.0</priority></url>
   <url><loc>https://alpenexperte.de/kontakt.html</loc><lastmod>2026-12-09</lastmod><priority>0.5</priority></url>
   <url><loc>https://alpenexperte.de/packlisten.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
