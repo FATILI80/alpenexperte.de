@@ -32,7 +32,7 @@ b.append(P('Die Mehrzahl der Tiere auf den Almen ist Jungvieh, nicht Milchkühe 
 b.append(H2('formen', '🏡 Wem gehören die Almen?', 'Die Besitzverhältnisse unterscheiden sich von Landkreis zu Landkreis.'))
 b.append(GRID([
  CARD('eigentum', 'Eigentumsalmen', 'typisch für Miesbach',
-      'Eigentumsalmen herrschen vor allem in den Landkreisen Rosenheim, Miesbach und in Teilen von Bad Tölz-Wolfratshausen vor; Berechtigungsalmen findet man im Berchtesgadener Land und in Garmisch-Partenkirchen.' + q(*HIN),
+      'Im Landkreis Miesbach gehören die meisten Almen ihren Bauern selbst – ähnlich in Rosenheim und Teilen des Tölzer Lands. Weiter westlich und im Süden, etwa um Garmisch und Berchtesgaden, überwiegen dagegen Almen mit Nutzungsrechten auf fremdem Grund.' + q(*HIN),
       [('Höhenlage', 'Die oberbayerischen Almen liegen zwischen 600 und 2.000 m' + q(*HIN))], icon='🏡'),
  CARD('firstalm', 'Unsere Nachbarschaft', 'Obere Firstalm, 1.375 m',
       'Am Spitzingsattel liegen Almen dicht beieinander – viele mit Ausschank für Wanderer. Welche Almen bewirtschaftet sind und wann sie offen haben, steht mit Quellen im <a href="/huetten.html">Hüttenführer</a>.', [], icon='🐄'),

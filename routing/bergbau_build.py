@@ -31,15 +31,15 @@ b.append(UL([
     '<b>1871</b> – Abteufen des ersten Schachts, zunächst bis zur Leitzach-Sohle; <b>1877/78</b> geht es auf 256 Meter hinunter.' + q(*WIKI),
     '<b>1884</b> – ein zeitgenössischer Bericht zählt in Hausham zwei abbauwürdige Flöze (Miesbach drei, Penzberg fünf).' + q(*BHW1884),
     '<b>1919</b> – drei Förderschächte mit 250, 514 und 715 m Tiefe, dazu eine Kohlenwäsche und ein eigenes Elektrizitätswerk.' + q(*AG1919),
-    '<b>8./9. Januar 1921</b> – in rund 500 m Tiefe bricht in der Bremskammer 6 Ost der sechsten Tiefbausohle ein Schwelbrand aus; das gesamte Bergwerk wird evakuiert.' + q(*WIKI),
-    '<b>1934–1935</b> – das Fördergerüst des nach Max von Klenze benannten Klenze-Schachts entsteht, geplant von den Architekten Fritz Schupp und Martin Kremmer.' + q(*WIKI),
+    '<b>8./9. Januar 1921</b> – rund 500 m unter Tage, auf der sechsten Sohle, beginnt ein Schwelbrand; alle Bergleute müssen die Grube verlassen.' + q(*WIKI),
+    '<b>1934–1935</b> – Fritz Schupp und Martin Kremmer entwerfen das Fördergerüst über dem Klenze-Schacht (benannt nach Max von Klenze), das bis heute steht.' + q(*WIKI),
     '<b>1953</b> – 1.600 Menschen arbeiten im Bergwerk.' + q(*WIKI),
     '<b>31. März 1966</b> – die letzte Kohle wird gefördert.' + q(*WIKI),
 ]))
 
 b.append(H2('ende', '📉 Warum Schluss war'))
 b.append(P('Nach dem Krieg investierten die oberbayerischen Gruben noch kräftig in moderne Technik. Gegen billigere Steinkohle und Heizöl kam die Pechkohle trotzdem nicht an. '
-           'Auch eigene Wärmekraftwerke direkt neben den Zechen in Hausham, Penzberg und Peißenberg, die den Absatz sichern sollten, konnten die Entwicklung nicht aufhalten: '
+           'Selbst die Kraftwerke, die man eigens an die Gruben baute, damit die Kohle gleich vor Ort verfeuert wurde, retteten den Bergbau nicht: '
            'Ab 1966 wurden die Bergwerke stillgelegt, die letzte Tonne oberbayerischer Pechkohle kam am 31. März 1971 in Peißenberg ans Tageslicht.' + q(*GEO)))
 
 b.append(H2('heute', '👀 Was heute noch zu sehen ist'))

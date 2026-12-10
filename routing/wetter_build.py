@@ -69,7 +69,7 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      '<li>Gewitter und Wetterumschwung: Verhaltensregeln im <a href="/content/sicherheit/index.html#wetter">Sicherheits-Ratgeber</a>.</li></ul>'
      + H2('foehn', '🌬️ Föhn')
      + '<ul style="line-height:1.7;color:#1f2933;">'
-     '<li>Föhn ist ein warmer, trockener, oft böiger Fallwind auf der Leeseite hoher Gebirge – bei uns auf der Alpennordseite als Südföhn.<sup><a href="https://www.spektrum.de/lexikon/geowissenschaften/foehn/5103" target="_blank" rel="noopener">[Spektrum]</a></sup></li>'
+     '<li>Föhn nennt man den Wind, der warm, trocken und meist in Böen auf der windabgewandten Seite eines hohen Gebirges herunterfällt – bei uns kommt er als Südföhn über den Alpenhauptkamm.<sup><a href="https://www.spektrum.de/lexikon/geowissenschaften/foehn/5103" target="_blank" rel="noopener">[Spektrum]</a></sup></li>'
      '<li>Über dem Alpenhauptkamm ist dann oft die „Föhnmauer“ zu sehen; sinkt die Luft auf der Nordseite ab, lösen sich die Wolken rasch auf.<sup><a href="https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/774/foehnlage" target="_blank" rel="noopener">[wetterdienst.de]</a></sup></li>'
      '<li>In Föhntälern kann er Sturmstärke erreichen, auf den Gipfeln Orkanstärke – am Grat also mit kräftigem Wind rechnen, auch wenn es im Tal mild und sonnig ist.<sup><a href="https://14-tage-wettervorhersage.de/news/thema/191120/" target="_blank" rel="noopener">[DWD-Thema]</a></sup></li>'
      '<li>Im Winter kann Föhn Gleitschneerutsche und Lawinen auslösen.<sup><a href="https://www.wetterdienst.de/Service/Lexikon/Foehn" target="_blank" rel="noopener">[wetterdienst.de]</a></sup></li>'

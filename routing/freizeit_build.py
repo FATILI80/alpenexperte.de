@@ -103,7 +103,7 @@ b.append(KARTEN([
 b.append(H2('tiere', '🦌 Tiere'))
 b.append(KARTEN([
     ('BergTierPark Blindham', 'beides', 'Blindham 3, Aying (Richtung München)',
-     'Täglich und ganzjährig geöffnet, auch an Feiertagen' + q(*BTP) + '. Mufflons, Damwild, Rotwild und Wildschweine in großen Gehegen, dazu Grillstellen' + q(*BTP2)
+     'Offen an jedem Tag im Jahr, Feiertage eingeschlossen' + q(*BTP) + '. Mufflons, Damwild, Rotwild und Wildschweine in großen Gehegen, dazu Grillstellen' + q(*BTP2)
      + '. Ein 2,2 km langer Rundweg führt durch den Wald, für Regentage gibt es den Indoorspielplatz „Spielstadl“' + q(*BTP3) + '.'),
     ('Wildtiere vor der Haustür', 'sonne', 'rund um den Spitzingsee',
      'Gams, Rothirsch, Murmeltier und Bergvögel – was hier lebt und wie man sie nicht stört: <a href="/content/fauna/index.html">Tiere am Spitzing</a>.'),

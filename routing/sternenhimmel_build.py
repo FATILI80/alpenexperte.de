@@ -355,7 +355,7 @@ b.append(TAB(['Monat', 'Mondphasen (Datum, Ortszeit)'], _mondphasen()))
 b.append(P('<small>Eigene Berechnung mit PyEphem; Daten in mitteleuropäischer Zeit bzw. Sommerzeit.</small>'))
 # 3 – Milchstraße
 b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))
-b.append(P('Das Band der Milchstraße ist bei dunklem Himmel das ganze Jahr zu sehen, das helle Zentrum im Sternbild Schütze aber nur im Sommerhalbjahr.' + q(*MS)
+b.append(P('Unter dunklem Himmel zieht sich die Milchstraße in jeder Jahreszeit über den Himmel; ihren hellsten Teil, das Zentrum im Schützen, bekommt man aber nur zwischen Frühjahr und Herbst zu sehen.' + q(*MS)
            + ' Von der Oberen Firstalm aus steigt das galaktische Zentrum höchstens rund 13° über den Südhorizont – die Berge im Süden müssen also niedrig genug sein (berechnet):'))
 b.append(TAB(['Monatsmitte 2027', 'Höchster Stand des Zentrums in der astronomischen Nacht', 'Uhrzeit'],
              [(MON[m - 1], (f'{h:.0f}°' if h > 0 else 'unter dem Horizont'), z) for m, h, z in zentrum]))
@@ -364,7 +364,7 @@ b.append(TAB(['Monatsmitte 2027', 'Höchster Stand des Zentrums in der astronomi
 b.append(H2('ausruestung', '🔭 Ausrüstung: weniger ist mehr', 'Das erste Instrument sollte ein Fernglas sein, kein Teleskop.'))
 b.append(GRID([
  CARD('fernglas', 'Fernglas 10×50', 'der ehrliche Einstieg',
-      'Für den Sternenhimmel aus der Hand ist 10×50 die richtige Größe: 5 mm Austrittspupille, knapp 7° Bildfeld, unter einem Kilogramm.' + q(*FG),
+      'Wer ohne Stativ in den Himmel schauen will, greift am besten zum 10×50: Es bündelt viel Licht (Austrittspupille 5 mm), zeigt ein weites Feld von fast 7° und wiegt meist noch unter einem Kilo.' + q(*FG),
       [('Was du siehst', 'Andromedagalaxie als länglicher Fleck, Orionnebel als neblige Aufhellung um drei Sterne' + q(*FG)),
        ('Warum Fernglas', 'aufrechtes Bild, großes Gesichtsfeld, freihändig – ideal zum Aufsuchen am Himmel' + q(*SPF))], icon='🔭'),
  CARD('kleidung', 'Warm anziehen', 'auch im Sommer',

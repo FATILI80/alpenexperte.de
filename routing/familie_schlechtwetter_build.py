@@ -46,7 +46,7 @@ b.append(UL([
     '<b>Parkstrandbad Schliersee:</b> Nichtschwimmerbereich mit Badeaufsicht, Aquapark, Sprungturm, Spielplatz und Restaurant' + q(*MT) + '. Am Seeufer im Ort gibt es außerdem einen großen, kostenlosen Spielplatz' + q(*FU) + '.',
     '<b>Obere Firstalm:</b> Oben wartet ein Spielplatz mit Barfußpfad' + q(*BAHN) + '. Der Weg über den Spitzingsee-Rundweg gilt mit rund 300 Hm als leichte Kinderwagen-Tour' + q(*BO)
     + '. Und Hunde sind bei uns ausdrücklich willkommen – Wasser und Leckerli stehen immer bereit.',
-    '<b>Rotwandhaus (1.737 m):</b> für größere Kinder mit Kondition. Das Haus hat sich mit Spielplatz und Kinderbüchern auf kleine Bergsteiger eingestellt' + q(*ADAC) + '.',
+    '<b>Rotwandhaus (1.737 m):</b> für größere Kinder mit Kondition. Oben warten ein Spielplatz und Bücher für Kinder – das Haus ist auf junge Gäste vorbereitet' + q(*ADAC) + '.',
     '<b>Markus Wasmeier Freilichtmuseum:</b> altes Dorf zum Anfassen – im Winter geschlossen, außer zum Weihnachtsmarkt Mitte Dezember' + q(*SV_WM) + '. Mehr unter <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a>.',
 ]))
 b.append(H2('winter', '🛷 Im Winter'))

@@ -51,7 +51,7 @@ b.append(GRID([
       [('Winter', 'Wegen der Höhenlage friert der See sehr schnell zu und überschneit dann' + q2(*WVS)),
        ('Wasserscheide', 'Der Abfluss geht nach Süden zum Inn, nicht zur Mangfall – siehe <a href="/content/regional/index.html#vergleich">Region</a>')], icon='🏔️'),
  CARD('tegernsee', 'Tegernsee', 'Vorbild der Seensanierung',
-      'Zu Beginn des 20. Jahrhunderts noch nährstoffarm, war der Tegernsee bis Mitte der 1950er durch Abwasser eutroph geworden. Dagegen entstand die weltweit erste Ringkanalisation, 1965 mit einer Sammelkläranlage für 60.000 Einwohnerwerte vollendet; die Sanierung kostete rund 40 Mio. DM.' + q2(*LAU79),
+      'Zu Beginn des 20. Jahrhunderts noch nährstoffarm, war der Tegernsee bis Mitte der 1950er durch Abwasser eutroph geworden. Die Antwort war eine Kanalisation, die als Ring um den ganzen See läuft – die erste dieser Art weltweit, 1965 fertig, mit einer Sammelkläranlage für 60.000 Einwohnerwerte; die Sanierung kostete rund 40 Mio. DM.' + q2(*LAU79),
       [('Schliersee', 'Nicht lange nach dem Tegernsee folgte auch der Schliersee mit einer Ringkanalisation' + q2(*LAU97)),
        ('Entstehung', 'Vor rund 18.000 Jahren füllte sich ein Gletscherbecken mit Wasser; heute ist der See 6,5 km lang und 1,5 km breit' + q2(*MUC))], icon='🌊'),
 ]))
@@ -74,7 +74,7 @@ b.append(TAB(['See', 'Kennzahlen', 'Baden'], [
 ]))
 b.append(UL([
     '<b>Wasserqualität:</b> Die offiziellen EU-Badestellen werden in der Badesaison vom 15. Mai bis 15. September einmal im Monat bakteriologisch untersucht' + q2(*LGL2) + '. Die aktuellen Ergebnisse je Badestelle findest du über die Linkliste des LGL' + q2(*LGL) + '.',
-    '<b>Mit Hund:</b> Am Tegernsee gibt es unterhalb von Gut Kaltenbrunn einen kleinen Badestrand und in Rottach eine große Liegewiese für Hunde; in den anderen Strandbädern sind Hunde nicht erlaubt' + q2(*TP_TE) + '.',
+    '<b>Mit Hund:</b> Hunde dürfen am Tegernsee nur an zwei Stellen ins Wasser: an einem kleinen Strand unter Gut Kaltenbrunn und auf einer weitläufigen Hundewiese in Rottach – die übrigen Strandbäder bleiben für sie tabu' + q2(*TP_TE) + '.',
     '<b>Gelbe Bojen:</b> An Tegernsee, Schliersee und Spitzingsee sind Teile von Wasserfläche und Ufer als Schutzzonen ausgewiesen und mit gelben Bojen markiert' + q2(*LRA_MB) + ' – dort nicht baden oder anlanden.',
     '<b>Kostenlos baden am Tegernsee:</b> mehrere freie Badeplätze, z. B. an der Point (Überfahrtweg 1) oder der Badeplatz Seerose in Bad Wiessee' + q2(*SV_TE) + '.',
 ]))
@@ -96,7 +96,7 @@ b.append(GRID([
       [('Klima', 'Naturnahe Moore speichern je nach Ausgangslage bis zu 5.000 kg Kohlenstoff pro Hektar und Jahr' + q3(*BNM)),
        ('Vor Ort', 'Der BN Miesbach arbeitet u. a. in den Mariensteiner Mooren' + q3(*BNM))], icon='💧'),
  CARD('wattersdorf', 'Wattersdorfer Moor', 'FFH-Gebiet · Landkreis Miesbach',
-      'Die Wälder im FFH-Gebiet nehmen im voralpinen Hügelland des Landkreises wegen ihrer Ausprägung und naturnahen Abfolge eine besondere Stellung ein.' + q3(*WAT), [], icon='🌲'),
+      'Im Hügelland vor den Bergen sind diese Wälder etwas Besonderes: Sie sind gut ausgeprägt und gehen fast unberührt ineinander über.' + q3(*WAT), [], icon='🌲'),
 ]))
 LSG = ('Landkreis Miesbach: Entwurf Verordnung LSG „Spitzingsee und Umgebung“ (2. Auslegung, PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6641_1.PDF?1763630337')
 LSGB = ('Landkreis Miesbach: Gebietsbeschreibung LSG „Schutz des Spitzingsee und Umgebung“ (PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6168_1.PDF?1751557274')
@@ -118,7 +118,7 @@ JVS = ('Jahrbuch Verein zum Schutz der Bergwelt 72 (2007): Staatswald im Hochgeb
 LSG = ('Landkreis Miesbach – Verordnung LSG „Spitzingsee und Umgebung“ (Entwurf, PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6641_1.PDF?1763630337')
 b = []
 b.append(H2('bergwald', '🌲 Bergwald ist Schutzwald', 'Am Spitzing geht es im Wald weniger um Holz als um Schutz vor Lawinen, Steinschlag und Erosion.'))
-b.append(P('Über zwei Drittel der von den Bayerischen Staatsforsten im Hochgebirge bewirtschafteten Waldfläche sind gesetzlicher Schutzwald; seine wichtigste Funktion ist der Schutz von Menschen, Siedlungen und Infrastruktur.' + q4(*BWR)
+b.append(P('Im Hochgebirge ist mehr als zwei Drittel des Staatswalds per Gesetz Schutzwald – er hält Lawinen, Steinschlag und Muren von Dörfern, Straßen und Menschen ab.' + q4(*BWR)
            + ' Der Hochgebirgswald liefert nur gut 7 % des geplanten Holzeinschlags der BaySF.' + q4(*JVS)))
 b.append(GRID([
  CARD('forstbetrieb', 'Forstbetrieb Schliersee', 'Bayerische Staatsforsten',

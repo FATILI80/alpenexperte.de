@@ -101,7 +101,7 @@ HAUSHAM = [
       f=[('Lage', 'Miesbach, Innenstadt – ' + f'<a href="{MAPS("Miesbacher Obst&Gemüse&Feinkost Miesbach")}" target="_blank" rel="noopener">auf Google Maps</a>')], q=[FA]),
 ]
 LEITZACH = [
- dict(id='klosterstueberl-fischbachau', name='Klosterstüberl Fischbachau', kopf='Bayerisches Wirtshaus · Augustiner · Fischbachau', text='Wirtshaus der Augustiner Brauerei am Fuß des Breitensteins, mit historischen Gewölben in der Gaststube und schattigem Biergarten mit Bergblick.', tipp='Einer meiner Lieblingsläden – hier kann man richtig toll essen.',
+ dict(id='klosterstueberl-fischbachau', name='Klosterstüberl Fischbachau', kopf='Bayerisches Wirtshaus · Augustiner · Fischbachau', text='Augustiner-Wirtshaus unterm Breitenstein: drinnen sitzt man unter alten Gewölbedecken, draußen im Schatten der Bäume mit Blick auf die Berge.', tipp='Einer meiner Lieblingsläden – hier kann man richtig toll essen.',
       f=[('Adresse', 'Kirchplatz 9, 83730 Fischbachau'), ('Geöffnet', 'laut smart-travelling Do–Mo 10–22 Uhr, Di/Mi Ruhetag – vorab prüfen'), ('Kontakt', tel('+498028909411', '08028 909411') + ' · klosterstueberl.com')],
       q=[FA, ('smart-travelling', 'https://www.smart-travelling.net/locations/klosterstueberl-fischbachau'), ('bavaria.travel', 'https://bavaria.travel/accessible-holidays/klosterstueberl-fischbachau')]),
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Terrasse und Kinderspielplatz.',

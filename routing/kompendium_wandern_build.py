@@ -73,7 +73,7 @@ seite("ley-lines-kraftorte", 1, "Kraftorte, Ley-Lines und Magnetfeld: Was davon 
 <div class="rechnung"><strong>Gedankenexperiment:</strong> Zeichne auf einer Wanderkarte des Mangfallgebirges alle Kapellen, Gipfelkreuze, Almen und Wegkreuze ein. Bei mehreren hundert Punkten findest du mit einem Lineal mühelos Linien mit vier oder fünf „Treffern“. Genau das ist der Zufallseffekt, den Statistiker beschreiben.</div>
 
 <h2>Wie stark ist das Erdmagnetfeld – und eine Anomalie?</h2>
-<p>In Mitteleuropa ist das Erdmagnetfeld knapp 50.000 Nanotesla (nT) stark. Magnetisierte Gesteine in der oberen Erdkruste erzeugen an der Oberfläche lokale Anomalien von einigen hundert bis tausend nT. Eine Anomalie verändert das Feld also typischerweise um etwa ein bis zwei Prozent.</p>
+<p>In Mitteleuropa ist das Erdmagnetfeld knapp 50.000 Nanotesla (nT) stark. Magnetisierte Gesteine in der oberen Erdkruste erzeugen an der Oberfläche örtliche Abweichungen von ein paar hundert bis etwa tausend nT. Eine Anomalie verändert das Feld also typischerweise um etwa ein bis zwei Prozent.</p>
 
 <h2>Kann der Mensch das spüren?</h2>
 <p>Ein Team um Connie Wang und Joseph Kirschvink (Caltech) hat 2019 im Fachjournal <em>eNeuro</em> gezeigt, dass das Gehirn messbar reagiert, wenn ein Magnetfeld in Erdstärke im Labor gedreht wird: Die Alpha-Wellen im EEG wurden schwächer. Das war eine Reaktion auf <em>Richtungsänderungen</em> des ganzen Feldes, keine bewusste Wahrnehmung. Die Autoren betonen selbst, dass die meisten Menschen geomagnetische Reize im Alltag nicht bewusst wahrnehmen.</p>

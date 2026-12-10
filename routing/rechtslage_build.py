@@ -24,9 +24,9 @@ b.append(H2('kurz', '⚖️ Kurz gesagt',
             'Auf derselben Forststraße kann man in Bayern legal fahren und hundert Meter hinter der Grenze nicht mehr. Der Grund: Die beiden Länder gehen vom entgegengesetzten Grundsatz aus.'))
 b.append(TAB(['', '🇩🇪 Bayern', '🇦🇹 Tirol / Österreich'], [
     ['Grundsatz', f'Radfahren auf Privatwegen in der freien Natur ist <strong>erlaubt</strong>, soweit sich die Wege dafür eignen.{BNS28} Im Wald nur auf Straßen und geeigneten Wegen.{BNS30}',
-     f'Radfahren im Wald, auch auf Forststraßen, ist <strong>grundsätzlich verboten</strong> – erlaubt nur mit Zustimmung des Waldeigentümers bzw. des Forststraßenerhalters.{BML}{OEGV}'],
+     f'Im Wald und auf Forststraßen ist das Rad <strong>tabu</strong>, solange Eigentümer oder Wegerhalter es nicht ausdrücklich erlauben.{BML}{OEGV}'],
     ['Welche Wege?', f'„Geeignet“ ist kein fester Wert: Untergrund, Breite, Steigung, Kurven, Übersicht und Fußgängerverkehr zählen. Über die Eignung entscheiden die unteren Naturschutzbehörden.{VB}',
-     f'Nur Wege, die per Vertrag freigegeben und nach dem offiziellen Leitsystem des Landes beschildert sind.{TIR}{TIRW}'],
+     f'Nur vertraglich freigegebene Strecken mit der einheitlichen Tiroler MTB-Beschilderung.{TIR}{TIRW}'],
     ['Vorrang', f'Fußgänger haben Vorrang.{BNS28}', 'Rücksicht auf Fußgänger, Forstbetrieb und Weidevieh; Forststraßen sind Arbeitsflächen.' + BML],
     ['Saison', f'Ganzjährig – außer wo eine Schutzgebietsregelung das Radfahren einschränkt.{VG}',
      f'Freigegebene Routen gelten vom 1. April bis 31. Oktober.{TIRP}{STD}'],
@@ -52,8 +52,8 @@ b.append(P(f'Laut DAV muss das Zonierungskonzept bis Ende 2026 beschlossen werde
 b.append(BOX('<strong>Was das für unsere Touren heißt:</strong> Die Gravel-Touren dieser Seite laufen fast durchweg auf Forststraßen, Almwegen und Radwegen, die breiter als 1,5 m sind. Betroffen wären vor allem schmale Pfade und Trails – etwa die Schiebe- und Tragepassage über den Freudenreichsattel auf dem Rückweg von Rosenheim. Wir aktualisieren das, sobald der Kreistag entschieden hat.', '#fff7ed', '#ef6c00'))
 
 b.append(H2('tirol', '🇦🇹 Tirol: Verbot mit Freigabe per Vertrag'))
-b.append(P(f'In Österreich darf jedermann den Wald zu Erholungszwecken betreten. Fahren gehört nicht dazu: Das Befahren des Waldes einschließlich der Forststraßen mit Fahrrädern braucht die Zustimmung des Waldeigentümers oder Forststraßenerhalters.{BML} Wer auf einer erkennbar gesperrten Forststraße fährt, handelt unbefugt.{OEGV}'))
-b.append(P(f'Tirol löst das mit dem <strong>Tiroler Mountainbike-Modell</strong>: Grundeigentümer bzw. Wegerhalter geben eine Forststraße oder einen Singletrail per Nutzungsübereinkommen mit der Gemeinde oder dem Tourismusverband frei. Das Land zahlt dafür eine Abgeltung und hat eine subsidiäre Wegerhalter-Haftpflichtversicherung abgeschlossen. Freigegebene Routen müssen nach dem offiziellen Leitsystem des Landes beschildert sein.{TIR}'))
+b.append(P(f'Zu Fuß ist der Wald in Österreich für alle zur Erholung offen – mit dem Rad aber nicht: Wer im Wald oder auf einer Forststraße fahren will, braucht das Okay des Eigentümers oder dessen, der die Straße erhält.{BML} Wer auf einer erkennbar gesperrten Forststraße fährt, handelt unbefugt.{OEGV}'))
+b.append(P(f'Tirol löst das mit dem <strong>Tiroler Mountainbike-Modell</strong>: Grundeigentümer bzw. Wegerhalter geben eine Forststraße oder einen Singletrail per Nutzungsübereinkommen mit der Gemeinde oder dem Tourismusverband frei. Das Land zahlt dafür eine Abgeltung und hat eine subsidiäre Wegerhalter-Haftpflichtversicherung abgeschlossen. Was freigegeben ist, erkennst du an den einheitlichen Tiroler MTB-Schildern.{TIR}'))
 b.append(BOX(f'<strong>Winter:</strong> Die freigegebenen Tiroler Routen gelten vom 1. April bis 31. Oktober.{TIRP} Von November bis März ist eine Grenzgänger-Tour auf Tiroler Forststraßen deshalb in der Regel nicht legal – auch wenn kein Schnee liegt.{STD}', '#fdecea', '#c62828'))
 
 b.append(H2('touren', '🚴 Was das für unsere Grenzgänger-Touren heißt'))
