@@ -403,6 +403,8 @@ b.append(UL(['<b>Handy nicht in der Hand halten.</b> Stativ oder eine feste Flä
              '<b>Mit Licht sparsam sein:</b> Für den Vordergrund reichen kleine Stirn- oder Campinglampen' + q(*GPX)]))
 b.append(P('Bei einem Teil meiner Aufnahmen vom Dezember ziehen die Sterne Striche oder sind unscharf. Das deutet darauf hin, dass sich das Handy während der Belichtung bewegt hat oder die Belichtung zu lang war. Außerdem gilt: Eine Langzeitbelichtung zeigt mehr, als das Auge sieht' + q(*GPX) + '. Ein Foto ist deshalb kein Maß dafür, wie dunkel der Himmel wirklich ist.'))
 
+from abend_box import ABEND
+b.append(ABEND('sterne'))
 b.append(H2('zum-mitnehmen', '🖨️ Zum Mitnehmen', 'Für die Zimmer und den Rucksack.'))
 b.append(UL(['<a href="/downloads/sternenhimmel-infoblatt.pdf">Infoblatt als PDF</a>: wann, wohin, was anziehen, Rücksicht auf Wildtiere, mit QR-Code zu dieser Seite.',
              '<a href="/content/sternenhimmel/sternenjagd.html">Sternenjagd für Kinder</a>: Suchaufgaben zum Ausdrucken.']))

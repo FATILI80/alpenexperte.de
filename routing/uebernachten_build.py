@@ -26,6 +26,8 @@ b.append(UL(['<strong>Ausstattung der Zimmer:</strong> Dusche/WC, Fernseher, WLA
 b.append(BOX('<strong>Wichtig vor der Buchung:</strong> Die Obere Firstalm ist <strong>nicht mit dem eigenen Pkw erreichbar</strong>. Ausnahme für Übernachtungsgäste: Von Mai bis Oktober kann man vom Parkplatz Kurvenlift an der HVB-Hütte vorbei bis zur Unteren Firstalm fahren; von dort sind es noch rund 200 m zu Fuß.' + q('Ferienwohnung Untere Firstalm – Inserat (holidu), Zufahrt Mai bis Oktober für Übernachtungsgäste', 'https://www.holidu.de/d/43089336') + ' Zimmer für Junggesellenabschiede oder ähnliche Partys werden nicht vergeben.' + q(*FA), '#fef2f2', '#b91c1c'))
 b.append(P(BTN('Direkt auf firstalm.de buchen', 'https://www.firstalm.de/') + BTN('Anrufen: 08026 7302', 'tel:+4980267302') + BTN('E-Mail: info@firstalm.de', 'mailto:info@firstalm.de')))
 
+from abend_box import ABEND
+b.append(ABEND('uebernachten'))
 b.append(H2('untere-firstalm', '🏡 Ferienwohnung an der Unteren Firstalm', 'Die Untere Firstalm gehört zur Oberen Firstalm.'))
 b.append(FIG('untere-firstalm.jpg', 'Die Untere Firstalm im Firstgraben', 'Die Untere Firstalm, gut 5 Minuten unterhalb der Oberen Firstalm.'))
 b.append(UL(['Rund 200 m (5 Minuten zu Fuß) unterhalb der Oberen Firstalm.' + q(*FW),
