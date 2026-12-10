@@ -308,6 +308,24 @@ b.append(P('<strong>Meine Einschätzung, nicht gemessen:</strong> Nach meinem Se
 b.append(P('Laut bayerischem Umweltministerium kann inzwischen mehr als die Hälfte der Europäer die Milchstraße nicht mehr sehen; die Himmelshelligkeit nimmt in Europa um 5–6 % pro Jahr zu.' + q(*LEIT)
            + ' Bayern hat zwei Gesetze gegen Lichtverschmutzung, etwa zur Anstrahlung öffentlicher Gebäude.' + q(*ANL)))
 
+SAT_IGB = ('IGB Berlin: „Night Watch“ – Satellitenbeobachtung der Lichtverschmutzung (VIIRS-Sensor sieht kein blaues Licht)', 'https://igb-berlin.de/en/node/13137')
+SAT_SQM = ('arXiv 2210.09177: Langzeittrends der Lichtverschmutzung aus SQM-Messungen – Vergleich mit VIIRS', 'https://arxiv.org/pdf/2210.09177')
+SAT_ATLAS = ('Falchi u. a. (2016), Science Advances: The new world atlas of artificial night sky brightness', 'https://www.science.org/doi/10.1126/sciadv.1600377')
+b.append(H2('satellit', '🛰️ Was Satelliten zeigen – und was nicht', 'Satellitenkarten sind ein guter erster Blick. Den Himmel über der Alm ersetzen sie nicht.'))
+b.append(P('Nachts fotografiert der Sensor VIIRS auf Wettersatelliten von NASA und NOAA die Erde und misst, wie viel Licht nach oben ins All abstrahlt. '
+           'Daraus rechnen Lichtverschmutzungskarten mit einem Modell der Atmosphäre hoch, wie hell der Himmel für jemanden am Boden sein müsste – das bekannteste Beispiel ist der Weltatlas der künstlichen Himmelshelligkeit von 2016.' + q(*SAT_ATLAS)))
+b.append(UL([
+    '<strong>Blaues Licht fehlt:</strong> Der Satellitensensor erfasst kein blaues Licht – gerade das strahlen weiße LEDs aber stark ab, und es streut in der Luft besonders gut.' + q(*SAT_IGB)
+    + ' Ein Sky Quality Meter ist dagegen etwa zwischen 400 und 600 nm empfindlich, der Satellit zwischen 500 und 900 nm.' + q(*SAT_SQM),
+    '<strong>Nur im Winterhalbjahr:</strong> Für Messstationen in Österreich liefert der Satellit nur von September bis März Daten aus der astronomischen Nacht, weil er sonst bei Dämmerung oder Tageslicht vorbeifliegt.' + q(*SAT_SQM),
+    '<strong>Von oben statt von unten:</strong> Eine einzelne helle Lampe an einer Hütte, Blendung oder Licht, das vom Schnee zurückgeworfen wird, erscheint in der Karte nur als Teil eines großen Bildpunkts.',
+    '<strong>Modell statt Messung:</strong> Die Werte auf solchen Karten sind gerechnet. Für eine Anerkennung zählen nur eigene Messungen am Boden.',
+]))
+b.append(P('<strong>Wofür die Karten trotzdem gut sind:</strong> Sie zeigen, aus welcher Richtung die Lichtglocken kommen – bei uns vor allem aus Norden (Miesbach, München) –, und sie liefern einen Vergleichswert. '
+           'Sobald unsere eigenen Messreihen vorliegen, stellen wir sie hier neben den Modellwert. Liegt die Messung deutlich darüber oder darunter, ist das selbst ein Ergebnis.'))
+b.append(P('Selbst nachsehen: <a href="https://www.lightpollutionmap.info/#zoom=12.00&lat=47.6701&lon=11.8540" target="_blank" rel="noopener">Lichtverschmutzungskarte an der Oberen Firstalm</a> (Modell, Punkt anklicken für den Schätzwert) · '
+           '<a href="https://lighttrends.lightpollutionmap.info/" target="_blank" rel="noopener">Radiance Light Trends</a> (Satellitenhelligkeit eines Orts seit 2012 als Kurve). Beim Öffnen dieser Links gelten die Datenschutzregeln der jeweiligen Anbieter.'))
+
 b.append(BOX('<strong>Im Winter:</strong> Beim <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln</a> ist die Rodelbahn von Dezember bis Mitte März täglich bis 22:30 Uhr beleuchtet.' + q(*RODEL) + ' Für den dunklen Himmel lohnt sich die Zeit danach.', '#eef2ff', '#4338ca'))
 
 LON = ('ScienceDaily / Forschungsverbund Berlin: Counting stars 2.0 – App „Loss of the Night“ für Android und iOS (2014)', 'https://sciencedaily.com/releases/2014/11/141110083358.htm')
@@ -431,7 +449,7 @@ b.append(TAB(['Grundsatz', 'Was das konkret heißt'], [
 b.append(P('In Bayern gibt es dazu klare Regeln: Himmelstrahler sind verboten, und künstliches Licht im Außenbereich soll Insekten nicht schaden.' + q(*BNS11A)
            + ' Fassaden öffentlicher Gebäude dürfen nach 23 Uhr nicht mehr angestrahlt werden.' + q(*LEIT)
            + ' Weniger Licht hilft nicht nur dem Himmel, sondern auch nachtaktiven Tieren wie Insekten, Fledermäusen und Zugvögeln.' + q(*NBGL)))
-b.append(P('Wie hell der Himmel in der Region laut Satellitenmodell ist, zeigt die <a href="https://www.lightpollutionmap.info/" target="_blank" rel="noopener">Lichtverschmutzungskarte (lightpollutionmap.info)</a> – eine Modellrechnung, keine Messung vor Ort.'))
+b.append(P('Wie hell der Himmel laut Satellitenmodell ist und wo die Grenzen solcher Karten liegen: <a href="#satellit">Was Satelliten zeigen</a>.'))
 
 b.append(H2('projekt', '🔭 Unser Weg zu einem geschützten Nachthimmel', 'Was wir vorhaben, was schon passiert ist – und was (noch) nicht.'))
 b.append(P('Langfristig möchten wir den Nachthimmel an der Oberen Firstalm schützen und das auch nachweisen können. Eine Website allein reicht dafür nicht: Entscheidend sind Messwerte, gute Beleuchtung vor Ort und Partner in der Region. Hier steht der ehrliche Stand.'))
@@ -440,6 +458,7 @@ b.append(TAB(['Schritt', 'Stand'], [
     ['⏳ Messen', 'Ein Messgerät für die Himmelshelligkeit (Sky Quality Meter) ist beschafft bzw. unterwegs. Danach messen wir regelmäßig nach einem festen Protokoll – immer mit Datum, Uhrzeit, Mond und Bewölkung.'],
     ['⏳ Licht an der Alm erfassen', 'Alle Außenleuchten aufnehmen und prüfen, was sich nach den fünf Grundsätzen oben verbessern lässt.'],
     ['⏳ Austausch mit Fachleuten', 'Erste Kontakte zu Fachleuten für Lichtverschmutzung gibt es; einen Zwischenstand mit Messwerten wollen wir im März 2027 vorlegen.'],
+    ['○ Messung und Modell vergleichen', 'Unsere Messreihen neben den Satellitenmodell-Wert stellen (siehe <a href="#satellit">Was Satelliten zeigen</a>).'],
     ['○ Programm wählen', 'Ob und welche Anerkennung passt – zum Beispiel ein Programm für einzelne Unterkünfte oder für ein ganzes Gebiet –, entscheiden erst die Messwerte.'],
     ['○ Antrag / Anerkennung', 'Gibt es noch nicht. Ein Antrag und eine Auszeichnung sind zwei verschiedene Dinge – wir schreiben hier nur, was tatsächlich erreicht ist.'],
 ]))
@@ -467,7 +486,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet).'),
-      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('mondphasen', '🌙 Mondphasen'), ('milchstrasse', '✨ Milchstraße'),
+      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('satellit', '🛰️ Satellit'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('mondphasen', '🌙 Mondphasen'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('sicher-nachts', '🔦 Nachts unterwegs'), ('licht', '💡 Gutes Licht'), ('projekt', '🔭 Unser Ziel'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
