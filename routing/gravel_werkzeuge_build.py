@@ -46,6 +46,7 @@ def unbefestigt(msgs):
 
 pos = sorted((G.find(f'id="{i}"'), n) for i, n in ABSCHNITTE if G.find(f'id="{i}"') > 0)
 touren = []
+linien = []
 for m in re.finditer(r'class="mini-karte" data-route="([^"]+)"', G):
     rid = m.group(1)
     start = max(G.rfind('<h4', 0, m.start()), G.rfind('<h3', 0, m.start()))
@@ -60,7 +61,11 @@ for m in re.finditer(r'class="mini-karte" data-route="([^"]+)"', G):
     if not f:
         continue
     pr = f['properties']
-    hoehen = [c[2] for c in f['geometry']['coordinates'] if len(c) > 2]
+    koords = f['geometry']['coordinates']
+    hoehen = [c[2] for c in koords if len(c) > 2]
+    hp = max(koords, key=lambda c: c[2] if len(c) > 2 else -1)
+    schritt = max(1, len(koords) // 150)
+    linie = [[round(c[0], 4), round(c[1], 4)] for c in koords[::schritt]] + [[round(koords[-1][0], 4), round(koords[-1][1], 4)]]
     seite = f'/content/gravel/touren/{rid.lower()}.html'
     touren.append({
         'id': rid, 't': titel, 'ab': ab,
@@ -69,9 +74,12 @@ for m in re.finditer(r'class="mini-karte" data-route="([^"]+)"', G):
         'min': round(int(pr['total-time']) / 60), 'max': round(max(hoehen)) if hoehen else None,
         'ub': unbefestigt(pr.get('messages') or [[]]), 'selbst': 'selbst gefahren' in karte,
         'url': seite if os.path.exists(seite.lstrip('/')) else f'#tour-{rid}',
+        'hp': [round(hp[1], 4), round(hp[0], 4)],
     })
+    linien.append({'type': 'Feature', 'properties': {'id': rid}, 'geometry': {'type': 'LineString', 'coordinates': linie}})
 
 os.makedirs('js', exist_ok=True)
+json.dump({'type': 'FeatureCollection', 'features': linien}, open('content/gravel/alle-touren.geojson', 'w'), separators=(',', ':'))
 open('js/gravel-touren-daten.js', 'w', encoding='utf-8').write(
     '/* Automatisch erzeugt von routing/gravel_werkzeuge_build.py aus den BRouter-Daten der Touren. */\n'
     'window.GRAVEL_TOUREN=' + json.dumps(touren, ensure_ascii=False, separators=(',', ':')) + ';\n')
@@ -103,6 +111,21 @@ BLOCK = f'''<!--GRAVEL-WERKZEUGE-START-->
 <div id="gf-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:8px;max-height:560px;overflow:auto;padding:2px;"></div>
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Länge, Höhenmeter und Fahrzeit: BRouter-Auswertung der Strecke (Rechenmodell, ohne Pausen). „Unbefestigt“: Anteil der Strecke mit Schotter-, Naturboden- oder Forstweg-Angabe in OpenStreetMap; vor Ort kann es abweichen.</p>
 
+<h2 id="ampel" style="color:#14532d;margin:26px 0 6px;">🚦 Heute fahrbar? Wetter am höchsten Punkt</h2>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen und auf „Prüfen“ tippen. Dein Browser fragt dann bei Open-Meteo die Modellwerte für den höchsten Punkt der Tour ab (siehe <a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand, Sperrungen und Eis im Schatten kennt das Modell nicht.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
+<label style="font-size:.82rem;color:#334155;flex:1 1 260px;">Tour<br><select id="am-tour" style="{SEL}width:100%;"></select></label>
+<button type="button" id="am-pruefen" style="padding:9px 16px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Prüfen</button>
+</div>
+<div id="am-ergebnis" style="margin-top:10px;"></div>
+<p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">So entsteht die Ampel, je Tag von 8 bis 18 Uhr: 🔴 wenn das Modell am höchsten Punkt Schnee am Boden (ab 2 cm) oder Neuschnee (ab 1 cm) erwartet. 🟡 bei Regen ab 2 mm, Temperaturen unter 2 °C (Glätte möglich) oder einer Nullgradgrenze unter dem höchsten Punkt. Sonst 🟢. Werte: Open-Meteo (CC BY 4.0), Modellwerte, keine Messung.</p>
+
+<h2 id="karte-alle" style="color:#14532d;margin:26px 0 6px;">🗺️ Alle Touren auf einer Karte</h2>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Die Karte lädt Kartenkacheln von OpenStreetMap und erst, wenn du auf den Knopf tippst (siehe <a href="/datenschutz.html#karten">Datenschutz</a>). Die Linien sind vereinfacht. Genaue Spuren gibt es als GPX bei jeder Tour.</p>
+<p style="margin:0 0 10px;"><a href="/downloads/gravel-aushang.pdf">🖨️ Aushang zum Ausdrucken (PDF, mit QR-Code)</a></p>
+<div id="ka-box" style="height:420px;border-radius:12px;border:1px solid #cbd5e1;background:#e2e8f0;display:flex;align-items:center;justify-content:center;"><button type="button" id="ka-laden" style="padding:10px 18px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">🗺️ Karte laden</button></div>
+<p style="font-size:.82rem;color:#334155;margin:6px 0 0;"><span style="color:#2e7d32;font-weight:700;">━</span> Runde · <span style="color:#0277bd;font-weight:700;">━</span> Zieltour · <span style="color:#c2410c;font-weight:700;">━</span> Grenzgänger. Auf eine Linie tippen öffnet den Namen und den Link.</p>
+
 <h2 id="fahrzeit" style="color:#14532d;margin:26px 0 6px;">⏱️ Fahrzeit-Rechner: Zurück vor der Dunkelheit?</h2>
 <p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen, Startzeit und Pausen eintragen. Grundlage ist die Fahrzeit aus dem BRouter-Modell. Mit dem Tempo-Regler passt du sie an dich an.</p>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
@@ -117,7 +140,7 @@ BLOCK = f'''<!--GRAVEL-WERKZEUGE-START-->
 </section>
 <script src="/js/gravel-touren-daten.js?v={len(touren)}b" defer></script>
 <script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
-<script src="/js/gravel-werkzeuge.js?v=1" defer></script>
+<script src="/js/gravel-werkzeuge.js?v=3" defer></script>
 <!--GRAVEL-WERKZEUGE-ENDE-->'''
 
 G = re.sub(r'<!--GRAVEL-WERKZEUGE-START-->.*?<!--GRAVEL-WERKZEUGE-ENDE-->\s*', '', G, flags=re.S)
@@ -131,9 +154,10 @@ if m and G.find('id="tour-einreichen"') < G.find('id="touren"'):
 kopf = G.find('</header>', G.find('<main')) + len('</header>')
 G = G[:kopf] + '\n' + BLOCK + '\n' + G[kopf:]
 # Sprungleiste: Link zum Finder
-if 'href="#werkzeuge"' not in G:
+if 'href="#ampel"' not in G:
+    G = re.sub(r'<a href="#werkzeuge"[^>]*>[^<]*</a><a href="#fahrzeit"[^>]*>[^<]*</a>', '', G)
     G = G.replace('<div id="mobile-gravel-nav" class="kat-nav" style="position:sticky;top:0;z-index:50;background:#0b1318;border:1px solid #0288d1;border-radius:10px;padding:10px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;">',
-                  '<div id="mobile-gravel-nav" class="kat-nav" style="position:sticky;top:0;z-index:50;background:#0b1318;border:1px solid #0288d1;border-radius:10px;padding:10px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;"><a href="#werkzeuge" style="background:#14532d;color:#fff !important;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:0.84rem;font-weight:700;">🧮 Tour-Finder</a><a href="#fahrzeit" style="background:#14532d;color:#fff !important;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:0.84rem;font-weight:700;">⏱️ Fahrzeit</a>', 1)
+                  '<div id="mobile-gravel-nav" class="kat-nav" style="position:sticky;top:0;z-index:50;background:#0b1318;border:1px solid #0288d1;border-radius:10px;padding:10px;margin:14px 0;display:flex;flex-wrap:wrap;gap:8px;"><a href="#werkzeuge" style="background:#14532d;color:#fff !important;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:0.84rem;font-weight:700;">🧮 Tour-Finder</a><a href="#fahrzeit" style="background:#14532d;color:#fff !important;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:0.84rem;font-weight:700;">⏱️ Fahrzeit</a><a href="#ampel" style="background:#14532d;color:#fff !important;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:0.84rem;font-weight:700;">🚦 Fahrbar?</a><a href="#karte-alle" style="background:#14532d;color:#fff !important;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:0.84rem;font-weight:700;">🗺️ Alle auf Karte</a>', 1)
 for rid in re.findall(r'class="mini-karte" data-route="([^"]+)"', G):
     if f'id="tour-{rid}"' not in G:
         G = G.replace(f'class="mini-karte" data-route="{rid}"', f'id="tour-{rid}" class="mini-karte" data-route="{rid}"', 1)

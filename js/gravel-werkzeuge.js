@@ -67,4 +67,59 @@
   ['fz-tour', 'fz-datum', 'fz-start', 'fz-pause', 'fz-faktor'].forEach(function (i) { $(i).addEventListener('input', rechne); $(i).addEventListener('change', rechne); });
   if (typeof Astronomy === 'undefined') window.addEventListener('load', rechne);
   rechne();
+
+  // Ampel „Heute fahrbar?“ – Open-Meteo am höchsten Punkt der Tour, erst nach Klick
+  var am = $('am-tour');
+  if (am) {
+    T.slice().sort(function (a, b) { return a.id.localeCompare(b.id, 'de', { numeric: true }); }).forEach(function (t) {
+      if (t.km > 150) return;
+      var o = document.createElement('option'); o.value = t.id; o.textContent = t.id + ' – ' + t.t + ' (höchster Punkt ' + z(t.max) + ' m)'; am.appendChild(o);
+    });
+    var TAGN = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+    $('am-pruefen').addEventListener('click', function () {
+      var t = T.filter(function (x) { return x.id === am.value; })[0]; if (!t) return;
+      var box = $('am-ergebnis'); box.innerHTML = '<p>lädt …</p>';
+      var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + t.hp[0] + '&longitude=' + t.hp[1] + '&elevation=' + t.max
+        + '&hourly=temperature_2m,precipitation,snowfall,snow_depth,freezing_level_height&forecast_days=3&timezone=Europe%2FBerlin';
+      fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+        var h = d.hourly, tage = {};
+        h.time.forEach(function (zeit, i) {
+          var tag = zeit.slice(0, 10), std = +zeit.slice(11, 13); if (std < 8 || std > 18) return;
+          var g = tage[tag] || (tage[tag] = { regen: 0, neu: 0, tief: 99, hoch: -99, schnee: 0, nullMin: 99999 });
+          g.regen += h.precipitation[i] || 0; g.neu += h.snowfall[i] || 0; g.tief = Math.min(g.tief, h.temperature_2m[i]); g.hoch = Math.max(g.hoch, h.temperature_2m[i]);
+          g.schnee = Math.max(g.schnee, (h.snow_depth[i] || 0) * 100); if (h.freezing_level_height[i] != null) g.nullMin = Math.min(g.nullMin, h.freezing_level_height[i]);
+        });
+        var html = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;">';
+        Object.keys(tage).forEach(function (tag, n) {
+          var g = tage[tag], farbe = '🟢', grund = [];
+          if (g.schnee >= 2 || g.neu >= 1) { farbe = '🔴'; if (g.schnee >= 2) grund.push('ca. ' + Math.round(g.schnee) + ' cm Schnee am Boden'); if (g.neu >= 1) grund.push(z(g.neu, 1) + ' cm Neuschnee'); }
+          else {
+            if (g.regen >= 2) { farbe = '🟡'; grund.push(z(g.regen, 1) + ' mm Regen'); }
+            if (g.tief < 2) { farbe = '🟡'; grund.push('bis ' + z(g.tief) + ' °C, Glätte möglich'); }
+            if (g.nullMin < t.max) { farbe = '🟡'; grund.push('Nullgradgrenze ca. ' + z(Math.round(g.nullMin / 50) * 50) + ' m'); }
+          }
+          if (!grund.length) grund.push('trocken, ' + z(g.tief) + ' bis ' + z(g.hoch) + ' °C');
+          var dt = new Date(tag + 'T12:00');
+          html += '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;"><div style="font-weight:700;color:#14532d;">' + (n === 0 ? 'Heute' : TAGN[dt.getDay()] + ' ' + dt.getDate() + '.' + (dt.getMonth() + 1) + '.') + ' ' + farbe + '</div><div style="font-size:.88rem;color:#1f2933;">' + grund.join(' · ') + '</div></div>';
+        });
+        box.innerHTML = html + '</div><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Höchster Punkt ' + z(t.max) + ' m. <a href="' + t.url + '">Zur Tour →</a></p>';
+      }).catch(function () { box.innerHTML = '<p>Die Wetterdaten konnten gerade nicht geladen werden. Alternativ: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.</p>'; });
+    });
+  }
+
+  // Übersichtskarte, lädt erst nach Klick
+  var kl = $('ka-laden');
+  if (kl) kl.addEventListener('click', function () {
+    if (typeof L === 'undefined') { $('ka-box').textContent = 'Kartensoftware nicht geladen.'; return; }
+    var box = $('ka-box'); box.innerHTML = ''; box.style.display = 'block';
+    var m = L.map(box).setView([47.62, 11.9], 9); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+    var nachId = {}; T.forEach(function (t) { nachId[t.id] = t; });
+    fetch('/content/gravel/alle-touren.geojson').then(function (r) { return r.json(); }).then(function (g) {
+      var schicht = L.geoJSON(g, {
+        style: function (f) { var t = nachId[f.properties.id] || {}; return { color: FARBE[t.typ] || '#555', weight: 3, opacity: 0.8 }; },
+        onEachFeature: function (f, l) { var t = nachId[f.properties.id]; if (t) l.bindPopup('<strong>' + t.id + '</strong> ' + esc(t.t) + '<br>' + z(t.km, 1) + ' km · ' + z(t.hm) + ' Hm<br><a href="' + t.url + '">Zur Tour →</a>'); }
+      }).addTo(m);
+      L.circleMarker([47.6701, 11.854], { radius: 7, color: '#000', fillColor: '#facc15', fillOpacity: 1 }).bindPopup('Obere Firstalm (1.375 m) – Start').addTo(m);
+    });
+  });
 })();
