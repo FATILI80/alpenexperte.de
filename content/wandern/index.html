@@ -176,7 +176,41 @@
 
             </header>
 
-                        <!-- ===== ROUTEN-GRID: 3 SCHWIERIGKEITS-ABSCHNITTE ===== -->
+                        <!--WANDERN-WERKZEUGE-START-->
+<section id="werkzeuge" style="margin:0 0 28px;">
+<h2 style="color:#14532d;margin:0 0 6px;">🧮 Tour-Finder</h2>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">35 Touren mit eigener Tourseite. Filtern rechnet in deinem Browser.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
+<label style="font-size:.82rem;color:#334155;">Schwierigkeit<br><select id="wf-sw" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="">alle</option><option value="T1">T1</option><option value="T2">T2</option><option value="T3">T3</option><option value="T4">T4</option><option value="-">ohne Angabe</option></select></label>
+<label style="font-size:.82rem;color:#334155;">Höhenmeter<br><select id="wf-hm" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="">alle</option><option value="0-400">bis 400 Hm</option><option value="400-800">400–800 Hm</option><option value="800-99999">über 800 Hm</option></select></label>
+<label style="font-size:.82rem;color:#334155;">Länge<br><select id="wf-km" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="">alle</option><option value="0-8">bis 8 km</option><option value="8-15">8–15 km</option><option value="15-999">über 15 km</option></select></label>
+<label style="font-size:.82rem;color:#334155;">Sortieren<br><select id="wf-sort" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="km">nach Länge</option><option value="hm">nach Höhenmetern</option><option value="max">nach Gipfelhöhe</option></select></label>
+</div>
+<p id="wf-anzahl" style="font-size:.88rem;color:#334155;margin:10px 0 6px;"></p>
+<div id="wf-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:480px;overflow:auto;padding:2px;"></div>
+
+<h2 id="gehzeit" style="color:#14532d;margin:26px 0 6px;">⏱️ Gehzeit-Rechner: Zurück vor der Dunkelheit?</h2>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen oder eigene Werte eintragen. Gerechnet wird wie bei den Alpenvereinen: pro Stunde 300 Hm bergauf, 500 Hm bergab und 4 km in der Ebene; der kleinere der beiden Zeitwerte (Höhe, Strecke) wird halbiert und zum größeren addiert. Dein eigenes Tempo kannst du einstellen.</p>
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
+<label style="font-size:.82rem;color:#334155;grid-column:1/-1;">Tour (füllt die Werte aus)<br><select id="gz-tour" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="">– eigene Werte –</option></select></label>
+<label style="font-size:.82rem;color:#334155;">Länge (km)<br><input id="gz-km" type="number" min="0" step="0.1" value="10" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">Hm bergauf<br><input id="gz-auf" type="number" min="0" step="10" value="600" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">Hm bergab<br><input id="gz-ab" type="number" min="0" step="10" value="600" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">Mein Tempo bergauf (Hm/h)<br><input id="gz-vauf" type="number" min="100" step="50" value="300" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">bergab (Hm/h)<br><input id="gz-vab" type="number" min="100" step="50" value="500" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">in der Ebene (km/h)<br><input id="gz-vkm" type="number" min="1" step="0.5" value="4" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">Datum<br><input id="gz-datum" type="date" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">Start<br><input id="gz-start" type="time" value="09:00" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+<label style="font-size:.82rem;color:#334155;">Pausen (Minuten)<br><input id="gz-pause" type="number" min="0" step="15" value="60" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></label>
+</div>
+<div id="gz-ergebnis" style="margin-top:10px;border-radius:12px;padding:12px 14px;background:#fff;border:2px solid #14532d;color:#1f2933;line-height:1.6;">…</div>
+<p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Formel nach DIN 33466, die auch der Deutsche Alpenverein für Gehzeiten nutzt (<a href="https://www.alpenverein.de/artikel/tourenplanung-so-planst-du-deine-bergwanderung_33b4c02b-bb81-492e-be09-8213b2d00649" target="_blank" rel="noopener">DAV: Tourenplanung</a>). Das Ergebnis ist reine Gehzeit ohne Pausen; Gelände, Schnee, Gruppe und Kondition ändern sie deutlich. Sonnenuntergang berechnet für die Obere Firstalm (astronomy-engine).</p>
+</section>
+<script src="/js/wandern-touren-daten.js?v=35" defer></script>
+<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
+<script src="/js/wandern-werkzeuge.js?v=1" defer></script>
+<!--WANDERN-WERKZEUGE-ENDE-->
+<!-- ===== ROUTEN-GRID: 3 SCHWIERIGKEITS-ABSCHNITTE ===== -->
 
             <!-- ===== 🟢 LEICHT (T1-T2) ===== -->
             <section class="routen-section" aria-labelledby="routen-leicht">
@@ -412,7 +446,7 @@
 <p style="font-size:.82rem;color:#4b5563;margin:10px 0 0;">Quellen: <a href="https://www.bergwelten.com/files/level_of_difficulty/BW-Berg-Alpinwanderskala_v1.pdf" target="_blank" rel="noopener">SAC-Berg- und Alpinwanderskala (bergwelten)</a> · <a href="https://www.baspo.admin.ch/dam/de/sd-web/qKSxeWIiXYZa/sac-berg-und-alpinwanderskala_DE.pdf" target="_blank" rel="noopener">BASPO</a> · <a href="https://alpenverein.de/huetten-wege-touren/wege/schwierigkeitsgrade-von-bergwegen_aid_28820.html" target="_blank" rel="noopener">DAV – Schwierigkeitsgrade von Bergwegen</a> · <a href="https://Gipfelbuch.ch/dist/wanderskala.pdf" target="_blank" rel="noopener">SAC-Wanderskala: Definitionen</a>. Die Einstufung gilt für gute Verhältnisse – Nässe, Schnee oder Nebel machen jeden Weg schwerer.</p>
 </section>
 </article>
-<!--DATUM--><p style="max-width:1100px;margin:8px auto 24px;padding:0 16px;font-size:.85rem;color:#4b5563;">Zuletzt aktualisiert: 6.12.2026</p><!--/DATUM--></main>
+<!--DATUM--><p style="max-width:1100px;margin:8px auto 24px;padding:0 16px;font-size:.85rem;color:#4b5563;">Zuletzt aktualisiert: 10.12.2026</p><!--/DATUM--></main>
 <link rel="stylesheet" href="/css/alpenexperte-calculator.css">
 <div id="alpenexperte-calculator"></div>
 <script src="/js/alpenexperte-calculator.js" defer></script>
