@@ -100,6 +100,26 @@ def _meteore():
         folge = abend + _dt.timedelta(days=1)
         rows.append([n + q(*src), (f'{abend.day}./{folge.day}.{folge.month}.{folge.year}' if abend.month == folge.month else f'{abend.day}.{abend.month}./{folge.day}.{folge.month}.{folge.year}'), str(zhr), f'{ill} %', f'{up} von 8 h', urteil])
     return rows
+
+def _mondphasen():
+    import datetime as _dt
+    out = []; d = ephem.Date('2026/12/01')
+    MONATE = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember']
+    def lt(x):
+        u = ephem.Date(x).datetime(); m = u.month
+        off = 2 if (3 < m < 10) or (m == 3 and u.day >= 28) or (m == 10 and u.day < 25) else 1
+        return u + _dt.timedelta(hours=off)
+    zeilen = {}
+    for name, fn in (('🌑 Neumond', ephem.next_new_moon), ('🌓 erstes Viertel', ephem.next_first_quarter_moon), ('🌕 Vollmond', ephem.next_full_moon), ('🌗 letztes Viertel', ephem.next_last_quarter_moon)):
+        x = d
+        while True:
+            x = fn(x)
+            if x > ephem.Date('2027/12/31 23:59'): break
+            t = lt(x); zeilen.setdefault((t.year, t.month), []).append((t, name)); x = ephem.Date(x + 1)
+    for (y, m) in sorted(zeilen):
+        e = sorted(zeilen[(y, m)])
+        out.append([f'{MONATE[m-1]} {y}', ' · '.join(f'{n} {t.day}.{t.month}.' for t, n in e)])
+    return out
 # --- Milchstraßen-Zentrum (Sgr A*): höchster Stand während astronomischer Nacht, je Monatsmitte 2027
 gz = ephem.FixedBody(); gz._ra, gz._dec, gz._epoch = '17:45:40', '-29:00:28', ephem.J2000
 zentrum = []
@@ -330,6 +350,9 @@ b.append(H2('meteore', '☄️ Sternschnuppen-Kalender', 'Die großen Meteorstr�
 METEORE = _meteore()
 b.append(TAB(['Strom', 'Beste Nacht', 'ZHR (IMO)', 'Mond beleuchtet', 'Mond über dem Horizont (22–6 Uhr)', 'Einschätzung'], METEORE))
 b.append(P('<small>Maximum und ZHR laut Kalender der International Meteor Organization. Die ZHR ist eine Rechengröße für ideale Bedingungen mit dem Radianten im Zenit; tatsächlich sieht man meist deutlich weniger. Mond: eigene Berechnung (PyEphem) für die Obere Firstalm, Beleuchtung um 22 Uhr. Bei einem Maximum am Tag ist die Nacht angegeben, die dem Maximum am nächsten liegt; die Nacht davor oder danach lohnt sich oft genauso. * Bei diesen Strömen steht der Radiant von hier aus tief im Süden, man sieht also nur wenige.</small>'))
+b.append(H2('mondphasen', '🌙 Mondphasen bis Ende 2027', 'Rund um Neumond ist der Himmel am dunkelsten; um Vollmond lohnt sich eher eine Mondschein-Wanderung.'))
+b.append(TAB(['Monat', 'Mondphasen (Datum, Ortszeit)'], _mondphasen()))
+b.append(P('<small>Eigene Berechnung mit PyEphem; Daten in mitteleuropäischer Zeit bzw. Sommerzeit.</small>'))
 # 3 – Milchstraße
 b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))
 b.append(P('Das Band der Milchstraße ist bei dunklem Himmel das ganze Jahr zu sehen, das helle Zentrum im Sternbild Schütze aber nur im Sommerhalbjahr.' + q(*MS)
@@ -400,7 +423,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       '🌌 Sternenhimmel über dem Spitzingsee',
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet).'),
-      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('milchstrasse', '✨ Milchstraße'),
+      [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('mondphasen', '🌙 Mondphasen'), ('milchstrasse', '✨ Milchstraße'),
        ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',

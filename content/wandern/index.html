@@ -175,8 +175,15 @@
 <div class="hero-image" style="margin:var(--space-lg) 0;"><img fetchpriority="high" src="/images/wandern-motiv2.webp" srcset="/images/wandern-motiv2-400.webp 400w, /images/wandern-motiv2-800.webp 800w, /images/wandern-motiv2.webp 1400w" sizes="(max-width: 820px) 100vw, 1000px" alt="Wandern Motiv2" style="width:100%;height:auto;border-radius:var(--radius-lg);" loading="eager" /></div>
 
             </header>
+<!--WZ-START--><section id="gewitter-check" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin:14px 0 20px;color:#1f2933;line-height:1.55;"><h2 style="color:#14532d;margin:0 0 6px;font-size:1.25rem;">⛈️ Gewitter-Check für heute und morgen</h2>
+<p style="margin:0 0 8px;">Nach Klick fragt dein Browser Modellwerte bei Open-Meteo ab (<a href="/datenschutz.html#wetter">Datenschutz</a>). Angezeigt werden Stunden, in denen das Modell Gewitter erwartet, und die Labilität der Luft (CAPE).</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;"><label style="font-size:.82rem;color:#334155;flex:1 1 220px;">Ort<br><select id="gc-ort" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="47.6497|11.9283|1884">Rotwand (Gipfelbereich, 1.884 m)</option><option value="47.6701|11.854|1375">Obere Firstalm (1.375 m)</option></select></label>
+<button type="button" id="gc-laden" style="padding:9px 16px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;">Prüfen</button></div>
+<div id="gc-out" style="margin-top:10px;"></div>
+<small style="display:block;color:#4b5563;margin-top:6px;">Modellwerte, keine Warnung. Gewitter entstehen oft kleinräumig und schneller als vorhergesagt: Wolkentürme am Himmel gehen vor jedem Modell. Offizielle Warnungen: <a href="https://www.dwd.de/DE/wetter/warnungen/warnWetter_node.html" target="_blank" rel="noopener">Deutscher Wetterdienst</a>.</small></section>
+<script src="/js/kategorie-werkzeuge.js?v=3" defer></script><!--WZ-ENDE-->
 
-                        <!--WANDERN-WERKZEUGE-START-->
+<!--WANDERN-WERKZEUGE-START-->
 <section id="werkzeuge" style="margin:0 0 28px;">
 <h2 style="color:#14532d;margin:0 0 6px;">🧮 Tour-Finder</h2>
 <p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">35 Touren mit eigener Tourseite. Filtern rechnet in deinem Browser.</p>
@@ -187,6 +194,7 @@
 <label style="font-size:.82rem;color:#334155;">Sortieren<br><select id="wf-sort" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"><option value="km">nach Länge</option><option value="hm">nach Höhenmetern</option><option value="max">nach Gipfelhöhe</option></select></label>
 </div>
 <p id="wf-anzahl" style="font-size:.88rem;color:#334155;margin:10px 0 6px;"></p>
+<p style="margin:0 0 6px;font-size:.88rem;"><a href="/downloads/gpx-wandern-alle.zip" download>⬇ Alle GPX-Dateien als ZIP</a> · <a href="/downloads/wandern-aushang.pdf">🖨️ Aushang mit QR-Code</a></p>
 <div id="wf-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:480px;overflow:auto;padding:2px;"></div>
 
 <h2 id="gehzeit" style="color:#14532d;margin:26px 0 6px;">⏱️ Gehzeit-Rechner: Zurück vor der Dunkelheit?</h2>

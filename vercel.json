@@ -72,6 +72,11 @@
   ],
   "redirects": [
     {
+      "source": "/search",
+      "destination": "/suche.html",
+      "permanent": true
+    },
+    {
       "source": "/alpenaustausch(/|/index\\.html)?",
       "destination": "/content/gravel/tour-einreichen.html",
       "permanent": true

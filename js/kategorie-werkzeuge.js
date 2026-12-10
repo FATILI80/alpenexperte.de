@@ -76,4 +76,31 @@
     if (h2 && !h2.id) h2.id = 'naturkalender';
     nj.innerHTML = treffer.length ? '<ul style="margin:0;padding-left:20px;">' + treffer.join('') + '</ul><p style="margin:6px 0 0;"><a href="#' + (h2 ? h2.id : '') + '">Zum ganzen Naturkalender →</a></p>' : 'Für diesen Monat steht im Naturkalender nichts Besonderes. <a href="#' + (h2 ? h2.id : '') + '">Zum Kalender →</a>';
   }
+
+  // Bergwetter-Check: Inversion und Gipfelwind
+  var bw = $('bw-laden');
+  if (bw && !bw.dataset.ok) {
+    bw.dataset.ok = 1;
+    bw.addEventListener('click', function () {
+      var O = [['Schliersee', 47.736, 11.86, 784], ['Obere Firstalm', 47.6701, 11.854, 1375], ['Rotwand', 47.6497, 11.9283, 1884]], out = $('bw-out');
+      out.textContent = 'lädt …';
+      Promise.all(O.map(function (o) {
+        return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + o[1] + '&longitude=' + o[2] + '&elevation=' + o[3] + '&hourly=temperature_2m,cloud_cover_low,wind_gusts_10m&forecast_hours=24&timezone=Europe%2FBerlin').then(function (r) { if (!r.ok) throw 0; return r.json(); });
+      })).then(function (R) {
+        var h = R[0].hourly, inv = [], neb = [];
+        h.time.forEach(function (t, i) {
+          var tal = R[0].hourly.temperature_2m[i], alm = R[1].hourly.temperature_2m[i];
+          if (alm > tal + 0.5) inv.push(+t.slice(11, 13));
+          if ((R[0].hourly.cloud_cover_low[i] || 0) >= 80 && (R[1].hourly.cloud_cover_low[i] || 0) <= 30) neb.push(+t.slice(11, 13));
+        });
+        var g = Math.max.apply(null, R[2].hourly.wind_gusts_10m.map(function (x) { return x || 0; }));
+        var jetzt = O.map(function (o, k) { return o[0] + ' ' + z(R[k].hourly.temperature_2m[0], 1) + ' °C'; }).join(' · ');
+        var txt = '<div>Jetzt: ' + jetzt + '</div>';
+        txt += inv.length ? '<div>🌡️ Inversion laut Modell: oben wärmer als im Tal um ' + inv.slice(0, 6).map(function (x) { return x + ' Uhr'; }).join(', ') + (inv.length > 6 ? ' …' : '') + '</div>' : '<div>Keine Inversion im Modell: Es wird nach oben kälter.</div>';
+        txt += neb.length ? '<div>☁️ Tiefer Nebel im Tal, auf der Alm frei: um ' + neb.slice(0, 6).map(function (x) { return x + ' Uhr'; }).join(', ') + '</div>' : '';
+        txt += '<div>💨 Böen an der Rotwand in den nächsten 24 h bis ' + z(g) + ' km/h' + (g >= 60 ? ' – am Grat ungemütlich bis gefährlich' : '') + '.</div>';
+        out.innerHTML = txt;
+      }).catch(function () { out.textContent = 'Konnte nicht geladen werden.'; });
+    });
+  }
 })();

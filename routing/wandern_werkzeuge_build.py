@@ -39,6 +39,7 @@ BLOCK = f'''<!--WANDERN-WERKZEUGE-START-->
 <label style="{L}">Sortieren<br><select id="wf-sort" style="{S}"><option value="km">nach Länge</option><option value="hm">nach Höhenmetern</option><option value="max">nach Gipfelhöhe</option></select></label>
 </div>
 <p id="wf-anzahl" style="font-size:.88rem;color:#334155;margin:10px 0 6px;"></p>
+<p style="margin:0 0 6px;font-size:.88rem;"><a href="/downloads/gpx-wandern-alle.zip" download>⬇ Alle GPX-Dateien als ZIP</a> · <a href="/downloads/wandern-aushang.pdf">🖨️ Aushang mit QR-Code</a></p>
 <div id="wf-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:480px;overflow:auto;padding:2px;"></div>
 
 <h2 id="gehzeit" style="color:#14532d;margin:26px 0 6px;">⏱️ Gehzeit-Rechner: Zurück vor der Dunkelheit?</h2>
