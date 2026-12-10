@@ -80,7 +80,67 @@
   var mondText = mondAnteil === 0 ? 'Der Mond steht während der Dunkelheit unter dem Horizont.' : 'Der Mond ist zu ' + illD + ' % beleuchtet und ' + Math.round(mondAnteil * 100) + ' % der Dunkelheit über dem Horizont' + (mondStoert ? ': er hellt den Himmel merklich auf.' : '.');
   h += k('✅ Lohnt es sich heute Nacht?', '<div id="hn-urteil">Die Wolkenprognose wird geladen …</div><div style="font-size:.78rem;color:#94a3b8;margin-top:6px;">Regel: Ja = im Schnitt unter 30 % Wolken und kein störender Mond; eher nicht = über 60 % Wolken.</div>');
   h += '</div><p style="font-size:.8rem;color:#64748b;margin-top:8px;">Für die Nacht vom ' + datum(basis, true) + ' – live in deinem Browser berechnet für die Obere Firstalm (47,670° N, 11,854° O, 1.375 m) mit der Bibliothek astronomy-engine. Freier Horizont angenommen; Berge verdecken tief stehende Objekte. Meteorstrom-Daten: typische Werte nach IMO, Höhepunkte schwanken um ±1 Tag.</p>';
+  h += '<div style="margin-top:12px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:12px 14px;">'
+    + '<div style="color:#93c5fd;font-weight:700;margin-bottom:6px;">⏱️ Die Nacht Stunde für Stunde</div><div id="hn-timeline" style="display:flex;gap:3px;overflow-x:auto;padding-bottom:4px;"></div>'
+    + '<div style="font-size:.76rem;color:#94a3b8;margin-top:6px;">Je dunkler das Feld, desto tiefer steht die Sonne (schwarz = astronomische Nacht). 🌙 = Mond über dem Horizont. Zahl = Wolken in % (Modell, Open-Meteo).</div></div>'
+    + '<div style="margin-top:12px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:12px 14px;">'
+    + '<div style="color:#93c5fd;font-weight:700;margin-bottom:6px;">📅 Heute, morgen oder übermorgen?</div><div id="hn-drei">Wird berechnet …</div></div>'
+    + '<p style="margin:10px 0 0;"><button type="button" id="hn-teilen" style="padding:8px 14px;border-radius:8px;border:0;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer;">📤 Nachtprognose teilen</button> <span id="hn-teilen-info" style="font-size:.8rem;color:#64748b;"></span></p>';
   box.innerHTML = h;
+  // --- Stundenleiste 18–6 Uhr und Drei-Nächte-Vergleich ---
+  function sonnenHoehe(d) { var e = A.Equator('Sun', d, O, true, true); return A.Horizon(d, O, e.ra, e.dec, 'normal').altitude; }
+  function mondHoehe(d) { var e = A.Equator('Moon', d, O, true, true); return A.Horizon(d, O, e.ra, e.dec, 'normal').altitude; }
+  var stunden = [];
+  for (var hh = 18; hh <= 30; hh++) { var sd = new Date(basis.getTime() + (hh - 12) * 3600e3); stunden.push({ d: sd, s: sonnenHoehe(sd), m: mondHoehe(sd) }); }
+  var illHeute = Math.round(A.Illumination('Moon', stunden[6].d).phase_fraction * 100);
+  function zeichneLeiste(idx) {
+    var tl = document.getElementById('hn-timeline'); if (!tl) return;
+    tl.innerHTML = stunden.map(function (x) {
+      var bg = x.s > -6 ? '#64748b' : x.s > -12 ? '#334155' : x.s > -18 ? '#1e293b' : '#020617';
+      var w = idx ? idx[schluessel(x.d)] : undefined;
+      var wt = typeof w === 'number' ? Math.round(w) + '%' : '–';
+      var wf = typeof w === 'number' ? (w < 30 ? '#86efac' : w > 60 ? '#fca5a5' : '#fde68a') : '#94a3b8';
+      return '<div style="flex:1 0 34px;min-width:34px;background:' + bg + ';border-radius:6px;padding:4px 2px;text-align:center;font-size:.72rem;line-height:1.3;">'
+        + '<div style="color:#cbd5e1;">' + zeit(x.d).slice(0, 2) + '</div><div style="height:16px;">' + (x.m > 0 ? '<span title="Mond ' + illHeute + ' %" style="opacity:' + Math.max(0.35, illHeute / 100) + ';">🌙</span>' : '') + '</div>'
+        + '<div style="color:' + wf + ';font-weight:700;">' + wt + '</div></div>';
+    }).join('');
+  }
+  function nacht(offset) {
+    var b0 = new Date(basis.getTime() + offset * 864e5);
+    var a = alt(-1, b0, -12), e = a ? alt(+1, a, -12) : null;
+    if (!a || !e) return null;
+    var up = 0, n = 0;
+    for (var t = a.getTime(); t <= e.getTime(); t += 15 * 60000) { n++; if (mondHoehe(new Date(t)) > 0) up++; }
+    var il = Math.round(A.Illumination('Moon', new Date((a.getTime() + e.getTime()) / 2)).phase_fraction * 100);
+    return { b: b0, a: a, e: e, mondAnteil: n ? up / n : 0, ill: il };
+  }
+  var drei = [nacht(0), nacht(1), nacht(2)];
+  var shareText = '';
+  function zeichneDrei(idx) {
+    var el = document.getElementById('hn-drei'); if (!el) return;
+    var namen = ['Heute', 'Morgen', 'Übermorgen'], zeilen = [];
+    drei.forEach(function (x, i) {
+      if (!x) { zeilen.push('<li>' + namen[i] + ': es wird nicht richtig dunkel.</li>'); return; }
+      var sum = 0, k = 0;
+      if (idx) for (var t = x.a.getTime(); t <= x.e.getTime(); t += 3600e3) { var v = idx[schluessel(new Date(t))]; if (typeof v === 'number') { sum += v; k++; } }
+      var w = k ? sum / k : null, stoert = x.mondAnteil > 0.25 && x.ill > 25;
+      var ampel = w === null ? '⚪' : (w < 30 && !stoert) ? '🟢' : w > 60 ? '🔴' : '🟡';
+      zeilen.push('<li style="margin:3px 0;">' + ampel + ' <b>' + namen[i] + '</b> (' + datum(x.b, true) + '): Wolken ' + (w === null ? 'unbekannt' : Math.round(w) + ' %')
+        + ' · Mond ' + x.ill + ' %, ' + (x.mondAnteil === 0 ? 'unter dem Horizont' : Math.round(x.mondAnteil * 100) + ' % der Dunkelheit am Himmel') + '</li>');
+      if (i === 0) shareText = 'Heute Nacht an der Oberen Firstalm: ' + ampel + ' Wolken ' + (w === null ? 'unbekannt' : Math.round(w) + ' %') + ', Mond ' + x.ill + ' % beleuchtet.';
+    });
+    el.innerHTML = '<ul style="list-style:none;margin:0;padding:0;">' + zeilen.join('') + '</ul><div style="font-size:.76rem;color:#94a3b8;margin-top:4px;">Gleiche Regel wie oben, jeweils für die Zeit, in der die Sonne mehr als 12° unter dem Horizont steht. Prognosen für übermorgen sind deutlich unsicherer.</div>';
+  }
+  zeichneLeiste(null); zeichneDrei(null);
+  var tb = document.getElementById('hn-teilen');
+  if (tb) tb.addEventListener('click', function () {
+    var url = location.origin + '/content/sternenhimmel/index.html#heute';
+    var txt = (shareText || 'Sternenhimmel an der Oberen Firstalm') + ' ' + url;
+    var info = document.getElementById('hn-teilen-info');
+    if (navigator.share) navigator.share({ title: 'Sternenhimmel heute', text: txt }).catch(function () {});
+    else if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { info.textContent = 'Text kopiert.'; }, function () { info.textContent = txt; });
+    else info.textContent = txt;
+  });
   var urteil = document.getElementById('hn-urteil');
   function zeigeUrteil(wolken) {
     var farbe, kopf, grund = [mondText];
@@ -98,13 +158,14 @@
   var gesamtDunkel = (dunkelE.getTime() - dunkelA.getTime()) / 3600e3;
   if (!(gesamtDunkel > 0)) { urteil.textContent = 'Heute Nacht wird es nicht richtig dunkel.'; }
   else if (typeof fetch === 'function') {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&forecast_days=3')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&forecast_days=4')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) {
         var idx = {}; (j.hourly.time || []).forEach(function (t, i) { idx[t] = j.hourly.cloud_cover[i]; });
         var sum = 0, n = 0;
         for (var t = dunkelA.getTime(); t <= dunkelE.getTime(); t += 3600e3) { var v = idx[schluessel(new Date(t))]; if (typeof v === 'number') { sum += v; n++; } }
         zeigeUrteil(n ? sum / n : null);
+        zeichneLeiste(idx); zeichneDrei(idx);
       }).catch(function () { zeigeUrteil(null); });
   } else zeigeUrteil(null);
 })();

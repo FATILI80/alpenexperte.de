@@ -193,7 +193,7 @@ b.append('<p style="text-align:right;margin:4px 0 0;"><button id="rotlicht-knopf
          '<script src="/js/rotlicht.js?v=20261209" defer></script>')
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
-         '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js" defer></script>')
+         '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js?v=20261210" defer></script>')
 b.append(H2('sternkarte', '🗺️ Sternkarte: der Himmel über der Alm', 'Der ganze Himmel für den Moment, in dem du die Seite öffnest.'))
 b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Die Karte ist fest und lässt sich nicht verschieben, damit sie beim Scrollen stehen bleibt. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))
 b.append('<div id="sternenkarte" style="position:relative;max-width:720px;margin:10px auto;padding:22px 22px;background:#0b1230;border-radius:12px;color:#c9c9a0;font:600 14px Helvetica,Arial,sans-serif;">'
@@ -403,6 +403,48 @@ b.append(UL(['<b>Handy nicht in der Hand halten.</b> Stativ oder eine feste Flä
              '<b>Mit Licht sparsam sein:</b> Für den Vordergrund reichen kleine Stirn- oder Campinglampen' + q(*GPX)]))
 b.append(P('Bei einem Teil meiner Aufnahmen vom Dezember ziehen die Sterne Striche oder sind unscharf. Das deutet darauf hin, dass sich das Handy während der Belichtung bewegt hat oder die Belichtung zu lang war. Außerdem gilt: Eine Langzeitbelichtung zeigt mehr, als das Auge sieht' + q(*GPX) + '. Ein Foto ist deshalb kein Maß dafür, wie dunkel der Himmel wirklich ist.'))
 
+DSP = ('DarkSky International & IES: Five Principles for Responsible Outdoor Lighting (2020, aktualisiert 2023)', 'https://darksky.org/resources/guides-and-how-tos/lighting-principles/')
+BNS11A = ('Bayerisches Naturschutzgesetz, Art. 11a – Himmelstrahler und Beleuchtungsanlagen', 'https://www.gesetze-bayern.de/Content/Document/BayNatSchG-11a')
+NBGL = ('Stadt Nürnberg, Umweltamt: Merkblatt Lichtverschmutzung (PDF)', 'https://www.nuernberg.de/imperia/md/umweltamt/dokumente/tiere_pflanzen/merkblatt_lichtverschmutzung_200124.pdf')
+MSR = ('mondscheinrodeln.de – Seite der Oberen Firstalm: Öffnungszeiten und Regeln der Rodelbahn', 'https://mondscheinrodeln.de/')
+SOSALP = ('DAV: Notfall-App SOS EU ALP', 'https://www.alpenverein.de/artikel/notfall-app-sos-eu-alp_69098d79-169b-40df-8bca-daa419eeced6')
+b.append(H2('sicher-nachts', '🔦 Nachts unterwegs: Rückweg, Sicherheit, Packliste', 'Ein Sternenabend am Berg ist schön – und ein Ausflug ins Dunkle. Das gehört dazu.'))
+b.append(UL([
+    '<strong>Rodelbahn:</strong> Außerhalb der Öffnungszeiten ist Rodeln verboten, weil die Bahn dann präpariert wird – also auch zu Fuß am Rand gehen und auf Pistenfahrzeuge achten.' + q(*MSR),
+    '<strong>Rückweg vorher klären:</strong> Wer nicht oben übernachtet, plant den Abstieg zum Spitzingsattel (rund 30–40 Minuten) vor dem Beobachten ein – nicht erst, wenn alle müde und durchgefroren sind.',
+    '<strong>Auf den Wegen bleiben:</strong> Im Winter sind Teile des Rotwandgebiets <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiet</a>. Für den Himmel reicht ein Platz direkt an der Alm oder am Weg.',
+    '<strong>Notruf 112</strong> funktioniert in jedem verfügbaren Netz. Die App „SOS EU ALP“ übermittelt in Bayern, Tirol und Südtirol beim Notruf deinen Standort.' + q(*SOSALP),
+    '<strong>Kälte:</strong> Beim Stehen kühlt man schnell aus, auch nach einem warmen Aufstieg. Handy und Ersatzakku am Körper tragen – Kälte leert Akkus.',
+]))
+b.append(BOX('<strong>🎒 Packliste für einen Sternenabend:</strong> Stirnlampe mit Rotlicht · Grödel für die vereiste Bahn · warme Jacke, Mütze, Handschuhe zum Wechseln · Isomatte oder Sitzkissen · Thermoskanne mit heißem Tee · Fernglas (10×50) · Stativ oder Handy-Halterung · Ersatzakku · Rettungsdecke. '
+             'Die Rotlicht-Lampe schont die Dunkelanpassung der Augen – auch die der anderen.', '#eef2ff', '#4338ca'))
+
+b.append(H2('licht', '💡 Gutes Außenlicht – was jede Hütte und jedes Haus tun kann', 'Ein klarer Himmel ist noch kein dunkler Himmel. Ob die Sterne sichtbar bleiben, entscheidet auch die Beleuchtung vor Ort.'))
+b.append(P('DarkSky International und der Verband der Lichtplaner IES haben fünf Grundsätze für verantwortungsvolles Außenlicht formuliert.' + q(*DSP) + ' Sinngemäß:'))
+b.append(TAB(['Grundsatz', 'Was das konkret heißt'], [
+    ['1. Nur wenn nötig', 'Jede Lampe braucht einen klaren Zweck. Was niemand braucht, bleibt aus.'],
+    ['2. Gezielt', 'Abgeschirmte Leuchten, die nur nach unten strahlen – kein Licht in den Himmel oder ins Nachbargrundstück.'],
+    ['3. So schwach wie möglich', 'Die niedrigste Helligkeit, die ausreicht. Helle Flächen wie Schnee werfen zusätzlich Licht nach oben.'],
+    ['4. Gesteuert', 'Zeitschaltuhr oder Bewegungsmelder: an, wenn jemand da ist, sonst gedimmt oder aus.'],
+    ['5. Warmes Licht', 'Warmweiße Leuchtmittel mit möglichst wenig Blauanteil.'],
+]))
+b.append(P('In Bayern gibt es dazu klare Regeln: Himmelstrahler sind verboten, und künstliches Licht im Außenbereich soll Insekten nicht schaden.' + q(*BNS11A)
+           + ' Fassaden öffentlicher Gebäude dürfen nach 23 Uhr nicht mehr angestrahlt werden.' + q(*LEIT)
+           + ' Weniger Licht hilft nicht nur dem Himmel, sondern auch nachtaktiven Tieren wie Insekten, Fledermäusen und Zugvögeln.' + q(*NBGL)))
+b.append(P('Wie hell der Himmel in der Region laut Satellitenmodell ist, zeigt die <a href="https://www.lightpollutionmap.info/" target="_blank" rel="noopener">Lichtverschmutzungskarte (lightpollutionmap.info)</a> – eine Modellrechnung, keine Messung vor Ort.'))
+
+b.append(H2('projekt', '🔭 Unser Weg zu einem geschützten Nachthimmel', 'Was wir vorhaben, was schon passiert ist – und was (noch) nicht.'))
+b.append(P('Langfristig möchten wir den Nachthimmel an der Oberen Firstalm schützen und das auch nachweisen können. Eine Website allein reicht dafür nicht: Entscheidend sind Messwerte, gute Beleuchtung vor Ort und Partner in der Region. Hier steht der ehrliche Stand.'))
+b.append(TAB(['Schritt', 'Stand'], [
+    ['✅ Idee und Informationsseite', 'Diese Seite, das Infoblatt und die Sternenjagd für Kinder gibt es.'],
+    ['⏳ Messen', 'Ein Messgerät für die Himmelshelligkeit (Sky Quality Meter) ist beschafft bzw. unterwegs. Danach messen wir regelmäßig nach einem festen Protokoll – immer mit Datum, Uhrzeit, Mond und Bewölkung.'],
+    ['⏳ Licht an der Alm erfassen', 'Alle Außenleuchten aufnehmen und prüfen, was sich nach den fünf Grundsätzen oben verbessern lässt.'],
+    ['⏳ Austausch mit Fachleuten', 'Erste Kontakte zu Fachleuten für Lichtverschmutzung gibt es; einen Zwischenstand mit Messwerten wollen wir im März 2027 vorlegen.'],
+    ['○ Programm wählen', 'Ob und welche Anerkennung passt – zum Beispiel ein Programm für einzelne Unterkünfte oder für ein ganzes Gebiet –, entscheiden erst die Messwerte.'],
+    ['○ Antrag / Anerkennung', 'Gibt es noch nicht. Ein Antrag und eine Auszeichnung sind zwei verschiedene Dinge – wir schreiben hier nur, was tatsächlich erreicht ist.'],
+]))
+b.append(P('<small>Die Messwerte veröffentlichen wir hier, sobald es genug davon gibt – einzelne Messungen sagen wenig, erst eine Reihe über viele Nächte ist aussagekräftig.</small>'))
+
 from abend_box import ABEND
 b.append(ABEND('sterne'))
 b.append(H2('zum-mitnehmen', '🖨️ Zum Mitnehmen', 'Für die Zimmer und den Rucksack.'))
@@ -426,7 +468,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       'Wie dunkel es hier wirklich ist, wann die Milchstraße steht, welche Nächte 2027 lohnen und was du dafür brauchst – mit Quellen und eigenen Berechnungen für die Obere Firstalm.',
       FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet).'),
       [('heute', '🔭 Heute Nacht'), ('sternkarte', '🗺️ Sternkarte'), ('ausblick', '🧭 Ausblick'), ('nachthimmel', '🌌 Was man sieht'), ('sternbilder', '⭐ Sternbilder'), ('ueberfluege', '🛰️ ISS'), ('polarlicht', '🌌 Polarlicht'), ('dunkel', '🌌 Wie dunkel?'), ('messen', '📱 Selbst messen'), ('nacht', '🕰️ Nachtlänge'), ('kalender', '📅 Kalender 2027'), ('planeten', '🪐 Planeten'), ('meteore', '☄️ Sternschnuppen'), ('mondphasen', '🌙 Mondphasen'), ('milchstrasse', '✨ Milchstraße'),
-       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
+       ('ausruestung', '🔭 Ausrüstung'), ('foto', '📸 Foto'), ('handy-foto', '📱 Handy-Fotos'), ('tagebuch', '📓 Tagebuch'), ('sicher-nachts', '🔦 Nachts unterwegs'), ('licht', '💡 Gutes Licht'), ('projekt', '🔭 Unser Ziel'), ('zum-mitnehmen', '🖨️ Zum Mitnehmen'), ('orte', '📍 Orte'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
       'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')
