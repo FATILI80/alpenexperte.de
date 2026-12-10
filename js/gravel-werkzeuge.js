@@ -6,19 +6,19 @@
   function dauer(min) { var h = Math.floor(min / 60), m = Math.round(min % 60); if (m === 60) { h++; m = 0; } return h + ' h ' + (m < 10 ? '0' : '') + m + ' min'; }
   function bereich(v, s) { if (!s) return true; var a = s.split('-'); return v >= +a[0] && v < +a[1]; }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
-  var FARBE = { 'Runde': '#2e7d32', 'Zieltour': '#0277bd', 'Grenzgänger': '#c2410c' };
+  var CFG = window.TOUREN_CFG || {}; var FARBE = CFG.farben || { 'Runde': '#2e7d32', 'Zieltour': '#0277bd', 'Grenzgänger': '#c2410c' };
 
   function finder() {
-    var typ = $('gf-typ').value, km = $('gf-km').value, hm = $('gf-hm').value, ub = +$('gf-ub').value, selbst = $('gf-selbst').checked, so = $('gf-sort').value;
+    var typ = $('gf-typ').value, km = $('gf-km').value, hm = $('gf-hm').value, ub = $('gf-ub') ? +$('gf-ub').value : 0, selbst = $('gf-selbst').checked, so = $('gf-sort').value;
     $('gf-ub-w').textContent = ub + ' %';
-    var L = T.filter(function (t) { return (!typ || t.typ === typ) && bereich(t.km, km) && bereich(t.hm, hm) && t.ub >= ub && (!selbst || t.selbst); });
+    var L = T.filter(function (t) { return (!typ || t.typ === typ) && bereich(t.km, km) && bereich(t.hm, hm) && (t.ub == null || t.ub >= ub) && (!selbst || t.selbst); });
     L.sort(function (a, b) { return so === 'ub' ? b.ub - a.ub : a[so] - b[so]; });
     $('gf-anzahl').textContent = L.length + ' von ' + T.length + ' Touren';
     $('gf-liste').innerHTML = L.length ? L.map(function (t) {
       return '<a href="' + t.url + '" style="display:block;text-decoration:none;background:#fff;border:1px solid #cbd5e1;border-left:5px solid ' + FARBE[t.typ] + ';border-radius:10px;padding:9px 11px;color:#1f2933;">'
-        + '<div style="font-size:.74rem;color:#475569;font-weight:700;">' + t.id + ' · ' + t.typ + (t.ab ? ' · ' + esc(t.ab) : '') + (t.selbst ? ' · ✅ selbst gefahren' : '') + '</div>'
+        + '<div style="font-size:.74rem;color:#475569;font-weight:700;">' + t.id + ' · ' + t.typ + (t.ab && t.ab.indexOf(t.typ) !== 0 ? ' · ' + esc(t.ab) : '') + (t.selbst ? ' · ✅ selbst gefahren' : '') + '</div>'
         + '<div style="font-weight:700;color:#14532d;margin:2px 0 4px;font-size:.93rem;">' + esc(t.t) + '</div>'
-        + '<div style="font-size:.84rem;">📏 ' + z(t.km, 1) + ' km · ⛰️ ' + z(t.hm) + ' Hm · 🪨 ' + t.ub + ' % unbefestigt<br>⏱️ ' + dauer(t.min) + ' (Modell)' + (t.max ? ' · 🔝 ' + z(t.max) + ' m' : '') + '</div></a>';
+        + '<div style="font-size:.84rem;">📏 ' + z(t.km, 1) + ' km · ⛰️ ' + z(t.hm) + ' Hm' + (t.ub != null ? ' · 🪨 ' + t.ub + ' % unbefestigt' : '') + '<br>⏱️ ' + dauer(t.min) + ' (Modell)' + (t.max ? ' · 🔝 ' + z(t.max) + ' m' : '') + '</div></a>';
     }).join('') : '<p style="color:#334155;">Keine Tour passt zu diesen Filtern.</p>';
   }
   ['gf-typ', 'gf-km', 'gf-hm', 'gf-ub', 'gf-sort', 'gf-selbst'].forEach(function (i) { $(i).addEventListener('input', finder); $(i).addEventListener('change', finder); });
@@ -60,7 +60,7 @@
       else if (puffer >= 0) { h += '<div style="color:#92400e;margin-top:4px;">⚠️ Knapp: nur ' + dauer(puffer) + ' bis Sonnenuntergang. Licht einpacken oder früher starten.</div>'; rahmen = '#b45309'; }
       else { h += '<div style="color:#991b1b;margin-top:4px;">❌ Ankunft nach Sonnenuntergang. Früher starten, kürzere Tour wählen oder mit Licht fahren.</div>'; rahmen = '#991b1b'; }
     }
-    if (t.typ !== 'Runde') h += '<div style="font-size:.85rem;color:#475569;margin-top:4px;">Zieltour: Rückweg mit Bahn oder Bus kommt noch dazu.</div>';
+    if (t.typ === 'Zieltour' || t.typ === 'Grenzgänger') h += '<div style="font-size:.85rem;color:#475569;margin-top:4px;">Zieltour: Rückweg mit Bahn oder Bus kommt noch dazu.</div>';
     h += '<div style="margin-top:6px;"><a href="' + t.url + '">Zur Tour →</a></div>';
     var box = $('fz-ergebnis'); box.innerHTML = h; box.style.borderColor = rahmen;
   }
@@ -114,7 +114,7 @@
     var box = $('ka-box'); box.innerHTML = ''; box.style.display = 'block';
     var m = L.map(box).setView([47.62, 11.9], 9); L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 17, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
     var nachId = {}; T.forEach(function (t) { nachId[t.id] = t; });
-    fetch('/content/gravel/alle-touren.geojson').then(function (r) { return r.json(); }).then(function (g) {
+    fetch(CFG.geo || '/content/gravel/alle-touren.geojson').then(function (r) { return r.json(); }).then(function (g) {
       var schicht = L.geoJSON(g, {
         style: function (f) { var t = nachId[f.properties.id] || {}; return { color: FARBE[t.typ] || '#555', weight: 3, opacity: 0.8 }; },
         onEachFeature: function (f, l) { var t = nachId[f.properties.id]; if (t) l.bindPopup('<strong>' + t.id + '</strong> ' + esc(t.t) + '<br>' + z(t.km, 1) + ' km · ' + z(t.hm) + ' Hm<br><a href="' + t.url + '">Zur Tour →</a>'); }

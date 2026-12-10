@@ -140,7 +140,7 @@ BLOCK = f'''<!--GRAVEL-WERKZEUGE-START-->
 </section>
 <script src="/js/gravel-touren-daten.js?v={len(touren)}b" defer></script>
 <script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
-<script src="/js/gravel-werkzeuge.js?v=3" defer></script>
+<script src="/js/gravel-werkzeuge.js?v=5" defer></script>
 <!--GRAVEL-WERKZEUGE-ENDE-->'''
 
 G = re.sub(r'<!--GRAVEL-WERKZEUGE-START-->.*?<!--GRAVEL-WERKZEUGE-ENDE-->\s*', '', G, flags=re.S)
