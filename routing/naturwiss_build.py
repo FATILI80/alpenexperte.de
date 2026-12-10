@@ -126,7 +126,7 @@ b.append(GRID([
       [('Natura 2000', 'Er ist an 10 FFH-Gebieten und einem Vogelschutzgebiet mit rund 14.680 ha beteiligt – etwa 43 % seiner Fläche' + q4(*N2K)),
        ('Bergwaldprojekt', 'Freiwillige arbeiten seit 2006 im Forstbetrieb, bauen Steige und pflegen den Wald' + q4(*BWP))], icon='🌲'),
  CARD('schaufuetterung', 'Schaufütterung Spitzingsee', 'Rotwild im Winter',
-      'Die Staatsforsten bieten im Winter eine Rotwild-Schaufütterung am Spitzingsee an: vom 7. Januar bis zur Faschingswoche donnerstags bis sonntags ab 15 Uhr, in der Faschingswoche täglich.' + q4(*SCH),
+      'Im Wintergatter der Staatsforsten am Spitzingsee verbringen rund 50 Stück Rotwild den Winter. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0).' + q4(*SCH),
       [('Hinweis', 'Termine können sich ändern – vorher beim Forstbetrieb Schliersee nachfragen')], icon='🦌'),
  CARD('lsg', 'Landschaftsschutzgebiet', '„Spitzingsee und Umgebung“',
       'Der Landkreis Miesbach hat eine neue Verordnung für das rund 3.234 ha große Landschaftsschutzgebiet ausgelegt; prägend sind Spitzingsee, Rote Valepp und die umliegenden Berge mit zahlreichen Almen.' + q4(*LSG), [], icon='📜'),
