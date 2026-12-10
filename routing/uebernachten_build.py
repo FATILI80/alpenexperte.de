@@ -40,6 +40,7 @@ b.append(H2('feiern', '🎉 Feiern, Tagen, Heiraten', 'Gruppen, Firmen und Famil
 b.append(TAB(['Anlass', 'Was die Firstalm anbietet'], [
     ('🎄 Weihnachtsfeier', 'Empfang am Lagerfeuer mit hausgemachtem Punsch, Glühwein oder Jagatee, dazu Maronen, Lebkuchen und Weihnachtsgebäck. Programm nach Wunsch – etwa mit Nikolaus oder Krampus, Musik, Rodeln, Schneeschuhwandern oder Fackellauf. Essen als bayerisches Buffet oder weihnachtliches Menü.' + q(*FE)),
     ('💼 Tagung & Seminar', 'Neu gestalteter Tagungsraum für bis zu 25 Personen mit Beamer, Leinwand, Flipchart, Pinnwand und WLAN. Größere Gruppen bis 50 Personen in abgetrennten Gasträumen. Tagungspauschalen auf Anfrage.' + q(*FE)),
+    ('🫕 Gruppen-Essen', 'Für Gruppen auf Vorbestellung: Reindl, Käsefondue oder heißer Stein – beliebt bei Firmen- und Weihnachtsfeiern (Angabe der Alm, 12/2026).'),
     ('🏢 Firmenevent', 'Produktpräsentation, Mitarbeiter- oder Kundenevent – Planung, Organisation und Durchführung auf der Alm.' + q(*FE)),
     ('💍 Hochzeit', 'Feier in der Alm oder im Biergarten; die Firstalm übernimmt die Organisation der Hochzeitsfeier.' + q(*FE)),
     ('🪕 Hüttenabend', 'Mit zünftiger Musik; dazu Brotzeit, bayerische Buffets oder Spanferkel mit Krautsalat und hausgemachten Knödeln. Bier auf Wunsch aus dem Holzfass zum Selberzapfen.' + q(*FE)),
