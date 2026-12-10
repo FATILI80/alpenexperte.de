@@ -55,4 +55,25 @@
     $('pk-drucken').addEventListener('click', function () { window.print(); });
     stand();
   }
+
+  // Naturkalender: was gerade passt (liest die Tabelle „Naturkalender“ der Seite)
+  var nj = $('nj-out');
+  if (nj && !nj.dataset.ok) {
+    nj.dataset.ok = 1;
+    var MON = ['januar', 'februar', 'märz', 'april', 'mai', 'juni', 'juli', 'august', 'september', 'oktober', 'november', 'dezember'];
+    var h2 = Array.prototype.slice.call(document.querySelectorAll('h2')).filter(function (h) { return /Naturkalender/.test(h.textContent); })[0];
+    var tab = null, el = h2;
+    while (el && !tab) { el = el.nextElementSibling; if (el) tab = el.tagName === 'TABLE' ? el : el.querySelector && el.querySelector('table'); }
+    var jetzt = new Date().getMonth(), treffer = [];
+    if (tab) Array.prototype.slice.call(tab.querySelectorAll('tbody tr, tr')).forEach(function (tr) {
+      var td = tr.querySelectorAll('td'); if (td.length < 2) return;
+      var txt = td[0].textContent.toLowerCase(), m = [];
+      MON.forEach(function (n, i) { var p = txt.indexOf(n); if (p >= 0) m.push([p, i]); });
+      if (m.length < 1) return; m.sort(function (a, b) { return a[0] - b[0]; });
+      var a = m[0][1], b = m[m.length - 1][1], drin = a <= b ? (jetzt >= a && jetzt <= b) : (jetzt >= a || jetzt <= b);
+      if (drin) { treffer.push('<li><strong>' + td[1].textContent.trim() + '</strong> (' + td[0].textContent.trim() + ')</li>'); tr.style.background = '#ecfdf5'; }
+    });
+    if (h2 && !h2.id) h2.id = 'naturkalender';
+    nj.innerHTML = treffer.length ? '<ul style="margin:0;padding-left:20px;">' + treffer.join('') + '</ul><p style="margin:6px 0 0;"><a href="#' + (h2 ? h2.id : '') + '">Zum ganzen Naturkalender →</a></p>' : 'Für diesen Monat steht im Naturkalender nichts Besonderes. <a href="#' + (h2 ? h2.id : '') + '">Zum Kalender →</a>';
+  }
 })();
