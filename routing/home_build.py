@@ -80,7 +80,9 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('10.12.2026', '/content/winter/index.html#schaufuetterung', 'Rotwild-Schaufütterung am Spitzingsee: Termine und Treffpunkt'),
+NEU = [('10.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel neu gegliedert: 7 Kapitel, die Nacht Stunde für Stunde, heute/morgen/übermorgen im Vergleich, Satellitendaten, gutes Außenlicht, unser Projektstand'),
+       ('10.12.2026', '/content/winter/firstalm-rodelbahn.html#abend', 'Winterabend an der Oberen Firstalm planen – mit Menü-Tipp'),
+       ('10.12.2026', '/content/winter/index.html#schaufuetterung', 'Rotwild-Schaufütterung am Spitzingsee: Termine und Treffpunkt'),
        ('10.12.2026', '/suche.html', 'Suche über alle Seiten'),
        ('10.12.2026', '/gravel.html#werkzeuge', 'Gravel: Tour-Finder, Wetter-Ampel, Karte aller Touren und Fahrzeit bis Sonnenuntergang'),
        ('10.12.2026', '/content/mtb/index.html#werkzeuge', 'MTB: 31 Touren mit Finder, Ampel und Karte'),
@@ -89,9 +91,7 @@ NEU = [('10.12.2026', '/content/winter/index.html#schaufuetterung', 'Rotwild-Sch
        ('10.12.2026', '/content/winter/firstalm-rodelbahn.html#rodelwetter', 'Rodelwetter für den Abend, mit Mondlicht'),
        ('10.12.2026', '/content/sicherheit/index.html#notfall-karte', 'Notfall-Kärtchen zum Ausdrucken'),
        ('10.12.2026', '/bildnachweis.html', 'Bildnachweis: alle Fotos mit Quelle und Lizenz'),
-       ('9.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel: Sternkarte mit Handy-Modus, Meteor-Kalender, Mondphasen, Kamera-Rechner und eigene Nachtfotos'),
-       ('3.12.2026', '/content/advent/index.html', 'Weihnachtsmärkte 2026: alle Termine am Tegernsee und Schliersee'),
-       ('3.12.2026', '/content/freizeit/index.html', 'Freizeit & Ausflüge: Schifffahrt, Warmbäder, Tandemflug, Kletterwald, Golf')]
+       ('9.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel: Sternkarte mit Handy-Modus, Meteor-Kalender, Mondphasen, Kamera-Rechner und eigene Nachtfotos')]
 teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Neu auf der Seite')
              + '<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
              + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'
