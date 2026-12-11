@@ -308,6 +308,7 @@ b.append(P('<strong>Meine Einschätzung, nicht gemessen:</strong> Nach meinem Se
 b.append(P('Laut bayerischem Umweltministerium kann inzwischen mehr als die Hälfte der Europäer die Milchstraße nicht mehr sehen; die Himmelshelligkeit nimmt in Europa um 5–6 % pro Jahr zu.' + q(*LEIT)
            + ' Bayern hat zwei Gesetze gegen Lichtverschmutzung, etwa zur Anstrahlung öffentlicher Gebäude.' + q(*ANL)))
 
+WIN = ('DarkSky International: Antrag der Winklmoosalm (Reit im Winkl) als International Dark Sky Park, Januar 2018 (PDF)', 'https://darksky.org/app/uploads/2018/04/Winklmoosalm-IDSP-Application.pdf')
 SAT_IGB = ('IGB Berlin: „Night Watch“ – Satellitenbeobachtung der Lichtverschmutzung (VIIRS-Sensor sieht kein blaues Licht)', 'https://igb-berlin.de/en/node/13137')
 SAT_SQM = ('arXiv 2210.09177: Langzeittrends der Lichtverschmutzung aus SQM-Messungen – Vergleich mit VIIRS', 'https://arxiv.org/pdf/2210.09177')
 SAT_ATLAS = ('Falchi u. a. (2016), Science Advances: The new world atlas of artificial night sky brightness', 'https://www.science.org/doi/10.1126/sciadv.1600377')
@@ -323,6 +324,7 @@ b.append(UL([
 ]))
 b.append(P('<strong>Wofür die Karten trotzdem gut sind:</strong> Sie zeigen, aus welcher Richtung die Lichtglocken kommen – bei uns vor allem aus Norden (Miesbach, München) –, und sie liefern einen Vergleichswert. '
            'Sobald unsere eigenen Messreihen vorliegen, stellen wir sie hier neben den Modellwert. Liegt die Messung deutlich darüber oder darunter, ist das selbst ein Ergebnis.'))
+b.append(P('<strong>Ein Beispiel aus Bayern:</strong> Für die Winklmoosalm im Chiemgau sagte die Satellitenkarte rund 21,8 mag/arcsec² voraus. Gemessen wurden dort zwischen 2016 und 2018 Werte von 21,2 bis 21,8 – je nach Nacht, Jahreszeit, Luftfeuchte und Wolken. Das Modell lag also am oberen Ende; die Spanne zeigt erst eine Messreihe.' + q(*WIN)))
 b.append(P('Selbst nachsehen: <a href="https://www.lightpollutionmap.info/#zoom=12.00&lat=47.6701&lon=11.8540" target="_blank" rel="noopener">Lichtverschmutzungskarte an der Oberen Firstalm</a> (Modell, Punkt anklicken für den Schätzwert) · '
            '<a href="https://lighttrends.lightpollutionmap.info/" target="_blank" rel="noopener">Radiance Light Trends</a> (Satellitenhelligkeit eines Orts seit 2012 als Kurve). Beim Öffnen dieser Links gelten die Datenschutzregeln der jeweiligen Anbieter.'))
 
@@ -446,6 +448,14 @@ b.append(TAB(['Grundsatz', 'Was das konkret heißt'], [
     ['4. Gesteuert', 'Zeitschaltuhr oder Bewegungsmelder: an, wenn jemand da ist, sonst gedimmt oder aus.'],
     ['5. Warmes Licht', 'Warmweiße Leuchtmittel mit möglichst wenig Blauanteil.'],
 ]))
+b.append(P('<strong>Was in der Praxis schon viel bringt</strong> – oft mit wenig Geld, so wurde es zum Beispiel bei einem Sternenpark-Antrag in den Bayerischen Alpen Haus für Haus gemacht:' + q(*WIN)))
+b.append(UL([
+    'Strahler so neigen, dass sie waagrecht oder nach unten zeigen – nicht schräg in die Landschaft.',
+    'In unten offene Laternen LED-Reflektorlampen oder Lampen mit verspiegelter Kuppe schrauben: Dann fällt das Licht nach unten statt zur Seite.',
+    'Helle Leuchtmittel gegen warmweiße LED mit höchstens 3000 K und unter 500 Lumen tauschen; was heller ist, sollte voll abgeschirmt sein.',
+    'Seitlich strahlende Gläser teilweise lichtdicht abkleben, beleuchtete Schaukästen dimmen.',
+    'Bewegungsmelder kürzer und weniger empfindlich einstellen – und Lampen, die niemand braucht, abschalten oder abbauen.',
+]))
 b.append(P('In Bayern gibt es dazu klare Regeln: Himmelstrahler sind verboten, und künstliches Licht im Außenbereich soll Insekten nicht schaden.' + q(*BNS11A)
            + ' Fassaden öffentlicher Gebäude dürfen nach 23 Uhr nicht mehr angestrahlt werden.' + q(*LEIT)
            + ' Weniger Licht hilft nicht nur dem Himmel, sondern auch nachtaktiven Tieren wie Insekten, Fledermäusen und Zugvögeln.' + q(*NBGL)))
@@ -453,6 +463,7 @@ b.append(P('Wie hell der Himmel laut Satellitenmodell ist und wo die Grenzen sol
 
 b.append(H2('projekt', '🔭 Unser Weg zu einem geschützten Nachthimmel', 'Was wir vorhaben, was schon passiert ist – und was (noch) nicht.'))
 b.append(P('Langfristig möchten wir den Nachthimmel an der Oberen Firstalm schützen und das auch nachweisen können. Eine Website allein reicht dafür nicht: Entscheidend sind Messwerte, gute Beleuchtung vor Ort und Partner in der Region. Hier steht der ehrliche Stand.'))
+b.append(P('Wie so ein Weg aussehen kann, zeigt ein öffentlich einsehbarer Antrag aus Bayern: Zuerst stimmten die Grundeigentümer (eine Almgenossenschaft) zu, danach beschloss die Gemeinde Lichtregeln. Rund eineinhalb Jahre lang wurde regelmäßig gemessen, alle 240 Außenleuchten wurden Haus für Haus erfasst und großteils mit einfachen Mitteln umgerüstet – am Ende entsprachen mindestens 92 % den Vorgaben. Dazu kamen regelmäßige Sternführungen und Unterstützerbriefe aus der Region.' + q(*WIN)))
 b.append(TAB(['Schritt', 'Stand'], [
     ['✅ Idee und Informationsseite', 'Diese Seite, das Infoblatt und die Sternenjagd für Kinder gibt es.'],
     ['⏳ Messen', 'Ein Messgerät für die Himmelshelligkeit (Sky Quality Meter) ist beschafft bzw. unterwegs. Danach messen wir regelmäßig nach einem festen Protokoll – immer mit Datum, Uhrzeit, Mond und Bewölkung.'],
