@@ -158,7 +158,7 @@
   var gesamtDunkel = (dunkelE.getTime() - dunkelA.getTime()) / 3600e3;
   if (!(gesamtDunkel > 0)) { urteil.textContent = 'Heute Nacht wird es nicht richtig dunkel.'; }
   else if (typeof fetch === 'function') {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&forecast_days=4')
+    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&past_days=1&forecast_days=4')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) {
         var idx = {}; (j.hourly.time || []).forEach(function (t, i) { idx[t] = j.hourly.cloud_cover[i]; });
