@@ -5,7 +5,7 @@ import re, html
 F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
-NAV=[('#heute','❄️ Heute am Spitzing'),('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
+NAV=[('#heute','❄️ Heute am Spitzing'),('#rechner','🧮 Rechner'),('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
      ('#skigebiet','⛷️ Skigebiet'),('#langlauf','🎿 Langlauf'),('#lawine','⚠️ Lawine & Notruf'),('#ausruestung','🎒 Ausrüstung'),('#quellen','📚 Quellen')]
 
 def card(img, alt, kopf, titel, text, href):
@@ -91,6 +91,65 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
  '</div><script src="/js/winter-heute.js?v=20261211" defer></script></section>')
 
+import json as _json, winter_huetten_daten as _whd
+_HD=_json.dumps(_whd.lade(), ensure_ascii=False).replace('</','<\\/')
+FELD='padding:8px 10px;border:1px solid #94a3b8;border-radius:8px;font-size:1rem;width:100%;box-sizing:border-box;'
+LBL='display:block;font-size:.85rem;font-weight:700;color:#334155;margin-bottom:4px;'
+KASTEN='background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(15,23,42,.06);'
+def feld(id_,lbl,typ='number',wert='',extra=''): return f'<label style="{LBL}" for="{id_}">{lbl}</label><input id="{id_}" type="{typ}" value="{wert}" {extra} style="{FELD}">'
+RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-titel','🧮 Rechner für den Wintertag')+
+ P('Alles rechnet direkt in deinem Browser. Die Formeln und Quellen stehen jeweils darunter.')+
+ '<style>body.nur-packliste *{visibility:hidden}body.nur-packliste #p-box,body.nur-packliste #p-box *{visibility:visible}body.nur-packliste #p-box{position:absolute;left:0;top:0;width:100%}'
+ '#k-bar{height:14px;border-radius:7px;background:linear-gradient(90deg,#7f1d1d 0%,#dc2626 11%,#ea580c 23%,#ca8a04 42%,#16a34a 69%,#16a34a 100%);position:relative;margin:10px 0 4px}'
+ '#k-pfeil{position:absolute;top:-6px;width:14px;height:26px;border-radius:4px;background:#0f172a;border:2px solid #fff;transition:left .3s}</style>'
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
+ # Kälte
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🥶 Kälte-Rechner</h3>'
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">'
+ '<div>'+feld('k-temp','Temperatur (°C)',wert='-8',extra='step="1"')+'</div><div>'+feld('k-wind','Wind (km/h)',wert='30',extra='step="1" min="0"')+'</div></div>'
+ '<button type="button" id="k-jetzt" style="margin-top:8px;padding:7px 12px;border:0;border-radius:8px;background:#1e3a8a;color:#fff;font-weight:700;cursor:pointer;">Jetzt an der Firstalm übernehmen</button>'
+ '<div id="k-bar"><div id="k-pfeil"></div></div><div style="display:flex;justify-content:space-between;font-size:.72rem;color:#64748b;"><span>−55</span><span>−40</span><span>−28</span><span>−10</span><span>+10 °C</span></div>'
+ '<div id="k-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Windchill-Formel des kanadischen Wetterdienstes und des US-Wetterdienstes (2001), gültig bis 10 °C und ab 4,8 km/h Wind. Risikostufen nach Environment Canada. Sonne kann die Kälte deutlich abmildern.</p></div>'
+ # Aufstieg
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">⛰️ Aufstiegs-Rechner</h3>'
+ f'<label style="{LBL}" for="a-art">Unterwegs mit</label><select id="a-art" style="{FELD}"><option value="ski">Tourenski</option><option value="schuh">Schneeschuhen / zu Fuß</option></select>'
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;"><div>'+feld('a-hm','Höhenmeter bergauf',wert='800',extra='min="0" step="10"')+'</div><div>'+feld('a-km','Strecke bis Gipfel (km)',wert='5',extra='min="0" step="0.5"')+'</div></div>'
+ f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;"><div><label style="{LBL}" for="a-tempo">Tempo</label><select id="a-tempo" style="{FELD}"><option value="0.8">gemütlich</option><option value="1" selected>normal (Richtwert)</option><option value="1.33">sportlich</option></select></div>'
+ f'<div><label style="{LBL}" for="a-neu">Spur</label><select id="a-neu" style="{FELD}"><option value="0">gespurt</option><option value="1">etwas Neuschnee</option><option value="2">selbst spuren</option></select></div></div>'
+ '<div id="a-out" style="margin-top:12px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Richtwerte: 300 Hm pro Stunde bergauf, dazu 4 km/h mit Ski oder 3 km/h mit Schneeschuhen; der kleinere Zeitwert zählt halb. Abfahrt mit Ski etwa ein Drittel der Aufstiegszeit, Abstieg zu Fuß 500 Hm pro Stunde. Pausen: 15 Minuten alle zwei Stunden plus 30 Minuten am Gipfel. Der Neuschnee-Zuschlag ist unsere eigene Schätzung.</p></div>'
+ # Umkehrzeit
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">⏱️ Umkehrzeit-Rechner</h3>'
+ '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div>'+feld('u-datum','Datum','date')+'</div><div>'+feld('u-ab','Rückweg (Minuten)',wert='60',extra='min="0" step="5"')+'</div></div>'
+ '<div style="margin-top:8px;">'+feld('u-puffer','Puffer (Minuten)',wert='30',extra='min="0" step="5"')+'</div>'
+ '<label style="display:flex;gap:8px;align-items:center;margin-top:8px;font-size:.9rem;"><input type="checkbox" id="u-schatten" checked> Im Tal oder Nordhang: Sonne verschwindet etwa 30 Minuten früher</label>'
+ '<div id="u-out" style="margin-top:10px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Sonnenzeiten für die Obere Firstalm, berechnet mit der Bibliothek astronomy-engine. Der Rückweg übernimmt automatisch den Wert aus dem Aufstiegs-Rechner, bis du selbst etwas einträgst. Die 30 Minuten Bergschatten sind eine grobe Annahme.</p></div>'
+ '</div>'
+ # Packliste
+ f'<div id="p-box" style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#1e3a8a;">🎒 Winter-Packliste</h3>'
+ f'<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;"><select id="p-art" style="{FELD}width:auto;"><option value="rodeln">Rodeln</option><option value="wandern" selected>Winterwandern</option><option value="schneeschuh">Schneeschuh</option><option value="ski">Skitour</option></select>'
+ '<label style="display:flex;gap:6px;align-items:center;"><input type="checkbox" id="p-kalt"> unter −10 °C</label>'
+ '<button type="button" id="p-druck" style="padding:7px 12px;border:0;border-radius:8px;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">🖨️ Drucken</button>'
+ '<button type="button" id="p-reset" style="padding:7px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;cursor:pointer;">Haken zurücksetzen</button></div>'
+ '<p id="p-stand" style="font-weight:700;color:#14532d;margin:10px 0 6px;"></p>'
+ '<div id="p-liste" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Deine Haken merkt sich nur dein Browser auf diesem Gerät.</p></div>'
+ # Hütten
+ f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#1e3a8a;">🏠 Welche Hütte hat heute offen?</h3>'
+ f'<div style="display:flex;flex-wrap:wrap;gap:10px;"><input type="date" id="h-datum" style="{FELD}width:auto;"><select id="h-bereich" style="{FELD}width:auto;"></select></div>'
+ '<p id="h-stand" style="font-weight:700;color:#14532d;margin:10px 0 6px;"></p>'
+ '<div id="h-liste" style="display:grid;gap:6px;max-height:460px;overflow-y:auto;padding-right:4px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Alle Hütten aus unserem <a href="/huetten.html">Hüttenführer</a>, die auch im Winter offen haben. Grundlage sind die dort genannten Ruhetage – Feiertage, Betriebsurlaub und Wetter kann der Rechner nicht kennen. Vorher anrufen.</p></div>'
+ # Rodelwetter
+ f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#1e3a8a;">🌙 Rodelwetter heute Abend an der Firstalm</h3>'
+ '<div id="rodelwetter" style="line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div></div>'
+ '<p style="font-size:.85rem;margin:8px 0 0;">Mehr zur Bahn: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · Wildtiere: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete und offizielle Karten</a></p></div>'
+ '<script>window.WINTER_HUETTEN='+_HD+';</script>'
+ '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261211" defer></script><script src="/js/winter-rechner.js?v=20261211" defer></script>'
+ '</section>')
+
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -101,6 +160,7 @@ body.append('<nav class="kat-nav" aria-label="Winter-Bereiche" style="background
             ''.join(f'<a href="{h}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for h,t in NAV)+'</nav>')
 body.append('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:10px 14px;border-radius:10px;color:#1f2933;margin-bottom:8px;"><strong style="color:#991b1b;">Vor jeder Tour:</strong> <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen · Notruf 112 · <a href="#lawine">mehr zu Lawine &amp; Notruf</a></div>')
 body.append(HEUTE)
+body.append(RECHNER)
 body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am Spitzingsee oder an den Firstalmen. Schwierigkeiten nach den angegebenen Tourenportalen; Höhenmeter jeweils vom genannten Startpunkt.')+GRID+''.join(ski)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
 body.append(H2('schneeschuh','👣 Schneeschuh &amp; Winterwandern')+P('Bei festgetretener Spur reichen oft Winterschuhe mit Grödeln; Schneeschuhe lohnen sich nach Neuschnee und abseits der Wege.')+GRID+''.join(schuh)+'</div>')
