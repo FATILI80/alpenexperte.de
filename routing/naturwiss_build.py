@@ -112,7 +112,6 @@ moore = (b, q3)
 q4 = q
 BWP = ('Bergwaldprojekt – Dossier Schliersee (PDF)', 'https://bergwaldprojekt.de/sites/default/files/bwp_schliersee_dossier.pdf')
 N2K = ('BaySF – Natura-2000-Gebiete im Forstbetrieb Schliersee (Stand 01.12.2025, PDF)', 'https://www.baysf.de/index.php/system/files/doc/natura-2000-schliersee.pdf')
-SCH = ('BaySF – Schaufütterung Spitzingsee (PDF)', 'https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf')
 BWR = ('LWF aktuell 1/2019 – Die Bergwaldrichtlinie der BaySF (PDF)', 'https://lfl.bayern.de/mam/cms04/waldbau-bergwald/dateien/a120_bergwaldrichtlinie_baysf.pdf')
 JVS = ('Jahrbuch Verein zum Schutz der Bergwelt 72 (2007): Staatswald im Hochgebirge (PDF)', 'https://www.zobodat.at/pdf/Jb-Verein-Schutz-Bergwelt_72_2007_0133-0140.pdf')
 LSG = ('Landkreis Miesbach – Verordnung LSG „Spitzingsee und Umgebung“ (Entwurf, PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6641_1.PDF?1763630337')
@@ -125,9 +124,6 @@ b.append(GRID([
       'Der Forstbetrieb reicht vom Voralpenland bis in die Kalkalpen und ist vor allem mit der Sanierung der Schutzwälder betraut.' + q4(*BWP),
       [('Natura 2000', 'Er ist an 10 FFH-Gebieten und einem Vogelschutzgebiet mit rund 14.680 ha beteiligt – etwa 43 % seiner Fläche' + q4(*N2K)),
        ('Bergwaldprojekt', 'Freiwillige arbeiten seit 2006 im Forstbetrieb, bauen Steige und pflegen den Wald' + q4(*BWP))], icon='🌲'),
- CARD('schaufuetterung', 'Schaufütterung Spitzingsee', 'Rotwild im Winter',
-      'Im Wintergatter der Staatsforsten am Spitzingsee verbringen rund 50 Stück Rotwild den Winter. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0).' + q4(*SCH),
-      [('Hinweis', 'Termine können sich ändern – vorher beim Forstbetrieb Schliersee nachfragen')], icon='🦌'),
  CARD('lsg', 'Landschaftsschutzgebiet', '„Spitzingsee und Umgebung“',
       'Der Landkreis Miesbach hat eine neue Verordnung für das rund 3.234 ha große Landschaftsschutzgebiet ausgelegt; prägend sind Spitzingsee, Rote Valepp und die umliegenden Berge mit zahlreichen Almen.' + q4(*LSG), [], icon='📜'),
 ]))

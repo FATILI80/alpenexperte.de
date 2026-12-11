@@ -53,7 +53,6 @@ b.append(H2('winter', '🛷 Im Winter'))
 b.append(UL([
     '<b>Rodeln:</b> Die <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn an der Oberen Firstalm</a> mit rund 1000 Leihschlitten – und über 30 weitere Bahnen mit Schwierigkeit und Länge auf der Seite <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a>.',
     '<b>Spitzingsee im Winter:</b> Der Rundweg ist geräumt' + q(*PT) + ', am Spielplatz kann man im Schnee toben' + q(*SV_SP) + '.',
-    '<b>Hirsche beim Füttern zuschauen:</b> Bei der Rotwild-Schaufütterung der Staatsforsten am Spitzingsee kommen rund 50 Tiere ans Futter, ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich' + q('BaySF – Schaufütterung Spitzingsee (Faltblatt, PDF)', 'https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf') + '. Treffpunkt an der Roten Valepp südlich des Sees; Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0).',
     '<b>Schneelage vorher prüfen:</b> <a href="/wetter-webcams.html#schnee">Schneelage &amp; Webcams</a>.',
 ]))
 b.append(H2('tipps', '🎒 Tipps aus dem Alltag auf der Alm'))

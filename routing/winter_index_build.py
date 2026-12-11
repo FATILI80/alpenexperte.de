@@ -9,7 +9,7 @@ KAPITEL=[
  ('k-live','❄️ Heute &amp; live','Ampel, Messwerte Brecherspitz, Schneefallgrenze, Neuschnee, Föhn, bester Tag, Schneehöhen, Countdown',['heute','wetter-plus','countdown'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben &amp; Natur','Schaufütterung, Ruhezeiten der Wildtiere, Spuren bestimmen, Abendhimmel, Fotolicht',['schaufuetterung','ruhezeiten','spuren','winterhimmel','fotolicht'],False),
+ ('k-erleben','🦌 Erleben &amp; Natur','Ruhezeiten der Wildtiere, Spuren bestimmen, Abendhimmel, Fotolicht',['ruhezeiten','spuren','winterhimmel','fotolicht'],False),
  ('k-familie','⛄ Familie &amp; Winterabend','Winterabend planen, Schneemann-Rechner, Winter-Bingo',['abendplan','familie','bingo'],False),
  ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs-Wahl',['alltag'],False),
  ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Rodelbahnen, Schneewinter',['labor'],False),
@@ -61,8 +61,7 @@ SKIG=[('Höhe','983–1.570 m'),('Lifte','10 Bahnen und Lifte (manche Portale z�
 tab='<table style="width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0;">'+''.join(
     f'<tr><th style="text-align:left;padding:7px 10px;border-bottom:1px solid #e5e7eb;width:28%;color:#14532d;vertical-align:top;">{E(k)}</th><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#1f2933;">{E(v)}</td></tr>' for k,v in SKIG)+'</table>'
 
-QUELLEN=[('Bayerische Staatsforsten – Schaufütterung Spitzingsee (Faltblatt, PDF)','https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf'),('skiresort.info – Skigebiet Spitzingsee-Tegernsee','https://www.skiresort.info/ski-resort/spitzingsee-tegernsee'),
- ('skiresort.info – Taubensteinbahn, geschlossen 2015','https://skiresort.info/ski-resort/spitzingsee-tegernsee/ski-lifts/l1847'),
+QUELLEN=[('skiresort.info – Taubensteinbahn, geschlossen 2015','https://skiresort.info/ski-resort/spitzingsee-tegernsee/ski-lifts/l1847'),
  ('muenchen.de – Skigebiet Spitzingsee: zehn Bahnen und Lifte','https://www.muenchen.de/freizeit/skigebiete/skigebiet-spitzingsee'),
  ('wetteronline.de – Spitzingsee-Tegernsee: 983–1.570 m, 10 Lifte, 20 km','https://www.wetteronline.de/schneehoehen-gebiet/deutschland/bayerische-voralpen-spitzingsee-tegernsee'),
  ('schneehoehen.de – Spitzingsee-Tegernsee: 14,2 km Pisten','https://www.schneehoehen.de/skigebiete/info/spitzingsee-stuempfling-taubenstein'),
@@ -157,7 +156,7 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  '<div id="rodelwetter" style="line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div></div>'
  '<p style="font-size:.85rem;margin:8px 0 0;">Mehr zur Bahn: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · Wildtiere: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete und offizielle Karten</a></p></div>'
  '<script>window.WINTER_HUETTEN='+_HD+';</script>'
- '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261211" defer></script><script src="/js/winter-rechner.js?v=20261211" defer></script>'
+ '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261211" defer></script><script src="/js/winter-rechner.js?v=20261212" defer></script>'
  '</section>')
 
 import ast as _ast
@@ -200,7 +199,7 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<p style="margin:0 0 8px;">Wie viel Neuschnee fiel in den letzten Wintern an der Oberen Firstalm – und wie kalt war es? Lädt rund 16 Jahre Wetterarchiv.</p>'
  '<button type="button" id="w-laden" style="padding:8px 14px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Archiv laden</button><div id="w-grafik" style="margin-top:10px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: Open-Meteo Historical Weather API (ERA5-Reanalyse von Copernicus/ECMWF). Das Modellraster ist grob (rund 10–25 km), Berge werden geglättet – die Werte zeigen Jahr-zu-Jahr-Unterschiede, keine exakte Messung an der Alm.</p></div>'
- '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script><script src="/js/winter-paket3.js?v=20261211" defer></script></section>')
+ '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script><script src="/js/winter-paket3.js?v=20261212" defer></script></section>')
 
 ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast, Handy-Akku, Wachs')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
@@ -282,8 +281,8 @@ BINGO=('<section id="bingo" style="scroll-margin-top:140px;">'+H2('bingo-titel',
  '<p id="bg-stand" style="font-weight:700;color:#15803d;margin:8px 0;"></p>'
  '<button type="button" id="bg-neu" style="padding:7px 12px;border:0;border-radius:8px;background:#14532d;color:#fff;font-weight:700;cursor:pointer;margin-right:6px;">🔀 Neue Karte</button><button type="button" id="bg-druck" style="padding:7px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;cursor:pointer;">🖨️ Drucken</button></div></section>')
 COUNTDOWN=('<section id="countdown" style="scroll-margin-top:140px;">'+H2('countdown-titel','⏳ Wie lange noch? Termine im Winter')+
- '<div id="cd-liste" style="display:grid;gap:6px;"></div><p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Aktualisiert sich jeden Tag von selbst. Termine aus unseren Seiten zu Sternenhimmel, Skigebiet, Schaufütterung und Wildschutz.</p>'
- '<script src="/js/winter-paket4.js?v=20261211" defer></script></section>')
+ '<div id="cd-liste" style="display:grid;gap:6px;"></div><p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Aktualisiert sich jeden Tag von selbst. Termine aus unseren Seiten zu Sternenhimmel, Skigebiet und Wildschutz.</p>'
+ '<script src="/js/winter-paket4.js?v=20261212" defer></script></section>')
 
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
@@ -309,8 +308,6 @@ body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skig
             '<p><a href="/content/skigebiete/index.html">→ Skigebiet-Guide</a> · Saisonzeiten und Liftstatus tagesaktuell bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</p>')
 body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen an den <strong>Valepper Almen</strong>: die Valepper-Almen-Loipe ist rund 6,5 km lang, startet am Roßkopfweg (ca. 1.100 m), ist klassisch und für Skating gespurt und läuft teils entlang der Roten Valepp. Das Langlaufzentrum liegt an der Albert-Link-Hütte. '
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
-body.append(H2('schaufuetterung','🦌 Rotwild-Schaufütterung')+P('Im Wintergatter der Bayerischen Staatsforsten am Spitzingsee überwintern rund 50 Stück Rotwild. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees; die Valepper Straße ist für Autos gesperrt. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0). Gut mit Kindern; rund ums Gatter gilt im Winter ein Wildschutzgebiet, also auf den Wegen bleiben.')+'<p><a href="https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf" target="_blank" rel="noopener">Faltblatt der Staatsforsten (PDF)</a> · <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a></p>')
-body.append('<p id="sf-heute" style="font-weight:700;background:#fef3c7;border-radius:10px;padding:10px 12px;"></p><script>(function(){var h=new Date(),d=new Date(h.getFullYear(),h.getMonth(),h.getDate()),w=d.getDay(),e=document.getElementById("sf-heute");function D(y,m,t){return new Date(y,m-1,t);}var t="";if(d>=D(2026,12,22)&&d<=D(2027,1,6))t="🟢 Heute ist Schaufütterung – ab 15 Uhr (in den Weihnachtsferien täglich).";else if(d>D(2027,1,6)&&d<D(2027,2,4))t=(w===0||w>=4)?"🟢 Heute ist Schaufütterung – ab 15 Uhr (Donnerstag bis Sonntag).":"⚪ Heute keine Schaufütterung – sie ist bis Fasching nur Donnerstag bis Sonntag.";else if(d>=D(2027,2,4)&&d<=D(2027,2,9))t="🟢 Faschingswoche: Schaufütterung täglich ab 15 Uhr.";else if(d<D(2026,12,22))t="⏳ Die Schaufütterung beginnt am 22. Dezember – noch "+Math.round((D(2026,12,22)-d)/864e5)+" Tage.";else t="⚪ Die Schaufütterung ist für diesen Winter vorbei.";e.textContent=t+" Laut Faltblatt der Staatsforsten, ohne Gewähr – vorher erfragen.";})();</script>')
 body.append(RUHE)
 body.append(SPUREN)
 body.append(HIMMELP)

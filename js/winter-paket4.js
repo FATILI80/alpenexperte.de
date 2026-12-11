@@ -75,7 +75,7 @@
   ['wa-an', 'wa-pers', 'wa-leih'].forEach(function (i) { var e = $(i); if (e) { e.addEventListener('input', abend); e.addEventListener('change', abend); } }); abend();
 
   /* ---------- Countdown ---------- */
-  var TERMINE = [['🌑', 'Längste Nacht (Wintersonnenwende)', '2026-12-21'], ['🦌', 'Start Rotwild-Schaufütterung', '2026-12-22'], ['🎄', 'Heiligabend', '2026-12-24'], ['🎆', 'Silvester', '2026-12-31'],
+  var TERMINE = [['🌑', 'Längste Nacht (Wintersonnenwende)', '2026-12-21'], ['🎄', 'Heiligabend', '2026-12-24'], ['🎆', 'Silvester', '2026-12-31'],
     ['☄️', 'Quadrantiden-Maximum (Nacht 3./4.1.)', '2027-01-03'], ['🎭', 'Faschingsdienstag', '2027-02-09'], ['🌷', 'Frühlingsanfang', '2027-03-20'], ['⛷️', 'Geplantes Saisonende Skigebiet', '2027-04-04'], ['🐦', 'Ende Betretungsverbot Wildschutzgebiete', '2027-07-14']];
   function countdown() {
     if (!$('cd-liste')) return;

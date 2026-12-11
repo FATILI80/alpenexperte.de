@@ -90,7 +90,6 @@ NEU = [('11.12.2026', '/content/winter/index.html#k-erleben', 'Winter: Spuren im
        ('11.12.2026', '/content/winter/wildschutzgebiete.html#karte', 'Karte der amtlichen Schutzgebiete am Spitzingsee'),
        ('10.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel neu gegliedert: 7 Kapitel, die Nacht Stunde für Stunde, heute/morgen/übermorgen im Vergleich, Satellitendaten, gutes Außenlicht, unser Projektstand'),
        ('10.12.2026', '/content/winter/firstalm-rodelbahn.html#abend', 'Winterabend an der Oberen Firstalm planen – mit Menü-Tipp'),
-       ('10.12.2026', '/content/winter/index.html#schaufuetterung', 'Rotwild-Schaufütterung am Spitzingsee: Termine und Treffpunkt'),
        ('10.12.2026', '/suche.html', 'Suche über alle Seiten'),
        ('10.12.2026', '/gravel.html#werkzeuge', 'Gravel: Tour-Finder, Wetter-Ampel, Karte aller Touren und Fahrzeit bis Sonnenuntergang'),
        ('10.12.2026', '/content/mtb/index.html#werkzeuge', 'MTB: 31 Touren mit Finder, Ampel und Karte'),

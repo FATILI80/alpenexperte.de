@@ -15,7 +15,7 @@
     var W = (T <= 10 && V >= 4.8) ? 13.12 + 0.6215 * T - 11.37 * Math.pow(V, 0.16) + 0.3965 * T * Math.pow(V, 0.16) : T;
     var stufe, farbe, rat;
     if (W > -10) { stufe = 'Geringes Erfrierungsrisiko'; farbe = '#16a34a'; rat = 'Mütze, Handschuhe, winddichte Jacke reichen meist.'; }
-    else if (W > -28) { stufe = 'Geringes Risiko, aber unangenehm'; farbe = '#ca8a04'; rat = 'Zwiebelprinzip, winddichte Außenschicht, Ersatzhandschuhe, warmer Tee. Bei langem Stehen (Lift, Schaufütterung) kühlt man schnell aus.'; }
+    else if (W > -28) { stufe = 'Geringes Risiko, aber unangenehm'; farbe = '#ca8a04'; rat = 'Zwiebelprinzip, winddichte Außenschicht, Ersatzhandschuhe, warmer Tee. Bei langem Stehen (Lift, Warten an der Bahn) kühlt man schnell aus.'; }
     else if (W > -40) { stufe = 'Erfrierung ungeschützter Haut in 10–30 Minuten möglich'; farbe = '#ea580c'; rat = 'Gesicht schützen (Buff, Sturmhaube), Finger, Zehen, Nase und Ohren regelmäßig auf Taubheit oder weiße Flecken prüfen, in Bewegung bleiben.'; }
     else if (W > -48) { stufe = 'Erfrierung in 5–10 Minuten möglich'; farbe = '#dc2626'; rat = 'Keine Haut frei lassen, Tour kurz halten oder verschieben.'; }
     else { stufe = 'Erfrierung in 2–5 Minuten oder schneller'; farbe = '#7f1d1d'; rat = 'Draußen gefährlich – drinnen bleiben.'; }

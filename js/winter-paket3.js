@@ -63,7 +63,7 @@
     { n: 'Feldhase', typ: 'pfote', cm: [4, 6], kr: false, bild: 'hase', t: 'Typisches Y: Die langen Hinterläufe landen beim Hoppeln vor den beiden hintereinander liegenden Vorderläufen.' },
     { n: 'Eichhörnchen', typ: 'pfote', cm: [2, 4.5], kr: true, bild: 'vierer', t: 'Viererspur: die Hinterpfoten nebeneinander vor den Vorderpfoten; endet oft an einem Baum.' },
     { n: 'Reh', typ: 'huf', cm: [4, 5], kr: false, bild: 'huf', t: 'Zwei schmale, spitz zulaufende Schalen, etwa 4–5 cm lang und 3 cm breit. Häufigste Huftierspur.' },
-    { n: 'Rothirsch', typ: 'huf', cm: [6, 10], kr: false, bild: 'huf', t: 'Wie beim Reh, aber deutlich größer und runder. Am Spitzingsee etwa im Umfeld des Wintergatters.' }
+    { n: 'Rothirsch', typ: 'huf', cm: [6, 10], kr: false, bild: 'huf', t: 'Wie beim Reh, aber deutlich größer und runder.' }
   ];
   function spurbild(art, dick) {
     var s = '', i;
