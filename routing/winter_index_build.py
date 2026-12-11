@@ -9,8 +9,9 @@ KAPITEL=[
  ('k-live','❄️ Heute &amp; live','Ampel, Messwerte vom Brecherspitz, Schneefallgrenze, Neuschnee, Nebelmeer',['heute'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben','Rotwild-Schaufütterung',['schaufuetterung'],False),
- ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodelbahnen, Schneewinter',['labor'],False),
+ ('k-erleben','🦌 Erleben &amp; Familie','Rotwild-Schaufütterung, Schneemann-Rechner',['schaufuetterung','familie'],False),
+ ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs-Wahl',['alltag'],False),
+ ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Rodelbahnen, Schneewinter',['labor'],False),
  ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Lawine und Notruf, Ausrüstung, weitere Themen',['lawine','ausruestung','mehr'],False),
 ]
 NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
@@ -182,6 +183,12 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<div id="s-grafik" style="margin-top:8px;"></div><p id="s-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Druck = Gewichtskraft ÷ Auflagefläche, beim Gehen auf einem Fuß. Flächen grob geschätzt (Sohle ca. 300 cm², Schneeschuh ca. 1.000 cm², Tourenski ca. 1.600 cm²). Wie tief du wirklich einsinkst, hängt stark vom Schnee ab – die Grafik zeigt nur das Verhältnis.</p></div>'
  '</div>'
+ f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">🚀 Rodel-Physik: Wie schnell wird man?</h3>'
+ f'<label style="{LBL}" for="rp-bahn">Bahn</label><select id="rp-bahn" style="{FELD}margin-bottom:8px;"></select>'
+ +regler('rp-gef','Gefälle',3,40,1,12)+regler('rp-kg','Gewicht mit Rodel',20,130,1,80)+
+ f'<label style="{LBL}" for="rp-mu">Untergrund</label><select id="rp-mu" style="{FELD}"><option value="0.02">hart / vereist</option><option value="0.05" selected>griffiger Schnee</option><option value="0.1">weicher, nasser Schnee</option></select>'
+ '<div id="rp-out" style="margin-top:10px;"></div><div id="rp-grafik" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hangabtrieb minus Reibung minus Luftwiderstand, ohne Bremsen und Kurven. Reibungszahlen als grobe Richtwerte (Physik-Lehrbücher nennen für Kufen und Ski auf Schnee Werte um 0,02–0,1), Luftwiderstand eines sitzenden Rodlers geschätzt (c<sub>w</sub>·A ≈ 0,4 m²). Das Gefälle der Bahnen ist ein Mittelwert.</p></div>'
  f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">🛷 Rodelbahnen im Vergleich</h3>'
  f'<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;"><label><input type="checkbox" id="r-licht"> 💡 beleuchtet</label><label><input type="checkbox" id="r-lift"> 🚡 mit Lift</label>'
  f'<select id="r-sort" style="{FELD}width:auto;"><option value="km">längste zuerst</option><option value="hm">meiste Höhenmeter</option><option value="gef">steilste zuerst</option><option value="auf">kürzester Aufstieg</option></select></div>'
@@ -192,7 +199,26 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<p style="margin:0 0 8px;">Wie viel Neuschnee fiel in den letzten Wintern an der Oberen Firstalm – und wie kalt war es? Lädt rund 16 Jahre Wetterarchiv.</p>'
  '<button type="button" id="w-laden" style="padding:8px 14px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Archiv laden</button><div id="w-grafik" style="margin-top:10px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: Open-Meteo Historical Weather API (ERA5-Reanalyse von Copernicus/ECMWF). Das Modellraster ist grob (rund 10–25 km), Berge werden geglättet – die Werte zeigen Jahr-zu-Jahr-Unterschiede, keine exakte Messung an der Alm.</p></div>'
- '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script></section>')
+ '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script></section>')
+
+ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast, Handy-Akku, Wachs')+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🏠 Wie schwer ist der Schnee?</h3>'+regler('sl-cm','Schneehöhe',5,200,5,40)+
+ f'<label style="{LBL}" for="sl-art">Schnee</label><select id="sl-art" style="{FELD}"><option value="neu">Neuschnee (locker)</option><option value="alt" selected>gesetzter Altschnee</option><option value="nass">nasser Schnee</option></select>'
+ +regler('sl-m2','Fläche (Dach, Auto, Terrasse)',2,200,1,40)+'<div id="sl-grafik" style="margin-top:8px;"></div><div id="sl-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mittlere Dichten nach der Anleitung des Lawinenwarndienstes Bayern zum Abschätzen der Schneelast: Neuschnee etwa 100 kg/m³, gesetzter Altschnee 300, stark durchnässter Schnee 500. 1 kg pro m² entspricht 1 mm Wasser. Für die Statik eines Daches zählt nur der Fachmann.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">📱 Hält der Handy-Akku?</h3>'+regler('ak-t','Temperatur am Handy',-25,20,1,-10)+regler('ak-pro','Akkustand jetzt',5,100,5,80)+
+ '<div style="margin-top:6px;">'+feld('ak-std','Laufzeit bei voller Ladung im Warmen (Stunden)',wert='10',extra='min="1" step="1"')+'</div><div id="ak-out" style="margin-top:10px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Grobe Näherung: Laut Battery University (Cadex) liefert ein Lithium-Ionen-Akku bei −18 °C nur noch etwa die Hälfte; dazwischen rechnen wir linear. Hersteller wie Apple nennen 0–35 °C als Betriebsbereich. Echte Werte hängen von Handy und Akku-Alter ab.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🎿 Welches Wachs?</h3>'+regler('wx-t','Lufttemperatur',-25,8,1,-5)+
+ '<label style="display:flex;gap:8px;align-items:center;margin-top:6px;"><input type="checkbox" id="wx-neu"> frischer Neuschnee</label><div id="wx-out" style="margin-top:10px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Wachse sind nach Schneetemperatur eingeteilt – meist warm/nass, mittel (etwa 0 bis −8 °C) und kalt (ab etwa −10 °C). Die Farben unterscheiden sich je nach Hersteller; maßgeblich ist die Angabe auf der Packung.</p></div>'
+ '</div></section>')
+FAMILIE=('<section id="familie" style="scroll-margin-top:140px;">'+H2('familie-titel','⛄ Für Familien: Schneemann-Rechner')+
+ f'<div style="{KASTEN}">'+regler('sm-d','Durchmesser der untersten Kugel',30,150,5,80)+
+ f'<label style="{LBL}" for="sm-art">Schnee</label><select id="sm-art" style="{FELD}"><option value="300">gut gepappt (ca. 300 kg/m³)</option><option value="500" selected>nasser Pappschnee (ca. 500 kg/m³)</option><option value="150">lockerer Schnee – hält kaum</option></select>'
+ '<div id="sm-grafik" style="margin-top:10px;"></div><p id="sm-out" style="margin:8px 0 0;"></p>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Kugelvolumen mal Schneedichte, Kugeln im Verhältnis 1 : 0,72 : 0,5. Gerollter Pappschnee ist meist nass und schwer – deshalb wiegt schon ein mittlerer Schneemann mehr als ein Erwachsener.</p></div></section>')
 
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
@@ -218,6 +244,8 @@ body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen a
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(H2('schaufuetterung','🦌 Rotwild-Schaufütterung')+P('Im Wintergatter der Bayerischen Staatsforsten am Spitzingsee überwintern rund 50 Stück Rotwild. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees; die Valepper Straße ist für Autos gesperrt. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0). Gut mit Kindern; rund ums Gatter gilt im Winter ein Wildschutzgebiet, also auf den Wegen bleiben.')+'<p><a href="https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf" target="_blank" rel="noopener">Faltblatt der Staatsforsten (PDF)</a> · <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a></p>')
 body.append('<p id="sf-heute" style="font-weight:700;background:#fef3c7;border-radius:10px;padding:10px 12px;"></p><script>(function(){var h=new Date(),d=new Date(h.getFullYear(),h.getMonth(),h.getDate()),w=d.getDay(),e=document.getElementById("sf-heute");function D(y,m,t){return new Date(y,m-1,t);}var t="";if(d>=D(2026,12,22)&&d<=D(2027,1,6))t="🟢 Heute ist Schaufütterung – ab 15 Uhr (in den Weihnachtsferien täglich).";else if(d>D(2027,1,6)&&d<D(2027,2,4))t=(w===0||w>=4)?"🟢 Heute ist Schaufütterung – ab 15 Uhr (Donnerstag bis Sonntag).":"⚪ Heute keine Schaufütterung – sie ist bis Fasching nur Donnerstag bis Sonntag.";else if(d>=D(2027,2,4)&&d<=D(2027,2,9))t="🟢 Faschingswoche: Schaufütterung täglich ab 15 Uhr.";else if(d<D(2026,12,22))t="⏳ Die Schaufütterung beginnt am 22. Dezember – noch "+Math.round((D(2026,12,22)-d)/864e5)+" Tage.";else t="⚪ Die Schaufütterung ist für diesen Winter vorbei.";e.textContent=t+" Laut Faltblatt der Staatsforsten, ohne Gewähr – vorher erfragen.";})();</script>')
+body.append(FAMILIE)
+body.append(ALLTAG)
 body.append(LABOR)
 body.append(H2('lawine','⚠️ Lawine &amp; Notruf')+LAW)
 body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
