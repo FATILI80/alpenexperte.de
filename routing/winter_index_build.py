@@ -6,10 +6,10 @@ F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
 KAPITEL=[
- ('k-live','❄️ Heute &amp; live','Ampel, Messwerte vom Brecherspitz, Schneefallgrenze, Neuschnee, Nebelmeer',['heute'],True),
+ ('k-live','❄️ Heute &amp; live','Ampel, Messwerte vom Brecherspitz, Schneefallgrenze, Neuschnee, Nebelmeer, Föhn, bester Tag, Schneehöhen',['heute','wetter-plus'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben &amp; Familie','Rotwild-Schaufütterung, Schneemann-Rechner',['schaufuetterung','familie'],False),
+ ('k-erleben','🦌 Erleben &amp; Familie','Rotwild-Schaufütterung, Ruhezeiten der Wildtiere, Schneemann-Rechner',['schaufuetterung','ruhezeiten','familie'],False),
  ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs-Wahl',['alltag'],False),
  ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Rodelbahnen, Schneewinter',['labor'],False),
  ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Lawine und Notruf, Ausrüstung, weitere Themen',['lawine','ausruestung','mehr'],False),
@@ -220,6 +220,21 @@ FAMILIE=('<section id="familie" style="scroll-margin-top:140px;">'+H2('familie-t
  '<div id="sm-grafik" style="margin-top:10px;"></div><p id="sm-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Kugelvolumen mal Schneedichte, Kugeln im Verhältnis 1 : 0,72 : 0,5. Gerollter Pappschnee ist meist nass und schwer – deshalb wiegt schon ein mittlerer Schneemann mehr als ein Erwachsener.</p></div></section>')
 
+WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wetter-plus-titel','🌦️ Wetter-Extras: Föhn, bester Tag, Tauwetter, Schneehöhen')+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
+ f'<div id="fo-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#7c3aed;">🌬️ Föhn-Check</h3><div id="fo-grafik"></div><div id="fo-out" style="margin-top:8px;">Lade …</div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Luftdruck-Unterschied zwischen Bozen und Innsbruck (Modellprognose Open-Meteo). Als Faustregel für Föhn am bayerischen Alpenrand gelten etwa 4 hPa, ab 8 hPa wird es heftig; schon ab 3–4 hPa kann es örtlich föhnig sein (DHV, Meteorologe Michael Sachweh).</p></div>'
+ f'<div id="bt-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#15803d;">🏆 Bester Wintertag der Woche</h3><div id="bt-liste"></div><p id="bt-out" style="margin:8px 0 0;">Lade …</p>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Unsere eigene Punkte-Regel für die Obere Firstalm: Sonnenstunden zählen positiv, Böen über 30 km/h, Regen, starker Schneefall am Tag und Wärme über 4 °C negativ; Neuschnee vom Vortag gibt Bonus, unter 10 cm Schnee Abzug.</p></div>'
+ f'<div id="tw-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b45309;">💧 Tauwetter &amp; Dachlawinen</h3><div id="tw-out">Lade …</div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hinweis, wenn laut Modell an der Oberen Firstalm Schnee liegt und es über 2 °C warm wird, Regen auf Schnee fällt oder nach Tauwetter Nachtfrost folgt.</p></div>'
+ f'<div id="sh-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#0369a1;">❄️ Schneehöhen im Vergleich – jetzt</h3><div id="sh-grafik">Lade …</div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Modellwerte von Open-Meteo für die angegebene Höhe, keine Pistenmeldung. Das Modell kennt weder Kunstschnee noch Präparierung; echte Pistenwerte melden die Bergbahnen.</p></div>'
+ '</div><script src="/js/winter-wetter2.js?v=20261211" defer></script></section>')
+RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeiten-titel','🦊 Ruhezeiten für Wildtiere – heute')+
+ f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Wir markieren dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (unsere Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
+
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -230,6 +245,7 @@ body.append('<nav class="kat-nav" aria-label="Winter-Bereiche" style="background
             ''.join(f'<a href="{h}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for h,t in NAV)+'</nav>')
 body.append('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:10px 14px;border-radius:10px;color:#1f2933;margin-bottom:8px;"><strong style="color:#991b1b;">Vor jeder Tour:</strong> <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen · Notruf 112 · <a href="#lawine">mehr zu Lawine &amp; Notruf</a></div>')
 body.append(HEUTE)
+body.append(WETTER2)
 body.append(RECHNER)
 body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am Spitzingsee oder an den Firstalmen. Schwierigkeiten nach den angegebenen Tourenportalen; Höhenmeter jeweils vom genannten Startpunkt.')+GRID+''.join(ski)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
@@ -244,6 +260,7 @@ body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen a
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(H2('schaufuetterung','🦌 Rotwild-Schaufütterung')+P('Im Wintergatter der Bayerischen Staatsforsten am Spitzingsee überwintern rund 50 Stück Rotwild. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees; die Valepper Straße ist für Autos gesperrt. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0). Gut mit Kindern; rund ums Gatter gilt im Winter ein Wildschutzgebiet, also auf den Wegen bleiben.')+'<p><a href="https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf" target="_blank" rel="noopener">Faltblatt der Staatsforsten (PDF)</a> · <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a></p>')
 body.append('<p id="sf-heute" style="font-weight:700;background:#fef3c7;border-radius:10px;padding:10px 12px;"></p><script>(function(){var h=new Date(),d=new Date(h.getFullYear(),h.getMonth(),h.getDate()),w=d.getDay(),e=document.getElementById("sf-heute");function D(y,m,t){return new Date(y,m-1,t);}var t="";if(d>=D(2026,12,22)&&d<=D(2027,1,6))t="🟢 Heute ist Schaufütterung – ab 15 Uhr (in den Weihnachtsferien täglich).";else if(d>D(2027,1,6)&&d<D(2027,2,4))t=(w===0||w>=4)?"🟢 Heute ist Schaufütterung – ab 15 Uhr (Donnerstag bis Sonntag).":"⚪ Heute keine Schaufütterung – sie ist bis Fasching nur Donnerstag bis Sonntag.";else if(d>=D(2027,2,4)&&d<=D(2027,2,9))t="🟢 Faschingswoche: Schaufütterung täglich ab 15 Uhr.";else if(d<D(2026,12,22))t="⏳ Die Schaufütterung beginnt am 22. Dezember – noch "+Math.round((D(2026,12,22)-d)/864e5)+" Tage.";else t="⚪ Die Schaufütterung ist für diesen Winter vorbei.";e.textContent=t+" Laut Faltblatt der Staatsforsten, ohne Gewähr – vorher erfragen.";})();</script>')
+body.append(RUHE)
 body.append(FAMILIE)
 body.append(ALLTAG)
 body.append(LABOR)
