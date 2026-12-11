@@ -9,10 +9,10 @@ KAPITEL=[
  ('k-live','❄️ Heute &amp; live','Ampel, Messwerte vom Brecherspitz, Schneefallgrenze, Neuschnee, Nebelmeer, Föhn, bester Tag, Schneehöhen',['heute','wetter-plus'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben &amp; Familie','Rotwild-Schaufütterung, Ruhezeiten der Wildtiere, Schneemann-Rechner',['schaufuetterung','ruhezeiten','familie'],False),
+ ('k-erleben','🦌 Erleben &amp; Familie','Schaufütterung, Ruhezeiten, Spuren bestimmen, Abendhimmel, Schneemann',['schaufuetterung','ruhezeiten','spuren','winterhimmel','familie'],False),
  ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs-Wahl',['alltag'],False),
  ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Rodelbahnen, Schneewinter',['labor'],False),
- ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Lawine und Notruf, Ausrüstung, weitere Themen',['lawine','ausruestung','mehr'],False),
+ ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Hangneigung, Schneedecke, Lawine und Notruf, Ausrüstung',['lawinenwissen','lawine','ausruestung','mehr'],False),
 ]
 NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
 
@@ -199,7 +199,7 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<p style="margin:0 0 8px;">Wie viel Neuschnee fiel in den letzten Wintern an der Oberen Firstalm – und wie kalt war es? Lädt rund 16 Jahre Wetterarchiv.</p>'
  '<button type="button" id="w-laden" style="padding:8px 14px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Archiv laden</button><div id="w-grafik" style="margin-top:10px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: Open-Meteo Historical Weather API (ERA5-Reanalyse von Copernicus/ECMWF). Das Modellraster ist grob (rund 10–25 km), Berge werden geglättet – die Werte zeigen Jahr-zu-Jahr-Unterschiede, keine exakte Messung an der Alm.</p></div>'
- '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script></section>')
+ '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script><script src="/js/winter-paket3.js?v=20261211" defer></script></section>')
 
 ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast, Handy-Akku, Wachs')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
@@ -235,6 +235,27 @@ RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeite
  f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Wir markieren dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (unsere Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
 
+LAWWISSEN=('<section id="lawinenwissen" style="scroll-margin-top:140px;">'+H2('lawinenwissen-titel','📐 Lawinenwissen zum Anschauen: Hangneigung und Schneedecke')+
+ P('<strong>Zum Verstehen, nicht zum Entscheiden:</strong> Ob ein Hang an einem Tag gefährlich ist, steht im Lawinenlagebericht und lernt man in einem Kurs.')+
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b91c1c;">📐 Wie steil ist steil?</h3><label style="{LBL}" for="hn-w">Hangneigung</label><input type="range" id="hn-w" min="5" max="50" step="1" value="32" style="width:100%;">'
+ '<div id="hn-grafik" style="margin-top:8px;"></div><div id="hn-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Nach der Lawinen-Checkliste des DAV: Vorsicht bei Hängen über 30° – je steiler ein Hang, desto höher die Gefahr einer Auslösung. Einteilung steil / sehr steil / extrem steil wie im Lawinenlagebericht üblich.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b91c1c;">🧊 Schneedecke im Querschnitt</h3><p style="margin:0 0 6px;font-size:.9rem;">Auf eine Schicht tippen:</p><div id="sd-grafik"></div><p id="sd-out" style="margin:8px 0 0;"></p>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Vereinfachtes Beispiel – in Wirklichkeit ist jede Schneedecke anders. Dauer der Probleme nach der DAV-Lawinen-Checkliste.</p></div>'
+ '</div></section>')
+SPUREN=('<section id="spuren" style="scroll-margin-top:140px;">'+H2('spuren-titel','🐾 Wer war das? Spuren im Schnee bestimmen')+
+ f'<div style="{KASTEN}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;">'
+ f'<div><label style="{LBL}" for="sp-typ">Abdruck</label><select id="sp-typ" style="{FELD}"><option value="">egal</option><option value="pfote">Pfote</option><option value="huf">Huf (zwei Schalen)</option></select></div>'
+ f'<div><label style="{LBL}" for="sp-kr">Krallen sichtbar?</label><select id="sp-kr" style="{FELD}"><option value="">weiß nicht</option><option value="ja">ja</option><option value="nein">nein</option></select></div>'
+ f'<div><label style="{LBL}" for="sp-cm">Länge eines Abdrucks: <span id="sp-cm-w" style="color:#1d4ed8;"></span></label><input type="range" id="sp-cm" min="0" max="10" step="0.5" value="0" style="width:100%;"></div></div>'
+ '<div id="sp-liste" style="display:grid;gap:8px;margin-top:12px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Größen nach den Bestimmungshilfen der Bayerischen Akademie für Naturschutz (ANL) und der Deutschen Wildtier Stiftung; Zeichnungen vereinfacht, nicht maßstäblich. Bitte beim Spurenlesen auf den Wegen bleiben.</p></div></section>')
+HIMMELP=('<section id="winterhimmel" style="scroll-margin-top:140px;">'+H2('winterhimmel-titel','✨ Was steht heute Abend über der Alm?')+
+ f'<div style="{KASTEN}"><label style="{LBL}" for="hp-std">Zeit: <span id="hp-std-w" style="color:#1d4ed8;"></span></label><input type="range" id="hp-std" min="0" max="18" step="1" value="4" style="width:100%;">'
+ '<div id="hp-grafik" style="margin-top:8px;"></div><p id="hp-out" style="margin:8px 0 0;"></p>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Rundumblick von der Oberen Firstalm: links Osten, Mitte Süden, rechts Westen. Positionen berechnet mit astronomy-engine, die Bergsilhouette ist nur angedeutet. Mehr auf unserer Seite <a href="/content/sternenhimmel/index.html">Sternenhimmel</a>.</p></div></section>')
+
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -261,9 +282,12 @@ body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen a
 body.append(H2('schaufuetterung','🦌 Rotwild-Schaufütterung')+P('Im Wintergatter der Bayerischen Staatsforsten am Spitzingsee überwintern rund 50 Stück Rotwild. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees; die Valepper Straße ist für Autos gesperrt. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0). Gut mit Kindern; rund ums Gatter gilt im Winter ein Wildschutzgebiet, also auf den Wegen bleiben.')+'<p><a href="https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf" target="_blank" rel="noopener">Faltblatt der Staatsforsten (PDF)</a> · <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a></p>')
 body.append('<p id="sf-heute" style="font-weight:700;background:#fef3c7;border-radius:10px;padding:10px 12px;"></p><script>(function(){var h=new Date(),d=new Date(h.getFullYear(),h.getMonth(),h.getDate()),w=d.getDay(),e=document.getElementById("sf-heute");function D(y,m,t){return new Date(y,m-1,t);}var t="";if(d>=D(2026,12,22)&&d<=D(2027,1,6))t="🟢 Heute ist Schaufütterung – ab 15 Uhr (in den Weihnachtsferien täglich).";else if(d>D(2027,1,6)&&d<D(2027,2,4))t=(w===0||w>=4)?"🟢 Heute ist Schaufütterung – ab 15 Uhr (Donnerstag bis Sonntag).":"⚪ Heute keine Schaufütterung – sie ist bis Fasching nur Donnerstag bis Sonntag.";else if(d>=D(2027,2,4)&&d<=D(2027,2,9))t="🟢 Faschingswoche: Schaufütterung täglich ab 15 Uhr.";else if(d<D(2026,12,22))t="⏳ Die Schaufütterung beginnt am 22. Dezember – noch "+Math.round((D(2026,12,22)-d)/864e5)+" Tage.";else t="⚪ Die Schaufütterung ist für diesen Winter vorbei.";e.textContent=t+" Laut Faltblatt der Staatsforsten, ohne Gewähr – vorher erfragen.";})();</script>')
 body.append(RUHE)
+body.append(SPUREN)
+body.append(HIMMELP)
 body.append(FAMILIE)
 body.append(ALLTAG)
 body.append(LABOR)
+body.append(LAWWISSEN)
 body.append(H2('lawine','⚠️ Lawine &amp; Notruf')+LAW)
 body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
             '<li><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></li>'
