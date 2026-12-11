@@ -98,7 +98,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
  '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
  '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
- '</div><script src="/js/winter-heute.js?v=20261212" defer></script></section>')
+ '</div><script src="/js/winter-heute.js?v=20261212b" defer></script></section>')
 
 import json as _json, winter_huetten_daten as _whd
 _HD=_json.dumps(_whd.lade(), ensure_ascii=False).replace('</','<\\/')

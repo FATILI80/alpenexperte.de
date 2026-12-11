@@ -184,7 +184,7 @@
   }
   function zeige(j, d) {
     var sm = schneeMess(d);
-    if (sm) { var i = j[1].hourly.time.indexOf(sm.zeit), mod = i >= 0 ? (j[1].hourly.snow_depth[i] || 0) * 100 : null; if (mod != null) KORR = Math.max(0, sm.wert - mod); }
+    if (sm) { var i = j[1].hourly.time.indexOf(sm.zeit); if (i < 0 && sm.zeit < j[1].hourly.time[0]) i = 0; var mod = i >= 0 ? (j[1].hourly.snow_depth[i] || 0) * 100 : null; if (mod != null) KORR = Math.max(0, sm.wert - mod); }
     var heute = bewerte(j, 0);
     $('wh-ampel').innerHTML = karte('Rodeln', '🛷', heute.rodeln) + karte('Winterwandern &amp; Schneeschuh', '👣', heute.wandern) + karte('Skitour', '🎿', heute.ski);
     var zeilen = '';
