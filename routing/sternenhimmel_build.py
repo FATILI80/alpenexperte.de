@@ -193,7 +193,7 @@ b.append('<p style="text-align:right;margin:4px 0 0;"><button id="rotlicht-knopf
          '<script src="/js/rotlicht.js?v=20261209" defer></script>')
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
-         '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js?v=20261210" defer></script>')
+         '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/himmel-heute.js?v=20261211" defer></script>')
 b.append(H2('sternkarte', '🗺️ Sternkarte: der Himmel über der Alm', 'Der ganze Himmel für den Moment, in dem du die Seite öffnest.'))
 b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Die Karte ist fest und lässt sich nicht verschieben, damit sie beim Scrollen stehen bleibt. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))
 b.append('<div id="sternenkarte" style="position:relative;max-width:720px;margin:10px auto;padding:22px 22px;background:#0b1230;border-radius:12px;color:#c9c9a0;font:600 14px Helvetica,Arial,sans-serif;">'
@@ -245,8 +245,12 @@ b.append(TAB(['Datum', 'Uhrzeit', 'Mond (berechnet)', 'Notiert', 'Bilder'], [
     ['8. Dezember 2026', '0:11 bis 0:14 Uhr', '1 % beleuchtet (Neumond), unter dem Horizont', 'Sternenfeld über dem Hang, Schnee am Boden. Wetter: nicht notiert.', '<a href="#eigene-fotos">Galerie</a>'],
 ]))
 b.append(P('<small>Neue Einträge kommen mit Datum, Uhrzeit, Wetter und dem, was wir gesehen haben. Dinge, die wir nicht notiert haben, stehen hier nicht.</small>'))
+RHOEN = ('DarkSky International: Rhön Dark Sky Reserve (anerkannt 2014)', 'https://darksky.org/places/rhon-dark-sky-reserve/')
+BAYWALD = ('DarkSky International: Bavarian Forest – International Dark Sky Reserve (anerkannt 2025)', 'https://darksky.org/places/bavarian-forest-national-park/')
+HYPER = ('HyperPhysics (Georgia State University): Visible Stars', 'https://hyperphysics.gsu.edu/hbase/starlog/start1.html')
 b.append(H2('nachthimmel', '🌌 Der Nachthimmel über der Oberen Firstalm', 'Was ich hier oben in klaren Nächten sehe.'))
 b.append(P('Auf der Oberen Firstalm gibt es nachts kaum künstliches Licht. Die Milchstraße ist hier in klaren Nächten kein besonderes Ereignis, sondern der Normalfall – man sieht sie, sobald man vor die Tür tritt.'))
+b.append(P('Zum Vergleich: Am ganzen Himmel gibt es rund 6.000 Sterne, die hell genug fürs bloße Auge sind. Weil immer nur die halbe Himmelskugel über dem Horizont steht, sieht man davon gleichzeitig höchstens etwa 3.000 – und nur unter wirklich dunklem Himmel.' + q(*HYPER)))
 b.append(P('Sternschnuppen gehören ebenso dazu. In jeder klaren Nacht zähle ich mindestens eine alle zehn Minuten, unabhängig von der Jahreszeit. Unter dunklem Himmel ist das die übliche Rate, auch ohne einen der bekannten Meteorströme. Im Dezember kommen die Geminiden hinzu, am stärksten in der Nacht vom 13. auf den 14.' + q(*GEM)))
 b.append(P('Im Herbst 2026 sah ich einen grünen Feuerball, der über dem Brecherspitz in zwei Teile zerbrach und erlosch. Und einmal zog vom Gipfel aus eine Kette von Starlink-Satelliten über uns hinweg, eine halbe Minute lang, während wir zwischen den Kühen saßen und Tee tranken.'))
 b.append(P('<strong>Was man im Winter mit bloßem Auge sieht</strong>'))
@@ -466,6 +470,7 @@ b.append(UL([
 b.append(BOX('<strong>Mitmachen:</strong> Bei der Aktion <a href="https://www.22uhr.net/" target="_blank" rel="noopener">„22 Uhr – Licht aus“</a> schalten Betriebe ihre Werbe- und Schaufensterbeleuchtung spätestens um 22 Uhr ab.' + q(*PDN22)
              + ' Einmal im Jahr ruft dieselbe Initiative zur „Earth Night“ auf: eine Nacht lang alles Außenlicht aus, das nicht der Sicherheit dient – drinnen reicht es, Rollos und Vorhänge zu schließen.' + q(*EARTHN)
              + ' Für zu Hause gilt das Einfachste zuerst: Gartenbeleuchtung, die niemand braucht, gar nicht erst einschalten.', '#ecfdf5', '#047857'))
+b.append(P('🎧 <strong>Zum Hören:</strong> Bayern 1, „Blaue Couch“ vom 1. April 2025 (37 Min.) – der Physiker Manuel Philipp über Sterne und Lichtverschmutzung. <a href="https://www.ardsounds.de/sendung/blaue-couch/urn:ard:show:a42d1ea0b4a07053/" target="_blank" rel="noopener">Blaue Couch in ARD Sounds</a>'))
 b.append(P('In Bayern gibt es dazu klare Regeln: Himmelstrahler sind verboten, und künstliches Licht im Außenbereich soll Insekten nicht schaden.' + q(*BNS11A)
            + ' Fassaden öffentlicher Gebäude dürfen nach 23 Uhr nicht mehr angestrahlt werden.' + q(*LEIT)
            + ' Weniger Licht hilft nicht nur dem Himmel, sondern auch nachtaktiven Tieren wie Insekten, Fledermäusen und Zugvögeln.' + q(*NBGL)))
@@ -492,12 +497,16 @@ b.append(ABEND('sterne'))
 b.append(H2('zum-mitnehmen', '🖨️ Zum Mitnehmen', 'Für die Zimmer und den Rucksack.'))
 b.append(UL(['<a href="/downloads/sternenhimmel-infoblatt.pdf">Infoblatt als PDF</a>: wann, wohin, was anziehen, Rücksicht auf Wildtiere, mit QR-Code zu dieser Seite.',
              '<a href="/content/sternenhimmel/sternenjagd.html">Sternenjagd für Kinder</a>: Suchaufgaben zum Ausdrucken.']))
-b.append(H2('orte', '📍 Wo man in der Nähe noch mehr sieht', 'Wer den wirklich dunklen Himmel erleben will, fährt in den Chiemgau.'))
+b.append(H2('orte', '📍 Wo man in Bayern noch mehr sieht', 'Drei Gebiete in Bayern sind von DarkSky International als Sternenpark anerkannt – dazu eine Sternwarte in München.'))
 b.append(GRID([
  CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
       'Seit 2018 International Dark Sky Park – der erste in den Alpen und der vierte in Deutschland.' + q(*IDA) + q(*RIW),
       [('Führungen', 'im Sommer öffentliche Sternführungen mit dem Physiker Manuel Philipp, Termine bei der Tourist-Info Reit im Winkl' + q(*RIW)),
        ('Rundweg', 'Sternenpark-Rundweg ab Parkplatz Winklmoos-Alm, 1,6 km' + q(*RUND))], icon='🌌'),
+ CARD('rhoen', 'Sternenpark Rhön', 'Biosphärenreservat Rhön · Bayern, Hessen, Thüringen',
+      'Seit 2014 International Dark Sky Reserve, eines der ersten in Deutschland. Die dunkle Kernzone besteht aus drei getrennten Gebieten.' + q(*RHOEN), [], icon='🌌'),
+ CARD('bayerischer-wald', 'Sternenpark Bayerischer Wald', 'Naturpark und Nationalpark Bayerischer Wald',
+      'Seit 2025 International Dark Sky Reserve, rund 940 km² an der Grenze zu Tschechien.' + q(*BAYWALD), [], icon='🌌'),
  CARD('volkssternwarte', 'Bayerische Volkssternwarte', 'München, Rosenheimer Str. 145h',
       'Mit zwei Spiegel- und zwei Linsenteleskopen, Planetarium und regelmäßigen Abendführungen – geöffnet nur zu Führungen und Sonderveranstaltungen.' + q(*VSW) + q(*VSW2),
       [], icon='🏛️'),

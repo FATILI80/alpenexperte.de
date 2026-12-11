@@ -13,7 +13,7 @@
 
   // Bezugsnacht: heute ab 12 Uhr Ortszeit
   var jetzt = new Date(), basis = new Date(jetzt);
-  if (basis.getHours() < 12) basis.setDate(basis.getDate() - 1);
+  if (basis.getHours() < 7) basis.setDate(basis.getDate() - 1); // bis 7 Uhr gilt die laufende Nacht, danach die kommende
   basis.setHours(12, 0, 0, 0);
   var sunset = rs('Sun', -1, basis), sunrise = rs('Sun', +1, sunset || basis);
   var nachtA = alt(-1, basis, -18), nachtE = nachtA ? alt(+1, nachtA, -18) : null;
