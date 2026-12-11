@@ -75,6 +75,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<div id="winter-heute" style="margin-top:12px;">'
  '<p id="wh-status" style="font-size:.85rem;color:#475569;margin:0 0 10px;">Lade Modelldaten …</p>'
  '<div id="wh-ampel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;"></div>'
+ '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📡 Gemessen am Brecherspitz – jetzt</h3><div id="wh-mess"><p style="font-size:.9rem;">Lade Messwerte …</p></div>'
  '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📅 Heute, morgen oder übermorgen?</h3><div id="wh-drei"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🌨️ Schnee oder Regen? Die Schneefallgrenze heute</h3><div id="wh-grenze"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">📊 Neuschnee in den nächsten 7 Tagen</h3><div id="wh-neuschnee"></div>'
@@ -89,7 +90,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
  '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
  '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
- '</div><script src="/js/winter-heute.js?v=20261211" defer></script></section>')
+ '</div><script src="/js/winter-heute.js?v=20261211b" defer></script></section>')
 
 import json as _json, winter_huetten_daten as _whd
 _HD=_json.dumps(_whd.lade(), ensure_ascii=False).replace('</','<\\/')

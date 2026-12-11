@@ -27,7 +27,7 @@
       $('wh-status').innerHTML = 'Modellprognose von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.';
       zeige(j);
     }).catch(function () {
-      $('wh-status').innerHTML = 'Die Wetterdaten konnten gerade nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.';
+      messung(null); $('wh-status').innerHTML = 'Die Wetterdaten konnten gerade nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.';
     });
   }
 
@@ -186,9 +186,41 @@
     }
     $('wh-drei').innerHTML = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px;"><thead><tr style="background:#e0f2fe;">' +
       '<th style="text-align:left;padding:8px;">Tag (9–17 Uhr)</th><th style="text-align:left;padding:8px;">Temperatur Alm</th><th style="text-align:left;padding:8px;">Schnee (Neuschnee)</th><th style="padding:8px;">🛷</th><th style="padding:8px;">👣</th><th style="padding:8px;">🎿</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>';
-    schneegrenze(j); neuschnee(j); inversion(j);
+    schneegrenze(j); neuschnee(j); inversion(j); messung(j);
     var schneit = (j[1].hourly.snowfall || []).some(function (v, i) { return v > 0.2 && j[1].hourly.time[i].slice(0, 10) === j[1].daily.time[0]; });
     if (schneit) flocken();
+  }
+
+
+  /* ---------- Gemessen am Brecherspitz (LWD-Station, über /api/brecherspitz) ---------- */
+  function messung(j) {
+    var box = $('wh-mess'); if (!box) return;
+    fetch('/api/brecherspitz').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      var T = d.temperatur || [], W = d.wind || [], F = d.feuchte || [];
+      if (!T.length && !W.length) throw 0;
+      var t0 = T[0], w0 = W[0], f0 = F[0];
+      function spark(arr, farbe, einheit, faktor) {
+        if (arr.length < 2) return '';
+        var a = arr.slice().reverse(), v = a.map(function (x) { return x.wert * (faktor || 1); }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), sp = (mx - mn) || 1;
+        var pts = v.map(function (x, i) { return (i / (v.length - 1) * 150).toFixed(1) + ',' + (34 - (x - mn) / sp * 28).toFixed(1); }).join(' ');
+        return '<svg viewBox="0 0 150 40" style="width:100%;height:40px;display:block;"><polyline points="' + pts + '" fill="none" stroke="' + farbe + '" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
+          '<div style="display:flex;justify-content:space-between;font-size:.7rem;color:#64748b;"><span>' + a[0].zeit.slice(11) + '</span><span>' + a[a.length - 1].zeit.slice(11) + ' Uhr</span></div>';
+      }
+      function kachel(t, wert, sub, sp) { return '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;"><div style="font-size:.8rem;color:#475569;">' + t + '</div><div style="font-size:1.6rem;font-weight:800;color:#0f172a;">' + wert + '</div><div style="font-size:.78rem;color:#64748b;">' + sub + '</div>' + sp + '</div>'; }
+      var vereist = W.length >= 3 && W.slice(0, 3).every(function (x) { return x.wert === 0; }) && f0 && f0.wert >= 95 && t0 && t0.wert <= 0;
+      var modell = '';
+      if (j && t0) {
+        var i = j[2].hourly.time.indexOf(t0.zeit); // Rotwand-Modell 1.884 m, auf 1.625 m umrechnen
+        if (i >= 0) { var m = j[2].hourly.temperature_2m[i] + 0.65 * (1884 - 1625) / 100; modell = ' · Modell dazu ' + z(m, 1) + ' °C'; }
+      }
+      box.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">' +
+        (t0 ? kachel('🌡️ Temperatur', z(t0.wert, 1) + ' °C', 'um ' + t0.zeit.slice(11) + ' Uhr' + modell, spark(T, '#dc2626')) : '') +
+        (w0 ? kachel('💨 Wind (Mittel)', z(w0.wert * 3.6) + ' km/h', z(w0.wert, 1) + ' m/s', spark(W, '#2563eb', '', 3.6)) : '') +
+        (f0 ? kachel('💧 Luftfeuchte', z(f0.wert) + ' %', f0.wert >= 97 ? 'Gipfel vermutlich in Wolken oder Nebel' : 'relative Feuchte', spark(F, '#0891b2')) : '') + '</div>' +
+        (vereist ? '<p style="font-size:.85rem;background:#fef3c7;border-radius:8px;padding:6px 10px;margin:8px 0 0;">⚠️ Seit Stunden 0 km/h bei Frost und fast 100 % Feuchte: Der Windmesser ist dann oft vereist – der echte Wind kann stärker sein.</p>' : '') +
+        '<p style="font-size:.78rem;color:#64748b;margin:6px 0 0;">Echte Messwerte der Station Brecherspitz des Lawinenwarndienstes (ca. 1.625 m, nahe dem Westgipfel), stündlich. ' +
+        'Datenquelle: Bayerisches Landesamt für Umwelt, <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">www.lfu.bayern.de / Gewässerkundlicher Dienst</a> (CC BY 4.0). Ungeprüfte Rohdaten.</p>';
+    }).catch(function () { box.innerHTML = '<p style="font-size:.9rem;">Die Messwerte vom Brecherspitz sind gerade nicht abrufbar. <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">Direkt beim Gewässerkundlichen Dienst ansehen</a>.</p>'; });
   }
 
   // Schneeflocken im Kopf des Kastens, nur wenn heute Schnee gemeldet ist
