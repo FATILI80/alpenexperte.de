@@ -2,7 +2,7 @@
 // Gewässerkundlichen Dienst Bayern. Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (CC BY 4.0).
 // Liest die öffentlichen Tabellen "Aktuelle Messwerte" und gibt sie als JSON zurück. 30 Minuten Cache.
 const BASIS = 'https://www.gkd.bayern.de/de/meteo/';
-const REIHEN = { wind: 'wind', temperatur: 'lufttemperatur', feuchte: 'luftfeuchte' };
+const REIHEN = { wind: 'wind/bayern/brecherspitz-42711000', temperatur: 'lufttemperatur/bayern/brecherspitz-42711000', feuchte: 'luftfeuchte/bayern/brecherspitz-42711000', schnee: 'schnee/bayern/spitzingsee-freiland-1-42712000' };
 
 function lesen(html) {
   const werte = [];
@@ -13,10 +13,10 @@ function lesen(html) {
 }
 
 module.exports = async (req, res) => {
-  const out = { station: 'Brecherspitz (Lawinenwarndienst Bayern), ca. 1.625 m', quelle: 'Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (CC BY 4.0)', abgerufen: new Date().toISOString() };
+  const out = { station: 'Brecherspitz (Lawinenwarndienst Bayern), ca. 1.625 m; Schnee: Spitzingsee Freiland 1, 1.100 m', quelle: 'Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (CC BY 4.0)', abgerufen: new Date().toISOString() };
   await Promise.all(Object.entries(REIHEN).map(async ([k, pfad]) => {
     try {
-      const r = await fetch(`${BASIS}${pfad}/bayern/brecherspitz-42711000/messwerte`, { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } });
+      const r = await fetch(`${BASIS}${pfad}/messwerte`, { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } });
       const t = r.ok ? await r.text() : '';
       out[k] = lesen(t);
       if (req.query && req.query.debug) { const i = t.search(/\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}/); out['debug_' + k] = { status: r.status, laenge: t.length, ausschnitt: i >= 0 ? t.slice(i - 80, i + 160) : t.slice(0, 300) }; }
