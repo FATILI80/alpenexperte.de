@@ -358,9 +358,9 @@ b.append(BOX('<strong>Augen anpassen:</strong> Die ersten etwa 30 Minuten Dunkel
 
 # 2 – Kalender
 b.append(H2('kalender', '📅 Himmelskalender Dezember 2026 – Dezember 2027', 'Neumond ist die beste Zeit für Milchstraße und Deep-Sky. Alle Zeiten in Ortszeit.'))
-b.append(TAB(['Neumond (berechnet)', '', ''], [neumonde[i:i + 3] + [''] * (3 - len(neumonde[i:i + 3])) for i in range(0, len(neumonde), 3)]))
+b.append('<div data-zeitliste>' + TAB(['Neumond (berechnet)', '', ''], [neumonde[i:i + 3] + [''] * (3 - len(neumonde[i:i + 3])) for i in range(0, len(neumonde), 3)]) + '</div>')
 b.append(P('<strong>Sternschnuppen – und was der Mond dazu sagt</strong>'))
-b.append(TAB(['Strom', 'Nacht', 'Mond beleuchtet (gegen Mitternacht)', 'Mond (berechnet)'], stroeme))
+b.append('<div data-zeitliste>' + TAB(['Strom', 'Nacht', 'Mond beleuchtet (gegen Mitternacht)', 'Mond (berechnet)'], stroeme) + '</div>')
 b.append(P('Die Geminiden im Dezember 2026 haben gute Bedingungen: Der Mond ist eine zunehmende Sichel und geht früh am Abend unter.' + q(*GEM) + q(*RMG)
            + ' Bei den Perseiden 2027 stört der Mond in der ersten Nachthälfte; nach seinem Untergang bleiben bis zur Morgendämmerung gut zwei dunkle Stunden (berechnet). Die Geminiden 2027 fallen auf Vollmond – ein schlechtes Jahr für sie.'))
 b.append(GRID([
@@ -379,10 +379,10 @@ b.append(TAB(['Monat', 'Venus', 'Mars', 'Jupiter', 'Saturn'], PLANETEN))
 b.append(P('<small>Gezählt wird, wenn der Planet mehr als 10° über dem Horizont steht und die Sonne mehr als 6° darunter. „Abend“ heißt: in der ersten Hälfte der Nacht sichtbar, „Morgen“: in der zweiten, „Nacht“: beides, „–“: nicht sichtbar. Je Monat sind vier Tage ausgewertet (der 1., 8., 15. und 22.); wechseln die Werte, stehen beide da. Merkur steht nur tief in der Dämmerung und fehlt hier. Freier Horizont angenommen; Berge im Süden verdecken tiefe Planeten.</small>'))
 b.append(H2('meteore', '☄️ Sternschnuppen-Kalender', 'Die großen Meteorströme bis Ende 2027: wann das Maximum ist und ob der Mond stört.'))
 METEORE = _meteore()
-b.append(TAB(['Strom', 'Beste Nacht', 'ZHR (IMO)', 'Mond beleuchtet', 'Mond über dem Horizont (22–6 Uhr)', 'Einschätzung'], METEORE))
+b.append('<div data-zeitliste>' + TAB(['Strom', 'Beste Nacht', 'ZHR (IMO)', 'Mond beleuchtet', 'Mond über dem Horizont (22–6 Uhr)', 'Einschätzung'], METEORE) + '</div>')
 b.append(P('<small>Maximum und ZHR laut Kalender der International Meteor Organization. Die ZHR ist eine Rechengröße für ideale Bedingungen mit dem Radianten im Zenit; tatsächlich sieht man meist deutlich weniger. Mond: eigene Berechnung (PyEphem) für die Obere Firstalm, Beleuchtung um 22 Uhr. Bei einem Maximum am Tag ist die Nacht angegeben, die dem Maximum am nächsten liegt; die Nacht davor oder danach lohnt sich oft genauso. * Bei diesen Strömen steht der Radiant von hier aus tief im Süden, man sieht also nur wenige.</small>'))
 b.append(H2('mondphasen', '🌙 Mondphasen bis Ende 2027', 'Rund um Neumond ist der Himmel am dunkelsten; um Vollmond lohnt sich eher eine Mondschein-Wanderung.'))
-b.append(TAB(['Monat', 'Mondphasen (Datum, Ortszeit)'], _mondphasen()))
+b.append('<div data-zeitliste>' + TAB(['Monat', 'Mondphasen (Datum, Ortszeit)'], _mondphasen()) + '</div>')
 b.append(P('<small>Eigene Berechnung mit PyEphem; Daten in mitteleuropäischer Zeit bzw. Sommerzeit.</small>'))
 # 3 – Milchstraße
 b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))

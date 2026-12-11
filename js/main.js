@@ -419,19 +419,32 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* =========================================================
-        10. DYNAMISCHER DATUMSTEMPEL (Google Freshness Signal)
-        ========================================================= */
-    const dateSpan = document.getElementById('current-update-date');
-    if (dateSpan) {
-        const now = new Date();
-        const formatted = now.toLocaleDateString('de-DE', {
-            day: '2-digit',
-            month: '2-digit',
-            year: 'numeric'
+        10. ZEITABHÄNGIGE INHALTE – aktualisieren sich täglich selbst
+        data-zeit-von="MM-TT" data-zeit-bis="MM-TT": nur in diesem Zeitfenster jedes Jahr zeigen
+        data-zeit-ausser="MM-TT:MM-TT": nur AUSSERHALB dieses Fensters zeigen
+        data-ab="JJJJ-MM-TT" / data-bis="JJJJ-MM-TT": einmalige Zeiträume
+        data-zeitliste: Zeilen (tr/li) mit einem Datum in der Vergangenheit werden ausgegraut
+       ========================================================= */
+    (function () {
+        var h = new Date(), heute = new Date(h.getFullYear(), h.getMonth(), h.getDate());
+        var md = (h.getMonth() + 1) * 100 + h.getDate();
+        function mmtt(s) { var p = s.split('-'); return (+p[0]) * 100 + (+p[1]); }
+        function imFenster(von, bis) { var a = mmtt(von), b = mmtt(bis); return a <= b ? (md >= a && md <= b) : (md >= a || md <= b); }
+        function iso(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+        document.querySelectorAll('[data-zeit-von]').forEach(function (el) { if (!imFenster(el.dataset.zeitVon, el.dataset.zeitBis)) el.hidden = true; });
+        document.querySelectorAll('[data-zeit-ausser]').forEach(function (el) { var p = el.dataset.zeitAusser.split(':'); if (imFenster(p[0], p[1])) el.hidden = true; });
+        document.querySelectorAll('[data-ab]').forEach(function (el) { if (heute < iso(el.dataset.ab)) el.hidden = true; });
+        document.querySelectorAll('[data-bis]').forEach(function (el) { if (heute > iso(el.dataset.bis)) el.hidden = true; });
+        document.querySelectorAll('[data-zeitliste]').forEach(function (liste) {
+            var vorbei = 0;
+            liste.querySelectorAll('tbody tr, li').forEach(function (z) {
+                var m, letzte = null, re = /(\d{1,2})\.(\d{1,2})\.(20\d\d)/g;
+                while ((m = re.exec(z.textContent))) letzte = new Date(+m[3], +m[2] - 1, +m[1]);
+                if (letzte && letzte < heute) { z.style.opacity = '.45'; z.title = 'Termin liegt in der Vergangenheit'; vorbei++; }
+            });
+            if (vorbei) { var n = document.createElement('p'); n.style.cssText = 'font-size:.8rem;color:#64748b;margin:4px 0 0;'; n.textContent = vorbei + ' Termin' + (vorbei > 1 ? 'e' : '') + ' bereits vorbei (ausgegraut).'; liste.appendChild(n); }
         });
-        dateSpan.textContent = formatted;
-        console.log('📅 Datumstempel aktualisiert: ' + formatted);
-    }
+    })();
 });
 
 

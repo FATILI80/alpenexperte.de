@@ -50,7 +50,7 @@ b.append(H2('hauptgebiet', '⛷️ Das Hauptgebiet: Spitzingsee-Tegernsee') +
          kv([('Höhe', '983–1.570 m (Roßkopf-Gipfel 1.580 m)'),
              ('Lifte', '10–11 Anlagen je nach Zählung'),
              ('Pisten', 'rund 14 km (skiresort.de: 14,2 km – 12 % leicht, 58 % mittel, 30 % schwer); manche Portale nennen bis 20 km'),
-             ('Saison 2026/27', 'geplant 28.11.2026 bis 04.04.2027 – schneeabhängig'),
+             ('Saison 2026/27', 'geplant 28.11.2026 bis 04.04.2027 – schneeabhängig<br><strong id="saison-status"></strong><script>(function(){var h=new Date(),d=new Date(h.getFullYear(),h.getMonth(),h.getDate()),a=new Date(2026,10,28),b=new Date(2027,3,4),e=document.getElementById("saison-status"),t;if(d<a)t="⏳ Start in "+Math.round((a-d)/864e5)+" Tagen";else if(d<=b)t="🟢 Saison läuft – geplantes Ende in "+Math.round((b-d)/864e5)+" Tagen";else t="⚪ Saison 2026/27 vorbei";e.textContent=t+" (Liftbetrieb tagesaktuell bei den Alpenbahnen)";})();</script>'),
              ('Nachtskilauf', 'Donnerstag und Freitag 18:30–21:30 Uhr auf der Stümpfling-Abfahrt'),
              ('Taubenstein', 'Skibetrieb 2015 eingestellt, heute Tourengebiet – <a href="/content/winter/skitouren/taubenstein.html">Taubenstein-Skitour</a>')]) +
          '<p style="font-size:.88rem;"><a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">→ Liftstatus und Pistenplan bei den Alpenbahnen Spitzingsee</a></p>')

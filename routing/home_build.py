@@ -80,7 +80,11 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('10.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel neu gegliedert: 7 Kapitel, die Nacht Stunde für Stunde, heute/morgen/übermorgen im Vergleich, Satellitendaten, gutes Außenlicht, unser Projektstand'),
+NEU = [('11.12.2026', '/content/winter/index.html#heute', 'Winter-Guide: Heute am Spitzing – Ampel, Schneefallgrenze, Neuschnee 7 Tage, Inversions-Check'),
+       ('11.12.2026', '/content/winter/index.html#rechner', 'Winter-Rechner: Kälte, Aufstieg, Umkehrzeit, Packliste, welche Hütte heute offen hat'),
+       ('11.12.2026', '/content/winter/index.html#labor', 'Winter-Labor: Schneekristall, Kunstschnee, Carving, 28 Rodelbahnen im Vergleich, Schneewinter seit 2010'),
+       ('11.12.2026', '/content/winter/wildschutzgebiete.html#karte', 'Karte der amtlichen Schutzgebiete am Spitzingsee'),
+       ('10.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel neu gegliedert: 7 Kapitel, die Nacht Stunde für Stunde, heute/morgen/übermorgen im Vergleich, Satellitendaten, gutes Außenlicht, unser Projektstand'),
        ('10.12.2026', '/content/winter/firstalm-rodelbahn.html#abend', 'Winterabend an der Oberen Firstalm planen – mit Menü-Tipp'),
        ('10.12.2026', '/content/winter/index.html#schaufuetterung', 'Rotwild-Schaufütterung am Spitzingsee: Termine und Treffpunkt'),
        ('10.12.2026', '/suche.html', 'Suche über alle Seiten'),
@@ -110,3 +114,9 @@ s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-tit
 open(P, 'w', encoding='utf-8').write(s)
 print('home ok')
 import webp_inject; webp_inject.main()
+
+
+# News-Ticker automatisch aus "Neu auf der Seite" (main.js blendet Meldungen älter als 14 Tage aus)
+import html as _h
+_li=''.join(f'<li class="news-ticker-item news-info"><span class="news-badge" aria-hidden="true">🆕</span><span class="news-text"><a href="{u}">{_h.escape(t)}</a></span><span class="news-date">{d}</span></li>' for d,u,t in NEU[:8])
+open('_news_ticker.html','w',encoding='utf-8').write('<!-- automatisch erzeugt von routing/home_build.py aus NEU – nicht von Hand bearbeiten -->\n<div id="news-ticker" class="news-ticker" aria-label="Neu auf der Seite"><div class="news-ticker-header"><span class="news-ticker-icon" aria-hidden="true">🆕</span><h3 class="news-ticker-title">Neu auf der Seite</h3></div><ul class="news-ticker-list">'+_li+'</ul></div>\n')

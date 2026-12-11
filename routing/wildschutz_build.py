@@ -17,7 +17,7 @@ AVA = q('DAV-Sektion München & Oberland: Layer „Hinweise & Sperrungen“ in a
 PM = q('DAV-Pressemeldung 15.10.2026: Spitzingsee – DAV unterstützt Birkhuhnschutz, lehnt Sperrung und Straßenbau im Aurachtal ab', 'https://www.alpenverein.de/verband/presse/pressemeldungen/spitzingsee-der-dav-unterstuetzt-birkhuhnschutz-lehnt-aber-sperrung-und-strassenbau-im-aurachtal-ab')
 
 b = []
-b.append(BOX(f'<strong>Ab 1. Dezember gilt wieder das Betretungsverbot</strong> in den Wildschutzgebieten im Rotwandgebiet – bis 14. Juli.{SEK2} Die üblichen Ski- und Schneeschuhrouten und die Hauptwanderwege sind davon nicht betroffen.{SEK}', '#fdecea', '#c62828'))
+b.append(BOX(f'<span data-zeit-von="12-01" data-zeit-bis="07-14"><strong>🔴 Jetzt gilt das Betretungsverbot</strong> in den Wildschutzgebieten im Rotwandgebiet – noch bis 14. Juli.</span><span data-zeit-ausser="12-01:07-14"><strong>Ab 1. Dezember gilt wieder das Betretungsverbot</strong> in den Wildschutzgebieten im Rotwandgebiet – bis 14. Juli.</span>{SEK2} Die üblichen Ski- und Schneeschuhrouten und die Hauptwanderwege sind davon nicht betroffen.{SEK}', '#fdecea', '#c62828'))
 
 b.append(H2('unterschied', '⚖️ Zwei Arten von Schutzgebieten'))
 b.append(TAB(['', 'Wildschutzgebiet', 'Wald-Wild-Schongebiet'], [
