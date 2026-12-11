@@ -17,10 +17,12 @@ module.exports = async (req, res) => {
   await Promise.all(Object.entries(REIHEN).map(async ([k, pfad]) => {
     try {
       const r = await fetch(`${BASIS}${pfad}/bayern/brecherspitz-42711000/messwerte`, { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } });
-      out[k] = r.ok ? lesen(await r.text()) : [];
-    } catch (e) { out[k] = []; }
+      const t = r.ok ? await r.text() : '';
+      out[k] = lesen(t);
+      if (req.query && req.query.debug) { const i = t.search(/\d{2}\.\d{2}\.\d{4} \d{2}:\d{2}/); out['debug_' + k] = { status: r.status, laenge: t.length, ausschnitt: i >= 0 ? t.slice(i - 80, i + 160) : t.slice(0, 300) }; }
+    } catch (e) { out[k] = []; if (req.query && req.query.debug) out['fehler_' + k] = String(e); }
   }));
   res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
   res.setHeader('Access-Control-Allow-Origin', '*');
-  res.status(out.wind.length || out.temperatur.length ? 200 : 502).json(out);
+  res.status(200).json(out);
 };
