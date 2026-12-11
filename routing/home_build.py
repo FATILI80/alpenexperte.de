@@ -80,7 +80,11 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('11.12.2026', '/content/winter/index.html#heute', 'Winter-Guide: Heute am Spitzing – Ampel, Schneefallgrenze, Neuschnee 7 Tage, Inversions-Check'),
+NEU = [('11.12.2026', '/content/winter/index.html#k-erleben', 'Winter: Spuren im Schnee bestimmen, Abendhimmel über der Alm, Fotolicht, Wildtier-Ruhezeiten'),
+       ('11.12.2026', '/content/winter/index.html#k-familie', 'Winter: Winterabend an der Firstalm planen, Schneemann-Rechner, Winter-Bingo'),
+       ('11.12.2026', '/content/winter/index.html#wetter-plus', 'Winter: Föhn-Check, bester Tag der Woche, Tauwetter-Warnung, Schneehöhen im Vergleich, Messwerte vom Brecherspitz'),
+       ('11.12.2026', '/content/winter/index.html#k-sicher', 'Winter: Kälte-Notfallkarte zum Drucken, Hangneigung und Schneedecke zum Anschauen'),
+       ('11.12.2026', '/content/winter/index.html#heute', 'Winter-Guide: Heute am Spitzing – Ampel, Schneefallgrenze, Neuschnee 7 Tage, Inversions-Check'),
        ('11.12.2026', '/content/winter/index.html#rechner', 'Winter-Rechner: Kälte, Aufstieg, Umkehrzeit, Packliste, welche Hütte heute offen hat'),
        ('11.12.2026', '/content/winter/index.html#labor', 'Winter-Labor: Schneekristall, Kunstschnee, Carving, 28 Rodelbahnen im Vergleich, Schneewinter seit 2010'),
        ('11.12.2026', '/content/winter/wildschutzgebiete.html#karte', 'Karte der amtlichen Schutzgebiete am Spitzingsee'),

@@ -6,13 +6,14 @@ F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
 KAPITEL=[
- ('k-live','❄️ Heute &amp; live','Ampel, Messwerte vom Brecherspitz, Schneefallgrenze, Neuschnee, Nebelmeer, Föhn, bester Tag, Schneehöhen',['heute','wetter-plus'],True),
+ ('k-live','❄️ Heute &amp; live','Ampel, Messwerte Brecherspitz, Schneefallgrenze, Neuschnee, Föhn, bester Tag, Schneehöhen, Countdown',['heute','wetter-plus','countdown'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben &amp; Familie','Schaufütterung, Ruhezeiten, Spuren bestimmen, Abendhimmel, Schneemann',['schaufuetterung','ruhezeiten','spuren','winterhimmel','familie'],False),
+ ('k-erleben','🦌 Erleben &amp; Natur','Schaufütterung, Ruhezeiten der Wildtiere, Spuren bestimmen, Abendhimmel, Fotolicht',['schaufuetterung','ruhezeiten','spuren','winterhimmel','fotolicht'],False),
+ ('k-familie','⛄ Familie &amp; Winterabend','Winterabend planen, Schneemann-Rechner, Winter-Bingo',['abendplan','familie','bingo'],False),
  ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs-Wahl',['alltag'],False),
  ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Rodelbahnen, Schneewinter',['labor'],False),
- ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Hangneigung, Schneedecke, Lawine und Notruf, Ausrüstung',['lawinenwissen','lawine','ausruestung','mehr'],False),
+ ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Kälte-Notfall, Hangneigung, Schneedecke, Lawine und Notruf, Ausrüstung',['notfallkarte','lawinenwissen','lawine','ausruestung','mehr'],False),
 ]
 NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
 
@@ -256,6 +257,34 @@ HIMMELP=('<section id="winterhimmel" style="scroll-margin-top:140px;">'+H2('wint
  '<div id="hp-grafik" style="margin-top:8px;"></div><p id="hp-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Rundumblick von der Oberen Firstalm: links Osten, Mitte Süden, rechts Westen. Positionen berechnet mit astronomy-engine, die Bergsilhouette ist nur angedeutet. Mehr auf unserer Seite <a href="/content/sternenhimmel/index.html">Sternenhimmel</a>.</p></div></section>')
 
+NOTFALL=('<section id="notfallkarte" style="scroll-margin-top:140px;">'+H2('notfallkarte-titel','🆘 Kälte-Notfall: Unterkühlung und Erfrierung')+
+ '<style>body.nur-notfall *{visibility:hidden}body.nur-notfall #nk-karte,body.nur-notfall #nk-karte *{visibility:visible}body.nur-notfall #nk-karte{position:absolute;left:0;top:0;width:100%}'
+ 'body.nur-bingo *{visibility:hidden}body.nur-bingo #bg-box,body.nur-bingo #bg-box *{visibility:visible}body.nur-bingo #bg-box{position:absolute;left:0;top:0;width:100%}</style>'
+ '<div id="nk-karte" style="background:#fff;border:3px solid #b91c1c;border-radius:14px;padding:16px;">'
+ '<div style="font-size:1.4rem;font-weight:900;color:#b91c1c;">📞 Notruf 112</div>'
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px;">'
+ '<div><h3 style="margin:0 0 6px;color:#1e3a8a;">🥶 Unterkühlung – erste Anzeichen</h3><ul style="margin:0;padding-left:18px;line-height:1.6;"><li>kalte Hände und Füße, Zittern</li><li>Blässe, schneller Puls und schnelle Atmung</li><li>langsame, zittrige Stimme, Müdigkeit</li></ul>'
+ '<h3 style="margin:10px 0 6px;color:#1e3a8a;">Was tun</h3><ul style="margin:0;padding-left:18px;line-height:1.6;"><li>Windschutz, nasse gegen trockene Kleidung tauschen, warm einpacken, Rettungsdecke</li><li>bei Bewusstsein: warme, gezuckerte Getränke – <strong>kein Alkohol</strong></li><li>stark Unterkühlte <strong>nicht bewegen</strong> und Arme und Beine nicht reiben oder bewegen</li><li>Unterkühlung geht vor Erfrierung – sie ist lebensbedrohlich</li></ul></div>'
+ '<div><h3 style="margin:0 0 6px;color:#1e3a8a;">🖐️ Erfrierung</h3><ul style="margin:0;padding-left:18px;line-height:1.6;"><li>Haut weiß, wachsartig, taub – oft Finger, Zehen, Nase, Ohren</li><li>langsam mit Körperwärme wärmen, z. B. Hände in die Achseln</li><li><strong>nicht mit Schnee abreiben</strong>, nicht massieren, keine heiße Wärmflasche direkt auf die Haut</li><li>Blasen nicht öffnen, locker und trocken abdecken</li></ul>'
+ '<p style="margin:10px 0 0;font-size:.9rem;"><strong>Notruf-App SOS EU ALP</strong> sendet den Standort mit. Bergwacht über 112.</p></div></div>'
+ '<p style="font-size:.75rem;color:#64748b;margin:10px 0 0;">Kurzfassung nach ADAC, Deutschem Alpenverein und der Broschüre „Erste Hilfe für Bergsportler“ von DAV und Bergwacht Bayern. Ersetzt keinen Erste-Hilfe-Kurs.</p></div>'
+ '<button type="button" id="nk-druck" style="margin-top:8px;padding:8px 14px;border:0;border-radius:8px;background:#b91c1c;color:#fff;font-weight:700;cursor:pointer;">🖨️ Karte drucken (für den Rucksack)</button></section>')
+FOTO=('<section id="fotolicht" style="scroll-margin-top:140px;">'+H2('fotolicht-titel','📸 Fotolicht: goldene und blaue Stunde')+
+ f'<div style="{KASTEN}">'+feld('fl-datum','Datum','date')+'<div id="fl-grafik" style="margin-top:10px;"></div><div id="fl-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Berechnet für die Obere Firstalm mit astronomy-engine. Blaue Stunde: Sonne 4–8° unter dem Horizont; goldenes Licht: bis 6° darüber (übliche Fotografen-Faustregel).</p></div></section>')
+ABENDPLAN=('<section id="abendplan" style="scroll-margin-top:140px;">'+H2('abendplan-titel','🌙 Winterabend an der Oberen Firstalm planen')+
+ f'<div style="{KASTEN}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">'
+ '<div>'+feld('wa-an','Start am Spitzingsattel','time','18:00')+'</div><div>'+feld('wa-pers','Personen',wert='4',extra='min="1" step="1"')+'</div><div>'+feld('wa-leih','Leihschlitten',wert='2',extra='min="0" step="1"')+'</div></div>'
+ '<div id="wa-grafik" style="margin-top:10px;"></div><div id="wa-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div></section>')
+BINGO=('<section id="bingo" style="scroll-margin-top:140px;">'+H2('bingo-titel','🎲 Winter-Bingo für Kinder')+
+ f'<div id="bg-box" style="{KASTEN}"><p style="margin:0 0 8px;">Gefunden? Feld antippen. Eine volle Reihe ist Bingo.</p><div id="bg-feld" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:460px;"></div>'
+ '<p id="bg-stand" style="font-weight:700;color:#15803d;margin:8px 0;"></p>'
+ '<button type="button" id="bg-neu" style="padding:7px 12px;border:0;border-radius:8px;background:#14532d;color:#fff;font-weight:700;cursor:pointer;margin-right:6px;">🔀 Neue Karte</button><button type="button" id="bg-druck" style="padding:7px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;cursor:pointer;">🖨️ Drucken</button></div></section>')
+COUNTDOWN=('<section id="countdown" style="scroll-margin-top:140px;">'+H2('countdown-titel','⏳ Wie lange noch? Termine im Winter')+
+ '<div id="cd-liste" style="display:grid;gap:6px;"></div><p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Aktualisiert sich jeden Tag von selbst. Termine aus unseren Seiten zu Sternenhimmel, Skigebiet, Schaufütterung und Wildschutz.</p>'
+ '<script src="/js/winter-paket4.js?v=20261211" defer></script></section>')
+
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -267,6 +296,7 @@ body.append('<nav class="kat-nav" aria-label="Winter-Bereiche" style="background
 body.append('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:10px 14px;border-radius:10px;color:#1f2933;margin-bottom:8px;"><strong style="color:#991b1b;">Vor jeder Tour:</strong> <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen · Notruf 112 · <a href="#lawine">mehr zu Lawine &amp; Notruf</a></div>')
 body.append(HEUTE)
 body.append(WETTER2)
+body.append(COUNTDOWN)
 body.append(RECHNER)
 body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am Spitzingsee oder an den Firstalmen. Schwierigkeiten nach den angegebenen Tourenportalen; Höhenmeter jeweils vom genannten Startpunkt.')+GRID+''.join(ski)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
@@ -284,9 +314,13 @@ body.append('<p id="sf-heute" style="font-weight:700;background:#fef3c7;border-r
 body.append(RUHE)
 body.append(SPUREN)
 body.append(HIMMELP)
+body.append(FOTO)
+body.append(ABENDPLAN)
 body.append(FAMILIE)
+body.append(BINGO)
 body.append(ALLTAG)
 body.append(LABOR)
+body.append(NOTFALL)
 body.append(LAWWISSEN)
 body.append(H2('lawine','⚠️ Lawine &amp; Notruf')+LAW)
 body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
