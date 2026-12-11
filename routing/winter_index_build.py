@@ -5,7 +5,7 @@ import re, html
 F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
-NAV=[('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
+NAV=[('#heute','❄️ Heute am Spitzing'),('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
      ('#skigebiet','⛷️ Skigebiet'),('#langlauf','🎿 Langlauf'),('#lawine','⚠️ Lawine & Notruf'),('#ausruestung','🎒 Ausrüstung'),('#quellen','📚 Quellen')]
 
 def card(img, alt, kopf, titel, text, href):
@@ -67,6 +67,30 @@ QUELLEN=[('Bayerische Staatsforsten – Schaufütterung Spitzingsee (Faltblatt, 
  ('DAV – Notfall-App SOS EU ALP','https://www.alpenverein.de/artikel/notfall-app-sos-eu-alp_69098d79-169b-40df-8bca-daa419eeced6'),
  ('DAV – Notrufnummern in den Alpen (112, Österreich 140)','https://www.alpenverein.de/services/dav-services/gut-informiert-in-den-bergen-unterwegs-notruf-und-rettung-in-den-alpen_aid_10705.html')]
 
+HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
+ '<div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0c4a6e,#1e3a8a 60%,#312e81);border-radius:16px;padding:20px 20px 16px;color:#fff;">'
+ '<canvas id="wh-flocken" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>'
+ '<h2 style="position:relative;margin:0 0 6px;color:#fff;">❄️ Heute am Spitzing</h2>'
+ '<p style="position:relative;margin:0;color:#e0f2fe;">Rodeln, Winterwandern oder Skitour? Live aus dem Wettermodell für drei Höhen: Schliersee (784 m), unsere Obere Firstalm (1.375 m) und die Rotwand (1.884 m).</p></div>'
+ '<div id="winter-heute" style="margin-top:12px;">'
+ '<p id="wh-status" style="font-size:.85rem;color:#475569;margin:0 0 10px;">Lade Modelldaten …</p>'
+ '<div id="wh-ampel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;"></div>'
+ '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📅 Heute, morgen oder übermorgen?</h3><div id="wh-drei"></div>'
+ '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🌨️ Schnee oder Regen? Die Schneefallgrenze heute</h3><div id="wh-grenze"></div>'
+ '<h3 style="color:#0c4a6e;margin:22px 0 8px;">📊 Neuschnee in den nächsten 7 Tagen</h3><div id="wh-neuschnee"></div>'
+ '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🔁 Inversions-Check: oben Sonne, unten Nebel?</h3>'
+ '<p style="margin:0 0 8px;color:#1f2933;">Im Winter liegt oft kalte Luft im Tal, während es an der Alm milder und sonnig ist. Hier siehst du die Temperatur jetzt in drei Höhen.</p><div id="wh-inversion"></div>'
+ '<details style="margin-top:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:10px 14px;"><summary style="cursor:pointer;font-weight:700;">Wie die Ampel rechnet (Faustregeln)</summary>'
+ '<ul style="font-size:.9rem;line-height:1.6;margin:8px 0 0;">'
+ '<li><strong>Rodeln:</strong> rot unter 10 cm Schnee an der Firstalm, gelb unter 20 cm, bei Regen ab 1 mm, ab 5 °C oder Böen ab 60 km/h.</li>'
+ '<li><strong>Winterwandern &amp; Schneeschuh:</strong> gelb bei Böen ab 50 km/h, Regen ab 3 mm, ab 15 cm Neuschnee oder gefühlt −15 °C; rot bei Böen ab 70 km/h.</li>'
+ '<li><strong>Skitour:</strong> Schnee und Wind am Rotwandgipfel; rot unter 30 cm Schnee oder bei Böen ab 70 km/h. Nie grün – über Lawinengefahr entscheidet allein der <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenwarndienst Bayern</a>.</li>'
+ '<li>Schneehöhen sind <strong>Modellwerte</strong>, keine Messung. Ob die Bahn präpariert und der Lift offen ist, steht bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</li>'
+ '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
+ '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
+ '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
+ '</div><script src="/js/winter-heute.js?v=20261211" defer></script></section>')
+
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -76,6 +100,7 @@ body.append('<img src="/images/Winter%20Guide.jpg" alt="Winterlandschaft am Spit
 body.append('<nav class="kat-nav" aria-label="Winter-Bereiche" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'+
             ''.join(f'<a href="{h}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for h,t in NAV)+'</nav>')
 body.append('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:10px 14px;border-radius:10px;color:#1f2933;margin-bottom:8px;"><strong style="color:#991b1b;">Vor jeder Tour:</strong> <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen · Notruf 112 · <a href="#lawine">mehr zu Lawine &amp; Notruf</a></div>')
+body.append(HEUTE)
 body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am Spitzingsee oder an den Firstalmen. Schwierigkeiten nach den angegebenen Tourenportalen; Höhenmeter jeweils vom genannten Startpunkt.')+GRID+''.join(ski)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
 body.append(H2('schneeschuh','👣 Schneeschuh &amp; Winterwandern')+P('Bei festgetretener Spur reichen oft Winterschuhe mit Grödeln; Schneeschuhe lohnen sich nach Neuschnee und abseits der Wege.')+GRID+''.join(schuh)+'</div>')
