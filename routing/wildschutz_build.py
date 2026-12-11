@@ -34,6 +34,12 @@ b.append(TAB(['Gebiet', 'Betretungsverbot', 'Hinweis'], [
 ]))
 b.append(P(f'Hauptart ist das <strong>Birkhuhn</strong>. Ende 2021 wurden im Gebiet rund 25 Birkhühner gezählt; der Lebensraum könnte laut der Sektion bis zu 150 Tiere tragen. Auch das stark gefährdete Auerhuhn lebt hier.{SEK} Die genauen Grenzen zeigen die Karte der Sektion und der Layer „Hinweise &amp; Sperrungen“ auf alpenvereinaktiv.com.{AVA}'))
 
+b.append(H2('karte', '🗺️ Karte: amtliche Schutzgebiete', 'Naturschutz-, FFH- und Vogelschutzgebiete aus den offenen Geodaten des Landesamts für Umwelt.'))
+b.append(P('Die Karte zeigt die amtlichen Naturschutzgebiete und Natura-2000-Gebiete rund um Spitzingsee und Rotwand – aus den offenen Geodaten des Bayerischen Landesamts für Umwelt. <strong>Wichtig:</strong> Die jagdrechtlichen <strong>Wildschutzgebiete</strong> mit Betretungsverbot und die Wald-Wild-Schongebiete stehen <strong>nicht</strong> in diesen offenen Daten. Ihre Grenzen findest du im Layer „Hinweise &amp; Sperrungen“ auf <a href="https://www.alpenvereinaktiv.com" target="_blank" rel="noopener">alpenvereinaktiv.com</a> und auf der Alpenvereinskarte BY 15. Rechtsverbindlich sind nur die Grenzen bei der zuständigen Naturschutzbehörde.'))
+b.append('<button type="button" id="sg-laden" style="padding:10px 16px;border:0;border-radius:8px;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">🗺️ Karte laden</button>'
+         '<p style="font-size:.82rem;color:#475569;margin:6px 0;">Beim Laden ruft dein Browser Kartenkacheln von OpenStreetMap und Schutzgebietsflächen vom Landesamt für Umwelt ab (siehe Datenschutzerklärung). Auf eine Fläche tippen, um beim LfU nachzusehen, welches Gebiet es ist.</p>'
+         '<div id="sg-karte" style="display:none;height:460px;border-radius:12px;border:1px solid #cbd5e1;margin:8px 0 18px;"></div>'
+         '<script src="/js/schutzgebiete-karte.js?v=20261211" defer></script>')
 b.append(H2('neu', '📝 Neue Verordnung in Arbeit', 'Stand: Entwurf, noch nicht beschlossen.'))
 b.append(P(f'Das Landratsamt Miesbach arbeitet an einer neuen Verordnung.{SEK} Laut DAV sieht der Entwurf vor, die Wildschutzgebiete im Spitzingseegebiet zu erweitern; im Raum steht eine Sperrung des gesamten Aurachtals für den Wintersport, die Verordnung soll 15 Jahre gelten. Der DAV unterstützt den Birkhuhnschutz, hält die Sperrung des Aurachtals aber für unverhältnismäßig und kritisiert, dass im selben Tal eine Almerschließungsstraße geplant ist.{PM} Wir aktualisieren diese Seite, sobald die neue Verordnung gilt.'))
 
@@ -52,7 +58,7 @@ seite('content/winter/wildschutzgebiete.html',
       '🐦 Wildschutzgebiete am Spitzingsee und an der Rotwand',
       'Ab 1. Dezember sind Lämpersberg, Jägerkamp, Benzingspitz, Wildes Fräulein und Maroldschneid gesperrt – bis 14. Juli. Was verboten ist, was freiwillig gilt und welche Wege offen bleiben, mit Quellen.',
       FIG('obere-firstalm-schnee-nov-2026.jpg', 'Winterlandschaft an der Oberen Firstalm', 'Winter an der Oberen Firstalm, November 2026.'),
-      [('unterschied', '⚖️ Zwei Arten'), ('gebiete', '📍 Gebiete'), ('neu', '📝 Neue Verordnung'), ('planen', '🧭 Planen'), ('quellen', '📚 Quellen')],
+      [('unterschied', '⚖️ Zwei Arten'), ('gebiete', '📍 Gebiete'), ('karte', '🗺️ Karte'), ('neu', '📝 Neue Verordnung'), ('planen', '🧭 Planen'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Wildschutzgebiete im Rotwandgebiet (Lämpersberg, Jägerkamp, Benzingspitz, Wildes Fräulein, Maroldschneid): Betretungsverbot 1.12.–14.7., Bußgeld bis 5.000 €, Ausnahmen, neue Verordnung – mit Quellen.',
       'Wildschutzgebiete', 'Weiter: <a href="/content/winter/skitouren/index.html">Skitouren</a> · <a href="/content/winter/schneeschuh/index.html">Schneeschuh</a> · <a href="/content/winter/index.html">Winter-Guide</a>')
