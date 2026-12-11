@@ -6,7 +6,7 @@ const REIHEN = { wind: 'wind', temperatur: 'lufttemperatur', feuchte: 'luftfeuch
 
 function lesen(html) {
   const werte = [];
-  const re = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})\s*<\/td>\s*<td[^>]*>\s*(-?\d+(?:,\d+)?)/g;
+  const re = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})(?:(?!\d{2}\.\d{2}\.\d{4})[\s\S]){0,250}?<td[^>]*>\s*(-?\d+(?:,\d+)?)\s*</g;
   let m;
   while ((m = re.exec(html))) werte.push({ zeit: `${m[3]}-${m[2]}-${m[1]}T${m[4]}:${m[5]}`, wert: parseFloat(m[6].replace(',', '.')) });
   return werte;
