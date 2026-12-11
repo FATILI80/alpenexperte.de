@@ -83,7 +83,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<div id="winter-heute" style="margin-top:12px;">'
  '<p id="wh-status" style="font-size:.85rem;color:#475569;margin:0 0 10px;">Lade Modelldaten …</p>'
  '<div id="wh-ampel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;"></div>'
- '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📡 Gemessen am Brecherspitz – jetzt</h3><div id="wh-mess"><p style="font-size:.9rem;">Lade Messwerte …</p></div>'
+ '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📡 Gemessen am Brecherspitz und Spitzingsee – jetzt</h3><div id="wh-mess"><p style="font-size:.9rem;">Lade Messwerte …</p></div>'
  '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📅 Heute, morgen oder übermorgen?</h3><div id="wh-drei"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🌨️ Schnee oder Regen? Die Schneefallgrenze heute</h3><div id="wh-grenze"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">📊 Neuschnee in den nächsten 7 Tagen</h3><div id="wh-neuschnee"></div>'
@@ -94,11 +94,11 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<li><strong>Rodeln:</strong> rot unter 10 cm Schnee an der Firstalm, gelb unter 20 cm, bei Regen ab 1 mm, ab 5 °C oder Böen ab 60 km/h.</li>'
  '<li><strong>Winterwandern &amp; Schneeschuh:</strong> gelb bei Böen ab 50 km/h, Regen ab 3 mm, ab 15 cm Neuschnee oder gefühlt −15 °C; rot bei Böen ab 70 km/h.</li>'
  '<li><strong>Skitour:</strong> Schnee und Wind am Rotwandgipfel; rot unter 30 cm Schnee oder bei Böen ab 70 km/h. Nie grün – über Lawinengefahr entscheidet allein der <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenwarndienst Bayern</a>.</li>'
- '<li>Schneehöhen sind <strong>Modellwerte</strong>, keine Messung. Ob die Bahn präpariert und der Lift offen ist, steht bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</li>'
+ '<li>Schneehöhen kommen aus dem Wettermodell. Zeigt das Modell weniger Schnee, als an der Messstation Spitzingsee (1.100 m) gemessen wird, heben wir die Werte um diesen Unterschied an – an der höher gelegenen Alm liegt eher mehr Schnee. Ob die Bahn präpariert und der Lift offen ist, steht bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</li>'
  '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
  '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
  '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
- '</div><script src="/js/winter-heute.js?v=20261211b" defer></script></section>')
+ '</div><script src="/js/winter-heute.js?v=20261212" defer></script></section>')
 
 import json as _json, winter_huetten_daten as _whd
 _HD=_json.dumps(_whd.lade(), ensure_ascii=False).replace('</','<\\/')

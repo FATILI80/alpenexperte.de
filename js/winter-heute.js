@@ -20,12 +20,15 @@
     '&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,snow_depth,wind_gusts_10m,freezing_level_height,snowfall_height,cloud_cover_low,weather_code' +
     '&daily=snowfall_sum&forecast_days=7&timezone=Europe%2FBerlin';
 
+  var MESS = fetch('/api/brecherspitz').then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; });
+  var KORR = 0; // gemessene minus modellierte Schneehöhe (cm), aus der LWD-Station Spitzingsee
   function lade() {
     $('wh-status').textContent = 'Lade Modelldaten …';
-    fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+    Promise.all([fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }), MESS]).then(function (a) {
+      var j = a[0], d = a[1];
       if (!Array.isArray(j)) j = [j];
       $('wh-status').innerHTML = 'Modellprognose von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.';
-      zeige(j);
+      zeige(j, d);
     }).catch(function () {
       messung(null); $('wh-status').innerHTML = 'Die Wetterdaten konnten gerade nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.';
     });
@@ -51,12 +54,12 @@
     var boe = max(werte(fa, idx, 'wind_gusts_10m')), boeR = max(werte(ro, idxR, 'wind_gusts_10m'));
     var nied = sum(werte(fa, idx, 'precipitation')), neu = sum(werte(fa, idx, 'snowfall'));
     var regen = 0; idx.forEach(function (i) { var p = fa.hourly.precipitation[i] || 0, s = fa.hourly.snowfall[i] || 0; if (p > 0.1 && s < 0.1 && fa.hourly.temperature_2m[i] > 0.5) regen += p; });
-    var cm = schnee == null ? null : Math.round(schnee * 100), cmR = schneeR == null ? null : Math.round(schneeR * 100);
+    var cm = schnee == null ? null : Math.round(schnee * 100 + KORR), cmR = schneeR == null ? null : Math.round(schneeR * 100 + KORR);
     function stufe(arr) { return arr.indexOf('r') >= 0 ? 'r' : arr.indexOf('y') >= 0 ? 'y' : 'g'; }
     // Rodeln
     var rg = [], rs = [];
     if (cm == null || cm < 10) { rs.push('r'); rg.push('kaum Schnee laut Modell (' + (cm == null ? '–' : cm) + ' cm)'); }
-    else if (cm < 20) { rs.push('y'); rg.push('dünne Schneedecke (' + cm + ' cm)'); } else rg.push(cm + ' cm Schnee laut Modell');
+    else if (cm < 20) { rs.push('y'); rg.push('dünne Schneedecke (' + cm + ' cm)'); } else rg.push(cm + (KORR >= 3 ? ' cm Schnee (Modell, nach Messung korrigiert)' : ' cm Schnee laut Modell'));
     if (regen >= 1) { rs.push('y'); rg.push('Regen ' + z(regen, 1) + ' mm – Bahn wird nass'); }
     if (tmax != null && tmax >= 5) { rs.push('y'); rg.push('bis ' + z(tmax) + ' °C – weich, sulzig'); }
     if (boe >= 60) { rs.push('y'); rg.push('Böen bis ' + z(boe) + ' km/h'); }
@@ -71,7 +74,7 @@
     // Skitour (Gipfelwind Rotwand)
     var sg = [], ss = [];
     if (cmR == null || cmR < 30) { ss.push('r'); sg.push('zu wenig Schnee am Gipfel laut Modell (' + (cmR == null ? '–' : cmR) + ' cm)'); }
-    else if (cmR < 50) { ss.push('y'); sg.push('dünne Schneedecke am Gipfel (' + cmR + ' cm) – Steine'); } else sg.push(cmR + ' cm Schnee am Gipfel laut Modell');
+    else if (cmR < 50) { ss.push('y'); sg.push('dünne Schneedecke am Gipfel (' + cmR + ' cm) – Steine'); } else sg.push(cmR + (KORR >= 3 ? ' cm Schnee am Gipfel (Modell, nach Messung korrigiert)' : ' cm Schnee am Gipfel laut Modell'));
     if (boeR >= 70) { ss.push('r'); sg.push('Gipfelböen bis ' + z(boeR) + ' km/h'); } else if (boeR >= 50) { ss.push('y'); sg.push('Gipfelböen bis ' + z(boeR) + ' km/h – Triebschnee möglich'); }
     if (neu >= 20) { ss.push('y'); sg.push(z(neu) + ' cm Neuschnee'); }
     ss.push('y'); sg.push('Lawinenlagebericht entscheidet – diese Ampel bewertet nur das Wetter');
@@ -173,7 +176,15 @@
       ' <span style="color:#64748b;">Stand ' + j[1].hourly.time[i].slice(11) + ' Uhr, Modellwerte.</span></p>';
   }
 
-  function zeige(j) {
+  function schneeMess(d) {
+    var S = d && d.schnee || []; if (!S.length) return null;
+    var v = S.map(function (x) { return x.wert; }).slice(0, 4);
+    for (var i = 1; i < v.length; i++) if (Math.abs(v[i] - v[i - 1]) > 30) return null; // Sprung = Messstörung
+    return v[0] >= 0 && v[0] < 500 ? S[0] : null;
+  }
+  function zeige(j, d) {
+    var sm = schneeMess(d);
+    if (sm) { var i = j[1].hourly.time.indexOf(sm.zeit), mod = i >= 0 ? (j[1].hourly.snow_depth[i] || 0) * 100 : null; if (mod != null) KORR = Math.max(0, sm.wert - mod); }
     var heute = bewerte(j, 0);
     $('wh-ampel').innerHTML = karte('Rodeln', '🛷', heute.rodeln) + karte('Winterwandern &amp; Schneeschuh', '👣', heute.wandern) + karte('Skitour', '🎿', heute.ski);
     var zeilen = '';
@@ -186,16 +197,17 @@
     }
     $('wh-drei').innerHTML = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px;"><thead><tr style="background:#e0f2fe;">' +
       '<th style="text-align:left;padding:8px;">Tag (9–17 Uhr)</th><th style="text-align:left;padding:8px;">Temperatur Alm</th><th style="text-align:left;padding:8px;">Schnee (Neuschnee)</th><th style="padding:8px;">🛷</th><th style="padding:8px;">👣</th><th style="padding:8px;">🎿</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>';
-    schneegrenze(j); neuschnee(j); inversion(j); messung(j);
+    schneegrenze(j); neuschnee(j); inversion(j); messung(j, d, sm);
     var schneit = (j[1].hourly.snowfall || []).some(function (v, i) { return v > 0.2 && j[1].hourly.time[i].slice(0, 10) === j[1].daily.time[0]; });
     if (schneit) flocken();
   }
 
 
   /* ---------- Gemessen am Brecherspitz (LWD-Station, über /api/brecherspitz) ---------- */
-  function messung(j) {
+  function messung(j, vorab, sm) {
     var box = $('wh-mess'); if (!box) return;
-    fetch('/api/brecherspitz').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    (vorab ? Promise.resolve(vorab) : MESS).then(function (d) {
+      if (!d) throw 0;
       var T = d.temperatur || [], W = d.wind || [], F = d.feuchte || [];
       if (!T.length && !W.length) throw 0;
       var t0 = T[0], w0 = W[0], f0 = F[0];
@@ -216,9 +228,11 @@
       box.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">' +
         (t0 ? kachel('🌡️ Temperatur', z(t0.wert, 1) + ' °C', 'um ' + t0.zeit.slice(11) + ' Uhr' + modell, spark(T, '#dc2626')) : '') +
         (w0 ? kachel('💨 Wind (Mittel)', z(w0.wert * 3.6) + ' km/h', z(w0.wert, 1) + ' m/s', spark(W, '#2563eb', '', 3.6)) : '') +
+        (sm ? kachel('❄️ Schneehöhe Spitzingsee', z(sm.wert) + ' cm', 'gemessen auf 1.100 m, ' + sm.zeit.slice(11) + ' Uhr', spark(d.schnee, '#0284c7')) : '') +
         (f0 ? kachel('💧 Luftfeuchte', z(f0.wert) + ' %', f0.wert >= 97 ? 'Gipfel vermutlich in Wolken oder Nebel' : 'relative Feuchte', spark(F, '#0891b2')) : '') + '</div>' +
         (vereist ? '<p style="font-size:.85rem;background:#fef3c7;border-radius:8px;padding:6px 10px;margin:8px 0 0;">⚠️ Seit Stunden 0 km/h bei Frost und fast 100 % Feuchte: Der Windmesser ist dann oft vereist – der echte Wind kann stärker sein.</p>' : '') +
-        '<p style="font-size:.78rem;color:#64748b;margin:6px 0 0;">Echte Messwerte der Station Brecherspitz des Lawinenwarndienstes (ca. 1.625 m, nahe dem Westgipfel), stündlich. ' +
+        (KORR >= 3 ? '<p style="font-size:.85rem;background:#e0f2fe;border-radius:8px;padding:6px 10px;margin:8px 0 0;">📏 Das Wettermodell zeigt ' + z(KORR) + ' cm weniger Schnee, als am Spitzingsee gemessen wird. Ampel und 3-Tage-Tabelle sind darum um diesen Wert nach oben korrigiert.</p>' : '') +
+        '<p style="font-size:.78rem;color:#64748b;margin:6px 0 0;">Echte Messwerte des Lawinenwarndienstes: Station Brecherspitz (ca. 1.625 m, nahe dem Westgipfel) und Schneehöhe Spitzingsee Freiland (1.100 m), stündlich. ' +
         'Datenquelle: Bayerisches Landesamt für Umwelt, <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">www.lfu.bayern.de / Gewässerkundlicher Dienst</a> (CC BY 4.0). Ungeprüfte Rohdaten.</p>';
     }).catch(function () { box.innerHTML = '<p style="font-size:.9rem;">Die Messwerte vom Brecherspitz sind gerade nicht abrufbar. <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">Direkt beim Gewässerkundlichen Dienst ansehen</a>.</p>'; });
   }
