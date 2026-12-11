@@ -301,6 +301,12 @@ b.append(P('Bayern liegt weit südlich der üblichen Polarlichtzonen. Sichtbar w
 b.append('<div id="polarlicht-live" style="margin:8px 0;padding:10px 14px;border-radius:10px;background:#f3f4f6;color:#1f2933;font-size:.92rem;line-height:1.55;">Die Vorhersage wird geladen …</div>'
          '<script src="/js/polarlicht.js?v=20261209" defer></script>')
 b.append(P('<small>Der Hinweis lädt die Kp-Vorhersage direkt von der NOAA (services.swpc.noaa.gov). Dabei erfährt die NOAA deine IP-Adresse. Er erscheint als Warnung nur, wenn die Vorhersage für die nächsten 48 Stunden Kp 7 oder mehr zeigt.</small>'))
+KYBA = ('Kyba u. a. (2023), Science: Citizen scientists report global rapid reductions in the visibility of stars from 2011 to 2022', 'https://www.science.org/doi/10.1126/science.abq7781')
+KYBA2 = ('Natural History Museum London: Zusammenfassung der Globe-at-Night-Studie (Werte für Europa und Nordamerika)', 'https://www.nhm.ac.uk/discover/news/2023/january/increasing-light-pollution-drowning-out-stars.html')
+WUAW = ('Wiener Umweltanwaltschaft, M. Pendl (2010): Licht und Insekten (PDF)', 'https://www.wua-wien.at/images/stories/naturschutz_stadtoekologie/pendl.pdf')
+GLUEH = ('Öko-Test: Studie der University of Sussex im Journal of Experimental Biology zu Glühwürmchen und Kunstlicht', 'https://www.oekotest.de/freizeit-technik/Lichtverschmutzung-Hellere-Naechte-schwindendes-Gluehwuermchenleuchten-_13885_1.html')
+PDN22 = ('Initiative „22 Uhr – Licht aus“ (Paten der Nacht)', 'https://www.22uhr.net/')
+EARTHN = ('Earth Night – Infoblatt der Paten der Nacht (PDF, über Stadt Wörgl)', 'https://www.woergl.at/de/content/download/138756/1558473/file/earth-night-2023-info.pdf')
 b.append(H2('dunkel', '🌌 Wie dunkel ist es hier wirklich?', 'Ehrlich gesagt: dunkel genug für die Milchstraße – aber kein Sternenpark.'))
 b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenberg aus sieht man sie deutlich, und auch Richtung Alpen ist dort viel künstliches Licht zu erkennen.' + q(*AZL)
            + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee haben wir nicht gefunden.'))
@@ -312,6 +318,7 @@ WIN = ('DarkSky International: Antrag der Winklmoosalm (Reit im Winkl) als Inter
 SAT_IGB = ('IGB Berlin: „Night Watch“ – Satellitenbeobachtung der Lichtverschmutzung (VIIRS-Sensor sieht kein blaues Licht)', 'https://igb-berlin.de/en/node/13137')
 SAT_SQM = ('arXiv 2210.09177: Langzeittrends der Lichtverschmutzung aus SQM-Messungen – Vergleich mit VIIRS', 'https://arxiv.org/pdf/2210.09177')
 SAT_ATLAS = ('Falchi u. a. (2016), Science Advances: The new world atlas of artificial night sky brightness', 'https://www.science.org/doi/10.1126/sciadv.1600377')
+b.append(P('Eine weltweite Auswertung von über 50.000 Beobachtungen aus der Bürgerforschung (Globe at Night, 2011–2022) kommt sogar auf rund 9,6 % mehr Himmelshelligkeit pro Jahr, in Europa auf etwa 6,5 % – deutlich mehr, als Satelliten erkennen.' + q(*KYBA) + q(*KYBA2) + ' Bei 6,5 % im Jahr verdoppelt sich die Aufhellung nach rund elf Jahren, bei knapp 10 % schon nach etwa siebeneinhalb.'))
 b.append(H2('satellit', '🛰️ Was Satelliten zeigen – und was nicht', 'Satellitenkarten sind ein guter erster Blick. Den Himmel über der Alm ersetzen sie nicht.'))
 b.append(P('Nachts fotografiert der Sensor VIIRS auf Wettersatelliten von NASA und NOAA die Erde und misst, wie viel Licht nach oben ins All abstrahlt. '
            'Daraus rechnen Lichtverschmutzungskarten mit einem Modell der Atmosphäre hoch, wie hell der Himmel für jemanden am Boden sein müsste – das bekannteste Beispiel ist der Weltatlas der künstlichen Himmelshelligkeit von 2016.' + q(*SAT_ATLAS)))
@@ -456,9 +463,14 @@ b.append(UL([
     'Seitlich strahlende Gläser teilweise lichtdicht abkleben, beleuchtete Schaukästen dimmen.',
     'Bewegungsmelder kürzer und weniger empfindlich einstellen – und Lampen, die niemand braucht, abschalten oder abbauen.',
 ]))
+b.append(BOX('<strong>Mitmachen:</strong> Bei der Aktion <a href="https://www.22uhr.net/" target="_blank" rel="noopener">„22 Uhr – Licht aus“</a> schalten Betriebe ihre Werbe- und Schaufensterbeleuchtung spätestens um 22 Uhr ab.' + q(*PDN22)
+             + ' Einmal im Jahr ruft dieselbe Initiative zur „Earth Night“ auf: eine Nacht lang alles Außenlicht aus, das nicht der Sicherheit dient – drinnen reicht es, Rollos und Vorhänge zu schließen.' + q(*EARTHN)
+             + ' Für zu Hause gilt das Einfachste zuerst: Gartenbeleuchtung, die niemand braucht, gar nicht erst einschalten.', '#ecfdf5', '#047857'))
 b.append(P('In Bayern gibt es dazu klare Regeln: Himmelstrahler sind verboten, und künstliches Licht im Außenbereich soll Insekten nicht schaden.' + q(*BNS11A)
            + ' Fassaden öffentlicher Gebäude dürfen nach 23 Uhr nicht mehr angestrahlt werden.' + q(*LEIT)
            + ' Weniger Licht hilft nicht nur dem Himmel, sondern auch nachtaktiven Tieren wie Insekten, Fledermäusen und Zugvögeln.' + q(*NBGL)))
+b.append(P('Wie groß der Effekt sein kann, zeigt eine viel zitierte Schätzung: An einer einzigen Straßenlaterne sterben in einer Sommernacht im Schnitt rund 150 Insekten – hochgerechnet auf die knapp sieben Millionen Straßenlampen in Deutschland wären das über eine Milliarde pro Nacht. Das ist eine Hochrechnung, keine Zählung.' + q(*WUAW)
+           + ' Auch Glühwürmchen leiden: In einem Laborversuch fanden die Männchen die leuchtenden Weibchen bei weißem Licht in Straßenlaternen-Helligkeit deutlich schlechter.' + q(*GLUEH)))
 b.append(P('Wie hell der Himmel laut Satellitenmodell ist und wo die Grenzen solcher Karten liegen: <a href="#satellit">Was Satelliten zeigen</a>.'))
 
 b.append(H2('projekt', '🔭 Unser Weg zu einem geschützten Nachthimmel', 'Was wir vorhaben, was schon passiert ist – und was (noch) nicht.'))
