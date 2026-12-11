@@ -470,7 +470,7 @@ b.append(P('In Bayern gibt es dazu klare Regeln: Himmelstrahler sind verboten, u
            + ' Fassaden öffentlicher Gebäude dürfen nach 23 Uhr nicht mehr angestrahlt werden.' + q(*LEIT)
            + ' Weniger Licht hilft nicht nur dem Himmel, sondern auch nachtaktiven Tieren wie Insekten, Fledermäusen und Zugvögeln.' + q(*NBGL)))
 b.append(P('Wie groß der Effekt sein kann, zeigt eine viel zitierte Schätzung: An einer einzigen Straßenlaterne sterben in einer Sommernacht im Schnitt rund 150 Insekten – hochgerechnet auf die knapp sieben Millionen Straßenlampen in Deutschland wären das über eine Milliarde pro Nacht. Das ist eine Hochrechnung, keine Zählung.' + q(*WUAW)
-           + ' Auch Glühwürmchen leiden: In einem Laborversuch fanden die Männchen die leuchtenden Weibchen bei weißem Licht in Straßenlaternen-Helligkeit deutlich schlechter.' + q(*GLUEH)))
+           + ' Auch Glühwürmchen leiden: In einem Laborversuch fanden die Männchen die leuchtenden Weibchen bei weißem Licht in Straßenlaternen-Helligkeit deutlich schlechter.' + q(*GLUEH) + ' Rund um die Obere Firstalm gibt es noch reichlich Glühwürmchen – eigene Beobachtung von uns, die hier leben und arbeiten.'))
 b.append(P('Wie hell der Himmel laut Satellitenmodell ist und wo die Grenzen solcher Karten liegen: <a href="#satellit">Was Satelliten zeigen</a>.'))
 
 b.append(H2('projekt', '🔭 Unser Weg zu einem geschützten Nachthimmel', 'Was wir vorhaben, was schon passiert ist – und was (noch) nicht.'))
