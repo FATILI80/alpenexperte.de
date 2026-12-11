@@ -5,7 +5,7 @@ import re, html
 F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
-NAV=[('#heute','❄️ Heute am Spitzing'),('#rechner','🧮 Rechner'),('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
+NAV=[('#heute','❄️ Heute am Spitzing'),('#rechner','🧮 Rechner'),('#labor','🔬 Labor'),('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
      ('#skigebiet','⛷️ Skigebiet'),('#langlauf','🎿 Langlauf'),('#lawine','⚠️ Lawine & Notruf'),('#ausruestung','🎒 Ausrüstung'),('#quellen','📚 Quellen')]
 
 def card(img, alt, kopf, titel, text, href):
@@ -150,6 +150,42 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261211" defer></script><script src="/js/winter-rechner.js?v=20261211" defer></script>'
  '</section>')
 
+import ast as _ast
+_src=open('routing/winter_info_build.py',encoding='utf-8').read()
+_RF=_ast.literal_eval(_src[_src.index('RF={')+3:_src.index('\n}',_src.index('RF={'))+2])
+_RB=_json.dumps([{'name':k,'km':a[0],'tal':a[1],'hm':a[2],'auf':a[3],'ab':a[4],'lift':a[5],'licht':a[6],'huette':a[7]} for k,a in _RF.items()],ensure_ascii=False)
+def regler(id_,lbl,mn,mx,st,wert): return f'<label style="{LBL}" for="{id_}">{lbl}: <span id="{id_}-w" style="color:#1d4ed8;"></span></label><input type="range" id="{id_}" min="{mn}" max="{mx}" step="{st}" value="{wert}" style="width:100%;">'
+LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
+ '<div style="background:linear-gradient(135deg,#312e81,#0f172a);border-radius:16px;padding:18px 20px;color:#fff;margin:34px 0 12px;"><h2 style="margin:0 0 6px;color:#fff;">🔬 Winter-Labor: Schneephysik zum Ausprobieren</h2>'
+ '<p style="margin:0;color:#c7d2fe;">Schieberegler bewegen, Ergebnis sofort sehen. Die Physik dahinter steht unter jedem Versuch.</p></div>'
+ '<style>.x-wachsen{transform-origin:center;animation:xw .9s ease-out}@keyframes xw{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.x-wachsen{animation:none}}</style>'
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">❄️ Schneekristall-Former</h3>'+regler('x-t','Temperatur in der Wolke',-35,0,1,-15)+regler('x-s','Luftfeuchte (Übersättigung)',0,2,1,2)+
+ '<div id="x-grafik" style="margin-top:10px;"></div><div id="x-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Nach dem Morphologie-Diagramm von Nakaya, wie es der Physiker Kenneth Libbrecht (Caltech) beschreibt: Plättchen um −2 °C, Säulen und Nadeln um −5 °C, Plättchen und Sterne um −15 °C, Säulen unter −30 °C. Die Zeichnung ist vereinfacht.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">🏭 Geht Kunstschnee? Die Feuchtkugel</h3>'+regler('b-t','Lufttemperatur',-15,6,1,-1)+regler('b-rh','Relative Luftfeuchte',10,100,5,80)+
+ '<button type="button" id="b-jetzt" style="margin:6px 0;padding:7px 12px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Jetzt an der Firstalm übernehmen</button>'
+ '<div id="b-grafik"></div><div id="b-out" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Schneeerzeuger brauchen nicht nur Kälte, sondern trockene Luft: Verdunstung kühlt die Tropfen. Maß dafür ist die Feuchtkugeltemperatur – hier berechnet mit der Psychrometer-Gleichung und der Magnus-Formel für den Luftdruck auf 1.375 m. Laut Hersteller TechnoAlpin reichen bei 20 % Luftfeuchte schon +3 °C, bei 90 % braucht es −2 °C; um 0 °C Feuchtkugel schalten die meisten Anlagen ab (SLF). Unsere Farbstufen sind Richtwerte.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">⛷️ Carving: Kräfte in der Kurve</h3>'+regler('c-v','Geschwindigkeit',10,90,1,40)+regler('c-r','Kurvenradius',5,40,1,14)+
+ '<div id="c-grafik" style="margin-top:8px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Schulphysik: Querbeschleunigung a = v²/r, Kurvenlage aus dem Verhältnis zur Erdbeschleunigung. Ein Slalomski hat oft einen Radius um 12–14 m. Reibung und Schnee bleiben außen vor.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">🥾 Warum Schneeschuhe tragen</h3>'+regler('s-kg','Gewicht mit Rucksack',30,130,1,85)+
+ '<div id="s-grafik" style="margin-top:8px;"></div><p id="s-out" style="margin:8px 0 0;"></p>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Druck = Gewichtskraft ÷ Auflagefläche, beim Gehen auf einem Fuß. Flächen grob geschätzt (Sohle ca. 300 cm², Schneeschuh ca. 1.000 cm², Tourenski ca. 1.600 cm²). Wie tief du wirklich einsinkst, hängt stark vom Schnee ab – die Grafik zeigt nur das Verhältnis.</p></div>'
+ '</div>'
+ f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">🛷 Rodelbahnen im Vergleich</h3>'
+ f'<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;"><label><input type="checkbox" id="r-licht"> 💡 beleuchtet</label><label><input type="checkbox" id="r-lift"> 🚡 mit Lift</label>'
+ f'<select id="r-sort" style="{FELD}width:auto;"><option value="km">längste zuerst</option><option value="hm">meiste Höhenmeter</option><option value="gef">steilste zuerst</option><option value="auf">kürzester Aufstieg</option></select></div>'
+ '<div style="margin-top:8px;max-width:360px;">'+regler('r-auf','Aufstieg',20,140,10,140)+'</div>'
+ '<p id="r-stand" style="font-weight:700;color:#312e81;margin:8px 0 4px;"></p><div id="r-liste" style="max-height:520px;overflow-y:auto;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: rodelfuehrer.de, Übersicht „Rodelbahnen in Bayern und Österreich“ (Stand November 2026). Gefälle = Höhenmeter ÷ Länge, ein Mittelwert – einzelne Stellen sind steiler. Zustand und Betrieb vorher prüfen. Mehr auf <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a>.</p></div>'
+ f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">📈 Schneewinter im Vergleich seit 2010</h3>'
+ '<p style="margin:0 0 8px;">Wie viel Neuschnee fiel in den letzten Wintern an der Oberen Firstalm – und wie kalt war es? Lädt rund 16 Jahre Wetterarchiv.</p>'
+ '<button type="button" id="w-laden" style="padding:8px 14px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Archiv laden</button><div id="w-grafik" style="margin-top:10px;"></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: Open-Meteo Historical Weather API (ERA5-Reanalyse von Copernicus/ECMWF). Das Modellraster ist grob (rund 10–25 km), Berge werden geglättet – die Werte zeigen Jahr-zu-Jahr-Unterschiede, keine exakte Messung an der Alm.</p></div>'
+ '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script></section>')
+
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -173,6 +209,7 @@ body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skig
 body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen an den <strong>Valepper Almen</strong>: die Valepper-Almen-Loipe ist rund 6,5 km lang, startet am Roßkopfweg (ca. 1.100 m), ist klassisch und für Skating gespurt und läuft teils entlang der Roten Valepp. Das Langlaufzentrum liegt an der Albert-Link-Hütte. '
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(H2('schaufuetterung','🦌 Rotwild-Schaufütterung')+P('Im Wintergatter der Bayerischen Staatsforsten am Spitzingsee überwintern rund 50 Stück Rotwild. Zuschauen kann man ab 15 Uhr – laut Faltblatt der Staatsforsten vom 22. Dezember bis 6. Januar täglich, danach bis zur Faschingswoche donnerstags bis sonntags und in der Faschingswoche (2027: etwa 4.–9. Februar) wieder täglich. Treffpunkt ist an der Roten Valepp südlich des Sees; die Valepper Straße ist für Autos gesperrt. Das Faltblatt nennt kein Jahr – Termine vorher beim Forstbetrieb Schliersee erfragen (08026 9293-0). Gut mit Kindern; rund ums Gatter gilt im Winter ein Wildschutzgebiet, also auf den Wegen bleiben.')+'<p><a href="https://www.baysf.de/system/files/doc/schaufuetterung-spitzingsee.pdf" target="_blank" rel="noopener">Faltblatt der Staatsforsten (PDF)</a> · <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a></p>')
+body.append(LABOR)
 body.append(H2('lawine','⚠️ Lawine &amp; Notruf')+LAW)
 body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
             '<li><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></li>'
@@ -197,7 +234,17 @@ head,tail=s[:a],s[b:]
 tail=re.sub(r'<!-- ===== BRB ECHTZEIT-FAHRPLAN.*?</div>\s*','',tail,flags=re.S)
 tail=re.sub(r'<section class="quellen-section".*?</section>\s*','',tail,flags=re.S)
 tail=re.sub(r'(<!-- ===== PARTNER-HUB-BOX \(Allgemein\) ===== -->)+','',tail)
+tail=re.sub(r'<section class="section section--alt" id="schnee-labor".*?</section>\s*','',tail,flags=re.S)
 tail=re.sub(r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*','',tail,flags=re.S)
+_items=[('🦶 Grödel','Halt auf vereisten Wegen und der Rodelbahn','Gr%C3%B6del+Schuhspikes'),('🔦 Stirnlampe','Für den Rückweg nach Sonnenuntergang','Stirnlampe+wiederaufladbar'),
+        ('🫖 Thermoskanne','Heißer Tee für unterwegs','Thermoskanne+1+Liter'),('📡 LVS-Set','LVS-Gerät, Sonde, Schaufel für Touren','LVS+Set+Sonde+Schaufel')]
+WERB=('<div style="background:linear-gradient(135deg,#0c4a6e,#1e3a8a);border-radius:16px;padding:24px;color:#f0f9ff;margin:32px auto;max-width:1100px;box-shadow:0 8px 24px rgba(0,0,0,0.2);">'
+ '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:10px;"><h3 style="margin:0;color:#fff;font-size:1.2rem;">❄️ Winter-Ausrüstung für den Spitzing</h3>'
+ '<span style="background:rgba(255,255,255,0.15);color:#fff;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700;">Anzeige / Affiliate</span></div>'
+ '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">'+''.join(
+ f'<a href="https://www.amazon.de/s?k={q}&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener nofollow" style="background:rgba(255,255,255,0.08);padding:14px;border-radius:10px;text-decoration:none;color:#fff;display:block;border:1px solid rgba(255,255,255,0.12);"><strong>{t}</strong><br><span style="font-size:.78rem;color:rgba(255,255,255,0.75);display:block;margin:4px 0 8px;">{d}</span><span style="color:#fde68a;font-weight:700;font-size:.85rem;">Bei Amazon ansehen →</span></a>' for t,d,q in _items)+
+ '</div><p style="margin:12px 0 0;font-size:.8rem;color:rgba(255,255,255,0.75);">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Für dich ändert sich der Preis nicht.</p></div>\n')
+tail=re.sub(r'<div style="background:linear-gradient\(135deg,#1c2826,#283835\).*?(?=<footer)',lambda m:WERB,tail,count=1,flags=re.S)
 head=re.sub(r'(<meta name="description"\s+content=")[^"]*(")',lambda m:m.group(1)+'Winter am Spitzingsee: Skitouren, Schneeschuh- und Winterwanderungen, Rodeln, Skigebiet und Loipen – Tourdaten mit Quellen, geschrieben von der Oberen Firstalm.'+m.group(2),head,count=1)
 open(F,'w',encoding='utf-8').write(head+'\n'.join(body)+tail)
 print('ok', len(head+''.join(body)+tail))
