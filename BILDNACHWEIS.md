@@ -9,7 +9,7 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | Bergaussicht.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Blecksteinhausfrontansicht.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Freudenreich Alm.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
-| Gravel Biking.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| gravel-biking-wald.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Gravel Pause.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Gravel Reise.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Gravel.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
@@ -18,7 +18,7 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | Schliersee.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Slyrs Whiskey Tasting.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Wandern.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
-| Winter Guide.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| winter-guide-fackel.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | abendblick-mangfallgebirge.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | almwirtschaft.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | alpenblumen.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
