@@ -5,8 +5,15 @@ import re, html
 F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
-NAV=[('#heute','❄️ Heute am Spitzing'),('#rechner','🧮 Rechner'),('#labor','🔬 Labor'),('#skitouren','🎿 Skitouren'),('#schneeschuh','👣 Schneeschuh & Winterwandern'),('#rodeln','🛷 Rodeln'),
-     ('#skigebiet','⛷️ Skigebiet'),('#langlauf','🎿 Langlauf'),('#lawine','⚠️ Lawine & Notruf'),('#ausruestung','🎒 Ausrüstung'),('#quellen','📚 Quellen')]
+KAPITEL=[
+ ('k-live','❄️ Heute &amp; live','Ampel, Messwerte vom Brecherspitz, Schneefallgrenze, Neuschnee, Nebelmeer',['heute'],True),
+ ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
+ ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
+ ('k-erleben','🦌 Erleben','Rotwild-Schaufütterung',['schaufuetterung'],False),
+ ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodelbahnen, Schneewinter',['labor'],False),
+ ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Lawine und Notruf, Ausrüstung, weitere Themen',['lawine','ausruestung','mehr'],False),
+]
+NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
 
 def card(img, alt, kopf, titel, text, href):
     return (f'<a href="{href}" style="display:block;background:#fff;border:1px solid #2e7d32;border-radius:12px;overflow:hidden;text-decoration:none;color:#0f2942;">'
@@ -230,6 +237,8 @@ body.append(H2('quellen','📚 Quellen')+'<ul style="line-height:1.7;font-size:.
             '</ul><p style="font-size:.82rem;color:#4b5563;">Stand: 27. November 2026. Alle Angaben ohne Gewähr – Verhältnisse, Liftbetrieb und Hütten-Öffnungszeiten vor Ort prüfen.</p>')
 body.append('</article></main>')
 
+import kapitel
+body=kapitel.gliedern(body,KAPITEL)
 s=open(F,encoding='utf-8').read()
 a=s.find('<main'); b=s.find('</main>')+7
 head,tail=s[:a],s[b:]
