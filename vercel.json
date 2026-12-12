@@ -7856,5 +7856,10 @@
       "destination": "/",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "messlog": false
+    }
+  }
 }

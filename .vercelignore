@@ -71,3 +71,5 @@ Thumbs.db
 # --- CSS-Backups im Webroot ---
 css/style.css.backup-nav
 css/style.min.css
+# --- Messlog-Skript (läuft nur in GitHub Actions) ---
+scripts/

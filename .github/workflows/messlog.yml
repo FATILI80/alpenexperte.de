@@ -1,0 +1,31 @@
+name: Messlog Modell gegen Messung
+on:
+  schedule:
+    - cron: '25 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: messlog
+jobs:
+  log:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: scripts
+      - name: Branch messlog holen oder anlegen
+        run: |
+          git clone --quiet --depth 1 --branch messlog "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" log \
+          || (mkdir log && cd log && git init -q -b messlog && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+      - name: Zeile anhängen
+        run: python3 main/scripts/messlog.py log/messlog.csv
+      - name: Speichern
+        run: |
+          cd log
+          git config user.name "messlog-bot"
+          git config user.email "messlog-bot@users.noreply.github.com"
+          git add messlog.csv
+          git commit -q -m "messlog $(date -u +%Y-%m-%dT%H:%M)"
+          git push -q origin messlog
