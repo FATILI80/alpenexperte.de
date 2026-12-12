@@ -46,7 +46,7 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      '<nav class="kat-nav" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in
                [('gemessen', '📡 Gemessen jetzt'), ('live', '🌡️ Live-Wetter'), ('neuschnee', '🌨️ Neuschnee 7 Tage'), ('schnee', '❄️ Schneelage'), ('webcams', '📹 Webcams'), ('dienste', '⚠️ Lawine & Bergwetter'), ('tipps', '🧭 Wetter lesen'), ('foehn', '🌬️ Föhn')]) + '</nav>',
-     H2('gemessen', '📡 Gemessen jetzt – Brecherspitz und Spitzingsee') + '<div id="ms-box" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;"><div id="ms-out" style="font-size:.9rem;">Lade Messwerte …</div></div>' + '<p style="font-size:.78rem;color:#4b5563;">Echte Messwerte des Lawinenwarndienstes Bayern: Station Brecherspitz (ca. 1.625 m, nahe dem Westgipfel) und Schneehöhe Spitzingsee Freiland (1.100 m), stündlich, ungeprüfte Rohdaten. Datenquelle: Bayerisches Landesamt für Umwelt, <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">www.lfu.bayern.de / Gewässerkundlicher Dienst</a> (CC BY 4.0). Darunter folgen die Modellwerte.</p>',
+     H2('gemessen', '📡 Gemessen jetzt – Brecherspitz und Spitzingsee') + '<div id="ms-box" style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;"><div id="ms-out" style="font-size:.9rem;">Lade Messwerte …</div><div id="ms-tage" style="margin-top:14px;"></div></div>' + '<p style="font-size:.78rem;color:#4b5563;">Echte Messwerte des Lawinenwarndienstes Bayern: Station Brecherspitz (ca. 1.625 m, nahe dem Westgipfel) und Schneehöhe Spitzingsee Freiland (1.100 m), stündlich, ungeprüfte Rohdaten. Datenquelle: Bayerisches Landesamt für Umwelt, <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">www.lfu.bayern.de / Gewässerkundlicher Dienst</a> (CC BY 4.0). Darunter folgen die Modellwerte.</p>',
      H2('live', '🌡️ Live-Wetter – Modellprognose') + '<div id="wx" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;">'
      + ''.join(f'<div class="wxk" data-lat="{la}" data-lon="{lo}" data-ele="{el}" style="background:#fff;border:{"2px solid #c2410c" if i == "firstalm" else "1px solid #2e7d32"};border-radius:12px;padding:12px 14px;">'
                f'<div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{el:,} m'.replace(',', '.') + f'</div><h3 style="margin:3px 0 6px;color:#14532d;font-size:1rem;">{E(n)}</h3><div class="wxb" style="font-size:.9rem;color:#1f2933;">lädt …</div></div>'
@@ -56,7 +56,7 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      + '<div id="ns-box" style="background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:14px 16px;">'
      '<div id="ns-sum" style="font-size:1.05rem;color:#1f2933;margin-bottom:8px;">lädt …</div>'
      '<div id="ns-bars" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;min-height:150px;"></div>'
-     '<div id="ns-tiefe" style="font-size:.9rem;color:#1f2933;margin-top:10px;"></div></div>'
+     '</div>'
      '<p style="font-size:.78rem;color:#4b5563;">Modellrechnung von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) für 1.375 m, keine Messung vor Ort. Neuschnee-Prognosen schwanken stark. Bei Nordstau fällt an der Alm oft deutlich mehr als vorhergesagt. Ob es schneit oder regnet, entscheidet oft die Nullgradgrenze um wenige hundert Meter. Den echten Stand zeigt die <a href="#webcams">Webcam an der Alm</a>.</p>',
      H2('schnee', '❄️ Schneelage aktuell') + P('Wir messen den Schnee nicht selbst – hier sind die Stellen, die ihn täglich messen oder melden. Den schnellsten Eindruck gibt die <a href="#webcams">Webcam an der Oberen Firstalm</a>.') + GRID + ''.join(SCHNEE) + '</div>',
      H2('webcams', '📹 Webcams') + P('Die Bilder liegen bei den Betreibern bzw. Portalen – ein Klick öffnet die aktuelle Aufnahme samt Archiv.') + GRID + ''.join(CAMS) + '</div>',
@@ -90,13 +90,25 @@ o.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minm
 (s0?k('❄️ Schneehöhe Spitzingsee',z(s0.wert)+' cm','1.100 m, '+s0.zeit.slice(11)+' Uhr'):'')+
 (F[0]?k('💧 Luftfeuchte',z(F[0].wert)+' %',F[0].wert>=97?'Gipfel vermutlich in Wolken':'relative Feuchte'):'')+'</div>'+
 (vereist?'<p style="font-size:.85rem;background:#fef3c7;border-radius:8px;padding:6px 10px;margin:8px 0 0;">⚠️ Seit Stunden 0 km/h bei Frost und fast 100 % Feuchte: Der Windmesser ist dann oft vereist – der echte Wind kann stärker sein.</p>':'');
+var G=d.tage||[];if(G.length>=3){var tg=document.getElementById('ms-tage');G=G.slice().reverse();
+var t0=new Date(G[0].datum),n=Math.round((new Date(G[G.length-1].datum)-t0)/864e5)+1,W=560,H=170,pl=30,pb=24,mx=10;G.forEach(function(g){mx=Math.max(mx,g.wert);});mx=Math.ceil(mx/10)*10;
+var X=function(i){return pl+i*(W-pl-12)/Math.max(1,n-1);},Y=function(v){return 10+(H-pb-10)*(1-v/mx);},by={};G.forEach(function(g){by[Math.round((new Date(g.datum)-t0)/864e5)]=g.wert;});
+var sv='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;display:block" role="img" aria-label="Gemessene Schneehöhe Spitzingsee, Tageswerte">';
+for(var v=0;v<=mx;v+=10)sv+='<line x1="'+pl+'" x2="'+(W-8)+'" y1="'+Y(v)+'" y2="'+Y(v)+'" stroke="#e5e7eb"/><text x="'+(pl-6)+'" y="'+(Y(v)+4)+'" text-anchor="end" font-size="11" fill="#6b7280">'+v+'</text>';
+var seg='',pkt='',neu=true;for(var i=0;i<n;i++){var w=by[i],dt=new Date(t0.getTime()+i*864e5);
+if(i%2===(n-1)%2)sv+='<text x="'+X(i).toFixed(1)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10.5" fill="#6b7280">'+dt.getDate()+'.'+(dt.getMonth()+1)+'.</text>';
+if(w==null){neu=true;continue;}seg+=(neu?' M':' L')+X(i).toFixed(1)+' '+Y(w).toFixed(1);neu=false;
+pkt+='<circle cx="'+X(i).toFixed(1)+'" cy="'+Y(w).toFixed(1)+'" r="3" fill="#fff" stroke="#0369a1" stroke-width="1.8"><title>'+dt.getDate()+'.'+(dt.getMonth()+1)+'.: '+w+' cm</title></circle>';}
+sv+='<path d="'+seg.trim()+'" fill="none" stroke="#0369a1" stroke-width="2.2" stroke-linejoin="round"/>'+pkt+'</svg>';
+tg.innerHTML='<div style="font-size:.85rem;font-weight:700;color:#334155;margin-bottom:4px;">❄️ Schneehöhe Spitzingsee, letzte Tage (gemessen, Tageswerte)</div>'+sv+'<div style="font-size:.75rem;color:#64748b;">Tage ohne Wert in der LfU-Tabelle bleiben leer – die Linie hat dort eine Lücke.</div>';}
+
 }).catch(function(){o.innerHTML='Die Messwerte sind gerade nicht abrufbar. <a href="https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte" target="_blank" rel="noopener">Direkt beim Gewässerkundlichen Dienst ansehen</a>.';});})();
 </script>
 """
 JS2 = r'''<script>
 (function(){var T=['So','Mo','Di','Mi','Do','Fr','Sa'],box=document.getElementById('ns-box');if(!box)return;
 function ST(v){return v<0.5?'–':v<2?'wenig':v<5?'2–5 cm':v<10?'5–10 cm':v<20?'10–20 cm':'über 20 cm';}
-var u='https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&daily=snowfall_sum,precipitation_sum,temperature_2m_max,temperature_2m_min&hourly=snow_depth&forecast_days=7&timezone=Europe%2FBerlin';
+var u='https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&daily=snowfall_sum,precipitation_sum,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=Europe%2FBerlin';
 function zeig(d){var dd=d.daily,n=dd.time.length,max=1,sum=0,i;for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0;sum+=v;if(v>max)max=v;}
 var h='';for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0,r=(dd.precipitation_sum[i]||0),dt=new Date(dd.time[i]+'T12:00'),hh=Math.max(3,Math.round(v/max*110));
 var regen=(v<0.5&&r>=1)?'<div style="font-size:.72rem;color:#0369a1;">💧 ca. '+Math.max(1,Math.round(r))+' mm</div>':'';
@@ -105,7 +117,7 @@ h+='<div style="text-align:center;font-size:.8rem;color:#1f2933;"><div style="fo
 +'<div>'+(i==0?'Heute':T[dt.getDay()])+'</div><div style="color:#4b5563;font-size:.72rem;">'+Math.round(dd.temperature_2m_min[i])+'/'+Math.round(dd.temperature_2m_max[i])+'°</div></div>';}
 document.getElementById('ns-bars').innerHTML=h;
 document.getElementById('ns-sum').innerHTML=sum>=0.5?'<strong style="font-size:1.4rem;color:#1d4ed8;">'+ST(sum)+'</strong> Neuschnee in den nächsten 7 Tagen (Modell, grobe Stufe).':'In den nächsten 7 Tagen erwartet das Modell <strong>keinen nennenswerten Neuschnee</strong>.';
-var sd=d.hourly&&d.hourly.snow_depth;if(sd){var a=sd[new Date().getHours()],z=sd[sd.length-1];if(a!=null&&z!=null)document.getElementById('ns-tiefe').innerHTML='Modellierte Schneehöhe: jetzt ca. <strong>'+Math.round(a*100)+' cm</strong>, in 7 Tagen ca. <strong>'+Math.round(z*100)+' cm</strong>. Wind, Setzung und Pistenpräparierung verändern das vor Ort deutlich.';}}
+}
 function lade(n){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(zeig).catch(function(){if(!n){setTimeout(function(){lade(1)},2500);return;}document.getElementById('ns-sum').innerHTML='Die Vorhersage konnte gerade nicht geladen werden. Alternativ: <a href="https://www.bergfex.de/spitzingsee-tegernsee/wetter/prognose/" target="_blank" rel="noopener">Bergfex-Prognose Spitzingsee</a> · <a href="#webcams">Webcams</a>';});}
 lade(0);})();
 </script>
