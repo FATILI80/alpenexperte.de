@@ -36,6 +36,9 @@ def tourkarte(href, art, titel, km, hm, zeit=''):
 
 
 teile = []
+import alm_notizen
+if alm_notizen.NOTIZEN:
+    teile.append(f'<section aria-label="Heute an der Alm" style="{W}">' + alm_notizen.kachel() + '</section>')
 # 1) Saison-Block Winter
 teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '❄️ Winter am Spitzing', 'Was jetzt geht – direkt von der Oberen Firstalm aus.')
              + f'<div style="{GRID}">'

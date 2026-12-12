@@ -5,6 +5,7 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | Bild | Quelle / Urheber | Lizenz |
 |------|------------------|--------|
 | Alpen.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| alm-notiz-2026-12-12.webp | Eigene Aufnahme – Foto: Fatih Özhan (Terrasse Obere Firstalm, 12.12.2026) | Eigenes Werk |
 | AusblickWinterunterfirst.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Bergaussicht.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Blecksteinhausfrontansicht.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |

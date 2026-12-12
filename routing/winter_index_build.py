@@ -251,6 +251,8 @@ body.append('<img src="/images/winter-guide-fackel.jpg" alt="Fackel und Flasche 
 body.append('<nav class="kat-nav" aria-label="Winter-Bereiche" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'+
             ''.join(f'<a href="{h}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for h,t in NAV)+'</nav>')
 body.append('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:10px 14px;border-radius:10px;color:#1f2933;margin-bottom:8px;"><strong style="color:#991b1b;">Vor jeder Tour:</strong> <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen · Notruf 112 · <a href="#lawine">mehr zu Lawine &amp; Notruf</a></div>')
+import alm_notizen
+body.append(alm_notizen.kasten())
 body.append(HEUTE)
 body.append(WETTER2)
 body.append(RECHNER)
