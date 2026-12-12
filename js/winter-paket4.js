@@ -69,7 +69,7 @@
       [16, 18, 20, 22, 24].map(function (s) { return '<text x="' + (10 + (s - 16) / 8 * 400) + '" y="60" text-anchor="middle" font-size="9" fill="#475569">' + (s % 24) + ' h</text>'; }).join('') + '</svg>';
     $('wa-grafik').innerHTML = svg;
     $('wa-out').innerHTML = '🥾 Start Spitzingsattel <strong>' + uhr(t) + '</strong> → oben ca. <strong>' + uhr(oben) + '</strong> → Abfahrt ca. <strong>' + uhr(essen) + ' Uhr</strong><br>💶 Parken 8 € pro Auto' + (leih ? ' + ' + leih + ' Leihschlitten à 7 €' : '') + ' = <strong>' + kosten + ' €</strong> (ohne Essen)' +
-      (warn.length ? '<p style="margin:6px 0 0;color:#b91c1c;">⚠️ ' + warn.join(' ') + '</p>' : '<p style="margin:6px 0 0;color:#15803d;">✅ Passt – guten Appetit!</p>') +
+      (warn.length ? '<p style="margin:6px 0 0;color:#b91c1c;">⚠️ ' + warn.join(' ') + '</p>' : '<p style="margin:6px 0 0;color:#334155;">Zeitplan passt.</p>') +
       (pers >= 8 ? '<p style="margin:4px 0 0;">Ab einer größeren Gruppe bitte vorher reservieren (firstalm.de).</p>' : '');
   }
   ['wa-an', 'wa-pers', 'wa-leih'].forEach(function (i) { var e = $(i); if (e) { e.addEventListener('input', abend); e.addEventListener('change', abend); } }); abend();

@@ -6,13 +6,12 @@ F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
 KAPITEL=[
- ('k-live','❄️ Heute &amp; live','Ampel, Messwerte Brecherspitz, Schneefallgrenze, Neuschnee, Föhn, bester Tag, Schneehöhen, Countdown',['heute','wetter-plus','countdown'],True),
+ ('k-live','❄️ Heute &amp; live','Messwerte Brecherspitz, Ampel, Schneefallgrenze, Neuschnee, Nebelmeer, Föhn, Tauwetter',['heute','wetter-plus'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben &amp; Natur','Ruhezeiten der Wildtiere, Spuren bestimmen, Abendhimmel, Fotolicht',['ruhezeiten','spuren','winterhimmel','fotolicht'],False),
- ('k-familie','⛄ Familie &amp; Winterabend','Winterabend planen, Schneemann-Rechner, Winter-Bingo',['abendplan','familie','bingo'],False),
- ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs-Wahl',['alltag'],False),
- ('k-labor','🔬 Winter-Labor','Schneekristall, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Rodelbahnen, Schneewinter',['labor'],False),
+ ('k-erleben','🦌 Erleben &amp; Natur','Ruhezeiten der Wildtiere, Spuren bestimmen, Fotolicht, Winterabend planen',['ruhezeiten','spuren','fotolicht','abendplan'],False),
+ ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte',['alltag'],False),
+ ('k-labor','🔬 Winter-Labor','Schneekristall, Rodelbahnen im Vergleich',['labor'],False),
  ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Kälte-Notfall, Hangneigung, Schneedecke, Lawine und Notruf, Ausrüstung',['notfallkarte','lawinenwissen','lawine','ausruestung','mehr'],False),
 ]
 NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
@@ -79,12 +78,13 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0c4a6e,#1e3a8a 60%,#312e81);border-radius:16px;padding:20px 20px 16px;color:#fff;">'
  '<canvas id="wh-flocken" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>'
  '<h2 style="position:relative;margin:0 0 6px;color:#fff;">❄️ Heute am Spitzing</h2>'
- '<p style="position:relative;margin:0;color:#e0f2fe;">Rodeln, Winterwandern oder Skitour? Live aus dem Wettermodell für drei Höhen: Schliersee (784 m), unsere Obere Firstalm (1.375 m) und die Rotwand (1.884 m).</p></div>'
+ '<p style="position:relative;margin:0;color:#e0f2fe;">Zuerst die Messwerte der Stationen, darunter die Modellprognose für drei Höhen: Schliersee (784 m), Obere Firstalm (1.375 m) und Rotwand (1.884 m).</p></div>'
  '<div id="winter-heute" style="margin-top:12px;">'
  '<p id="wh-status" style="font-size:.85rem;color:#475569;margin:0 0 10px;">Lade Modelldaten …</p>'
+ '<h3 style="color:#0c4a6e;margin:6px 0 8px;">📡 Gemessen jetzt – Brecherspitz (1.625 m) und Spitzingsee (1.100 m)</h3><div id="wh-mess"><p style="font-size:.9rem;">Lade Messwerte …</p></div>'
+ '<h3 style="color:#0c4a6e;margin:22px 0 4px;">🚦 Einschätzung für heute</h3><p style="font-size:.85rem;color:#475569;margin:0 0 8px;">Aus Wettermodell, Messwerten und unseren Faustregeln – keine Garantie.</p>'
  '<div id="wh-ampel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;"></div>'
- '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📡 Gemessen am Brecherspitz und Spitzingsee – jetzt</h3><div id="wh-mess"><p style="font-size:.9rem;">Lade Messwerte …</p></div>'
- '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📅 Heute, morgen oder übermorgen?</h3><div id="wh-drei"></div>'
+  '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📅 Heute, morgen oder übermorgen?</h3><div id="wh-drei"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🌨️ Schnee oder Regen? Die Schneefallgrenze heute</h3><div id="wh-grenze"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">📊 Neuschnee in den nächsten 7 Tagen</h3><div id="wh-neuschnee"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🔁 Inversions-Check: oben Sonne, unten Nebel?</h3>'
@@ -98,7 +98,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
  '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
  '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
- '</div><script src="/js/winter-heute.js?v=20261212b" defer></script></section>')
+ '</div><script src="/js/winter-heute.js?v=20261212c" defer></script></section>')
 
 import json as _json, winter_huetten_daten as _whd
 _HD=_json.dumps(_whd.lade(), ensure_ascii=False).replace('</','<\\/')
@@ -165,43 +165,23 @@ _RF=_ast.literal_eval(_src[_src.index('RF={')+3:_src.index('\n}',_src.index('RF=
 _RB=_json.dumps([{'name':k,'km':a[0],'tal':a[1],'hm':a[2],'auf':a[3],'ab':a[4],'lift':a[5],'licht':a[6],'huette':a[7]} for k,a in _RF.items()],ensure_ascii=False)
 def regler(id_,lbl,mn,mx,st,wert): return f'<label style="{LBL}" for="{id_}">{lbl}: <span id="{id_}-w" style="color:#1d4ed8;"></span></label><input type="range" id="{id_}" min="{mn}" max="{mx}" step="{st}" value="{wert}" style="width:100%;">'
 LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
- '<div style="background:linear-gradient(135deg,#312e81,#0f172a);border-radius:16px;padding:18px 20px;color:#fff;margin:34px 0 12px;"><h2 style="margin:0 0 6px;color:#fff;">🔬 Winter-Labor: Schneephysik zum Ausprobieren</h2>'
- '<p style="margin:0;color:#c7d2fe;">Schieberegler bewegen, Ergebnis sofort sehen. Die Physik dahinter steht unter jedem Versuch.</p></div>'
+ '<div style="background:linear-gradient(135deg,#312e81,#0f172a);border-radius:16px;padding:18px 20px;color:#fff;margin:34px 0 12px;"><h2 style="margin:0 0 6px;color:#fff;">🔬 Winter-Labor: Schneekristall und Rodelbahnen</h2>'
+ '<p style="margin:0;color:#c7d2fe;">Wie Schneekristalle entstehen – und welche Rodelbahn in der Region zu euch passt.</p></div>'
  '<style>.x-wachsen{transform-origin:center;animation:xw .9s ease-out}@keyframes xw{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.x-wachsen{animation:none}}</style>'
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">❄️ Schneekristall-Former</h3>'+regler('x-t','Temperatur in der Wolke',-35,0,1,-15)+regler('x-s','Luftfeuchte (Übersättigung)',0,2,1,2)+
  '<div id="x-grafik" style="margin-top:10px;"></div><div id="x-out" style="margin-top:8px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Nach dem Morphologie-Diagramm von Nakaya, wie es der Physiker Kenneth Libbrecht (Caltech) beschreibt: Plättchen um −2 °C, Säulen und Nadeln um −5 °C, Plättchen und Sterne um −15 °C, Säulen unter −30 °C. Die Zeichnung ist vereinfacht.</p></div>'
- f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">🏭 Geht Kunstschnee? Die Feuchtkugel</h3>'+regler('b-t','Lufttemperatur',-15,6,1,-1)+regler('b-rh','Relative Luftfeuchte',10,100,5,80)+
- '<button type="button" id="b-jetzt" style="margin:6px 0;padding:7px 12px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Jetzt an der Firstalm übernehmen</button>'
- '<div id="b-grafik"></div><div id="b-out" style="margin-top:8px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Schneeerzeuger brauchen nicht nur Kälte, sondern trockene Luft: Verdunstung kühlt die Tropfen. Maß dafür ist die Feuchtkugeltemperatur – hier berechnet mit der Psychrometer-Gleichung und der Magnus-Formel für den Luftdruck auf 1.375 m. Laut Hersteller TechnoAlpin reichen bei 20 % Luftfeuchte schon +3 °C, bei 90 % braucht es −2 °C; um 0 °C Feuchtkugel schalten die meisten Anlagen ab (SLF). Unsere Farbstufen sind Richtwerte.</p></div>'
- f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">⛷️ Carving: Kräfte in der Kurve</h3>'+regler('c-v','Geschwindigkeit',10,90,1,40)+regler('c-r','Kurvenradius',5,40,1,14)+
- '<div id="c-grafik" style="margin-top:8px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Schulphysik: Querbeschleunigung a = v²/r, Kurvenlage aus dem Verhältnis zur Erdbeschleunigung. Ein Slalomski hat oft einen Radius um 12–14 m. Reibung und Schnee bleiben außen vor.</p></div>'
- f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">🥾 Warum Schneeschuhe tragen</h3>'+regler('s-kg','Gewicht mit Rucksack',30,130,1,85)+
- '<div id="s-grafik" style="margin-top:8px;"></div><p id="s-out" style="margin:8px 0 0;"></p>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Druck = Gewichtskraft ÷ Auflagefläche, beim Gehen auf einem Fuß. Flächen grob geschätzt (Sohle ca. 300 cm², Schneeschuh ca. 1.000 cm², Tourenski ca. 1.600 cm²). Wie tief du wirklich einsinkst, hängt stark vom Schnee ab – die Grafik zeigt nur das Verhältnis.</p></div>'
  '</div>'
- f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">🚀 Rodel-Physik: Wie schnell wird man?</h3>'
- f'<label style="{LBL}" for="rp-bahn">Bahn</label><select id="rp-bahn" style="{FELD}margin-bottom:8px;"></select>'
- +regler('rp-gef','Gefälle',3,40,1,12)+regler('rp-kg','Gewicht mit Rodel',20,130,1,80)+
- f'<label style="{LBL}" for="rp-mu">Untergrund</label><select id="rp-mu" style="{FELD}"><option value="0.02">hart / vereist</option><option value="0.05" selected>griffiger Schnee</option><option value="0.1">weicher, nasser Schnee</option></select>'
- '<div id="rp-out" style="margin-top:10px;"></div><div id="rp-grafik" style="margin-top:8px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hangabtrieb minus Reibung minus Luftwiderstand, ohne Bremsen und Kurven. Reibungszahlen als grobe Richtwerte (Physik-Lehrbücher nennen für Kufen und Ski auf Schnee Werte um 0,02–0,1), Luftwiderstand eines sitzenden Rodlers geschätzt (c<sub>w</sub>·A ≈ 0,4 m²). Das Gefälle der Bahnen ist ein Mittelwert.</p></div>'
  f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">🛷 Rodelbahnen im Vergleich</h3>'
  f'<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;"><label><input type="checkbox" id="r-licht"> 💡 beleuchtet</label><label><input type="checkbox" id="r-lift"> 🚡 mit Lift</label>'
  f'<select id="r-sort" style="{FELD}width:auto;"><option value="km">längste zuerst</option><option value="hm">meiste Höhenmeter</option><option value="gef">steilste zuerst</option><option value="auf">kürzester Aufstieg</option></select></div>'
  '<div style="margin-top:8px;max-width:360px;">'+regler('r-auf','Aufstieg',20,140,10,140)+'</div>'
  '<p id="r-stand" style="font-weight:700;color:#312e81;margin:8px 0 4px;"></p><div id="r-liste" style="max-height:520px;overflow-y:auto;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: rodelfuehrer.de, Übersicht „Rodelbahnen in Bayern und Österreich“ (Stand November 2026). Gefälle = Höhenmeter ÷ Länge, ein Mittelwert – einzelne Stellen sind steiler. Zustand und Betrieb vorher prüfen. Mehr auf <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a>.</p></div>'
- f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#312e81;">📈 Schneewinter im Vergleich seit 2010</h3>'
- '<p style="margin:0 0 8px;">Wie viel Neuschnee fiel in den letzten Wintern an der Oberen Firstalm – und wie kalt war es? Lädt rund 16 Jahre Wetterarchiv.</p>'
- '<button type="button" id="w-laden" style="padding:8px 14px;border:0;border-radius:8px;background:#312e81;color:#fff;font-weight:700;cursor:pointer;">Archiv laden</button><div id="w-grafik" style="margin-top:10px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: Open-Meteo Historical Weather API (ERA5-Reanalyse von Copernicus/ECMWF). Das Modellraster ist grob (rund 10–25 km), Berge werden geglättet – die Werte zeigen Jahr-zu-Jahr-Unterschiede, keine exakte Messung an der Alm.</p></div>'
  '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script><script src="/js/winter-paket3.js?v=20261212" defer></script></section>')
 
-ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast, Handy-Akku, Wachs')+
+ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast und Handy-Akku')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🏠 Wie schwer ist der Schnee?</h3>'+regler('sl-cm','Schneehöhe',5,200,5,40)+
  f'<label style="{LBL}" for="sl-art">Schnee</label><select id="sl-art" style="{FELD}"><option value="neu">Neuschnee (locker)</option><option value="alt" selected>gesetzter Altschnee</option><option value="nass">nasser Schnee</option></select>'
@@ -210,27 +190,15 @@ ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-tite
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">📱 Hält der Handy-Akku?</h3>'+regler('ak-t','Temperatur am Handy',-25,20,1,-10)+regler('ak-pro','Akkustand jetzt',5,100,5,80)+
  '<div style="margin-top:6px;">'+feld('ak-std','Laufzeit bei voller Ladung im Warmen (Stunden)',wert='10',extra='min="1" step="1"')+'</div><div id="ak-out" style="margin-top:10px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Grobe Näherung: Laut Battery University (Cadex) liefert ein Lithium-Ionen-Akku bei −18 °C nur noch etwa die Hälfte; dazwischen rechnen wir linear. Hersteller wie Apple nennen 0–35 °C als Betriebsbereich. Echte Werte hängen von Handy und Akku-Alter ab.</p></div>'
- f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🎿 Welches Wachs?</h3>'+regler('wx-t','Lufttemperatur',-25,8,1,-5)+
- '<label style="display:flex;gap:8px;align-items:center;margin-top:6px;"><input type="checkbox" id="wx-neu"> frischer Neuschnee</label><div id="wx-out" style="margin-top:10px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Wachse sind nach Schneetemperatur eingeteilt – meist warm/nass, mittel (etwa 0 bis −8 °C) und kalt (ab etwa −10 °C). Die Farben unterscheiden sich je nach Hersteller; maßgeblich ist die Angabe auf der Packung.</p></div>'
  '</div></section>')
-FAMILIE=('<section id="familie" style="scroll-margin-top:140px;">'+H2('familie-titel','⛄ Für Familien: Schneemann-Rechner')+
- f'<div style="{KASTEN}">'+regler('sm-d','Durchmesser der untersten Kugel',30,150,5,80)+
- f'<label style="{LBL}" for="sm-art">Schnee</label><select id="sm-art" style="{FELD}"><option value="300">gut gepappt (ca. 300 kg/m³)</option><option value="500" selected>nasser Pappschnee (ca. 500 kg/m³)</option><option value="150">lockerer Schnee – hält kaum</option></select>'
- '<div id="sm-grafik" style="margin-top:10px;"></div><p id="sm-out" style="margin:8px 0 0;"></p>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Kugelvolumen mal Schneedichte, Kugeln im Verhältnis 1 : 0,72 : 0,5. Gerollter Pappschnee ist meist nass und schwer – deshalb wiegt schon ein mittlerer Schneemann mehr als ein Erwachsener.</p></div></section>')
 
-WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wetter-plus-titel','🌦️ Wetter-Extras: Föhn, bester Tag, Tauwetter, Schneehöhen')+
+WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wetter-plus-titel','🌦️ Föhn und Tauwetter')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
  f'<div id="fo-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#7c3aed;">🌬️ Föhn-Check</h3><div id="fo-grafik"></div><div id="fo-out" style="margin-top:8px;">Lade …</div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Luftdruck-Unterschied zwischen Bozen und Innsbruck (Modellprognose Open-Meteo). Als Faustregel für Föhn am bayerischen Alpenrand gelten etwa 4 hPa, ab 8 hPa wird es heftig; schon ab 3–4 hPa kann es örtlich föhnig sein (DHV, Meteorologe Michael Sachweh).</p></div>'
- f'<div id="bt-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#15803d;">🏆 Bester Wintertag der Woche</h3><div id="bt-liste"></div><p id="bt-out" style="margin:8px 0 0;">Lade …</p>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Unsere eigene Punkte-Regel für die Obere Firstalm: Sonnenstunden zählen positiv, Böen über 30 km/h, Regen, starker Schneefall am Tag und Wärme über 4 °C negativ; Neuschnee vom Vortag gibt Bonus, unter 10 cm Schnee Abzug.</p></div>'
  f'<div id="tw-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b45309;">💧 Tauwetter &amp; Dachlawinen</h3><div id="tw-out">Lade …</div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hinweis, wenn laut Modell an der Oberen Firstalm Schnee liegt und es über 2 °C warm wird, Regen auf Schnee fällt oder nach Tauwetter Nachtfrost folgt.</p></div>'
- f'<div id="sh-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#0369a1;">❄️ Schneehöhen im Vergleich – jetzt</h3><div id="sh-grafik">Lade …</div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Modellwerte von Open-Meteo für die angegebene Höhe, keine Pistenmeldung. Das Modell kennt weder Kunstschnee noch Präparierung; echte Pistenwerte melden die Bergbahnen.</p></div>'
- '</div><script src="/js/winter-wetter2.js?v=20261211" defer></script></section>')
+ '</div><script src="/js/winter-wetter2.js?v=20261212" defer></script></section>')
 RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeiten-titel','🦊 Ruhezeiten für Wildtiere – heute')+
  f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Wir markieren dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (unsere Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
@@ -251,14 +219,10 @@ SPUREN=('<section id="spuren" style="scroll-margin-top:140px;">'+H2('spuren-tite
  f'<div><label style="{LBL}" for="sp-cm">Länge eines Abdrucks: <span id="sp-cm-w" style="color:#1d4ed8;"></span></label><input type="range" id="sp-cm" min="0" max="10" step="0.5" value="0" style="width:100%;"></div></div>'
  '<div id="sp-liste" style="display:grid;gap:8px;margin-top:12px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Größen nach den Bestimmungshilfen der Bayerischen Akademie für Naturschutz (ANL) und der Deutschen Wildtier Stiftung; Zeichnungen vereinfacht, nicht maßstäblich. Bitte beim Spurenlesen auf den Wegen bleiben.</p></div></section>')
-HIMMELP=('<section id="winterhimmel" style="scroll-margin-top:140px;">'+H2('winterhimmel-titel','✨ Was steht heute Abend über der Alm?')+
- f'<div style="{KASTEN}"><label style="{LBL}" for="hp-std">Zeit: <span id="hp-std-w" style="color:#1d4ed8;"></span></label><input type="range" id="hp-std" min="0" max="18" step="1" value="4" style="width:100%;">'
- '<div id="hp-grafik" style="margin-top:8px;"></div><p id="hp-out" style="margin:8px 0 0;"></p>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Rundumblick von der Oberen Firstalm: links Osten, Mitte Süden, rechts Westen. Positionen berechnet mit astronomy-engine, die Bergsilhouette ist nur angedeutet. Mehr auf unserer Seite <a href="/content/sternenhimmel/index.html">Sternenhimmel</a>.</p></div></section>')
 
 NOTFALL=('<section id="notfallkarte" style="scroll-margin-top:140px;">'+H2('notfallkarte-titel','🆘 Kälte-Notfall: Unterkühlung und Erfrierung')+
  '<style>body.nur-notfall *{visibility:hidden}body.nur-notfall #nk-karte,body.nur-notfall #nk-karte *{visibility:visible}body.nur-notfall #nk-karte{position:absolute;left:0;top:0;width:100%}'
- 'body.nur-bingo *{visibility:hidden}body.nur-bingo #bg-box,body.nur-bingo #bg-box *{visibility:visible}body.nur-bingo #bg-box{position:absolute;left:0;top:0;width:100%}</style>'
+ '</style>'
  '<div id="nk-karte" style="background:#fff;border:3px solid #b91c1c;border-radius:14px;padding:16px;">'
  '<div style="font-size:1.4rem;font-weight:900;color:#b91c1c;">📞 Notruf 112</div>'
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:10px;">'
@@ -275,14 +239,8 @@ ABENDPLAN=('<section id="abendplan" style="scroll-margin-top:140px;">'+H2('abend
  f'<div style="{KASTEN}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">'
  '<div>'+feld('wa-an','Start am Spitzingsattel','time','18:00')+'</div><div>'+feld('wa-pers','Personen',wert='4',extra='min="1" step="1"')+'</div><div>'+feld('wa-leih','Leihschlitten',wert='2',extra='min="0" step="1"')+'</div></div>'
  '<div id="wa-grafik" style="margin-top:10px;"></div><div id="wa-out" style="margin-top:8px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div></section>')
-BINGO=('<section id="bingo" style="scroll-margin-top:140px;">'+H2('bingo-titel','🎲 Winter-Bingo für Kinder')+
- f'<div id="bg-box" style="{KASTEN}"><p style="margin:0 0 8px;">Gefunden? Feld antippen. Eine volle Reihe ist Bingo.</p><div id="bg-feld" style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;max-width:460px;"></div>'
- '<p id="bg-stand" style="font-weight:700;color:#15803d;margin:8px 0;"></p>'
- '<button type="button" id="bg-neu" style="padding:7px 12px;border:0;border-radius:8px;background:#14532d;color:#fff;font-weight:700;cursor:pointer;margin-right:6px;">🔀 Neue Karte</button><button type="button" id="bg-druck" style="padding:7px 12px;border:1px solid #94a3b8;border-radius:8px;background:#fff;cursor:pointer;">🖨️ Drucken</button></div></section>')
-COUNTDOWN=('<section id="countdown" style="scroll-margin-top:140px;">'+H2('countdown-titel','⏳ Wie lange noch? Termine im Winter')+
- '<div id="cd-liste" style="display:grid;gap:6px;"></div><p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Aktualisiert sich jeden Tag von selbst. Termine aus unseren Seiten zu Sternenhimmel, Skigebiet und Wildschutz.</p>'
- '<script src="/js/winter-paket4.js?v=20261212" defer></script></section>')
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div>'
+ '<script src="/js/winter-paket4.js?v=20261212b" defer></script></section>')
 
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
@@ -295,7 +253,6 @@ body.append('<nav class="kat-nav" aria-label="Winter-Bereiche" style="background
 body.append('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:10px 14px;border-radius:10px;color:#1f2933;margin-bottom:8px;"><strong style="color:#991b1b;">Vor jeder Tour:</strong> <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht Bayern</a> lesen · Notruf 112 · <a href="#lawine">mehr zu Lawine &amp; Notruf</a></div>')
 body.append(HEUTE)
 body.append(WETTER2)
-body.append(COUNTDOWN)
 body.append(RECHNER)
 body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am Spitzingsee oder an den Firstalmen. Schwierigkeiten nach den angegebenen Tourenportalen; Höhenmeter jeweils vom genannten Startpunkt.')+GRID+''.join(ski)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
@@ -310,11 +267,8 @@ body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen a
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(RUHE)
 body.append(SPUREN)
-body.append(HIMMELP)
 body.append(FOTO)
 body.append(ABENDPLAN)
-body.append(FAMILIE)
-body.append(BINGO)
 body.append(ALLTAG)
 body.append(LABOR)
 body.append(NOTFALL)
@@ -339,6 +293,7 @@ body.append('</article></main>')
 
 import kapitel
 body=kapitel.gliedern(body,KAPITEL)
+
 s=open(F,encoding='utf-8').read()
 a=s.find('<main'); b=s.find('</main>')+7
 head,tail=s[:a],s[b:]

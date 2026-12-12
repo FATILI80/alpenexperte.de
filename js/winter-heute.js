@@ -10,6 +10,7 @@
   ];
   var TAGE = ['So.', 'Mo.', 'Di.', 'Mi.', 'Do.', 'Fr.', 'Sa.'];
   function $(i) { return document.getElementById(i); }
+  function stufe(v) { v = +v || 0; return v < 0.5 ? '–' : v < 2 ? 'wenig' : v < 5 ? '2–5 cm' : v < 10 ? '5–10 cm' : v < 20 ? '10–20 cm' : 'über 20 cm'; }
   function z(n, d) { return (+n).toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function E(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function tagName(iso, i) { var d = new Date(iso + 'T12:00:00'); var t = TAGE[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; return i === 0 ? 'Heute (' + t + ')' : i === 1 ? 'Morgen (' + t + ')' : i === 2 ? 'Übermorgen (' + t + ')' : t; }
@@ -138,7 +139,7 @@
       '<text x="' + (W - 6) + '" y="' + (sgY + 15) + '" text-anchor="end" font-size="12" font-weight="700" fill="#6d28d9" paint-order="stroke" stroke="#fff" stroke-width="3">Schneefallgrenze ca. ' + z(Math.round(sg / 50) * 50) + ' m</text>';
     var art = ORTE.map(function (o) { return o.h >= sg + 100 ? '❄️ Schnee' : o.h >= sg - 100 ? '🌨️ Schneeregen' : '🌧️ Regen'; });
     $('wh-grenze').innerHTML = profil(schneeFlaeche + linien + ortMarken(['#7c3aed', '#7c3aed', '#7c3aed'], art)) +
-      '<p style="font-size:.9rem;margin:8px 0 0;">' + (nied >= 0.5 ? 'Heute fallen an der Firstalm etwa <strong>' + z(nied, 1) + ' mm</strong> Niederschlag. ' : 'Heute ist an der Firstalm kaum Niederschlag gemeldet – die Linien zeigen, was fallen <em>würde</em>. ') +
+      '<p style="font-size:.9rem;margin:8px 0 0;">' + (nied >= 0.5 ? 'Heute fallen an der Firstalm laut Modell <strong>ca. ' + z(Math.max(1, Math.round(nied))) + ' mm</strong> Niederschlag. ' : 'Heute ist an der Firstalm kaum Niederschlag gemeldet – die Linien zeigen, was fallen <em>würde</em>. ') +
       'Werte: Median 6–22 Uhr. ' + quelle + '.</p>';
   }
 
@@ -148,15 +149,15 @@
     var bw = 420 / tage.length, hh = 180, svg = '';
     tage.forEach(function (t, i) {
       var va = a[i] || 0, vb = b[i] || 0, ha = va / m * hh, hb = vb / m * hh, x = i * bw;
-      svg += '<rect x="' + (x + bw * .18) + '" y="' + (hh + 20 - ha) + '" width="' + (bw * .32) + '" height="' + ha + '" rx="4" fill="#0ea5e9"><title>Firstalm ' + z(va) + ' cm</title></rect>' +
-        '<rect x="' + (x + bw * .52) + '" y="' + (hh + 20 - hb) + '" width="' + (bw * .25) + '" height="' + hb + '" rx="4" fill="#94a3b8"><title>Schliersee ' + z(vb) + ' cm</title></rect>' +
-        (va >= 0.5 ? '<text x="' + (x + bw * .34) + '" y="' + (hh + 14 - ha) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0369a1">' + z(va) + '</text>' : '') +
+      svg += '<rect x="' + (x + bw * .18) + '" y="' + (hh + 20 - ha) + '" width="' + (bw * .32) + '" height="' + ha + '" rx="4" fill="#0ea5e9"><title>Firstalm ' + stufe(va) + '</title></rect>' +
+        '<rect x="' + (x + bw * .52) + '" y="' + (hh + 20 - hb) + '" width="' + (bw * .25) + '" height="' + hb + '" rx="4" fill="#94a3b8"><title>Schliersee ' + stufe(vb) + '</title></rect>' +
+        (va >= 0.5 ? '<text x="' + (x + bw / 2) + '" y="' + (hh + 14 - Math.max(ha, hb)) + '" text-anchor="middle" font-size="11" font-weight="700" fill="#0369a1">' + stufe(va).replace(' cm', '') + '</text>' : '') +
         '<text x="' + (x + bw / 2) + '" y="' + (hh + 38) + '" text-anchor="middle" font-size="11" fill="#334155">' + (i === 0 ? 'Heute' : tagName(t, 9).split(',')[0]) + '</text>';
     });
     var gesamt = sum(a), gesamtT = sum(b);
     $('wh-neuschnee').innerHTML = '<svg viewBox="0 0 420 232" style="width:100%;height:auto;display:block;background:#f8fafc;border-radius:12px;" role="img" aria-label="Neuschnee in den nächsten 7 Tagen">' + svg + '</svg>' +
-      '<p style="font-size:.9rem;margin:8px 0 0;"><span style="color:#0284c7;font-weight:700;">■ Obere Firstalm</span> · <span style="color:#64748b;font-weight:700;">■ Schliersee</span> · Summe 7 Tage: <strong>' + z(gesamt) + ' cm</strong> an der Alm, ' + z(gesamtT) + ' cm im Tal. ' +
-      'Neuschnee in cm, vom Modell aus dem Wasserwert umgerechnet – nasser Schnee fällt in Wirklichkeit oft weniger hoch aus.</p>';
+      '<p style="font-size:.9rem;margin:8px 0 0;"><span style="color:#0284c7;font-weight:700;">■ Obere Firstalm</span> · <span style="color:#64748b;font-weight:700;">■ Schliersee</span> · Summe 7 Tage: <strong>' + stufe(gesamt) + '</strong> an der Alm, ' + stufe(gesamtT) + ' im Tal. ' +
+      'Modellwerte in groben Stufen (cm). Bei Nordstau fällt an der Alm oft deutlich mehr als vorhergesagt.</p>';
   }
 
   function inversion(j) {
@@ -192,7 +193,7 @@
       var b = bewerte(j, t);
       zeilen += '<tr><th style="text-align:left;padding:8px;border-bottom:1px solid #e5e7eb;">' + tagName(j[1].daily.time[t], t) + '</th>' +
         '<td style="padding:8px;border-bottom:1px solid #e5e7eb;">' + (b.tmin == null ? '–' : z(b.tmin) + ' bis ' + z(b.tmax) + ' °C') + '</td>' +
-        '<td style="padding:8px;border-bottom:1px solid #e5e7eb;">' + (b.cm == null ? '–' : b.cm + ' cm') + (b.neu >= 1 ? ' (+' + z(b.neu) + ')' : '') + '</td>' +
+        '<td style="padding:8px;border-bottom:1px solid #e5e7eb;">' + (b.cm == null ? '–' : b.cm + ' cm') + (b.neu >= 2 ? ' (+' + stufe(b.neu) + ')' : '') + '</td>' +
         ['rodeln', 'wandern', 'ski'].map(function (k) { return '<td style="padding:8px;border-bottom:1px solid #e5e7eb;text-align:center;" title="' + E(b[k][1].join(' · ')) + '">' + FARBE[b[k][0]][2] + '</td>'; }).join('') + '</tr>';
     }
     $('wh-drei').innerHTML = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px;"><thead><tr style="background:#e0f2fe;">' +

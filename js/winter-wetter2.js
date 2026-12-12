@@ -67,7 +67,7 @@
       d.time.forEach(function (s, i) {
         var g = [];
         if (schnee[i] >= 5 && d.temperature_2m_max[i] > 2) g.push('bis ' + z(d.temperature_2m_max[i]) + ' °C bei Schnee am Boden');
-        if (schnee[i] >= 5 && d.rain_sum[i] >= 2) g.push(z(d.rain_sum[i], 1) + ' mm Regen auf Schnee');
+        if (schnee[i] >= 5 && d.rain_sum[i] >= 2) g.push('ca. ' + z(d.rain_sum[i]) + ' mm Regen auf Schnee');
         if (i > 0 && d.temperature_2m_min[i] < -2 && d.temperature_2m_max[i - 1] > 1) g.push('Nachtfrost nach Tauwetter: Wege werden eisig');
         if (g.length) warn.push('<li><strong>' + tag(s) + ':</strong> ' + g.join(' · ') + '</li>');
       });
