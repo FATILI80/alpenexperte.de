@@ -212,11 +212,19 @@
       var T = d.temperatur || [], W = d.wind || [], F = d.feuchte || [];
       if (!T.length && !W.length) throw 0;
       var t0 = T[0], w0 = W[0], f0 = F[0];
-      function spark(arr, farbe, einheit, faktor) {
+      // Windmesser vereist? 0 m/s bei Frost (≤ 0,5 °C) und ≥ 95 % Feuchte zur selben Stunde
+      var TZ = {}, FZ = {};
+      T.forEach(function (x) { TZ[x.zeit] = x.wert; }); F.forEach(function (x) { FZ[x.zeit] = x.wert; });
+      function eis(x) { return x.wert === 0 && TZ[x.zeit] != null && TZ[x.zeit] <= 0.5 && FZ[x.zeit] != null && FZ[x.zeit] >= 95; }
+      function spark(arr, farbe, einheit, faktor, luecke) {
         if (arr.length < 2) return '';
-        var a = arr.slice().reverse(), v = a.map(function (x) { return x.wert * (faktor || 1); }), mn = Math.min.apply(null, v), mx = Math.max.apply(null, v), sp = (mx - mn) || 1;
-        var pts = v.map(function (x, i) { return (i / (v.length - 1) * 150).toFixed(1) + ',' + (34 - (x - mn) / sp * 28).toFixed(1); }).join(' ');
-        return '<svg viewBox="0 0 150 40" style="width:100%;height:40px;display:block;"><polyline points="' + pts + '" fill="none" stroke="' + farbe + '" stroke-width="2.5" stroke-linejoin="round"/></svg>' +
+        var a = arr.slice().reverse(), v = a.map(function (x) { return luecke && luecke(x) ? null : x.wert * (faktor || 1); });
+        var ok = v.filter(function (x) { return x !== null; }); if (!ok.length) return '';
+        var mn = Math.min.apply(null, ok), mx = Math.max.apply(null, ok), sp = (mx - mn) || 1, d = '', neu = true;
+        v.forEach(function (x, i) { if (x === null) { neu = true; return; } d += (neu ? 'M' : 'L') + (i / (v.length - 1) * 150).toFixed(1) + ' ' + (34 - (x - mn) / sp * 28).toFixed(1) + ' '; neu = false; });
+        var anzL = v.length - ok.length;
+        return '<svg viewBox="0 0 150 40" style="width:100%;height:40px;display:block;"><path d="' + d + '" fill="none" stroke="' + farbe + '" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>' +
+          (anzL ? '<div style="font-size:.7rem;color:#92400e;">Lücke: ' + anzL + ' Std. mit 0 m/s bei Frost – Messer vermutlich vereist</div>' : '') +
           '<div style="display:flex;justify-content:space-between;font-size:.7rem;color:#64748b;"><span>' + a[0].zeit.slice(11) + '</span><span>' + a[a.length - 1].zeit.slice(11) + ' Uhr</span></div>';
       }
       function kachel(t, wert, sub, sp) { return '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:10px 12px;"><div style="font-size:.8rem;color:#475569;">' + t + '</div><div style="font-size:1.6rem;font-weight:800;color:#0f172a;">' + wert + '</div><div style="font-size:.78rem;color:#64748b;">' + sub + '</div>' + sp + '</div>'; }
@@ -228,7 +236,7 @@
       }
       box.innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;">' +
         (t0 ? kachel('🌡️ Temperatur', z(t0.wert, 1) + ' °C', 'um ' + t0.zeit.slice(11) + ' Uhr' + modell, spark(T, '#dc2626')) : '') +
-        (w0 ? kachel('💨 Wind (Mittel)', z(w0.wert * 3.6) + ' km/h', z(w0.wert, 1) + ' m/s', spark(W, '#2563eb', '', 3.6)) : '') +
+        (w0 ? kachel('💨 Wind am Brecherspitz-Grat (1.625 m)', eis(w0) ? '–' : z(w0.wert * 3.6) + ' km/h', (eis(w0) ? 'Messer vermutlich vereist' : z(w0.wert, 1) + ' m/s') + ' · Gipfelwert – an der Alm meist schwächer', spark(W, '#2563eb', '', 3.6, eis)) : '') +
         (sm ? kachel('❄️ Schneehöhe Spitzingsee', z(sm.wert) + ' cm', 'gemessen auf 1.100 m, ' + sm.zeit.slice(11) + ' Uhr', spark(d.schnee, '#0284c7')) : '') +
         (f0 ? kachel('💧 Luftfeuchte', z(f0.wert) + ' %', f0.wert >= 97 ? 'Gipfel vermutlich in Wolken oder Nebel' : 'relative Feuchte', spark(F, '#0891b2')) : '') + '</div>' +
         (vereist ? '<p style="font-size:.85rem;background:#fef3c7;border-radius:8px;padding:6px 10px;margin:8px 0 0;">⚠️ Seit Stunden 0 km/h bei Frost und fast 100 % Feuchte: Der Windmesser ist dann oft vereist – der echte Wind kann stärker sein.</p>' : '') +
