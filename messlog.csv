@@ -1,3 +1,4 @@
 abruf_utc,mess_schnee_zeit,mess_schnee,mess_temperatur_zeit,mess_temperatur,mess_wind_zeit,mess_wind,mess_feuchte_zeit,mess_feuchte,spitzingsee_modell_schnee_letzte_std_cm,spitzingsee_modell_niederschlag_letzte_std_mm,spitzingsee_modell_temp,spitzingsee_modell_schneehoehe_cm,spitzingsee_modell_neuschnee_24h_cm,firstalm_modell_schnee_letzte_std_cm,firstalm_modell_niederschlag_letzte_std_mm,firstalm_modell_temp,firstalm_modell_schneehoehe_cm,firstalm_modell_neuschnee_24h_cm
 2026-12-12 09:00,2026-12-12T09:00,38,2026-12-12T09:00,-6.6,2026-12-12T09:00,0,2026-12-12T09:00,99.2,0.0,0.0,-2.0,14,0,0.0,0.0,-4.3,16,0
 2026-12-13 02:00,2026-12-13T02:00,36,2026-12-13T02:00,-6.8,2026-12-13T02:00,0,2026-12-13T02:00,99.2,0.0,0.0,-6.9,8,0.2,0.0,0.0,-2.5,11,1.2
+2026-12-13 13:00,2026-12-13T13:00,34,2026-12-13T13:00,0.1,2026-12-13T13:00,8.8,2026-12-13T13:00,99.1,0.0,0.7,2.7,8,2.7,0.0,0.3,0.8,10,3.5
