@@ -1,13 +1,16 @@
 name: Messlog Modell gegen Messung
 # GitHub führt zeitgesteuerte Abläufe bei wenig genutzten Repos oft nur selten aus.
 # Deshalb bleibt jeder Lauf bis knapp 6 Stunden aktiv und schreibt selbst jede Stunde (Minute 25 UTC) eine Zeile.
-# Ein stündlicher Zeitplan reiht den nächsten Lauf ein; es läuft immer nur einer gleichzeitig.
+# Am Ende startet sich der Lauf selbst neu (workflow_dispatch), damit keine Lücke entsteht;
+# der stündliche Zeitplan ist nur Reserve. Es läuft immer nur einer gleichzeitig.
+# Abschalten: in GitHub unter Actions diesen Ablauf deaktivieren.
 on:
   schedule:
     - cron: '25 * * * *'
   workflow_dispatch:
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: messlog
   cancel-in-progress: false
@@ -37,3 +40,8 @@ jobs:
             [ $((SECONDS + WART)) -gt $ENDE ] && break
             echo "Warte $WART s"; sleep $WART
           done
+      - name: Nächsten Lauf starten
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run messlog.yml --repo ${{ github.repository }} --ref main
