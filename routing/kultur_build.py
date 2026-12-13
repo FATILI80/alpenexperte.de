@@ -29,6 +29,10 @@ WV = ('Wikivoyage – Schliersee', 'https://de.wikivoyage.org/wiki/Schliersee')
 OGM = ('Tegernseer Tal Tourismus – Olaf Gulbransson Museum', 'https://www.tegernsee.com/en/a-olaf-gulbransson-museum-tegernsee')
 MIB = ('museen-in-bayern.de – Olaf Gulbransson Museum', 'https://museen-in-bayern.de/en/museums/museum-details/olaf-gulbransson-museum-tegernsee')
 ADG = ('ADAC – Olaf Gulbransson Museum', 'https://maps.adac.de/poi/olaf-gulbransson-museum-stadt-tegernsee')
+DLS = ('Bayerisches Landesamt für Denkmalpflege – Denkmalliste Markt Schliersee (D-1-82-131-17, PDF)', 'https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_182131.pdf')
+WVS = ('Wikivoyage – Schliersee (Markt seit 1919)', 'https://de.wikivoyage.org/wiki/Schliersee')
+ITB = ('Italia.it – Barberino Tavarnelle (Zusammenlegung 2019)', 'https://www.italia.it/de/toskana/florenz/barberino-tavarnelle')
+ITA = ('inItaly – Barberino Tavarnelle und Schliersee: 40 Jahre Partnerschaft (19.05.2026)', 'https://www.initaly.it/en/articolo/barberino-tavarnelle-e-schliersee-40-anni-di-gemellaggio-celebrati-15669')
 
 b = []
 b.append(H2('herrschaft', '🏰 Herrschaft Hohenwaldeck', 'Schliersee war über Jahrhunderte keine bayerische Gemeinde, sondern Teil einer eigenen Reichsherrschaft.'))
@@ -58,6 +62,32 @@ b.append(GRID([
       [('Friedhof', 'Auf dem Friedhof liegen Ludwig Thoma und Ludwig Ganghofer' + q(*ADL) + ' – mehr unter <a href="#kunst">Kunst & Literatur</a>')], icon='🔔'),
 ]))
 b.append(P('Zu den Leonhardifahrten in Kreuth und Fischhausen siehe <a href="/content/almkultur/index.html#jahreslauf">Almkultur & Brauchtum</a>.'))
+
+b.append(H2('ortsrundgang', '🏛️ Rathaus und Post – ein kurzer Gang durch Schliersee', 'Was man im Ortskern an Inschriften findet – fotografiert von uns im Dezember 2026.'))
+b.append(GRID([
+ CARD('rathaus', 'Rathaus – das alte Richterhaus', 'Rathausstraße 1 · Baudenkmal',
+      'Das Rathaus ist das ehemalige Richterhaus. Die Denkmalliste datiert den Kern per Holzaltersbestimmung auf 1460–1484, den Dachstuhl auf 1564–1570 und die heutige Gestalt auf einen Umbau 1919/20 durch Carl Wegele.' + q(*DLS) + ' Im selben Jahr 1919 wurde Schliersee zum Markt erhoben.' + q(*WVS),
+      [('In der Halle', 'Eine gemalte Inschrift nennt als Baujahr 1477 – das passt in den Zeitraum der Denkmalliste.'),
+       ('Bauinschrift außen', '„Umbau des Richterhauses zu einem Rathaus durch Carl Wegele, Architekt, Miesbach, Anno Domini 1919–1920“. Das Zeichen in der Mitte deuten wir als Zirkel, Winkel und Lot – die Werkzeuge der Baumeister.'),
+       ('Foto', 'Fatih Özhan, Dezember 2026')],
+      img='schliersee-rathaus-bauinschrift.jpg', alt='Bauinschrift am Rathaus Schliersee: Umbau des Richterhauses zu einem Rathaus durch Carl Wegele, Architekt, Miesbach, 1919–1920', icon='🏛️'),
+ CARD('wappenstein', 'Alter Wappenstein am Rathaus', 'gotische Inschrift',
+      'In die Wand ist eine Steinplatte aus rotem Marmor eingelassen: oben mehrere Zeilen in gotischer Schrift, darunter ein Wappenschild mit einem schreitenden Tier.',
+      [('Was steht drauf?', 'Die stark verwitterte Inschrift konnten wir bisher nicht sicher lesen. Wer weiß, wen der Stein nennt, schreibt uns gern – wir ergänzen es mit Quelle.'),
+       ('Foto', 'Fatih Özhan, Dezember 2026')],
+      img='schliersee-rathaus-wappenstein.jpg', alt='Rote Marmorplatte mit gotischer Inschrift und Wappen mit schreitendem Tier am Rathaus Schliersee', icon='🪨'),
+ CARD('post-festsaal', 'Post-Festsaal mit Lüftlmalerei', 'Ortsmitte Schliersee',
+      'Über dem Eingang zum Festsaal: ein Mann und eine Frau in Tracht, dazwischen das bayerische Rautenwappen mit Posthorn.',
+      [('Inschrift links', '„Oberer Tafernwirt 1495, später Partenhauser, Fischerliesl ‚Zur Post‘“ – so steht es an der Fassade; eine zweite Quelle für 1495 haben wir noch nicht.'),
+       ('Inschrift rechts', 'Renovierung und Neubau 1978, Architekt F. Wegmann'),
+       ('Foto', 'Fatih Özhan, Dezember 2026 – von der Straße aus')],
+      img='schliersee-post-festsaal-fassade.jpg', alt='Fassade des Post-Festsaals in Schliersee mit Lüftlmalerei: Mann und Frau in Tracht, Rautenwappen mit Posthorn', icon='📯'),
+ CARD('barberino', 'Partnergemeinde Barberino', 'Toskana · seit 1986',
+      'Schliersee ist mit Barberino Val d’Elsa in der Toskana verschwistert.' + q(*WS) + ' Die Partnerschaftsurkunde im Rathaus trägt das Datum 6. September 1986.',
+      [('40 Jahre', 'Im Mai 2026 feierte Barberino Tavarnelle das 40-jährige Jubiläum der Partnerschaft.' + q(*ITA)),
+       ('Heute', 'Barberino Val d’Elsa gehört seit 2019 zur Gemeinde Barberino Tavarnelle.' + q(*ITB))], icon='🤝'),
+]))
+b.append(P('<small style="color:#4b5563;">Nicht gezeigt: die Gemälde im Rathaus (Richterhaus, Seebild mit Kühen, Porträts) und die handgeschriebene Ortschronik – die Rechte der Maler bzw. von Text und Schrift liegen nicht bei uns. Die Fakten oben stammen aus den genannten Quellen oder sind als Inschrift gekennzeichnet.</small>'))
 
 b.append(H2('bergbau', '⛏️ Bergbau in Hausham', 'Über hundert Jahre prägte die Pechkohle das Tal zwischen Miesbach und Schliersee.'))
 b.append(GRID([
@@ -99,7 +129,7 @@ seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schli
       '🏛️ Kultur & Geschichte',
       'Reichsgrafschaft Hohenwaldeck, Barockkirchen, Bergbau in Hausham, die Bahn von 1869, die Anfänge des Skisports und die Künstler am Tegernsee – mit Quellen. Neu: <a href="/content/kultur_geschichte/spitzing-chronik.html">Chronik Spitzingsee – wann die Hütten gebaut wurden</a> und die <a href="/content/kultur_geschichte/firstalm-geschichte.html">Geschichte der Firstalm</a>.',
       FIG('schliersee-see.jpg', 'Blick über den Schliersee', 'Der Schliersee – hier begann mit der Klostergründung 779 die Geschichte des Ortes.'),
-      [('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
+      [('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('ortsrundgang', '🏛️ Rathaus & Post'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Kultur & Geschichte mit Quellen: Reichsgrafschaft Hohenwaldeck, St. Sixtus mit Zimmermann-Fresken, Birkenstein, Bergwerk Hausham 1860–1966, Bahn 1869, Skigeschichte Fischhausen, Gulbransson, Egerner Friedhof.',
       'Kultur & Geschichte', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')

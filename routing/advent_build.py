@@ -48,6 +48,8 @@ b.append(GRID(
           'Danach lohnt die <a href="/content/freizeit/index.html#kultur">Klosterkirche St. Martin</a> nebenan – und das <a href="/restaurants.html">Klosterstüberl</a>.'),
 ))
 
+b.append('<figure style="margin:12px 0 16px;max-width:420px;"><img src="/images/schliersee-rathaus-christbaum.jpg" alt="Geschmückter Christbaum mit Strohsternen und roten Kugeln in der gewölbten Halle des Rathauses Schliersee" width="1450" height="1670" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Christbaum in der Halle des Rathauses Schliersee, Dezember 2026. Foto: Fatih Özhan. Die Gemälde an der Wand haben wir unkenntlich gemacht, weil die Rechte der Maler nicht bei uns liegen. Mehr zum Haus: <a href="/content/kultur_geschichte/index.html#rathaus">das alte Richterhaus</a>.</figcaption></figure>')
+
 b.append(H2('tipps', '🚆 Gut zu wissen'))
 b.append(UL([
     'An den Adventswochenenden sind die Parkplätze am Tegernsee schnell voll. Bahn und Bus sind entspannter: <a href="/anreise.html">Anreise &amp; Parken</a>.',

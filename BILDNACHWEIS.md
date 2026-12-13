@@ -15,6 +15,10 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | sternenhimmel-eigen-2026-12-13-8.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-13-orion.webp | Eigene Aufnahme – Foto: Aysel Özhan (Orion über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-13-himmel.webp | Eigene Aufnahme – Foto: Aysel Özhan (Sternenhimmel über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
+| schliersee-rathaus-bauinschrift.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Bauinschrift am Rathaus Schliersee, Dezember 2026) | Eigenes Werk |
+| schliersee-rathaus-wappenstein.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Wappenstein am Rathaus Schliersee, Dezember 2026) | Eigenes Werk |
+| schliersee-post-festsaal-fassade.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Fassade Post-Festsaal Schliersee, von der Straße aus; Panoramafreiheit § 59 UrhG, Dezember 2026) | Eigenes Werk |
+| schliersee-rathaus-christbaum.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Christbaum in der Rathaushalle Schliersee; Gemälde unkenntlich gemacht, Dezember 2026) | Eigenes Werk |
 | alm-notiz-2026-12-12.webp | Eigene Aufnahme – Foto: Fatih Özhan (Terrasse Obere Firstalm, 12.12.2026) | Eigenes Werk |
 | AusblickWinterunterfirst.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Bergaussicht.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
