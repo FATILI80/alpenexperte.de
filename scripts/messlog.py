@@ -12,6 +12,12 @@ def hole(url):
 jetzt = dt.datetime.now(dt.timezone.utc).replace(minute=0, second=0, microsecond=0)
 zeile = {'abruf_utc': jetzt.strftime('%Y-%m-%d %H:%M')}
 
+# Doppelte Stunde vermeiden (mehrere Läufe können sich überschneiden)
+if os.path.exists(DATEI):
+    with open(DATEI, encoding='utf-8') as f:
+        if any(l.startswith(zeile['abruf_utc'] + ',') for l in f):
+            print('Stunde schon protokolliert:', zeile['abruf_utc']); sys.exit(0)
+
 # Messung (LfU-Rohdaten, Zeiten in MEZ wie auf gkd.bayern.de)
 try:
     m = hole('https://alpenexperte.de/api/brecherspitz')
