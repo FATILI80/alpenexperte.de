@@ -5,6 +5,8 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | Bild | Quelle / Urheber | Lizenz |
 |------|------------------|--------|
 | Alpen.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| alm-notiz-2026-12-13-orion.webp | Eigene Aufnahme – Foto: Aysel Özhan (Orion über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
+| alm-notiz-2026-12-13-himmel.webp | Eigene Aufnahme – Foto: Aysel Özhan (Sternenhimmel über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-12.webp | Eigene Aufnahme – Foto: Fatih Özhan (Terrasse Obere Firstalm, 12.12.2026) | Eigenes Werk |
 | AusblickWinterunterfirst.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Bergaussicht.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
