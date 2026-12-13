@@ -134,6 +134,66 @@ for m in range(1, 13):
     zentrum.append((m, best[0], lokal(best[1], True) if best[0] > 0 else '–'))
 MON = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
 
+# --- Jahr auf einen Blick (Grafik): Neumond, Vollmond, Planeten, Sternschnuppen, Milchstraßen-Zentrum je Monat
+def _jahr_html():
+    import datetime as _dt
+    MN = ['Jan', 'Feb', 'Mär', 'Apr', 'Mai', 'Jun', 'Jul', 'Aug', 'Sep', 'Okt', 'Nov', 'Dez']
+    def lt(x):
+        u = ephem.Date(x).datetime(); m = u.month
+        off = 2 if (3 < m < 10) or (m == 3 and u.day >= 28) or (m == 10 and u.day < 25) else 1
+        return u + _dt.timedelta(hours=off)
+    phasen = {}
+    for key, fn in (('neu', ephem.next_new_moon), ('voll', ephem.next_full_moon)):
+        x = ephem.Date('2026/12/01')
+        while True:
+            x = fn(x)
+            if x > ephem.Date('2027/12/31 23:59'): break
+            t = lt(x); phasen.setdefault((t.year, t.month, key), []).append(t.day); x = ephem.Date(x + 1)
+    STROEME = [('Geminiden', 2026, 12, 14), ('Ursiden', 2026, 12, 22), ('Quadrantiden', 2027, 1, 4), ('Lyriden', 2027, 4, 23),
+               ('Eta-Aquariiden', 2027, 5, 6), ('Delta-Aquariiden', 2027, 7, 31), ('Perseiden', 2027, 8, 13), ('Draconiden', 2027, 10, 9),
+               ('Orioniden', 2027, 10, 22), ('Leoniden', 2027, 11, 18), ('Geminiden', 2027, 12, 14), ('Ursiden', 2027, 12, 23)]
+    GROSS = {'Geminiden', 'Quadrantiden', 'Perseiden'}
+    PF = [('Venus', 'V', '#f5d27a'), ('Mars', 'M', '#f08a6b'), ('Jupiter', 'J', '#e9d8b4'), ('Saturn', 'S', '#c9c08a')]
+    WANN = {'Abend': 'abends', 'Morgen': 'morgens', 'Nacht': 'die ganze Nacht'}
+    SYM = {'Abend': '🌆', 'Morgen': '🌅', 'Nacht': '🌙'}
+    zh = {m: h for m, h, z in zentrum}
+    karten = []
+    LEER = '<span style="font-size:.75rem;color:#818cf8;">keine hellen Planeten</span>'
+    for idx, (y, m) in enumerate([(2026, 12)] + [(2027, mm) for mm in range(1, 13)]):
+        row = PLANETEN[idx]
+        chips = ''
+        for k, (name, kurz, farbe) in enumerate(PF):
+            w = row[k + 1]
+            if w in ('–', '') or '–' == w.strip(): continue
+            txt = ' / '.join(WANN.get(x.strip(), x.strip()) for x in w.split('/') if x.strip() != '–')
+            if not txt: continue
+            sym = ''.join(SYM.get(x.strip(), '') for x in w.split('/'))
+            chips += (f'<span title="{name}: {txt}" aria-label="{name}: {txt}" style="display:inline-flex;align-items:center;gap:1px;height:22px;padding:0 6px;border-radius:11px;'
+                      f'background:{farbe};color:#1e1b4b;font-weight:800;font-size:.74rem;margin:0 3px 3px 0;">{kurz}<span style="font-size:.7rem;">{sym}</span></span>')
+        neu = ', '.join(f'{d}.' for d in phasen.get((y, m, 'neu'), []))
+        voll = ', '.join(f'{d}.' for d in phasen.get((y, m, 'voll'), []))
+        met = ''.join(f'<div style="font-size:.78rem;{"font-weight:700;color:#fde68a;" if n in GROSS else "color:#c7d2fe;"}">☄️ {n} {d}.</div>' for n, yy, mm, d in STROEME if (yy, mm) == (y, m))
+        h = max(0.0, zh.get(m, 0)); ztxt = f'{h:.0f}°' if h > 0 else 'nicht sichtbar'
+        balken = (f'<div title="Milchstraßen-Zentrum höchstens {h:.0f}° über dem Südhorizont" style="height:6px;border-radius:3px;background:rgba(255,255,255,.12);margin-top:6px;">'
+                  f'<div style="height:6px;border-radius:3px;width:{min(100, h / 13 * 100):.0f}%;background:linear-gradient(90deg,#a78bfa,#f0abfc);"></div></div>'
+                  f'<div style="font-size:.7rem;color:#a5b4fc;margin-top:2px;">🌌 Zentrum {ztxt}</div>')
+        karten.append(f'<div class="jahr-monat" data-ym="{y}-{m:02d}" style="flex:0 0 150px;scroll-snap-align:start;background:linear-gradient(180deg,#1e1b4b,#111033);border:1px solid #312e81;border-radius:14px;padding:10px 11px;color:#e0e7ff;">'
+                      f'<div style="font-weight:800;font-size:1rem;margin-bottom:6px;">{MN[m-1]} {y}</div>'
+                      f'<div style="font-size:.82rem;">🌑 Neumond <strong>{neu or "–"}</strong></div>'
+                      f'<div style="font-size:.82rem;margin-bottom:6px;">🌕 Vollmond {voll or "–"}</div>'
+                      f'<div style="min-height:27px;">{chips or LEER}</div>'
+                      f'<div style="min-height:18px;">{met}</div>' + balken + '</div>')
+    legende = ('<div style="display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:#374151;margin:6px 0 0;">'
+               '<span>🌑 Neumond = dunkelste Nächte</span><span>🌕 Vollmond = Mondschein</span>'
+               + ''.join(f'<span><span style="display:inline-block;width:12px;height:12px;border-radius:50%;background:{f};vertical-align:-1px;margin-right:3px;border:1px solid #c7d2fe;"></span>{n}</span>' for n, k, f in PF)
+               + '<span>🌆 abends · 🌅 morgens · 🌙 ganze Nacht</span><span>☄️ gelb = großer Strom</span><span>🌌 Balken = wie hoch das helle Milchstraßen-Zentrum steigt (max. ~13°)</span></div>')
+    return ('<div id="jahr-ueberblick" style="margin:10px 0 4px;"><div style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;">'
+            + ''.join(karten) + '</div>' + legende +
+            '<p style="font-size:.8rem;color:#4b5563;margin:6px 0 0;">Zum Wischen nach links. Der aktuelle Monat ist hervorgehoben, vergangene sind blasser. Planeten: über 10° Höhe bei dunklem Himmel. Alles eigene Berechnung (PyEphem); Sternschnuppen-Termine laut IMO.</p></div>'
+            '<script>(function(){var n=new Date(),k=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2);[].forEach.call(document.querySelectorAll(".jahr-monat"),function(e){var y=e.getAttribute("data-ym");'
+            'if(y<k)e.style.opacity=".45";if(y===k){e.style.outline="3px solid #fbbf24";e.style.outlineOffset="-3px";var p=e.parentNode;setTimeout(function(){p.scrollLeft=e.offsetLeft-p.offsetLeft-4;},50);}});})();</script>')
+JAHR_HTML = _jahr_html()
+
 # --- Mond bei den großen Meteorströmen
 mond = ephem.Moon(); stroeme = []
 for name, tag, nacht in [('Geminiden', '2026/12/13 15:00', '13./14. Dez. 2026'), ('Quadrantiden', '2027/01/03 15:00', '3./4. Jan. 2027'),
@@ -358,12 +418,8 @@ b.append(BOX('<strong>Augen anpassen:</strong> Die ersten etwa 30 Minuten Dunkel
            + ' Sterngucker rechnet mit 20 bis 30 Minuten; wer am Ende der nautischen Dämmerung beginnt, ist zur astronomischen Nacht bereit.' + q(*DAEM)))
 
 # 2 – Kalender
-b.append(H2('kalender', '📅 Himmelskalender Dezember 2026 – Dezember 2027', 'Neumond ist die beste Zeit für Milchstraße und Deep-Sky. Alle Zeiten in Ortszeit.'))
-b.append('<div data-zeitliste>' + TAB(['Neumond (berechnet)', '', ''], [neumonde[i:i + 3] + [''] * (3 - len(neumonde[i:i + 3])) for i in range(0, len(neumonde), 3)]) + '</div>')
-b.append(P('<strong>Sternschnuppen – und was der Mond dazu sagt</strong>'))
-b.append('<div data-zeitliste>' + TAB(['Strom', 'Nacht', 'Mond beleuchtet (gegen Mitternacht)', 'Mond (berechnet)'], stroeme) + '</div>')
-b.append(P('Die Geminiden im Dezember 2026 haben gute Bedingungen: Der Mond ist eine zunehmende Sichel und geht früh am Abend unter.' + q(*GEM) + q(*RMG)
-           + ' Bei den Perseiden 2027 stört der Mond in der ersten Nachthälfte; nach seinem Untergang bleiben bis zur Morgendämmerung gut zwei dunkle Stunden (berechnet). Die Geminiden 2027 fallen auf Vollmond – ein schlechtes Jahr für sie.'))
+b.append(H2('kalender', '📅 Das Jahr auf einen Blick (Dez. 2026 – Dez. 2027)', 'Das ganze Jahr auf einen Blick: Neumond, Vollmond, Planeten, Sternschnuppen und Milchstraße – darunter die Einzelheiten. Alle Zeiten Ortszeit, berechnet für die Obere Firstalm.'))
+b.append(JAHR_HTML)
 b.append(GRID([
  CARD('sofi-2027', 'Partielle Sonnenfinsternis', '2. August 2027',
       'In Deutschland ist am 2. August 2027 eine partielle Sonnenfinsternis zu sehen, deutlich geringer als im August 2026; total ist sie in Teilen Spaniens, Nordafrikas und Arabiens.' + q(*ZDF),
@@ -381,6 +437,8 @@ b.append(P('<small>Gezählt wird, wenn der Planet mehr als 10° über dem Horizo
 b.append(H2('meteore', '☄️ Sternschnuppen-Kalender', 'Die großen Meteorströme bis Ende 2027: wann das Maximum ist und ob der Mond stört.'))
 METEORE = _meteore()
 b.append('<div data-zeitliste>' + TAB(['Strom', 'Beste Nacht', 'ZHR (IMO)', 'Mond beleuchtet', 'Mond über dem Horizont (22–6 Uhr)', 'Einschätzung'], METEORE) + '</div>')
+b.append(P('Die Geminiden im Dezember 2026 haben gute Bedingungen: Der Mond ist eine zunehmende Sichel und geht früh am Abend unter.' + q(*GEM) + q(*RMG)
+           + ' Bei den Perseiden 2027 stört der Mond in der ersten Nachthälfte; nach seinem Untergang bleiben bis zur Morgendämmerung gut zwei dunkle Stunden (berechnet). Die Geminiden 2027 fallen auf Vollmond – ein schlechtes Jahr für sie.'))
 b.append(P('<small>Maximum und ZHR laut Kalender der International Meteor Organization. Die ZHR ist eine Rechengröße für ideale Bedingungen mit dem Radianten im Zenit; tatsächlich sieht man meist deutlich weniger. Mond: eigene Berechnung (PyEphem) für die Obere Firstalm, Beleuchtung um 22 Uhr. Bei einem Maximum am Tag ist die Nacht angegeben, die dem Maximum am nächsten liegt; die Nacht davor oder danach lohnt sich oft genauso. * Bei diesen Strömen steht der Radiant von hier aus tief im Süden, man sieht also nur wenige.</small>'))
 b.append(H2('mondphasen', '🌙 Mondphasen bis Ende 2027', 'Rund um Neumond ist der Himmel am dunkelsten; um Vollmond lohnt sich eher eine Mondschein-Wanderung.'))
 b.append('<div data-zeitliste>' + TAB(['Monat', 'Mondphasen (Datum, Ortszeit)'], _mondphasen()) + '</div>')
@@ -516,14 +574,24 @@ b.append(BOX('<strong>Rücksicht in der Nacht:</strong> Im Winter sind Wildtiere
 b.append(q.liste())
 
 # ---- Gliederung in aufklappbare Kapitel (nichts entfernt, nur gruppiert) ----
+# Abschnitte (Sprungmarken der alten Abschnitte bleiben als Unterüberschriften erhalten)
+ABSCHNITTE = {
+    'himmelskarte': ('🗺️ Himmelskarten: ganzer Himmel und Blick in eine Richtung', 'Zwei Karten für jetzt: rund den ganzen Himmel, darunter der Blick über die Berge.', ['sternkarte', 'ausblick']),
+    'unsere-naechte': ('📷 Unsere Nächte an der Firstalm', 'Eigene Fotos und unser Beobachtungstagebuch – nur, was wir selbst gesehen haben.', ['eigene-fotos', 'tagebuch']),
+    'kalender-details': ('📋 Die Einzelheiten zum Kalender', 'Alle Tabellen zum Aufklappen – für alle, die es genau wissen wollen.', ['mondphasen', 'planeten', 'meteore', 'nacht']),
+    'was-man-sieht': ('⭐ Was man hier oben sieht', 'Erst mit bloßem Auge, dann Schritt für Schritt die Sternbilder.', ['nachthimmel', 'sternbilder', 'milchstrasse', 'ueberfluege', 'polarlicht']),
+    'ausruestung-fotos': ('📸 Ausrüstung &amp; Fotos', 'Weniger ist mehr: erst Fernglas und Handy, dann Kamera.', ['ausruestung', 'handy-foto', 'foto']),
+    'unterwegs': ('🔦 Nachts unterwegs', 'Rückweg, Sicherheit, Packliste – und was du mitnehmen kannst.', ['sicher-nachts', 'zum-mitnehmen']),
+    'wie-dunkel': ('🌌 Wie dunkel ist es hier – und wie misst man das?', 'Unsere ehrliche Einschätzung, was Satelliten zeigen, und wie du selbst misst.', ['dunkel', 'satellit', 'messen']),
+    'licht-projekt': ('💡 Gutes Licht und unser Ziel', 'Was jede Hütte tun kann – und wo wir mit dem Nachtschutz stehen.', ['licht', 'projekt']),
+}
 KAPITEL = [
-    ('k-heute', '🔭 Heute Nacht', 'Live-Prognose, Stunde für Stunde, Sternkarte, Handy-Ausblick', ['heute', 'sternkarte', 'ausblick'], True),
-    ('k-planen', '📅 Planen: Kalender &amp; Termine', 'Nachtlänge, Neumonde, Planeten, Sternschnuppen, Mondphasen', ['nacht', 'kalender', 'planeten', 'meteore', 'mondphasen'], False),
-    ('k-sehen', '⭐ Beobachten &amp; verstehen', 'Was man sieht, Sternbilder, Milchstraße, ISS, Polarlicht', ['nachthimmel', 'sternbilder', 'milchstrasse', 'ueberfluege', 'polarlicht'], False),
-    ('k-foto', '📸 Fotografieren &amp; Ausrüstung', 'Fernglas statt Teleskop, Kamera, Handy-Fotos', ['ausruestung', 'foto', 'handy-foto'], False),
-    ('k-dunkel', '🌌 Dunkelheit &amp; Nachtschutz', 'Wie dunkel ist es, Satellitendaten, selbst messen, gutes Licht, unser Ziel', ['dunkel', 'satellit', 'messen', 'licht', 'projekt'], False),
-    ('k-unterwegs', '🔦 Unterwegs &amp; zum Mitnehmen', 'Rückweg und Packliste, Abend an der Alm planen, Infoblatt, Sternenpark in der Nähe', ['sicher-nachts', 'abend', 'zum-mitnehmen', 'orte'], False),
-    ('k-unsere', '📷 Unsere Nächte', 'Eigene Fotos und Beobachtungstagebuch', ['eigene-fotos', 'tagebuch'], False),
+    ('k-heute', '🔭 Heute Nacht', 'Live-Prognose Stunde für Stunde, Himmelskarten', ['heute', 'himmelskarte'], True),
+    ('k-unsere', '📷 Unsere Nächte', 'Eigene Fotos und Beobachtungstagebuch von der Alm', ['unsere-naechte'], False),
+    ('k-planen', '📅 Kalender', 'Das Jahr auf einen Blick: Mond, Planeten, Sternschnuppen, Milchstraße, Finsternisse', ['kalender', 'kalender-details'], False),
+    ('k-sehen', '⭐ Beobachten &amp; fotografieren', 'Was man sieht, Sternbilder, Milchstraße, ISS, Polarlicht, Fernglas, Handy- und Kamerafotos', ['was-man-sieht', 'ausruestung-fotos'], False),
+    ('k-unterwegs', '🔦 Unterwegs', 'Rückweg und Packliste, Abend an der Alm, Infoblatt, Sternenparks in Bayern', ['unterwegs', 'abend', 'orte'], False),
+    ('k-dunkel', '🌌 Nachtschutz an der Firstalm', 'Wie dunkel es ist, Satellitendaten, selbst messen, gutes Licht, unser Ziel', ['wie-dunkel', 'licht-projekt'], False),
 ]
 _kopf, _chunks, _akt = [], {}, None
 for _x in b:
@@ -531,6 +599,27 @@ for _x in b:
     if _m: _akt = _m.group(1); _chunks[_akt] = [_x]; continue
     if 'id="abend"' in _x: _chunks['abend'] = [_x]; continue
     (_chunks[_akt] if _akt else _kopf).append(_x)
+def _zu_h3(chunk):
+    h = chunk[0]
+    m = re.match(r'<h2 id="([^"]+)"[^>]*>(.*?)</h2>(.*)', h, re.S)
+    if not m: return chunk
+    sub = re.sub(r'^<p style="[^"]*">', '<p style="color:#4b5563;margin:0 0 10px;line-height:1.55;font-size:.93rem;">', m.group(3))
+    return [f'<h3 id="{m.group(1)}" style="color:#1e1b4b;margin:30px 0 6px;scroll-margin-top:140px;font-size:1.13rem;border-left:4px solid #6366f1;padding-left:10px;">{m.group(2)}</h3>' + sub] + chunk[1:]
+for _neu, (_t, _sub, _alt) in ABSCHNITTE.items():
+    _pills = []
+    for _i in _alt:
+        _m3 = re.match(r'<h2 id="[^"]+"[^>]*>(.*?)</h2>', (_chunks.get(_i) or [''])[0])
+        if _m3: _pills.append(f'<a href="#{_i}" style="display:inline-block;background:#fff;color:#3730a3;border:1px solid #c7d2fe;border-radius:999px;padding:4px 10px;margin:3px 4px 3px 0;font-size:.8rem;text-decoration:none;">{_m3.group(1)}</a>')
+    _neuchunk = [H2(_neu, _t, _sub) + ('<div style="margin:0 0 6px;">' + ''.join(_pills) + '</div>' if len(_pills) > 1 and _neu != 'kalender-details' else '')]
+    for _i in _alt:
+        assert _i in _chunks, f'fehlt: {_i}'
+        _teil = _zu_h3(_chunks.pop(_i))
+        if _neu == 'kalender-details':
+            _mh = re.match(r'<h3 id="([^"]+)"[^>]*>(.*?)</h3>(.*)', _teil[0], re.S)
+            _teil = [f'<details class="unter" id="{_mh.group(1)}" style="margin:10px 0;border:1px solid #c7d2fe;border-radius:12px;background:#fafaff;scroll-margin-top:140px;">'
+                     f'<summary style="cursor:pointer;padding:11px 14px;font-weight:700;color:#1e1b4b;">{_mh.group(2)}</summary><div style="padding:0 12px 10px;">' + _mh.group(3)] + _teil[1:] + ['</div></details>']
+        _neuchunk += _teil
+    _chunks[_neu] = _neuchunk
 _alle = [i for k in KAPITEL for i in k[3]]
 _rest = [k for k in _chunks if k not in _alle]
 assert set(_rest) <= {'quellen'}, f'Nicht zugeordnete Abschnitte: {_rest}'
@@ -552,8 +641,8 @@ for _id, _t, _inhalt, _ids, _offen in KAPITEL:
 for _i in _rest: _html.extend(_chunks[_i])
 _html.append('<style>details.kapitel>summary::-webkit-details-marker{display:none}details.kapitel:not([open])>summary{border-radius:13px}details.kapitel>div>h2:first-child{margin-top:16px!important}'
              'details.kapitel:not([open]) .k-pfeil{transform:rotate(-90deg)}@media print{details.kapitel>div{display:block!important}}</style>'
-             '<script>(function(){function oeffne(h){if(!h)return;var el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return;var d=el.closest("details.kapitel");'
-             'if(d&&!d.open){d.open=true;}setTimeout(function(){el.scrollIntoView({block:"start"});},30);}'
+             '<script>(function(){function oeffne(h){if(!h)return;var el=document.getElementById(decodeURIComponent(h.slice(1)));if(!el)return;var d=el.tagName==="DETAILS"?el:el.closest("details");'
+             'while(d){d.open=true;d=d.parentElement&&d.parentElement.closest("details");}setTimeout(function(){el.scrollIntoView({block:"start"});},30);}'
              'window.addEventListener("hashchange",function(){oeffne(location.hash);});'
              'document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href^=\\"#\\"]");if(a&&a.getAttribute("href").length>1){oeffne(a.getAttribute("href"));}});'
              'var k=document.getElementById("k-alle");if(k)k.addEventListener("click",function(){var ds=document.querySelectorAll("details.kapitel"),zu=[].some.call(ds,function(d){return!d.open});'
