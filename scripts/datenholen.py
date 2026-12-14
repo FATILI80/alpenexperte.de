@@ -50,7 +50,8 @@ for z in st.splitlines()[2:]:
         kand.append((dist, sid, hoehe, ' '.join(p[6:-2] if len(p) > 8 else p[6:])))
 kand.sort()
 print('Kandidaten:'); [print(' ', k) for k in kand]
-ids = {k[1] for k in kand}
+ids = {k[1] for k in kand} | {'05467'}
+print('Wendelstein:', [z for z in st.splitlines() if 'Wendelstein' in z or z.startswith('05467')])
 idx_h = hole(D + 'historical/').decode(); idx_r = hole(D + 'recent/').decode()
 for sid in sorted(ids):
     for idx, sub in ((idx_h, 'historical/'), (idx_r, 'recent/')):
