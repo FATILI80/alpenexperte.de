@@ -7859,7 +7859,8 @@
   ],
   "git": {
     "deploymentEnabled": {
-      "messlog": false
+      "messlog": false,
+      "auswertung": false
     }
   }
 }
