@@ -14,7 +14,7 @@ def hole(url, tries=3):
 
 RE = re.compile(r'(\d{2})\.(\d{2})\.(\d{4})(?!\s+\d{2}:\d{2})(?:(?!\d{2}\.\d{2}\.\d{4})[\s\S]){0,250}?<td[^>]*>\s*(-?\d+(?:,\d+)?)\s*<')
 def tabelle(html):
-    return [(f'{m[3]}-{m[2]}-{m[1]}', float(m[4].replace(',', '.'))) for m in RE.findall(html)]
+    return [(f'{m[2]}-{m[1]}-{m[0]}', float(m[3].replace(',', '.'))) for m in RE.findall(html)]
 
 def gkd(name, basis, start, ende):
     werte = {}
