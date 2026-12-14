@@ -1,13 +1,11 @@
 import json, os, re, time, urllib.parse, urllib.request, urllib.error
 UA = {'User-Agent': 'alpenexperte.de Bildsuche (Kontakt: siehe Impressum alpenexperte.de)'}
-OUT = 'commons2'; os.makedirs(OUT, exist_ok=True)
+OUT = 'commons3'; os.makedirs(OUT, exist_ok=True)
 SUCHE = {
- 'almvieh': ['Almabtrieb Freiburger Alpe', 'Kälber Alpe Allgäu', 'Braunvieh Kalb Alm'],
- 'alpenrose': ['Rhododendron ferrugineum', 'Rostblättrige Alpenrose'],
- 'enzian': ['Gentiana clusii'],
- 'klettersteig': ['Absamer Klettersteig', 'Klettersteig Seil', 'via ferrata Austria'],
+ 'almvieh': ['Freiburger Alpe', 'Almabtrieb Freiburger Alpe Kälber'],
+ 'enzian': ['Gentiana clusii', 'Clusius-Enzian'],
+ 'fuchs': ['Vulpes vulpes'],
  'nordicwalking': ['Nordic walking'],
- 'fuchs': ['Vulpes vulpes', 'Red fox sitting'],
 }
 FREI = re.compile(r'^(CC BY(-SA)? [0-9.]+( de| at)?|CC0|Public domain|PD.*)$', re.I)
 def get(url, n=0):
@@ -24,10 +22,12 @@ for k, terme in SUCHE.items():
                                     'prop': 'imageinfo', 'iiprop': 'url|size|extmetadata', 'iiurlwidth': 480})
         try: d = json.loads(get('https://commons.wikimedia.org/w/api.php?' + q))
         except Exception as e: print('Fehler', t, e); continue
+        if not d.get('query'): print('LEER', t, json.dumps(d)[:300])
         for p in (d.get('query', {}).get('pages', {}) or {}).values():
             ii = p['imageinfo'][0]; m = ii.get('extmetadata', {})
             lic = m.get('LicenseShortName', {}).get('value', '')
-            if not FREI.match(lic.strip()) or ii['width'] < 1200: continue
+            if not FREI.match(lic.strip()) or ii['width'] < 1200:
+                print('  verworfen', p['title'][:60], lic, ii['width']); continue
             art = re.sub('<[^>]+>', '', m.get('Artist', {}).get('value', '')).strip()
             erg[k].append(dict(titel=p['title'], lizenz=lic, lizenz_url=m.get('LicenseUrl', {}).get('value', ''), urheber=art,
                                breite=ii['width'], hoehe=ii['height'], seite=ii['descriptionurl'], original=ii['url'], thumb=ii['thumburl'], suche=t))
