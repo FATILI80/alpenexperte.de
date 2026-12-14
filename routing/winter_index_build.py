@@ -167,6 +167,7 @@ def regler(id_,lbl,mn,mx,st,wert): return f'<label style="{LBL}" for="{id_}">{lb
 LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<div style="background:linear-gradient(135deg,#312e81,#0f172a);border-radius:16px;padding:18px 20px;color:#fff;margin:34px 0 12px;"><h2 style="margin:0 0 6px;color:#fff;">🔬 Winter-Labor: Schneekristall und Rodelbahnen</h2>'
  '<p style="margin:0;color:#c7d2fe;">Wie Schneekristalle entstehen – und welche Rodelbahn in der Region zu euch passt.</p></div>'
+ '<p style="margin:0 0 12px;">📊 Wie schneereich waren die letzten 20 Winter am Spitzingsee? <a href="/wetter-webcams.html#langzeit-schnee">Gemessen über die Jahre →</a></p>'
  '<style>.x-wachsen{transform-origin:center;animation:xw .9s ease-out}@keyframes xw{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.x-wachsen{animation:none}}</style>'
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">❄️ Schneekristall-Former</h3>'+regler('x-t','Temperatur in der Wolke',-35,0,1,-15)+regler('x-s','Luftfeuchte (Übersättigung)',0,2,1,2)+
