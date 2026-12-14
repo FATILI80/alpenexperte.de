@@ -73,3 +73,16 @@ css/style.css.backup-nav
 css/style.min.css
 # --- Messlog-Skript (läuft nur in GitHub Actions) ---
 scripts/
+# --- Interne Dateien im Hauptordner (nicht fürs Web, 14.12.2026) ---
+/alpenexperte_migration.xml
+/server_start.bat
+/image_catalog.csv
+/image_mappings.json
+/screenshot_check.js
+/vercel.json.bak-offline
+/.clinerules
+/c
+/config/
+/docs/
+/templates/
+/_tools/

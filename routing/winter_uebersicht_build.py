@@ -31,7 +31,7 @@ PAGES={
    [('rotwand-ausblick-im-winter.jpg','content/winter/schneeschuh/spitzingsee-runde.html','ca. 3 km · 20–30 Hm · 1 h · leicht'),
     ('rodelpiste.jpg','content/winter/schneeschuh/firstalm.html','ca. 250 Hm · 45 min · leicht'),
     ('rotwandhaus-winter.jpg','content/winter/schneeschuh/rotwand.html','660–800 Hm · 2:30–2:45 h Aufstieg · mittel')],
-   '<p style="margin-top:14px;"><a href="/content/winter/winterwandern-groedel.html">Winterwandern mit Grödeln</a> · <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a></p>')}
+   '<p style="margin-top:14px;"><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a></p>')}
 
 for f,(crumb,h1,lead,cards,extra) in PAGES.items():
     main=('<main id="main"><article class="container" style="max-width:1000px;margin:0 auto;padding:24px 16px 48px;">'

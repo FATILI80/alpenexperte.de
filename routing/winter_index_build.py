@@ -259,7 +259,7 @@ body.append(RECHNER)
 body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am Spitzingsee oder an den Firstalmen. Schwierigkeiten nach den angegebenen Tourenportalen; Höhenmeter jeweils vom genannten Startpunkt.')+GRID+''.join(ski)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
 body.append(H2('schneeschuh','👣 Schneeschuh &amp; Winterwandern')+P('Bei festgetretener Spur reichen oft Winterschuhe mit Grödeln; Schneeschuhe lohnen sich nach Neuschnee und abseits der Wege.')+GRID+''.join(schuh)+'</div>')
-body.append('<p style="margin-top:10px;"><a href="/content/winter/schneeschuh/index.html">→ Schneeschuh-Übersicht</a> · <a href="/content/winter/winterwandern-groedel.html">Winterwandern mit Grödeln</a></p>')
+body.append('<p style="margin-top:10px;"><a href="/content/winter/schneeschuh/index.html">→ Schneeschuh-Übersicht</a></p>')
 body.append(H2('rodeln','🛷 Rodeln')+P('Die bekannteste Rodelbahn am Spitzingsee führt vom Spitzingsattel zur <strong>Oberen Firstalm</strong>: hinauf etwa 45 Minuten und 250 Hm auf dem für Autos gesperrten Trautweinweg, hinunter auf derselben Bahn. '
             'Zum <strong>Rotwandhaus</strong> führt eine breite Forststraße, die aber nicht als Rodelbahn präpariert ist – mit eigenem Schlitten nur bei passender Schneelage.')+
             '<p><a href="/content/winter/firstalm-rodelbahn.html">→ Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></p>')
