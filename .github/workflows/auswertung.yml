@@ -10,11 +10,11 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/datenholen2.py
-      - run: ls -la daten && head -3 daten/*.csv
+      - run: python3 scripts/commons.py
+      - run: ls commons | head
       - name: Daten in Branch ablegen
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git add -f daten; git pull -q --rebase origin auswertung || true
+          git add -f commons; git pull -q --rebase origin auswertung || true
           git commit -m "Auswertung: Rohdaten [skip ci]" && git push origin HEAD:auswertung
