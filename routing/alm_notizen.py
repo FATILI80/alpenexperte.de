@@ -1,6 +1,10 @@
 """„Heute an der Alm“ – kurze Beobachtungen von der Oberen Firstalm (1.375 m). Neueste zuerst.
 Je Notiz: datum (TT.MM.JJJJ), tag, text, bilder [(name ohne Endung, breite, hoehe, [kleinere Breiten], alt), ...], foto (Credit)."""
 NOTIZEN = [
+    dict(datum='14.12.2026', tag='Mo.',
+         text='Den ganzen Vormittag Schneefall, Alm tief verschneit.',
+         bilder=[('alm-notiz-2026-12-14', 1200, 2132, [400, 800], 'Tief verschneite Hütte und große Tanne an der Oberen Firstalm bei Schneefall, 14. Dezember 2026')],
+         foto='Fatih Özhan'),
     dict(datum='13.12.2026', tag='So.',
          text='Kurzes wolkenloses Fenster in der Nacht: viele Geminiden-Sternschnuppen, eine mit rot-gelbem Schweif. Orion über der Alm.',
          bilder=[('alm-notiz-2026-12-13-orion', 738, 1600, [400], 'Orion über dem verschneiten Hang an der Oberen Firstalm bei Nacht, links das Hüttendach'),
@@ -28,7 +32,7 @@ def kasten(anker_id='alm-notiz'):
     bs = n['bilder']
     sp = len(bs)
     bilder = (f'<div style="display:grid;grid-template-columns:repeat({sp},1fr);gap:2px;grid-template-rows:340px;height:340px;overflow:hidden;">'
-              + ''.join(_img(b, f'(max-width: 600px) {100 // sp}vw, {420 // sp}px', 'width:100%;height:100%;object-fit:cover;display:block;') for b in bs)
+              + ''.join(_img(b, f'(max-width: 600px) {100 // sp}vw, {420 // sp}px', 'width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;') for b in bs)
               + '</div>')
     aelter = ''.join(f'<li style="margin:4px 0;"><strong>{a["tag"]} {a["datum"]}:</strong> {a["text"]}</li>' for a in NOTIZEN[1:4])
     return (f'<div id="{anker_id}" role="region" aria-label="Heute an der Alm" style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">'
@@ -47,7 +51,7 @@ def kachel():
         return ''
     n = NOTIZEN[0]
     return (f'<a href="/content/winter/index.html#alm-notiz" style="display:grid;grid-template-columns:120px 1fr;gap:0;background:#fff;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;text-decoration:none;color:#0f2942;">'
-            f'<div style="height:100%;min-height:110px;">{_img(n["bilder"][0], "120px", "width:100%;height:100%;object-fit:cover;display:block;")}</div>'
+            f'<div style="height:100%;min-height:110px;">{_img(n["bilder"][0], "120px", "width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;")}</div>'
             f'<div style="padding:10px 14px;"><div style="font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;">Heute an der Alm · {n["tag"]} {n["datum"]}</div>'
             f'<p style="margin:4px 0 0;font-size:.93rem;line-height:1.45;">{n["text"]}</p>'
             f'<p style="margin:4px 0 0;font-size:.76rem;color:#64748b;">Foto: {n["foto"]}</p></div></a>')
