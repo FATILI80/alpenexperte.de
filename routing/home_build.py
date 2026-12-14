@@ -39,8 +39,8 @@ teile = []
 import alm_notizen
 if alm_notizen.NOTIZEN:
     teile.append(f'<section aria-label="Heute an der Alm" style="{W}">' + alm_notizen.kachel() + '</section>')
-# 1) Saison-Block Winter
-teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '❄️ Winter am Spitzing', 'Was jetzt geht – direkt von der Oberen Firstalm aus.')
+# 1) Saison-Block Winter (Schalter Winter/Sommer/Nacht, siehe HERO unten)
+teile.append('<div class="modus-block" data-m="winter">' + f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '❄️ Winter am Spitzing', 'Was jetzt geht – direkt von der Oberen Firstalm aus.')
              + f'<div style="{GRID}">'
              + bildkarte('/content/winter/firstalm-rodelbahn.html', 'obere-firstalm-schnee-nov-2026.jpg', 'Obere Firstalm im Schnee', '🛷 Rodelbahn Obere Firstalm',
                          'Rund 1000 Leihschlitten, Tickets an der Kasse oder an zwei QR-Automaten. Mondscheinrodeln mit Öffnungszeiten.', 'Aus erster Hand')
@@ -55,7 +55,19 @@ teile.append(f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '�
                          'Ruhige Wintertouren abseits der Pisten – mit Routen und Ausrüstungstipps.')
              + bildkarte('/huetten.html#lyra-alm', 'lyra-alm-terrasse.jpg', 'Terrasse der Lyra Alm Schirmbar', '☂️ Lyra Alm Schirmbar',
                          'Gehört zur Oberen Firstalm: direkt am Pistenende am Lyralift, nur im Winter – Pizza, Germknödel und unser Chili con carne.')
-             + '</div></section>')
+             + '</div></section></div>')
+teile.append('<div class="modus-block" data-m="sommer">' + f'<section aria-labelledby="saison-sommer" style="{W}">' + H2('saison-sommer', '🥾 Sommer am Spitzing', 'Touren ab der Oberen Firstalm – mit Karte und GPX.')
+             + f'<div style="{GRID}">'
+             + bildkarte('/content/wandern/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zum Brecherspitz', '🥾 Wandern', 'Brecherspitz, Rotwand, Bodenschneid und mehr – selbst gegangen, mit Höhenprofil.')
+             + bildkarte('/gravel.html', 'gravel-biking-wald.jpg', 'Gravelbike im Wald', '🚴 Gravel', 'Eigene Runden rund um Schliersee und Spitzing.')
+             + bildkarte('/huetten.html', 'obere-firstalm-terrasse.jpg', 'Terrasse der Oberen Firstalm', '🏠 Hütten &amp; Almen', 'Wo es was gibt, und wann offen ist.')
+             + '</div></section></div>')
+teile.append('<div class="modus-block" data-m="nacht">' + f'<section aria-labelledby="saison-nacht" style="{W}">' + H2('saison-nacht', '🌌 Nacht am Spitzing', 'Was am Himmel los ist – und was wir selbst gesehen haben.')
+             + f'<div style="{GRID}">'
+             + bildkarte('/content/sternenhimmel/index.html#heute', 'sternenhimmel-eigen-2026-12-13-1.jpg', 'Sternenhimmel über der Oberen Firstalm', '🔭 Heute am Himmel', 'Mond, Planeten, Sternschnuppen – berechnet für die Alm.')
+             + bildkarte('/content/sternenhimmel/index.html#unsere-naechte', 'sternenhimmel-eigen-2026-12-13-3.jpg', 'Eigene Nachtaufnahme von der Oberen Firstalm', '📷 Unsere Nächte', 'Eigene Aufnahmen von der Oberen Firstalm.', 'Aus erster Hand')
+             + bildkarte('/content/winter/firstalm-rodelbahn.html', 'rodelpiste.jpg', 'Rodelbahn im Winter', '🛷 Mondscheinrodeln', 'Rodeln am Abend – mit Öffnungszeiten.')
+             + '</div></section></div>')
 
 # 2) Aus erster Hand
 teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Das hier kommt nicht aus dem Reiseführer.')
@@ -108,6 +120,36 @@ teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Ne
                        f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU)
              + '</ul></section>')
 
+
+# HERO mit Schalter Winter/Sommer/Nacht (14.12.2026, von Fatih freigegeben)
+MODI = [
+    ('winter', 'Winter', '<img class="modus-bild" data-m="winter" src="/images/AusblickWinterunterfirst.webp" srcset="/images/AusblickWinterunterfirst-400.webp 400w, /images/AusblickWinterunterfirst-800.webp 800w, /images/AusblickWinterunterfirst.webp 1600w" sizes="(max-width: 820px) 100vw, 1000px" alt="Winterlandschaft unter der Firstalm">',
+     '❄️ Winter am Spitzing', 'Rodeln, Schneeschuh und Skitouren ab der Oberen Firstalm – mit Messwerten vom Berg.', [('/content/winter/index.html', 'Winter-Guide', 'primary'), ('/wetter-webcams.html', 'Schnee &amp; Wetter', 'secondary')]),
+    ('sommer', 'Sommer', '<img class="modus-bild" data-m="sommer" src="/images/bergpanorama-see.webp" srcset="/images/bergpanorama-see-400.webp 400w, /images/bergpanorama-see-800.webp 800w, /images/bergpanorama-see.webp 1400w" sizes="(max-width: 820px) 100vw, 1000px" alt="Alpenpanorama">',
+     '🥾 Sommer am Spitzing', 'Wandern, Gravel und Hütten – alle Touren ab der Oberen Firstalm, mit Karte.', [('/content/wandern/index.html', 'Wanderrouten', 'primary'), ('/gravel.html', 'Gravel-Touren', 'secondary')]),
+    ('nacht', 'Nacht', '<img class="modus-bild" data-m="nacht" src="/images/sternenhimmel-eigen-2026-12-13-2.jpg" alt="Sternenhimmel über der Oberen Firstalm, eigene Aufnahme">',
+     '🌌 Nacht am Spitzing', 'Sternenhimmel über der Oberen Firstalm – was heute zu sehen ist, und warum Dunkelheit schützenswert ist.', [('/content/sternenhimmel/index.html#heute', 'Heute am Himmel', 'primary'), ('/content/sternenhimmel/index.html#unsere-naechte', 'Unsere Nächte', 'secondary')]),
+]
+HERO_CSS = ('<style>.modus-schalter{display:none;gap:4px;background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:4px;margin:0 0 14px}'
+            '.modus-an .modus-schalter{display:inline-flex}'
+            '.modus-schalter button{border:0;background:transparent;color:#fff;font:600 .95rem var(--font-body,system-ui),sans-serif;padding:8px 16px;border-radius:999px;cursor:pointer;min-height:40px}'
+            '.modus-schalter button[aria-pressed="true"]{background:#fff;color:#0f2942}.modus-schalter button:focus-visible{outline:2px solid #fff;outline-offset:2px}'
+            '.hero-img-wrap .modus-bild~.modus-bild{display:none}.modus-text~.modus-text{display:none}'
+            '.modus-an .hero-img-wrap .modus-bild,.modus-an .modus-text,.modus-an .modus-block{display:none}'
+            '.modus-an .hero-img-wrap .modus-bild.an,.modus-an .modus-text.an,.modus-an .modus-block.an{display:block}</style>')
+HERO_JS = ("<script>(function(){document.documentElement.classList.add('modus-an');var m=new Date().getMonth()+1,s=(m==12||m<=3)?'winter':'sommer';"
+           "function setz(k){s=k;document.querySelectorAll('[data-m]').forEach(function(e){e.classList.toggle('an',e.getAttribute('data-m')===k)});"
+           "document.querySelectorAll('.modus-schalter button').forEach(function(b){b.setAttribute('aria-pressed',b.getAttribute('data-modus')===k?'true':'false')})}"
+           "document.querySelectorAll('.modus-schalter button').forEach(function(b){b.addEventListener('click',function(){setz(b.getAttribute('data-modus'))})});"
+           "setz(s);document.addEventListener('DOMContentLoaded',function(){setz(s)});})();</script>")
+HERO = ('<section class="hero" aria-label="Alpen-Panorama">' + HERO_CSS + '<div class="hero-img-wrap">' + ''.join(m[2] for m in MODI) + '</div>'
+        '<div class="hero-overlay"><div class="container"><div class="modus-schalter" role="group" aria-label="Jahreszeit wählen">'
+        + ''.join(f'<button type="button" data-modus="{m[0]}" aria-pressed="false">{m[1]}</button>' for m in MODI) + '</div>'
+        + '<h1 class="hero-title">Alpenexperte.de</h1>'
+        + ''.join(f'<div class="modus-text" data-m="{k}"><span class="hero-badge">{b}</span><p class="hero-subtitle">{t}</p><div class="hero-ctas">'
+                  + ''.join(f'<a href="{u}" class="btn btn--{c}">{x}</a>' for u, x, c in ctas) + '</div></div>' for k, n, img, b, t, ctas in MODI)
+        + '</div></div>' + HERO_JS + '</section>')
+
 BLOCK = '<!--HOME-START-->\n' + '\n'.join(teile) + '\n<!--HOME-END-->'
 
 s = open(P, encoding='utf-8').read()
@@ -115,6 +157,8 @@ s = re.sub(r'\n?<!--HOME-START-->.*?<!--HOME-END-->', '', s, flags=re.S)
 i = s.index('<section id="heute"')
 j = s.index('</section>', i) + len('</section>')
 s = s[:j] + '\n' + BLOCK + s[j:]
+a = s.index('<section class="hero"'); b = s.index('<!-- ===== TOUREN-FINDER', a)
+s = s[:a] + HERO + '\n\n    ' + s[b:]
 # Newsletter-Platzhalter entfernen (leeres Versprechen)
 s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-title">.*?</section>\s*', '', s, flags=re.S)
 open(P, 'w', encoding='utf-8').write(s)
