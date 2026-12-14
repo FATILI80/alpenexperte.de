@@ -1,0 +1,359 @@
+{
+ "content/natur/index.html": {
+  "links": 19,
+  "treffer": [
+   {
+    "quelle": "https://bergwaldprojekt.de/sites/default/files/bwp_schliersee_dossier.pdf",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   },
+   {
+    "quelle": "https://lra-toelz.de/export/download.php?id=3926",
+    "fehler": "FEHLER HTTP Error 404: 404"
+   },
+   {
+    "quelle": "https://mediatum.ub.tum.de/download/1138103/1138103.pdf",
+    "fehler": "FEHLER HTTP Error 429: Too Many Requests"
+   },
+   {
+    "quelle": "https://miesbach.bund-naturschutz.de/fileadmin/kreisgruppen/miesbach/Holzkirchen/dateien/gemeindeblatt/2005_gb-ergaenzung-Deglaziationschronologie_Raum_Holzkirchen.pdf",
+    "stellen": [
+     "der ur tegernsee und der ur schliersee"
+    ]
+   },
+   {
+    "quelle": "https://opac.geologie.ac.at/ais312/dokumente/Dacque_1912_Schliersee.pdf",
+    "stellen": [
+     "geologische aufnahme des gebietes um den schliersee und spitzingsee"
+    ]
+   },
+   {
+    "quelle": "https://www.baysf.de/index.php/system/files/doc/natura-2000-schliersee.pdf",
+    "stellen": [
+     "ist an 10 ffh gebieten und einem"
+    ]
+   },
+   {
+    "quelle": "https://www.landkreis-miesbach.de/media/custom/2823_6641_1.PDF?1763630337",
+    "stellen": [
+     "rote valepp und die umliegenden berge mit"
+    ]
+   }
+  ]
+ },
+ "content/botanik/index.html": {
+  "links": 25,
+  "treffer": [
+   {
+    "quelle": "https://regierung.oberbayern.bayern.de/mam/dokumente/bereich5/sg51/natura2000/mpl-entwuerfe/8336-371_karte2_4_a1.pdf",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   },
+   {
+    "quelle": "https://www.anwalt24.de/lexikon/artenschutz",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   },
+   {
+    "quelle": "https://www.bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Natur_und_Landschaft/Natura_2000/natura2000wanderungen/Tour_7_Mangfallgebirge_Rotwand.pdf",
+    "stellen": [
+     "verschiedene rasengesellschaften der ffh richtlinie kommen im mangfallgebirge vor"
+    ]
+   },
+   {
+    "quelle": "https://www.cms.int/cami/sites/default/files/document/cms_nlp_deu_regulation_species_2005.pdf",
+    "stellen": [
+     "in geringen mengen für den eigenen bedarf"
+    ]
+   },
+   {
+    "quelle": "https://www.gesetze-im-internet.de/bnatschg_2009/__39.html",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://www.lfu.bayern.de/natur/artenhilfsprogramme/merkblaetter_botanik/doc/42blfumerkblatt_echte_arnika.pdf",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://www.lfu.bayern.de/natur/natura_2000_vollzugshinweise_erhaltungsziele/8027_8672/doc/8336_371.pdf",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://www.lwf.bayern.de/mam/cms04/service/dateien/w49_bergwald_im_hochgebirge_gesch.pdf",
+    "stellen": [
+     "heute nur noch rund 7 der waldfläche im gebirge ab"
+    ]
+   },
+   {
+    "quelle": "https://www.nabu.de/natur-erleben/naturtipps/pfluecken-verboten",
+    "stellen": [
+     "in geringen mengen für den eigenen bedarf"
+    ]
+   },
+   {
+    "quelle": "https://www.nabu.de/tiere-und-pflanzen/pflanzen/pflanzen-schuetzen/blumen-pfluecken.html",
+    "stellen": [
+     "in geringen mengen für den eigenen bedarf"
+    ]
+   },
+   {
+    "quelle": "https://www.oekotest.de/freizeit-technik/Blumen-pfluecken-unterwegs-Erlaubt-oder-verboten_13977_1.html",
+    "stellen": [
+     "in geringen mengen für den eigenen bedarf"
+    ]
+   },
+   {
+    "quelle": "https://www.oekotest.de/gesundheit-medikamente/Baerlauch-und-Beeren-im-Wald-Wie-gefaehrlich-ist-der-Fuchsbandwurm-wirklich_12737_1.html",
+    "stellen": [
+     "im wald wie gefährlich ist der fuchsbandwurm"
+    ]
+   },
+   {
+    "quelle": "https://www.oekotest.de/gesundheit-medikamente/Beeren-im-Wald-Wie-gefaehrlich-ist-der-Fuchsbandwurm-wirklich_12737_1.html",
+    "stellen": [
+     "im wald wie gefährlich ist der fuchsbandwurm"
+    ]
+   }
+  ]
+ },
+ "content/fauna/index.html": {
+  "links": 47,
+  "treffer": [
+   {
+    "quelle": "https://faolex.fao.org/docs/pdf/ger99811.pdf",
+    "stellen": [
+     "erhaltung oder wiederherstellung der bestände von birkhuhn auerhuhn haselhuhn waldschnepfe alpenschneehuhn steinadler wanderfalke wespenbussard raufußkauz sperlingskauz uhu"
+    ]
+   },
+   {
+    "quelle": "https://lfl.bayern.de/mam/cms04/service/dateien/raufußhuhn_teil_2.pdf",
+    "fehler": "FEHLER 'ascii' codec can't encode character '\\xdf' in position 36: ordinal not in range"
+   },
+   {
+    "quelle": "https://lfu.bayern.de/natur/natura2000_managementplaene/8027_8672/doc/8336_371/texte/de8336371_t_fg_ffin_nfin.pdf",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://regierung.oberbayern.bayern.de/mam/dokumente/bereich5/sg51/natura2000/mpl-entwuerfe/8336-371-471_f_mangfallgebirge_handout_rt.pdf",
+    "stellen": [
+     "gemeinden kreuth rottach egern bayrischzell fischbachau und schliersee"
+    ]
+   },
+   {
+    "quelle": "https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/wildschutzgebiet-rotwandgebiet",
+    "stellen": [
+     "betretungsverbot vom 1 dezember bis 14 juli"
+    ]
+   },
+   {
+    "quelle": "https://www.gesetze-im-internet.de/bnatschg_2009/__39.html",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://www.lwf.bayern.de/mam/cms04/service/dateien/mb49_amphibien_rz_web_bf.pdf",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   },
+   {
+    "quelle": "https://www.nabu.de/natur-und-artenwissen/amphibien-und-reptilien/portraets-amphibien-und-reptilien/der-alpensalamander-ist-lurch-des-jahres-2026",
+    "stellen": [
+     "der alpensalamander ist lurch des jahres 2026"
+    ]
+   },
+   {
+    "quelle": "https://www.nabu.de/natur-und-artenwissen/saeugetiere/portraets-saeugetiere/der-rothirsch-ist-wildtier-des-jahres-2026",
+    "stellen": [
+     "der rothirsch ist wildtier des jahres 2026",
+     "der rothirsch ist wildtier des jahres 2026"
+    ]
+   },
+   {
+    "quelle": "https://www.nabu.de/tiere-und-pflanzen/saeugetiere/sonstige-saeugetiere/30840.html",
+    "stellen": [
+     "der rothirsch ist wildtier des jahres 2026",
+     "der rothirsch ist wildtier des jahres 2026"
+    ]
+   },
+   {
+    "quelle": "https://www.regierung.oberbayern.bayern.de/mam/dokumente/bereich5/sg51/natura2000/mpl-entwuerfe/8330-471_8431-371_f_ammergebirge_rt.pdf",
+    "fehler": "FEHLER <urlopen error timed out>"
+   }
+  ]
+ },
+ "content/almwirtschaft/index.html": {
+  "links": 13,
+  "treffer": [
+   {
+    "quelle": "https://agrarbericht2020.bayern.de/landwirtschaft-laendliche-entwicklung/pdf/alm-und-alpwirtschaft.pdf",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Alpen/Almwirtschaft/BN-Informiert-Almwirtschaft-und-Naturschutz_2024-10-18.pdf",
+    "stellen": [
+     "davon ca 770 almen in oberbayern und ca 700 alpen im allgäu",
+     "2020 ca 53 000 rinder davon 3 900 kühe 4 800 schafe und ziegen",
+     "lrt 6230 und naturnahe kalk trockenrasen lrt 6210"
+    ]
+   },
+   {
+    "quelle": "https://www.anl.bayern.de/publikationen/anliegen/doc/an35209lang_et_al_2013_almprojekt.pdf",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://www.bmluk.gv.at/service/presse/landwirtschaft/2025/10-regeln-fuer-sicheren-umgang-mit-weidevieh-auf-almen-beachten.html",
+    "stellen": [
+     "sofort ableinen wander und radwege nicht verlassen"
+    ]
+   }
+  ]
+ },
+ "content/almkultur/index.html": {
+  "links": 19,
+  "treffer": [
+   {
+    "quelle": "https://sonntagsblatt.de/artikel/psychologie-ratgeber/almabtrieb-und-viehscheid-allgaeu-und-oberbayern",
+    "stellen": [
+     "almabtrieb und viehscheid in allgäu und oberbayern"
+    ]
+   },
+   {
+    "quelle": "https://tegernsee.com/en/leonhardi-kreuth",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   },
+   {
+    "quelle": "https://www.berchtesgaden.de/tradition-brauchtum/almsommer/almabtrieb",
+    "stellen": [
+     "auf der alm oder in der bauernfamilie ein unglück"
+    ]
+   },
+   {
+    "quelle": "https://www.ebes-volksmusik.de/files/3_ovb/806_ja_ja.pdf",
+    "stellen": [
+     "von seiner wohnung in bad kreuth aus"
+    ]
+   },
+   {
+    "quelle": "https://www.ihk-muenchen.de/magazin/unternehmen/unternehmen-in-oberbayern/170-schritte-vom-schaf-bis-zur-joppe.html",
+    "stellen": [
+     "karl jäger entwickelte 1910 die original miesbacher joppe mit",
+     "170 schritte vom schaf bis zur joppe"
+    ]
+   }
+  ]
+ },
+ "content/limnologie/index.html": {
+  "links": 16,
+  "treffer": []
+ },
+ "content/kultur_geschichte/index.html": {
+  "links": 27,
+  "treffer": [
+   {
+    "quelle": "https://iconographic.warburg.sas.ac.uk/object-wpc-wid-ebbo",
+    "fehler": "FEHLER <urlopen error timed out>"
+   },
+   {
+    "quelle": "https://www.ancient-history-sites.com/sites/burg-hohenwaldeck/",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   },
+   {
+    "quelle": "https://www.burgenwelt.org/deutschland/hohenwaldeck/burgenwelt-hohenwaldeck-deutschland.pdf",
+    "stellen": [
+     "ist eine gründung der waldecker deren stammburg"
+    ]
+   },
+   {
+    "quelle": "https://www.geschichte-bayerns.de/files/repo/kblg/hab-ai/kblg.hab.ai.17/HAB-AI-17_Andrelang_1967.pdf",
+    "fehler": "FEHLER <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unabl"
+   }
+  ]
+ },
+ "content/kultur_geschichte/bergbau-hausham.html": {
+  "links": 5,
+  "treffer": [
+   {
+    "quelle": "https://dewiki.de/Lexikon/Bergwerk_Hausham",
+    "stellen": [
+     "chronik hausham band 1 ortsgeschichte und bergwerksgeschichte"
+    ]
+   },
+   {
+    "quelle": "https://digi.bib.uni-mannheim.de/~jkamlah/Handbuch_dt_AG/Auflage_15-24/1006345701_191900231/pdf/1006345701_1203.pdf",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   }
+  ]
+ },
+ "content/kultur_geschichte/firstalm-geschichte.html": {
+  "links": 18,
+  "treffer": [
+   {
+    "quelle": "https://ansichtskartenversand.com/ak/91-Ansichtskarten-Deutschland/4570-83727-Schliersee/?showall=",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   },
+   {
+    "quelle": "https://booking.tegernsee-schliersee.de/de/berggasthof-obere-firstalm?id=93739",
+    "fehler": "FEHLER <urlopen error [Errno -2] Name or service not known>"
+   },
+   {
+    "quelle": "https://magazin.schliersee.de/obere-firstalm-am-spitzingsee-neuer-glanz-in-uriger-berghuette/",
+    "stellen": [
+     "obere firstalm am spitzingsee neuer glanz in uriger berghütte schliersee magazin"
+    ]
+   },
+   {
+    "quelle": "https://magazin.schliersee.de/tag/firstalmfasching/",
+    "stellen": [
+     "und oft weit über 10 000 zuschauer"
+    ]
+   },
+   {
+    "quelle": "https://www.ansichtskartenversand.com/ak/91-Ansichtskarten-Deutschland/24367-weitere-Ansichten-Schliersee/?lang=1",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   },
+   {
+    "quelle": "https://www.ebay.de/itm/237177182343",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   }
+  ]
+ },
+ "content/kultur_geschichte/spitzing-chronik.html": {
+  "links": 20,
+  "treffer": [
+   {
+    "quelle": "https://services.alpenverein.de/geschichte/blog/portrait/turner-alpenkraenzchen-e-v/",
+    "fehler": "FEHLER HTTP Error 503: Service Temporarily Unavailable"
+   }
+  ]
+ },
+ "content/regional/index.html": {
+  "links": 45,
+  "treffer": [
+   {
+    "quelle": "https://hdbg.eu/kloster/index.php/detail/geschichte?id=KS0369",
+    "stellen": [
+     "21 januar 779 als zelle am slyrse erstmals"
+    ]
+   },
+   {
+    "quelle": "https://lra-toelz.de/mvv-gebiet-waechst-bad-toelz-wolfratshausen-profitiert-von-umfassender-verbundraumerweiterung",
+    "fehler": "FEHLER HTTP Error 404: 404"
+   },
+   {
+    "quelle": "https://mvv-muenchen.de/fileadmin/mediapool/07-Ueber_den_MVV/02-Dokumente/Ausschreibungen/3XX_LK_Miesbach/365__2026_VORAB_Fahrplan.pdf",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   },
+   {
+    "quelle": "https://wikiwand.com/de/articles/Wallfahrtskirche_Wilparting",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   },
+   {
+    "quelle": "https://www.alpenverein.de/artikel/linie-9562-zum-spitzingsee_3d7a35c7-cb46-4106-9e2f-6d5ac5aedd6b",
+    "fehler": "FEHLER HTTP Error 404: Not Found"
+   },
+   {
+    "quelle": "https://www.ausflugsziele.jetzt/?p=254674",
+    "fehler": "FEHLER HTTP Error 429: Too Many Requests"
+   },
+   {
+    "quelle": "https://www.wikiwand.com/de/articles/Georg_Jennerwein",
+    "fehler": "FEHLER HTTP Error 403: Forbidden"
+   }
+  ]
+ }
+}
