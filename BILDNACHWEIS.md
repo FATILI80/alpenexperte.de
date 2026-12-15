@@ -13,6 +13,7 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | sternenhimmel-eigen-2026-12-13-6.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-7.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-8.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
+| alm-notiz-2026-12-15.webp | Eigene Aufnahme – Foto: Fatih Özhan (Gleitschneerisse am Hang Richtung Bodenschneid, 15.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-14.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm bei Schneefall, 14.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-13-orion.webp | Eigene Aufnahme – Foto: Aysel Özhan (Orion über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-13-himmel.webp | Eigene Aufnahme – Foto: Aysel Özhan (Sternenhimmel über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
