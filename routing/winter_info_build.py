@@ -64,6 +64,7 @@ RF={
  'Wendelstein – Wildalpjoch':(3.5,1070,410,90,30,0,0,0),'Hocheck (Oberaudorf)':(3,500,300,60,15,1,1,1),'Brünnsteinhaus (Oberaudorf)':(5,620,720,135,25,0,0,1),'Hohe Asten (Flintsbach)':(4.3,490,610,105,25,0,0,1),
  'Christlum (Achenkirch)':(3.5,950,350,0,15,1,1,1),'Rodelhütte Pertisau (Achensee)':(1.4,980,150,30,5,0,1,1),'Aschenbrenner (Kufstein)':(5.2,503,625,100,20,0,0,1),
  'Zahmer Kaiser (Durchholzen)':(3.1,691,321,0,10,1,0,1),'Ottenalm (Walchsee)':(2.1,700,260,45,10,0,0,1),'Mariandlalm / Trockenbachalm (Ursprung)':(2.9,830,400,75,15,0,0,1),
+ 'Söll – Hexenritt (Wilder Kaiser)':(3.8,725,410,0,None,1,1,1),
 }
 def _m(x): return f'{x:,}'.replace(',','.')
 def _km(x): return (f'{x:.1f}'.rstrip('0').rstrip('.')).replace('.',',')
@@ -81,8 +82,10 @@ NEU={'spitzing':['Bodenschneidhaus (Neuhaus)','Schliersbergalm (Schliersee)','Hu
      'tegernsee':['Setzberg (Kreuth)','Klamm (Kreuth)','Buchsteinhütte (Kreuth)'],
      'toelz':['Schwaigeralm (Gaißach)'],
      'inntal':['Wendelstein – Wildalpjoch','Hocheck (Oberaudorf)','Brünnsteinhaus (Oberaudorf)','Hohe Asten (Flintsbach)'],
-     'tirol':['Christlum (Achenkirch)','Rodelhütte Pertisau (Achensee)','Aschenbrenner (Kufstein)','Zahmer Kaiser (Durchholzen)','Ottenalm (Walchsee)','Mariandlalm / Trockenbachalm (Ursprung)']}
+     'tirol':['Christlum (Achenkirch)','Rodelhütte Pertisau (Achensee)','Aschenbrenner (Kufstein)','Zahmer Kaiser (Durchholzen)','Ottenalm (Walchsee)','Mariandlalm / Trockenbachalm (Ursprung)','Söll – Hexenritt (Wilder Kaiser)']}
 NEUR={k:[rf_neu(n) for n in v] for k,v in NEU.items()}
+# Söll: Daten vom Betreiber SkiWelt (nicht rodelfuehrer.de), Abfahrtszeit nicht angegeben; Satz von Fatih (15.12.2026)
+NEUR['tirol'][-1]=('Söll – Hexenritt (Wilder Kaiser)','ca. 3,8 km','mittel (laut Betreiber)','Präparierte Piste, Nachtrodeln. Hoch nur mit der Hexenwasser-Gondel, Aufstieg zu Fuß entlang der Bahn nicht erlaubt. Start Bergstation auf 1.140 m, 410 Hm bis Söll (725 m), beleuchtet und beschneit, Einkehr Stöcklalm. Daten: SkiWelt Wilder Kaiser – Brixental.')
 def bahnen(rows):
     h='<div class="rodel-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 16px;">'
     for name,laenge,anspruch,hinweis in rows:
