@@ -22,11 +22,13 @@
     '&daily=snowfall_sum&forecast_days=7&timezone=Europe%2FBerlin';
 
   var MESS = fetch('/api/brecherspitz').then(function (r) { if (!r.ok) throw 0; return r.json(); }).catch(function () { return null; });
+  var BAHN = fetch('/api/rodelstatus').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (x) { return x && x.status; }).catch(function () { return null; });
+  var BAHNST = null, MESSCM = null;
   var KORR = 0; // gemessene minus modellierte Schneehöhe (cm), aus der LWD-Station Spitzingsee
   function lade() {
     $('wh-status').textContent = 'Lade Modelldaten …';
-    Promise.all([fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }), MESS]).then(function (a) {
-      var j = a[0], d = a[1];
+    Promise.all([fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }), MESS, BAHN]).then(function (a) {
+      var j = a[0], d = a[1]; BAHNST = a[2];
       if (!Array.isArray(j)) j = [j];
       $('wh-status').innerHTML = 'Modellprognose von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.';
       zeige(j, d);
@@ -55,12 +57,24 @@
     var boe = max(werte(fa, idx, 'wind_gusts_10m')), boeR = max(werte(ro, idxR, 'wind_gusts_10m'));
     var nied = sum(werte(fa, idx, 'precipitation')), neu = sum(werte(fa, idx, 'snowfall'));
     var regen = 0; idx.forEach(function (i) { var p = fa.hourly.precipitation[i] || 0, s = fa.hourly.snowfall[i] || 0; if (p > 0.1 && s < 0.1 && fa.hourly.temperature_2m[i] > 0.5) regen += p; });
-    var cm = schnee == null ? null : Math.round(schnee * 100 + KORR), cmR = schneeR == null ? null : Math.round(schneeR * 100 + KORR);
+    var gemessen = tag === 0 && MESSCM != null;
+    var cm = gemessen ? MESSCM : (schnee == null ? null : Math.round(schnee * 100 + KORR)), cmR = schneeR == null ? null : Math.round(schneeR * 100 + KORR);
     function stufe(arr) { return arr.indexOf('r') >= 0 ? 'r' : arr.indexOf('y') >= 0 ? 'y' : 'g'; }
-    // Rodeln
+    // Rodeln: zuerst der Bahnstatus der Oberen Firstalm (mondscheinrodeln.de), dann Messwerte, Modell nur als Ersatz
     var rg = [], rs = [];
-    if (cm == null || cm < 10) { rs.push('r'); rg.push('kaum Schnee laut Modell (' + (cm == null ? '–' : cm) + ' cm)'); }
-    else if (cm < 20) { rs.push('y'); rg.push('dünne Schneedecke (' + cm + ' cm)'); } else rg.push(cm + (KORR >= 3 ? ' cm Schnee (Modell, nach Messung korrigiert)' : ' cm Schnee laut Modell'));
+    var bahn = null;
+    if (tag === 0 && BAHNST && BAHNST.datum) {
+      var alt = (Date.now() - new Date(BAHNST.datum + 'T12:00:00').getTime()) / 864e5;
+      if (alt < 2) bahn = BAHNST;
+    }
+    var stand = bahn ? bahn.datum.slice(8, 10) + '.' + bahn.datum.slice(5, 7) + '.' : '';
+    if (bahn && !bahn.offen) { rs.push('r'); rg.push('Rodelbahn Obere Firstalm geschlossen (laut Firstalm, Stand ' + stand + ')'); }
+    else if (bahn && bahn.offen) rg.push('Rodelbahn Obere Firstalm geöffnet (laut Firstalm, Stand ' + stand + ')');
+    var schneeTxt = gemessen ? ' cm Schnee gemessen (Spitzingsee, 1.100 m)' : (KORR >= 3 ? ' cm Schnee (Modell, nach Messung korrigiert)' : ' cm Schnee laut Modell');
+    if (!bahn) {
+      if (cm == null || cm < 10) { rs.push('r'); rg.push('kaum Schnee (' + (cm == null ? '–' : cm) + (gemessen ? ' cm gemessen)' : ' cm laut Modell)')); }
+      else if (cm < 20) { rs.push('y'); rg.push('dünne Schneedecke (' + cm + schneeTxt.replace(' cm Schnee', ' cm') + ')'); } else rg.push(cm + schneeTxt);
+    } else if (cm != null) rg.push(cm + schneeTxt);
     if (regen >= 1) { rs.push('y'); rg.push('Regen ' + z(regen, 1) + ' mm – Bahn wird nass'); }
     if (tmax != null && tmax >= 5) { rs.push('y'); rg.push('bis ' + z(tmax) + ' °C – weich, sulzig'); }
     if (boe >= 60) { rs.push('y'); rg.push('Böen bis ' + z(boe) + ' km/h'); }
@@ -184,10 +198,11 @@
     return v[0] >= 0 && v[0] < 500 ? S[0] : null;
   }
   function zeige(j, d) {
-    var sm = schneeMess(d);
+    var sm = schneeMess(d); MESSCM = sm ? Math.round(sm.wert) : null;
     if (sm) { var i = j[1].hourly.time.indexOf(sm.zeit); if (i < 0 && sm.zeit < j[1].hourly.time[0]) i = 0; var mod = i >= 0 ? (j[1].hourly.snow_depth[i] || 0) * 100 : null; if (mod != null) KORR = Math.max(0, sm.wert - mod); }
     var heute = bewerte(j, 0);
     $('wh-ampel').innerHTML = karte('Rodeln', '🛷', heute.rodeln) + karte('Winterwandern &amp; Schneeschuh', '👣', heute.wandern) + karte('Skitour', '🎿', heute.ski);
+    if (BAHNST) $('wh-ampel').insertAdjacentHTML('beforeend', '<p style="grid-column:1/-1;font-size:.8rem;color:#4b5563;margin:4px 0 0;">Bahnstatus der Rodelbahn: <a href="https://www.mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a> (Obere Firstalm), einmal täglich übernommen.</p>');
     var zeilen = '';
     for (var t = 0; t < 3; t++) {
       var b = bewerte(j, t);
