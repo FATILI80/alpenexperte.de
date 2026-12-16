@@ -1,6 +1,10 @@
 """„Heute an der Alm“ – kurze Beobachtungen von der Oberen Firstalm (1.375 m). Neueste zuerst.
 Je Notiz: datum (TT.MM.JJJJ), tag, text, bilder [(name ohne Endung, breite, hoehe, [kleinere Breiten], alt), ...], foto (Credit)."""
 NOTIZEN = [
+    dict(datum='16.12.2026', tag='Mi.',
+         text='Statt Sternen gab es heute Nacht Besuch: Ein Fuchs suchte an der Alm im Schnee nach Mäusen.',
+         bilder=[('alm-notiz-2026-12-16', 738, 640, [400], 'Rotfuchs nachts im Schnee an der Oberen Firstalm, im Lichtkegel einer Lampe')],
+         foto='Aysel Özhan'),
     dict(datum='15.12.2026', tag='Di.',
          text='Sonne, aber Vorsicht: Am Hang Richtung Bodenschneid über der Unteren Firstalm haben sich Gleitschneerisse geöffnet, kleine Gleitschneelawinen sind schon abgegangen. Sie lösen sich von selbst, zu jeder Tageszeit. Unter dem Hang nicht stehen bleiben, Bodenschneid im Moment meiden. Aktuelle Lage: <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenwarndienst Bayern</a>.',
          bilder=[('alm-notiz-2026-12-15', 1200, 1158, [400, 800], 'Gleitschneerisse und kleine Gleitschneelawinen am steilen Hang unter dem Waldrand Richtung Bodenschneid, 15. Dezember 2026')],

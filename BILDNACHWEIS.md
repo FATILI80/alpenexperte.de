@@ -13,6 +13,8 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | sternenhimmel-eigen-2026-12-13-6.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-7.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-8.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
+| tier-fuchs-firstalm.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Rotfuchs an der Oberen Firstalm, Nacht 15./16.12.2026) | Eigenes Werk |
+| alm-notiz-2026-12-16.webp | Eigene Aufnahme – Foto: Aysel Özhan (Rotfuchs an der Oberen Firstalm, 16.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-15.webp | Eigene Aufnahme – Foto: Fatih Özhan (Gleitschneerisse am Hang Richtung Bodenschneid, 15.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-14.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm bei Schneefall, 14.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-13-orion.webp | Eigene Aufnahme – Foto: Aysel Özhan (Orion über der Oberen Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
@@ -110,7 +112,6 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | blume-enzian.jpg | Alpen-Enzian – Wikimedia Commons, Urheber wird nachgetragen | CC BY-SA 4.0 |
 | klettern-klettersteig.jpg | Absamer Klettersteig 01.jpg – Simon Legner (User:simon04), Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Absamer_Klettersteig_01.jpg), verkleinert | CC BY-SA 4.0 |
 | nordic-walking.jpg | Nordic Walking – Wikimedia Commons, Urheber wird nachgetragen | freie Commons-Lizenz |
-| tier-fuchs.jpg | Red fox – Wikimedia Commons, Urheber wird nachgetragen | freie Commons-Lizenz |
 | Klettern.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
 | MTB Touren.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
 | Nordic Walking.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
