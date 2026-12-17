@@ -29,6 +29,8 @@ SPS = q('DAV-Pressemeldung 15.10.2026: Spitzingseegebiet als Pionierregion der B
 WRO = q('Wikipedia: Rotwand (Bayern) – Funde aus der Mittelsteinzeit, nach P. Wischenbarth, Bayerische Vorgeschichtsblätter 66 (2001), S. 157–159', 'https://de.wikipedia.org/wiki/Rotwand_(Bayern)')
 WBS = q('Wikipedia: Brecherspitz – erste Erwähnung 1078–1080 als „mons Spizzinch“', 'https://de.wikipedia.org/wiki/Brecherspitz')
 GAM = q('gamssteig.de: Spitzingsee und Valepp – Exkurs zum Namen Spitzing (Landtafel 1568)', 'https://www.gamssteig.de/touren/regionen/spitzingsee')
+APC = q('Wikimedia Commons – Philipp Apian, Bairische Landtafeln von 1568, Tafel 22', 'https://commons.wikimedia.org/wiki/File:Philipp_Apian_-_Bairische_Landtafeln_von_1568_-_Tafel_22.jpg')
+WSP = q('Wikipedia: Spitzingsee – alte Namen „Stump See“ und „Stümpfsee“', 'https://de.wikipedia.org/wiki/Spitzingsee')
 b = []
 b.append(P('Vom Forsthaus des Königs über die ersten Skihütten bis zum Wildschutzgebiet: Wie das Gebiet um den Spitzingsee zu dem wurde, was es heute ist. Die ältere Geschichte – Kloster Tegernsee, die „Zelle am Slyrse“ von 779 und die Herrschaft Hohenwaldeck – steht auf den Seiten <a href="/content/regional/index.html">Region</a> und <a href="/content/kultur_geschichte/index.html">Kultur &amp; Geschichte</a>.'))
 
@@ -36,6 +38,7 @@ b.append(H2('zeitleiste', '🕰️ Zeitleiste', 'Hütten, Almen und Bahnen rund 
 b.append(TAB(['Jahr', 'Was geschah', 'Quelle'], [
     ['Mittelsteinzeit', 'Nördlich der Rotwand (Sattel zwischen Tanzeck und Rauhkopf) und östlich des Soinsees werden drei Steingeräte aus Radiolarit und Feuerstein gefunden. Sie stammen aus der ältesten Phase der Mittelsteinzeit – Jäger und Sammler waren also schon damals hier oben unterwegs, vermutlich im Sommer. Bitte dort nichts suchen oder graben: Bodenfunde sind geschützt.', WRO],
     ['1078–1080', 'Eine Grenzbeschreibung des Hochstifts Freising nennt einen „mons Spizzinch“, den Berg Spitzing – gemeint ist die heutige Brecherspitz. Erst später ging der Name auf Sattel, Alm und See über.', WBS + GAM],
+    ['1568', 'Auf Philipp Apians „Bairischer Landtafel“ 22 steht „Spitzing“ noch an einem Berg, der See darunter heißt „Stümpfsee“. Den Kartenausschnitt zeigen wir unter <a href="/content/kultur_geschichte/index.html#apian">Kultur &amp; Geschichte</a>.', APC + WSP],
     ['1841', 'Unter König Max II. entsteht das Forsthaus Valepp, wo Rote und Weiße Valepp zusammenfließen. Es ist heute denkmalgeschützt.', FV + ADAC],
     ['1872', 'In München gründet sich der Alpenklub „Turner-Alpen-Kränzchen“ – später Bauherr des Rotwandhauses.', TAK],
     ['1882', 'Die Kranzler bauen an der Rotwand ihre erste Schutzhütte, die „Böcklein-Hütte“.', KR],

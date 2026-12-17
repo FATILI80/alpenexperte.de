@@ -4,6 +4,9 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 
 | Bild | Quelle / Urheber | Lizenz |
 |------|------------------|--------|
+| apian-1568-tafel22-spitzing.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Ausschnitt Schliersee–Spitzing) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
+| apian-1568-ainhaus-kreuz.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Detail Ainhaus) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
+| apian-1568-amman-monogramm.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Detail Monogramm Jost Amman) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
 | wald-ist-krank-tafel.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Infotafel „Der Wald ist krank“ des Naturparks Rothaargebirge, bei Winterberg; Tafel an einem Waldweg, § 59 UrhG) | Eigenes Werk |
 | Alpen.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-1.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |

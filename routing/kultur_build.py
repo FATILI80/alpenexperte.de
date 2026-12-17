@@ -56,9 +56,16 @@ T1504 = ('Tiroler Landesarchiv – Tirol und die Ereignisse des Jahres 1504 (PDF
 GLZ = ('Literaturportal Bayern / TELITO – Tegernsee: Poetische Glanzlichter (PDF)', 'https://relaunch.literaturportal-bayern.de/images/lpbplaces/2021/TELITO_Poetische_Glanzlichter.pdf')
 UWI = ('Universität Wien – Masterarbeit Urgeschichte zum Tegernsee (PDF)', 'https://services.phaidra.univie.ac.at/api/object/o:1352162/download')
 WBS = ('Wikipedia – Brecherspitz (erste Erwähnung 1078–1080)', 'https://de.wikipedia.org/wiki/Brecherspitz')
+APL = ('LDBV – Philipp Apian, erster Vermesser und Kartograf Bayerns (PDF)', 'https://bayernlabs.bayern.de/mam/ldbv/dateien/philipp_apian_erster_vermesser_und_kartograf_bayerns_bf.pdf')
+APG = ('LDBV – Philipp Apian: Die Große Karte von Bayern (1563, PDF)', 'https://ldbv.bayern.de/file/pdf/8172/Philipp%20Apian%20-%20Die%20Gro%C3%9Fe%20Karte.pdf')
+APB = ('bavarikon – Apian, Philipp: Bayerische Landtaflen, 1568', 'https://www.bavarikon.de/object/bav:BSB-CMS-0000000000002404')
+APD = ('Deutsche Digitale Bibliothek – Bairische Landtafeln 1568, Exemplar der BSB (Monogramm Jost Ammans auf Tafel 22)', 'https://www.deutsche-digitale-bibliothek.de/item/4YZ72GFP4U6D4PBLHELRKQZIQGXPR67B')
+APS = ('Deutsche Digitale Bibliothek – Apians Vorzeichnungen zur Großen Karte (BSB, T. Seifert 2019)', 'https://www.deutsche-digitale-bibliothek.de/item/VQSTGZKNTGYDLSY23PY7CVZ6WUEVOT6V')
+APC = ('Wikimedia Commons – Philipp Apian, Bairische Landtafeln von 1568, Tafel 22 (Digitalisat: Bayerische Landesbibliothek Online)', 'https://commons.wikimedia.org/wiki/File:Philipp_Apian_-_Bairische_Landtafeln_von_1568_-_Tafel_22.jpg')
+WSP = ('Wikipedia – Spitzingsee (alte Namen „Stump See“ und „Stümpfsee“)', 'https://de.wikipedia.org/wiki/Spitzingsee')
 GRZ = ('Archivportal-D – Grenzstreitigkeiten zwischen Tirol und Bayern wegen Almen des Klosters Tegernsee (BayHStA)', 'https://www.archivportal-d.de/item/PXEXXMLPIC2CLC65KABHPYBLEFTFERSU')
 b = []
-b.append(H2('vorzeit', '📜 Von der Steinzeit bis 1504', 'Was man wirklich weiß – mit Fundberichten, Handschriften und Archivakten.'))
+b.append(H2('vorzeit', '📜 Von der Steinzeit bis zur ersten Landkarte', 'Was man wirklich weiß – mit Fundberichten, Handschriften, Archivakten und der Landtafel von 1568.'))
 b.append(P('Eines vorweg: Der Landkreis Miesbach gilt als archäologisch wenig erforscht' + q(*UWI) + ', und unsere Berge lagen meist am Rand der großen Geschichte. Umso spannender sind die Spuren, die es gibt.'))
 b.append(GRID([
  CARD('steinzeit', 'Steinzeit-Jäger an der Rotwand', 'frühe Mittelsteinzeit',
@@ -81,7 +88,7 @@ b.append(GRID([
       + ' In der Handschrift Clm 19411 stehen das Drama vom Antichrist und die Zeilen „Dû bist mîn, ich bin dîn … verlorn ist das slüzzelîn“, das älteste bekannte deutsche Liebesgedicht.' + q(*LIE) + q(*LIE3) + q(*GLZ),
       [('Selbst ansehen', 'Die Seiten sind bei der Bayerischen Staatsbibliothek digitalisiert' + q(*LIE2))], icon='📜'),
  CARD('spizzinch', '1078: Der „Berg Spitzing“', '11. Jahrhundert',
-      'Zwischen 1078 und 1080 taucht in einer Grenzbeschreibung des Hochstifts Freising ein „mons Spizzinch“ auf – so hieß damals die heutige Brecherspitz. Von ihr hat das ganze Spitzinggebiet seinen Namen.' + q(*WBS), [], icon='🏔️'),
+      'Zwischen 1078 und 1080 taucht in einer Grenzbeschreibung des Hochstifts Freising ein „mons Spizzinch“ auf – so hieß damals die heutige Brecherspitz. Von ihr hat das ganze Spitzinggebiet seinen Namen.' + q(*WBS) + ' Auf der Karte von 1568 steht „Spitzing“ noch immer an einem Berg – <a href="#apian">siehe unten</a>.', [], icon='🏔️'),
  CARD('erdoel', 'Erdöl am Tegernsee', '15. Jahrhundert',
       'Der Legende nach bemerkte 1430 (oder 1441) ein Mönch im Boot bei St. Quirin einen schlierigen Streifen auf dem Wasser.' + q(*OEL1)
       + ' Das Kloster nutzte das „Quirinus-Öl“ aus natürlichen Erdölaustritten seit 1441 als Heilmittel.' + q(*OEL2)
@@ -90,6 +97,40 @@ b.append(GRID([
       '1504 wurden die Gerichte Kitzbühel, Kufstein und Rattenberg im Unterinntal von Bayern abgetrennt und kamen zu Tirol.' + q(*T1504)
       + ' Auch um Almen des Klosters Tegernsee gab es Grenzstreit zwischen Bayern und Tirol – die Akten liegen im Bayerischen Hauptstaatsarchiv.' + q(*GRZ), [], icon='🗺️'),
 ]))
+
+# ---- Apians Landtafel 22 (1568) mit Markierungen ----
+MARK = [(1, 312, 318), (2, 497, 48), (3, 680, 455), (4, 395, 843), (5, 702, 898), (6, 952, 776)]
+def _m(n, x, y):
+    return (f'<g><circle cx="{x}" cy="{y}" r="34" fill="#14532d" stroke="#fff" stroke-width="6"/>'
+            f'<text x="{x}" y="{y + 13}" text-anchor="middle" font-size="38" font-weight="700" fill="#fff" font-family="system-ui,sans-serif">{n}</text></g>')
+NR = lambda n: f'<span style="display:inline-flex;align-items:center;justify-content:center;width:1.5em;height:1.5em;border-radius:50%;background:#14532d;color:#fff;font-weight:700;font-size:.8rem;margin-right:6px;flex:none;">{n}</span>'
+LEG = [(1, '„Schlierſee“ – der Schliersee; der Ort selbst heißt auf der Karte „Schliers“'),
+       (2, '„Waldegk“ – die Burg Waldeck, heute die <a href="#hohenwaldeck">Ruine Hohenwaldeck</a>'),
+       (3, '„Spitzing“ – hier noch der Name eines Berges, wie schon 1078'),
+       (4, '„Stümpfſee“ – der heutige Spitzingsee' + q(*WSP)),
+       (5, '„Rotwandt“ – die Rotwand'),
+       (6, '„Myeſing“ – der Miesing')]
+b.append('<h3 id="apian" style="color:#14532d;margin:26px 0 6px;scroll-margin-top:140px;">🗺️ 1568: Die erste genaue Karte</h3>')
+b.append(P('Von 1554 bis 1561 zog Philipp Apian im Auftrag von Herzog Albrecht V. sieben Sommer lang durch Bayern und vermaß das Land. Daraus entstanden die 24 „Bairischen Landtafeln“, 1568 als Holzschnitte im Maßstab von etwa 1:144.000 veröffentlicht.' + q(*APL)
+           + ' Bis weit ins 18. Jahrhundert blieben sie das genaueste Kartenwerk Bayerns.' + q(*APS)
+           + ' Auf Tafel 22 ist unser Gebiet zu sehen – und dort heißt der See noch nicht Spitzingsee.'))
+b.append('<figure style="margin:12px 0 6px;">'
+         '<a href="/images/apian-1568-tafel22-spitzing.jpg" style="display:block;position:relative;line-height:0;border-radius:12px;overflow:hidden;border:1px solid #d6c7a1;">'
+         '<img src="/images/apian-1568-tafel22-spitzing.jpg" alt="Ausschnitt aus Philipp Apians Bairischer Landtafel 22 von 1568: Schliersee mit Insel, darunter der Berg Spitzing, der Stümpfsee (heute Spitzingsee) und die Rotwand, handkoloriert" width="1300" height="1000" loading="lazy" style="width:100%;height:auto;display:block;">'
+         '<svg viewBox="0 0 1300 1000" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;">' + ''.join(_m(*m) for m in MARK) + '</svg></a>'
+         '<figcaption style="font-size:.84rem;color:#4b5563;margin-top:6px;line-height:1.5;">Ausschnitt aus Tafel 22, handkoloriert, Norden oben. Antippen zum Vergrößern. Philipp Apian, 1568, gemeinfrei; Digitalisat der Bayerischen Landesbibliothek Online über Wikimedia Commons.' + q(*APC)
+         + ' <a href="https://commons.wikimedia.org/wiki/File:Philipp_Apian_-_Bairische_Landtafeln_von_1568_-_Tafel_22.jpg" target="_blank" rel="noopener">Ganze Tafel ansehen</a></figcaption></figure>')
+b.append('<ol style="list-style:none;padding:0;margin:8px 0 14px;line-height:1.55;color:#1f2933;">'
+         + ''.join(f'<li style="display:flex;align-items:flex-start;margin:0 0 6px;">{NR(n)}<span>{t}</span></li>' for n, t in LEG) + '</ol>')
+DET = lambda img, alt, txt: (f'<figure style="margin:0;background:#fff;border:1px solid #d6c7a1;border-radius:12px;overflow:hidden;">'
+                             f'<img src="/images/{img}" alt="{alt}" loading="lazy" style="width:100%;height:auto;display:block;">'
+                             f'<figcaption style="padding:10px 12px;font-size:.9rem;color:#1f2933;line-height:1.5;">{txt}</figcaption></figure>')
+b.append('<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:4px 0 14px;max-width:720px;">'
+         + DET('apian-1568-ainhaus-kreuz.jpg', 'Kreuz neben dem Ortsnamen Ainhaus auf Apians Landtafel 22',
+               '<b>Das Kreuz bei „Ainhaus“</b> (heute Einhaus) erinnert an Apians Bruder Timotheus. Er kam 1562 bei Nachmessungen nahe Miesbach durch einen Sturz vom Pferd ums Leben.' + q(*APG))
+         + DET('apian-1568-amman-monogramm.jpg', 'Monogramm IAVZG des Künstlers Jost Amman auf Apians Landtafel 22',
+               '<b>Eine Signatur</b> unten beim Achensee: Die Holzschnitte entstanden in der Werkstatt des Zürcher Künstlers Jost Amman.' + q(*APB) + ' Auf Tafel 22 steht sein Monogramm „IAVZG“ – Jost Amman von Zürich gemacht.' + q(*APD))
+         + '</div>')
 b.append(BOX('<b>Fund entdeckt?</b> Nichts ausgraben oder mitnehmen. Fundstelle fotografieren, Lage notieren und dem Bayerischen Landesamt für Denkmalpflege melden.'))
 b.append(H2('herrschaft', '🏰 Herrschaft Hohenwaldeck', 'Schliersee war über Jahrhunderte keine bayerische Gemeinde, sondern Teil einer eigenen Reichsherrschaft.'))
 b.append(GRID([
@@ -185,7 +226,7 @@ seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schli
       '🏛️ Kultur & Geschichte',
       'Reichsgrafschaft Hohenwaldeck, Barockkirchen, Bergbau in Hausham, die Bahn von 1869, die Anfänge des Skisports und die Künstler am Tegernsee – mit Quellen. Neu: <a href="/content/kultur_geschichte/spitzing-chronik.html">Chronik Spitzingsee – wann die Hütten gebaut wurden</a> und die <a href="/content/kultur_geschichte/firstalm-geschichte.html">Geschichte der Firstalm</a>.',
       FIG('schliersee-see.jpg', 'Blick über den Schliersee', 'Der Schliersee – hier begann mit der Klostergründung 779 die Geschichte des Ortes.'),
-      [('vorzeit', '📜 Bis 1504'), ('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('ortsrundgang', '🏛️ Rathaus & Post'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
+      [('vorzeit', '📜 Bis 1568'), ('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('ortsrundgang', '🏛️ Rathaus & Post'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Kultur & Geschichte mit Quellen: Reichsgrafschaft Hohenwaldeck, St. Sixtus mit Zimmermann-Fresken, Birkenstein, Bergwerk Hausham 1860–1966, Bahn 1869, Skigeschichte Fischhausen, Gulbransson, Egerner Friedhof.',
       'Kultur & Geschichte', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')
