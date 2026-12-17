@@ -55,6 +55,7 @@ OEL3 = ('v. Kobell: Ueber das Erdöl von Tegernsee (Bayer. Akademie der Wissensc
 T1504 = ('Tiroler Landesarchiv – Tirol und die Ereignisse des Jahres 1504 (PDF)', 'https://www.tirol.gv.at/fileadmin/themen/kunst-kultur/landesarchiv/downloads/tirol-1504.PDF')
 GLZ = ('Literaturportal Bayern / TELITO – Tegernsee: Poetische Glanzlichter (PDF)', 'https://relaunch.literaturportal-bayern.de/images/lpbplaces/2021/TELITO_Poetische_Glanzlichter.pdf')
 UWI = ('Universität Wien – Masterarbeit Urgeschichte zum Tegernsee (PDF)', 'https://services.phaidra.univie.ac.at/api/object/o:1352162/download')
+WBS = ('Wikipedia – Brecherspitz (erste Erwähnung 1078–1080)', 'https://de.wikipedia.org/wiki/Brecherspitz')
 GRZ = ('Archivportal-D – Grenzstreitigkeiten zwischen Tirol und Bayern wegen Almen des Klosters Tegernsee (BayHStA)', 'https://www.archivportal-d.de/item/PXEXXMLPIC2CLC65KABHPYBLEFTFERSU')
 b = []
 b.append(H2('vorzeit', '📜 Von der Steinzeit bis 1504', 'Was man wirklich weiß – mit Fundberichten, Handschriften und Archivakten.'))
@@ -79,6 +80,8 @@ b.append(GRID([
       'In Tegernsee entstand um die Mitte des 11. Jahrhunderts der lateinische Versroman „Ruodlieb“ – die erhaltene Handschrift ist vermutlich das korrigierte Original des Dichters.' + q(*RUO)
       + ' In der Handschrift Clm 19411 stehen das Drama vom Antichrist und die Zeilen „Dû bist mîn, ich bin dîn … verlorn ist das slüzzelîn“, das älteste bekannte deutsche Liebesgedicht.' + q(*LIE) + q(*LIE3) + q(*GLZ),
       [('Selbst ansehen', 'Die Seiten sind bei der Bayerischen Staatsbibliothek digitalisiert' + q(*LIE2))], icon='📜'),
+ CARD('spizzinch', '1078: Der „Berg Spitzing“', '11. Jahrhundert',
+      'Zwischen 1078 und 1080 taucht in einer Grenzbeschreibung des Hochstifts Freising ein „mons Spizzinch“ auf – so hieß damals die heutige Brecherspitz. Von ihr hat das ganze Spitzinggebiet seinen Namen.' + q(*WBS), [], icon='🏔️'),
  CARD('erdoel', 'Erdöl am Tegernsee', '15. Jahrhundert',
       'Der Legende nach bemerkte 1430 (oder 1441) ein Mönch im Boot bei St. Quirin einen schlierigen Streifen auf dem Wasser.' + q(*OEL1)
       + ' Das Kloster nutzte das „Quirinus-Öl“ aus natürlichen Erdölaustritten seit 1441 als Heilmittel.' + q(*OEL2)
