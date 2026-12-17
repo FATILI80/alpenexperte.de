@@ -34,7 +34,60 @@ WVS = ('Wikivoyage – Schliersee (Markt seit 1919)', 'https://de.wikivoyage.org
 ITB = ('Italia.it – Barberino Tavarnelle (Zusammenlegung 2019)', 'https://www.italia.it/de/toskana/florenz/barberino-tavarnelle')
 ITA = ('inItaly – Barberino Tavarnelle und Schliersee: 40 Jahre Partnerschaft (19.05.2026)', 'https://www.initaly.it/en/articolo/barberino-tavarnelle-e-schliersee-40-anni-di-gemellaggio-celebrati-15669')
 
+# ---- Vorzeit bis 1504 (17.12.2026, von Fatih freigegeben) ----
+KUP1 = ('Land Tirol – Tiroler Bergbau- und Hüttenmuseum Brixlegg (Fachartikel 2022, PDF)', 'https://tirol.gv.at/fileadmin/themen/kunst-kultur/museum/Museen_in_Tirol/Fachartikel_A-Z_2010-2022/Brixlegg-TirolerBergbauHuettenmuseum_OdM_08-2022_TB.pdf')
+KUP2 = ('Universität Innsbruck – Ausflug in vorgeschichtliche Bergwerke (2017)', 'https://www.uibk.ac.at/de/newsroom/2017/ausflug-in-vorgeschichtliche-bergwerke/')
+FEN = ('Wikipedia – Fentbach-Schanze (Bodendenkmal D-1-8136-0028)', 'https://de.wikipedia.org/wiki/Fentbach-Schanze')
+FEN2 = ('Fassbinder & Irlinger: Die Fentbachschanze – Keltisches Oppidum im Voralpenland (BLfD 1996)', 'https://www.geophysik.uni-muenchen.de/en/research/publications/1489')
+GMU = ('Hoppe: Ein bronzezeitlicher Gefäßfund von Finsterwald, Gmund (Das archäologische Jahr in Bayern)', 'https://journals.ub.uni-heidelberg.de/index.php/blfdajb/article/view/107197/102485')
+HOF = ('Gemeinde Aying – Ein raetischer Meilenstein der Römer im Hofoldinger Forst (PDF)', 'https://aying.de/wp-content/uploads/2018/05/Raetischer-Meilenstein.pdf')
+PON = ('Wikipedia – Rosenheim (Pons Aeni)', 'https://en.wikipedia.org/wiki/Rosenheim')
+LFU56 = ('LfU – Kulturlandschaftsraum Tegernseer Tal und Isarwinkel (PDF)', 'https://www.lfu.bayern.de/natur/kulturlandschaft/gliederung/doc/56.pdf')
+KTG = ('Abtei Tegernsee (Lexikonartikel, nach Wikipedia)', 'https://de-academic.com/dic.nsf/dewiki/25992')
+KTL = ('University of Leeds Library – Tegernsee Abbey', 'https://library.leeds.ac.uk/special-collections/collection/1949')
+RUO = ('Bayerische Staatsbibliothek – Clm 19486, Ruodlieb (Beschreibung)', 'https://biblissima.demo.logilab.fr/en/ark:/43093/mdata0ca99dae1afc6c4bdd7d381a263c986cbe78492f')
+LIE = ('bavarikon – Ludus de Antichristo / Tegernseer Liebesgruß (Clm 19411, Digitalisat)', 'https://www.bavarikon.de/object/bav:BSB-CMS-0000000000004601')
+LIE2 = ('bavarikon – BSB Clm 19411 (Handschrift)', 'https://www.bavarikon.de/object/bav:BSB-HSS-00000BSB00008249?lang=en')
+LIE3 = ('Wikipedia – Tegernsee love letters', 'https://en.wikipedia.org/wiki/Tegernsee_love_letters')
+OEL1 = ('Literaturportal Bayern / TELITO – Tegernsee: St. Quirinus (PDF)', 'https://relaunch.literaturportal-bayern.de/images/lpbplaces/2021/TELITO_StQuirinus.pdf')
+OEL2 = ('Krumm: Beziehungen südbayerischer Klöster zum Bergbau (GeoSphere Austria, PDF)', 'https://opac.geologie.ac.at/ais312/dokumente/BR0041_129_A.pdf')
+OEL3 = ('v. Kobell: Ueber das Erdöl von Tegernsee (Bayer. Akademie der Wissenschaften, 1835, PDF)', 'https://publikationen.badw.de/de/003082746/003082746.pdf')
+T1504 = ('Tiroler Landesarchiv – Tirol und die Ereignisse des Jahres 1504 (PDF)', 'https://www.tirol.gv.at/fileadmin/themen/kunst-kultur/landesarchiv/downloads/tirol-1504.PDF')
+GLZ = ('Literaturportal Bayern / TELITO – Tegernsee: Poetische Glanzlichter (PDF)', 'https://relaunch.literaturportal-bayern.de/images/lpbplaces/2021/TELITO_Poetische_Glanzlichter.pdf')
+UWI = ('Universität Wien – Masterarbeit Urgeschichte zum Tegernsee (PDF)', 'https://services.phaidra.univie.ac.at/api/object/o:1352162/download')
+GRZ = ('Archivportal-D – Grenzstreitigkeiten zwischen Tirol und Bayern wegen Almen des Klosters Tegernsee (BayHStA)', 'https://www.archivportal-d.de/item/PXEXXMLPIC2CLC65KABHPYBLEFTFERSU')
 b = []
+b.append(H2('vorzeit', '📜 Von der Steinzeit bis 1504', 'Was man wirklich weiß – mit Fundberichten, Handschriften und Archivakten.'))
+b.append(P('Eines vorweg: Der Landkreis Miesbach gilt als archäologisch wenig erforscht' + q(*UWI) + ', und unsere Berge lagen meist am Rand der großen Geschichte. Umso spannender sind die Spuren, die es gibt.'))
+b.append(GRID([
+ CARD('steinzeit', 'Steinzeit-Jäger an der Rotwand', 'frühe Mittelsteinzeit',
+      'Am Sattel zwischen Tanzeck und Rauhkopf und am Soinsee fanden sich drei Steingeräte aus der ältesten Phase der Mittelsteinzeit. Mehr in der <a href="/content/kultur_geschichte/spitzing-chronik.html#zeitleiste">Spitzing-Chronik</a>.', [], icon='🪨'),
+ CARD('kupfer', 'Kupfer aus dem Inntal', 'ab etwa 2200 v. Chr.',
+      'Gleich hinter unseren Bergen, bei Brixlegg und Schwaz, wurde schon in der frühen Bronzezeit Kupfer abgebaut; die erste Blütezeit lag zwischen 1200 und 700 v. Chr.' + q(*KUP1)
+      + ' Archäologen der Uni Innsbruck sprechen von einem regelrechten „Industriegebiet“, manche Gruben sind bis heute erhalten.' + q(*KUP2), [], icon='⛏️'),
+ CARD('kelten', 'Eine Keltenstadt im Landkreis', 'Fentbach-Schanze bei Weyarn',
+      'Zwischen Mangfall und Moosbach liegt ein keltisches Oppidum. Als Bodendenkmal ist es als „Oppidum der Spätlatènezeit sowie Siedlung der Bronzezeit“ eingetragen.' + q(*FEN) + q(*FEN2)
+      + ' Auch bei Finsterwald (Gmund) kamen 1988/89 Scherben eines bronzezeitlichen Gefäßes zutage.' + q(*GMU), [], icon='🛡️'),
+ CARD('roemer', 'Die Römer: knapp vorbei', '1.–5. Jahrhundert n. Chr.',
+      'Durch den Hofoldinger Forst zieht sich auf rund sieben Kilometern eine römische Reichsstraße, an der ein Meilenstein die Entfernung nach Augsburg angab.' + q(*HOF)
+      + ' Am Inn bei Rosenheim sicherte die Station „Pons Aeni“ eine wichtige Straßenkreuzung.' + q(*PON)
+      + ' Im Tegernseer Tal selbst gibt es nur wenige Römerfunde.' + q(*LFU56), [], icon='🏛️'),
+ CARD('kloster', 'Kloster Tegernsee', '8.–10. Jahrhundert',
+      'Um die Mitte des 8. Jahrhunderts gründeten die Brüder Adalbert und Otkar das Kloster; Schutzpatron ist der römische Märtyrer Quirinus. Ungarneinfälle und die Enteignungen unter Herzog Arnulf (907–937) setzten ihm schwer zu; 978 wurde es unter Kaiser Otto II. als Reichsabtei neu gegründet.' + q(*KTG)
+      + ' Danach wurde es zu einem Zentrum von Bildung und Kultur.' + q(*KTL), [], icon='⛪'),
+ CARD('handschriften', 'Die Schreibstube', '11.–12. Jahrhundert',
+      'In Tegernsee entstand um die Mitte des 11. Jahrhunderts der lateinische Versroman „Ruodlieb“ – die erhaltene Handschrift ist vermutlich das korrigierte Original des Dichters.' + q(*RUO)
+      + ' In der Handschrift Clm 19411 stehen das Drama vom Antichrist und die Zeilen „Dû bist mîn, ich bin dîn … verlorn ist das slüzzelîn“, das älteste bekannte deutsche Liebesgedicht.' + q(*LIE) + q(*LIE3) + q(*GLZ),
+      [('Selbst ansehen', 'Die Seiten sind bei der Bayerischen Staatsbibliothek digitalisiert' + q(*LIE2))], icon='📜'),
+ CARD('erdoel', 'Erdöl am Tegernsee', '15. Jahrhundert',
+      'Der Legende nach bemerkte 1430 (oder 1441) ein Mönch im Boot bei St. Quirin einen schlierigen Streifen auf dem Wasser.' + q(*OEL1)
+      + ' Das Kloster nutzte das „Quirinus-Öl“ aus natürlichen Erdölaustritten seit 1441 als Heilmittel.' + q(*OEL2)
+      + ' 1835 untersuchte der Mineraloge Franz von Kobell das Öl für die Akademie der Wissenschaften.' + q(*OEL3), [], icon='🛢️'),
+ CARD('grenze', '1504: Die Grenze rückt heran', 'Unterinntal',
+      '1504 wurden die Gerichte Kitzbühel, Kufstein und Rattenberg im Unterinntal von Bayern abgetrennt und kamen zu Tirol.' + q(*T1504)
+      + ' Auch um Almen des Klosters Tegernsee gab es Grenzstreit zwischen Bayern und Tirol – die Akten liegen im Bayerischen Hauptstaatsarchiv.' + q(*GRZ), [], icon='🗺️'),
+]))
+b.append(BOX('<b>Fund entdeckt?</b> Nichts ausgraben oder mitnehmen. Fundstelle fotografieren, Lage notieren und dem Bayerischen Landesamt für Denkmalpflege melden.'))
 b.append(H2('herrschaft', '🏰 Herrschaft Hohenwaldeck', 'Schliersee war über Jahrhunderte keine bayerische Gemeinde, sondern Teil einer eigenen Reichsherrschaft.'))
 b.append(GRID([
  CARD('hohenwaldeck', 'Burgruine Hohenwaldeck', 'über Fischhausen · 209 m über dem See',
@@ -129,7 +182,7 @@ seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schli
       '🏛️ Kultur & Geschichte',
       'Reichsgrafschaft Hohenwaldeck, Barockkirchen, Bergbau in Hausham, die Bahn von 1869, die Anfänge des Skisports und die Künstler am Tegernsee – mit Quellen. Neu: <a href="/content/kultur_geschichte/spitzing-chronik.html">Chronik Spitzingsee – wann die Hütten gebaut wurden</a> und die <a href="/content/kultur_geschichte/firstalm-geschichte.html">Geschichte der Firstalm</a>.',
       FIG('schliersee-see.jpg', 'Blick über den Schliersee', 'Der Schliersee – hier begann mit der Klostergründung 779 die Geschichte des Ortes.'),
-      [('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('ortsrundgang', '🏛️ Rathaus & Post'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
+      [('vorzeit', '📜 Bis 1504'), ('herrschaft', '🏰 Hohenwaldeck'), ('kirchen', '⛪ Kirchen'), ('ortsrundgang', '🏛️ Rathaus & Post'), ('bergbau', '⛏️ Bergbau'), ('verkehr', '🚂 Bahn & Ski'), ('kunst', '🎨 Kunst'), ('personen', '👤 Köpfe'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Kultur & Geschichte mit Quellen: Reichsgrafschaft Hohenwaldeck, St. Sixtus mit Zimmermann-Fresken, Birkenstein, Bergwerk Hausham 1860–1966, Bahn 1869, Skigeschichte Fischhausen, Gulbransson, Egerner Friedhof.',
       'Kultur & Geschichte', 'Weiter: <a href="/content/regional/index.html">Region</a> · <a href="/content/almkultur/index.html">Almkultur</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>')

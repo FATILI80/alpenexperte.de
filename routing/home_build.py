@@ -96,7 +96,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('17.12.2026', '/content/natur/index.html#waldkrank', 'Natur: „Der Wald ist krank“ – Waldsterben damals, Borkenkäfer und Verbiss heute, mit amtlichen Zahlen'),
+NEU = [('17.12.2026', '/content/kultur_geschichte/index.html#vorzeit', 'Geschichte: Von der Steinzeit bis 1504 – Kupfer, Kelten, Römer, Tegernseer Handschriften, Erdöl'),
+       ('17.12.2026', '/content/natur/index.html#waldkrank', 'Natur: „Der Wald ist krank“ – Waldsterben damals, Borkenkäfer und Verbiss heute, mit amtlichen Zahlen'),
        ('14.12.2026', '/wetter-webcams.html#langzeit', 'Wetter: 20 Winter Schnee am Spitzingsee, Schliersee-Temperatur und Nebelmeer – ausgewertet aus Messreihen'),
        ('14.12.2026', '/', 'Startseite: Schalter Winter / Sommer / Nacht'),
        ('12.12.2026', '/wetter-webcams.html#gemessen', 'Wetter & Webcams: Messwerte vom Brecherspitz und Spitzingsee vor der Prognose'),
