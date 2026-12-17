@@ -128,6 +128,36 @@ b.append(GRID([
       'Der Landkreis Miesbach hat eine neue Verordnung für das rund 3.234 ha große Landschaftsschutzgebiet ausgelegt; prägend sind Spitzingsee, Rote Valepp und die umliegenden Berge mit zahlreichen Almen.' + q4(*LSG), [], icon='📜'),
 ]))
 b.append(P('Welche Baumarten den Bergmischwald bilden, steht in der <a href="/content/botanik/index.html#bergwald">Pflanzenwelt</a>; welche Tiere darin leben, in der <a href="/content/fauna/index.html">Tierwelt</a>.'))
+
+# ---- Der Wald ist krank – damals und heute (17.12.2026) ----
+import wald_daten
+UBA80 = ('Umweltbundesamt – Umweltgeschichte: 1980, Waldsterben', 'https://www.umweltbundesamt.de/geschichte-umwelt/1980?parent=81789')
+LWFS = ('LWF aktuell – Stoffeinträge an den Waldklimastationen (Wachtveitl, PDF)', 'https://www.lwf.bayern.de/mam/cms04/boden-klima/dateien/a155_s4-7_wachtveitl.pdf')
+WZE = ('StMELF – Ergebnisse der Waldzustandserhebung 2025 (PDF)', 'https://www.stmelf.bayern.de/mam/cms01/wald/forstverwaltung/dateien/waldzustandsbericht_2025_nbf.pdf')
+WZW = ('waldwissen.net – Waldzustandserhebung 2025 in Bayern', 'https://www.waldwissen.net/de/technik-und-planung/waldinventur/waldzustandserhebung-2025')
+BKS = ('LWF kompakt – Buchdrucker-Schadgeschehen wandert gen Süden (PDF)', 'https://lwf.bayern.de/mam/cms04/wissenstransfer/dateien/a157_s28_kompakt-kiesel+fruehbrodt.pdf')
+BKD = ('Schwäbische Zeitung (dpa) – Mit Duft-Fallen den Borkenkäfer aufspüren', 'https://www.schwaebische.de/regional/bayern/mit-duft-fallen-den-borkenkaefer-aufspueren-4504736')
+FGM = ('AELF Holzkirchen – Forstliches Gutachten 2024, Hochwild-Hegegemeinschaft Miesbach (PDF)', 'https://aelf-hk.bayern.de/mam/cms10/aelf-hk/forstwirtschaft/dateien/hg_87__hhg_806__miesbach_-_gutachten_2024.pdf')
+FGP = ('Bayerische Staatsregierung – Pressemitteilung zum Forstlichen Gutachten 2024 (27.11.2024)', 'https://www.bayern.de/pdf/printpdf.php?id=163746')
+b.append(H2('waldkrank', '🩺 „Der Wald ist krank“ – damals und heute', 'Eine alte Tafel – und was davon heute noch gilt.'))
+b.append('<figure style="margin:10px 0 14px;"><img src="/images/wald-ist-krank-tafel.jpg" alt="Alte Infotafel „Der Wald ist krank“ des Naturparks Rothaargebirge mit Schaubild zur Entstehung neuartiger Waldschäden" loading="lazy" width="1186" height="722" style="width:100%;height:auto;border-radius:12px;display:block;border:1px solid #e5e7eb;">'
+         '<figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Infotafel des Naturparks Rothaargebirge, im Wald bei Winterberg (Sauerland) fotografiert. Foto: Fatih Özhan. Die Tafel stammt nicht vom Spitzing, das Thema betrifft aber jeden Bergwald.</figcaption></figure>')
+b.append(P('Die Tafel spricht von „neuartigen Waldschäden“, die seit Mitte der 1970er in ganz Mitteleuropa auffielen. Bei der Fichte nennt sie eine lichte Krone („Lametta-Effekt“) und Angsttriebe, bei der Buche vergilbte Blätter und frühen Laubfall. Als Belastung zählt sie nicht nur Luftschadstoffe auf, sondern auch Trockenheit, Hitze, Sturm, Frost, Insekten und Pilze.'))
+b.append(P('Damals stand die Luft im Mittelpunkt: Anfang der 1980er galten säurebildende Abgase, die als „saurer Regen“ niedergingen, als Hauptursache.' + q4(*UBA80)
+           + ' Danach wurde gehandelt. Die Bayerische Landesanstalt für Wald und Forstwirtschaft (LWF) stellt heute fest, dass Luft und Regen deutlich sauberer sind als vor 35 Jahren, Stoffeinträge aber weiter eine Rolle spielen.' + q4(*LWFS)
+           + ' Das Waldsterben von damals ist also nicht einfach „ausgefallen“ – Warnen und Handeln haben gewirkt.'))
+b.append(P('<b>Heute</b> stehen die anderen Punkte der Tafel vorne: Trockenheit, Hitze und Schädlinge. In Bayern zeigten 2025 38,8 % aller Waldbäume deutliche Schäden, der mittlere Nadel- und Blattverlust lag bei 26,2 %.' + q4(*WZE)
+           + ' Bei der Fichte ist der Anteil leicht gesunken.' + q4(*WZW) + ' Bei der Tanne – der wichtigsten Mischbaumart im Bergwald – ist er dagegen deutlich gestiegen.' + q4(*WZE)))
+b.append(wald_daten.KRONEN)
+b.append(P('Beim <b>Borkenkäfer</b> war 2023 ein Katastrophenjahr mit rund 6,3 Millionen Festmetern Schadholz in Bayern; 2025 waren es um die 1,9 Millionen.' + q4(*BKD)
+           + ' Die LWF beobachtet aber, dass sich die Hauptschadgebiete nach Süden verlagern.' + q4(*BKS)))
+b.append(P('<b>Bei uns im Landkreis Miesbach</b> kommt ein zweites Problem hinzu: Wild frisst die jungen Bäume. Im Gebiet der Hochwild-Hegegemeinschaft Miesbach sind rund 62 % des Waldes Schutzwald. Damit er seine Aufgabe erfüllt, braucht es einen Bergmischwald aus Fichte, Tanne, Buche und Bergahorn. Das Forstliche Gutachten 2024 stuft den Verbiss als „zu hoch“ ein und empfiehlt, deutlich mehr zu schießen.' + q4(*FGM)
+           + ' Auch die Forstministerin nannte den Bergwald bei der Vorstellung der Gutachten ein Sorgenkind.' + q4(*FGP)))
+b.append(wald_daten.VERBISS)
+b.append(BOX('<b>Was du tun kannst</b><br>'
+             '• Auf den Wegen bleiben und eingezäunte Pflanzflächen nicht betreten – dort wächst der Schutzwald von morgen.<br>'
+             '• Wild in Ruhe lassen, vor allem im Winter, und Hunde an die Leine nehmen. Mehr dazu in der <a href="/content/fauna/index.html">Tierwelt</a>.<br>'
+             '• Selbst anpacken: Beim Bergwaldprojekt arbeiten Freiwillige seit 2006 im Forstbetrieb Schliersee.' + q4(*BWP)))
 forst = (b, q4)
 
 for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
@@ -150,7 +180,7 @@ body = list(gb) + list(mb) + list(fb) + [q.liste()]
 seite('content/natur/index.html', 'Natur am Spitzing: Gestein, Moore & Bergwald', '🌿 Natur am Spitzing',
       'Drei Gesteinswelten auf wenigen Kilometern, die Moore am Spitzingsee und an der Roten Valepp, und warum der Wald hier vor allem Schutzwald ist – mit Fach- und Amtsquellen.',
       FIG('ausblick-von-der-obere-firstalm-auf-den-brecherspitz.jpg', 'Blick von der Oberen Firstalm auf den Brecherspitz', 'Blick von der Oberen Firstalm zum Brecherspitz.'),
-      [('zonen', '🪨 Gestein'), ('eiszeit', '🧊 Eiszeit'), ('moore', '🌿 Moore'), ('spitzing', '💧 Am Spitzingsee'), ('bergwald', '🌲 Bergwald'), ('quellen', '📚 Quellen')],
+      [('zonen', '🪨 Gestein'), ('eiszeit', '🧊 Eiszeit'), ('moore', '🌿 Moore'), ('spitzing', '💧 Am Spitzingsee'), ('bergwald', '🌲 Bergwald'), ('waldkrank', '🩺 Wald ist krank'), ('quellen', '📚 Quellen')],
       ''.join(body),
-      'Natur am Spitzingsee mit Quellen: Molasse, Flysch, Kalkalpen und Kössener Mergel, Eiszeit, 33 Hochmoore im Landkreis Miesbach, Moore an der Roten Valepp, Schutzwald und Forstbetrieb Schliersee.',
+      'Natur am Spitzingsee mit Quellen: Molasse, Flysch, Kalkalpen und Kössener Mergel, Eiszeit, 33 Hochmoore im Landkreis Miesbach, Moore an der Roten Valepp, Schutzwald und Forstbetrieb Schliersee, Waldschäden damals und heute (Borkenkäfer, Verbiss).',
       'Natur am Spitzing', WEITER)

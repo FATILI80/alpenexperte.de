@@ -4,6 +4,7 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 
 | Bild | Quelle / Urheber | Lizenz |
 |------|------------------|--------|
+| wald-ist-krank-tafel.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Infotafel „Der Wald ist krank“ des Naturparks Rothaargebirge, bei Winterberg; Tafel an einem Waldweg, § 59 UrhG) | Eigenes Werk |
 | Alpen.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-1.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-2.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |

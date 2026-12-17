@@ -7398,27 +7398,27 @@
     },
     {
       "source": "/waldkrankheit(/|/index\\.html)?",
-      "destination": "/content/natur/index.html#bergwald",
+      "destination": "/content/natur/index.html#waldkrank",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/ressourcen(/|/index\\.html)?",
-      "destination": "/content/natur/index.html#bergwald",
+      "destination": "/content/natur/index.html#waldkrank",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/symptome(/|/index\\.html)?",
-      "destination": "/content/natur/index.html#bergwald",
+      "destination": "/content/natur/index.html#waldkrank",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/ursachen(/|/index\\.html)?",
-      "destination": "/content/natur/index.html#bergwald",
+      "destination": "/content/natur/index.html#waldkrank",
       "permanent": true
     },
     {
       "source": "/waldkrankheit/zukunft(/|/index\\.html)?",
-      "destination": "/content/natur/index.html#bergwald",
+      "destination": "/content/natur/index.html#waldkrank",
       "permanent": true
     },
     {
