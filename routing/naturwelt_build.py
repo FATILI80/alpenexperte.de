@@ -98,8 +98,8 @@ b.append(H2('greifvoegel', '🦅 Greifvögel & Eulen') + GRID([
 b.append(H2('wald-bach', '🌲 Wald- & Bachvögel') + GRID([
  CARD('spechte', 'Spechte des Bergwalds', 'Weißrücken-, Dreizehen-, Schwarz- und Grauspecht', 'Alle vier kommen laut Managementplan in den Wäldern des Mangfallgebirges vor. Weißrücken- und Dreizehenspecht gehören zu den charakteristischen Spechten der Alpen.' + q(*MPL_HANDOUT) + q('LBV/DDA – Monitoring von Alpenvögeln (PDF)', 'https://www.lbv.de/files/user_upload/Dokumente/LBV_Infoblaetter_kostenfrei/DDA-Monitoring/Vogel-in-Deutschland-Alpenvoegel.pdf'),
       [], icon='🪵'),
- CARD('wasseramsel', 'Wasseramsel', 'Cinclus cinclus', 'Der einzige heimische Singvogel, der schwimmen und tauchen kann – zu sehen an schnell fließenden Bächen, wo sie knicksend auf Steinen sitzt.' + q('NABU – Wasseramsel', 'https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/wasseramsel/'),
-      [('Nest', 'in der Uferböschung oder in Mauerlöchern, hohe Brutplatztreue' + q('NABU – Wasseramsel', 'https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/wasseramsel/'))], icon='💧')]))
+ CARD('wasseramsel', 'Wasseramsel', 'Cinclus cinclus', 'Als einziger heimischer Singvogel schwimmt und taucht sie. Am ehesten sieht man sie an schnellen Bächen, wo sie auf einem Stein sitzt und immer wieder knickst.' + q('NABU – Wasseramsel', 'https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/wasseramsel/'),
+      [('Nest', 'in Nischen von Uferböschungen oder Mauern; sie kehrt oft an denselben Brutplatz zurück' + q('NABU – Wasseramsel', 'https://www.nabu.de/tiere-und-pflanzen/voegel/portraets/wasseramsel/'))], icon='💧')]))
 
 b.append(H2('saeugetiere', '🦌 Säugetiere') + GRID([
  CARD('gaemse', 'Gämse', 'Rupicapra rupicapra', 'In den bayerischen Alpen nutzt die Gams den Bergwald, die Almflächen und die Bereiche oberhalb der Baumgrenze.' + q('Bayerischer Landtag – Drucksache 18/18738 (Gamswild)', 'https://www.bayern.landtag.de/www/ElanTextAblage_WP18/Drucksachen/Schriftliche%20Anfragen/18_0018738.pdf'),
@@ -164,12 +164,12 @@ seite('content/fauna/index.html', 'Tierwelt im Mangfallgebirge – Raufußhühne
 q = Q(); b = []
 b.append(H2('bergwald', '🌲 Bergwald, Latschen & Höhenstufen')
  + P('Fast der gesamte Bergwald in Bayerns Alpen wächst in der montanen Stufe, also grob zwischen Tal und Latschengürtel. Von Natur aus wächst dort Bergmischwald aus Fichte, Buche und Tanne, dazu Bergahorn und Lärche.' + q('Bayerische Staatsforsten – Grundsätze Bergwald (PDF)', 'https://www.baysf.de/sites/default/files/doc/grunds-2.PDF')
-     + ' Die Tanne deckt heute nur noch rund 7 % der Waldfläche im Gebirge ab.' + q('LWF Wissen 49 – Bergwald im Hochgebirge (PDF)', 'https://www.lwf.bayern.de/mam/cms04/service/dateien/w49_bergwald_im_hochgebirge_gesch.pdf'))
+     + ' Im Gebirge wachsen Tannen heute nur noch auf etwa 7 % der Waldfläche.' + q('LWF Wissen 49 – Bergwald im Hochgebirge (PDF)', 'https://www.lwf.bayern.de/mam/cms04/service/dateien/w49_bergwald_im_hochgebirge_gesch.pdf'))
  + BOX('<strong>Rekord aus unserem Gebirge:</strong> Die höchste in der Vegetationsdatenbank der bayerischen Alpen gefundene baumförmige Buche steht im Mangfallgebirge – auf 1.530 m.' + q('LWF aktuell 71 – Wo der Wald an Grenzen stößt (PDF)', 'https://lwg.bayern.de/mam/cms04/boden-klima/dateien/a71-wo-der-wald-an-grenzen-stoesst.pdf'))
  + P('Über dem Wald folgen Latschen- und Alpenrosengebüsche (Latsche mit Bewimperter Alpenrose). Sie sind im FFH-Gebiet Mangfallgebirge ein eigener, prioritärer Lebensraumtyp (4070*).' + q('LfU – Erhaltungsziele FFH-Gebiet 8336-371 Mangfallgebirge (PDF)', 'https://www.lfu.bayern.de/natur/natura_2000_vollzugshinweise_erhaltungsziele/8027_8672/doc/8336_371.pdf')))
 
 b.append(H2('wiesen', '🌼 Almwiesen & Rasen')
- + P('Sieben verschiedene Rasengesellschaften der FFH-Richtlinie kommen im Mangfallgebirge vor – darunter alpine und subalpine Kalkrasen; typische Blüten sind Flockenblume, Silberdistel sowie mehrere Enzian- und Orchideenarten.' + q('BUND Naturschutz – Natura-2000-Wanderung Mangfallgebirge/Rotwand (PDF)', 'https://www.bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Natur_und_Landschaft/Natura_2000/natura2000wanderungen/Tour_7_Mangfallgebirge_Rotwand.pdf')
+ + P('Im Mangfallgebirge gibt es sieben Arten von Rasen, die als Lebensraumtyp der FFH-Richtlinie geschützt sind – darunter alpine und subalpine Kalkrasen; typische Blüten sind Flockenblume, Silberdistel sowie mehrere Enzian- und Orchideenarten.' + q('BUND Naturschutz – Natura-2000-Wanderung Mangfallgebirge/Rotwand (PDF)', 'https://www.bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Natur_und_Landschaft/Natura_2000/natura2000wanderungen/Tour_7_Mangfallgebirge_Rotwand.pdf')
      + ' Beweidete Almen zeigen eine besonders hohe Artenvielfalt – die Almwirtschaft ist hier Teil des Naturschutzes.' + q('Vetmeduni Wien / FIWI – Murmeltiere mit Pfiff (PDF)', 'https://www.vetmeduni.ac.at/fileadmin/v/fiwi/Fotos_f%C3%BCr_FIWI_Newsberichte/20190703_Newsmeldung_Murmeltiere_MitPfiff_LL0419-Murmeltier-Hofmann.pdf')))
 
 b.append(H2('arten', '🌸 Typische Arten') + GRID([

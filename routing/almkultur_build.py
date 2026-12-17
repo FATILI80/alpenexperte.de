@@ -40,7 +40,7 @@ b.append(GRID([
       'Die Trachtengruppe „Die Historischen“ fährt mit Plätten und Ruderbooten von Fischhausen nach Schliersee; am 2. August 2026 war es die 40. Überfahrt.' + q(*MERK),
       [('Schliersee-Kalender', 'Kirchtag, Fronleichnamsprozession und Leonhardifahrt gelten als feste Termine im Schlierseer Jahr' + q(*LECH))], icon='🚣'),
  CARD('almabtrieb', 'Almabtrieb', 'September/Oktober',
-      'In Oberbayern liegen die Almabtriebe meist zwischen Anfang September und Mitte Oktober.' + q(*SOB) + ' Die Leitkuh trägt den prächtigsten Kopfschmuck; ist auf der Alm oder in der Bauernfamilie ein Unglück passiert, kommen die Tiere ungeschmückt ins Tal.' + q(*BGL),
+      'In Oberbayern liegen die Almabtriebe meist zwischen Anfang September und Mitte Oktober.' + q(*SOB) + ' Den schönsten Schmuck bekommt die Leitkuh. Hat es im Sommer auf der Alm oder in der Familie ein Unglück gegeben, bleibt der Schmuck weg.' + q(*BGL),
       [('Hier am Spitzing', 'Feste Almabtriebs-Feste mit Programm wie im Allgäu oder Berchtesgaden sind uns für den Spitzingsee nicht bekannt – die Almen treiben je nach Wetter ab')], icon='🐄'),
 ]))
 
@@ -51,7 +51,7 @@ b.append(GRID([
       [('Anlass', 'Vogl und seine Freunde wollten statt Lodenhosen kurze Lederhosen tragen – damals ein Verstoß gegen die Etikette' + q(*OKT))], icon='🎩'),
  CARD('miesbacher-tracht', 'Miesbacher Tracht', 'eine von sechs Gebirgstrachten',
       'In Bayern werden heute sechs Untertypen der alpinen Tracht unterschieden: Miesbacher, Werdenfelser, Inntaler, Chiemgauer, Berchtesgadener und Isarwinkler Tracht.' + q(*TRW),
-      [('Joppe', 'Karl Jäger entwickelte 1910 die „Original Miesbacher Joppe“ mit Eichenlaub-Stickerei' + q(*IHK)),
+      [('Joppe', 'Die „Original Miesbacher Joppe“ mit Eichenlaub-Stickerei geht auf Karl Jäger zurück, 1910' + q(*IHK)),
        ('Ältestes Foto', 'Die „Gesellschaft Gemüthlichkeit von 1859“ gilt als älteste bekannte Aufnahme einer Trachtengesellschaft (Foto von 1862)' + q(*OKT))], icon='🧵'),
 ]))
 

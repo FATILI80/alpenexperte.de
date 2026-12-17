@@ -48,7 +48,7 @@ b.append(P('Der <a href="/content/regional/index.html#vergleich">Seen-Vergleich<
 b.append(GRID([
  CARD('spitzingsee', 'Spitzingsee', '1.084 m · 28 ha',
       'Mit 28 Hektar ist er laut Schlösserverwaltung Bayerns größter Bergsee.' + q2(*SV) + ' Er hat mit 7,51 km² ein vergleichsweise großes Einzugsgebiet; Zuflüsse sind Lochgraben und Firstgraben, der Abfluss ist die Rote Valepp.' + q2(*WEN),
-      [('Winter', 'Wegen der Höhenlage friert der See sehr schnell zu und überschneit dann' + q2(*WVS)),
+      [('Winter', 'Durch die Höhe trägt er im Winter bald eine Eisdecke, auf der sich dann Schnee sammelt' + q2(*WVS)),
        ('Wasserscheide', 'Der Abfluss geht nach Süden zum Inn, nicht zur Mangfall – siehe <a href="/content/regional/index.html#vergleich">Region</a>')], icon='🏔️'),
  CARD('tegernsee', 'Tegernsee', 'Vorbild der Seensanierung',
       'Zu Beginn des 20. Jahrhunderts noch nährstoffarm, war der Tegernsee bis Mitte der 1950er durch Abwasser eutroph geworden. Die Antwort war eine Kanalisation, die als Ring um den ganzen See läuft – die erste dieser Art weltweit, 1965 fertig, mit einer Sammelkläranlage für 60.000 Einwohnerwerte; die Sanierung kostete rund 40 Mio. DM.' + q2(*LAU79),
@@ -84,6 +84,8 @@ limno = (b, q2)
 # ---------------- MOORE ----------------
 q3 = q
 LTM = ('Bayerischer Landtag – Drucksache 18/4536: Moore und Moorrenaturierung in Oberbayern (PDF)', 'https://www1.bayern.landtag.de/www/ElanTextAblage_WP18/Drucksachen/Schriftliche%20Anfragen/18_0004536.pdf')
+LFUM = ('LfU Bayern – Moore', 'https://www.lfu.bayern.de/natur/moore/index.htm')
+LTA = ('Bayerischer Landtag – Schriftliche Anfrage zu Mooren, Drucksache 19/9645 (PDF)', 'https://www.bayern.landtag.de/www/ElanTextAblage_WP19/Drucksachen/Schriftliche%20Anfragen/19_0009645.pdf')
 BNM = ('Bund Naturschutz – Pressemitteilung Moorrenaturierung im Alpenraum (PDF)', 'https://bund-naturschutz.de/fileadmin/_migrated/news_uploads/PM_FA_39_08_Moore_Alpenvorland_ccalps.pdf')
 LRA = ('Landratsamt Bad Tölz – NSG Ellbach- und Kirchseemoor: Hochmoor-Renaturierung (PDF)', 'https://lra-toelz.de/export/download.php?id=3926')
 WAT = ('Regierung von Oberbayern – FFH-Gebiet Wattersdorfer Moor (PDF)', 'https://www.regierung.oberbayern.bayern.de/mam/dokumente/bereich5/sg51/natura2000/mpl-entwuerfe/8137_301_n_wattersdorf_rt.pdf')
@@ -93,7 +95,7 @@ b.append(P('Laut Moorbodenkarte des LfU gibt es im Landkreis Miesbach 33 Hochmoo
 b.append(GRID([
  CARD('renaturierung', 'Wiedervernässung', 'so funktioniert Renaturierung',
       'Der erste Schritt einer Hochmoor-Renaturierung ist die Wiedervernässung mit Regenwasser: Alle Entwässerungsgräben werden verschlossen.' + q3(*LRA),
-      [('Klima', 'Naturnahe Moore speichern je nach Ausgangslage bis zu 5.000 kg Kohlenstoff pro Hektar und Jahr' + q3(*BNM)),
+      [('Klima', 'Ein intaktes Moor wächst nur etwa einen Millimeter im Jahr und hält den Kohlenstoff im Torf fest' + q3(*LFUM) + '. Wird es entwässert, setzt jeder Hektar Hochmoor im Jahr etwa so viel CO₂ frei wie ein Mittelklasseauto auf 20.000 Kilometern' + q3(*LTA)),
        ('Vor Ort', 'Der BN Miesbach arbeitet u. a. in den Mariensteiner Mooren' + q3(*BNM))], icon='💧'),
  CARD('wattersdorf', 'Wattersdorfer Moor', 'FFH-Gebiet · Landkreis Miesbach',
       'Im Hügelland vor den Bergen sind diese Wälder etwas Besonderes: Sie sind gut ausgeprägt und gehen fast unberührt ineinander über.' + q3(*WAT), [], icon='🌲'),

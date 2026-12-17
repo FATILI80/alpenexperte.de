@@ -135,7 +135,7 @@ b.append(BOX('<b>Fund entdeckt?</b> Nichts ausgraben oder mitnehmen. Fundstelle 
 b.append(H2('herrschaft', '🏰 Herrschaft Hohenwaldeck', 'Schliersee war über Jahrhunderte keine bayerische Gemeinde, sondern Teil einer eigenen Reichsherrschaft.'))
 b.append(GRID([
  CARD('hohenwaldeck', 'Burgruine Hohenwaldeck', 'über Fischhausen · 209 m über dem See',
-      'Die Burg ist eine Gründung der Waldecker, deren Stammburg Altenwaldeck bei Irschenberg war; sie liegt 209 m über dem Schliersee.' + q(*BW),
+      'Gebaut haben die Burg die Waldecker; ihr Stammsitz war Altenwaldeck bei Irschenberg. Sie thront 209 m über dem Schliersee.' + q(*BW),
       [('Zugang', 'Wanderweg W6 ab der Minigolfanlage, etwa 45 Minuten; von Fischhausen steil in rund 20 Minuten' + q(*BW)),
        ('Ende', 'Die Herrschaft bestand als eigene Einheit bis 1734 und kam dann an Kurbayern' + q(*AHS))], icon='🏰'),
  CARD('reichsgrafschaft', 'Reichsgrafschaft', 'bis 1734',
