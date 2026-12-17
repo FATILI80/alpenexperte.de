@@ -26,11 +26,13 @@ WSC = q('Wikipedia: List of subcamps of Dachau (Eintrag Spitzingsee)', 'https://
 WSG = q('DAV München & Oberland: Wildschutzgebiet Rotwandgebiet (Verordnung vom 29.10.2021)', 'https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/wildschutzgebiet-rotwandgebiet')
 SPS = q('DAV-Pressemeldung 15.10.2026: Spitzingseegebiet als Pionierregion der Besucherlenkung („Skifahren und Natur schützen“ 1986)', 'https://www.alpenverein.de/verband/presse/pressemeldungen/spitzingsee-der-dav-unterstuetzt-birkhuhnschutz-lehnt-aber-sperrung-und-strassenbau-im-aurachtal-ab')
 
+WRO = q('Wikipedia: Rotwand (Bayern) – Funde aus der Mittelsteinzeit, nach P. Wischenbarth, Bayerische Vorgeschichtsblätter 66 (2001), S. 157–159', 'https://de.wikipedia.org/wiki/Rotwand_(Bayern)')
 b = []
 b.append(P('Vom Forsthaus des Königs über die ersten Skihütten bis zum Wildschutzgebiet: Wie das Gebiet um den Spitzingsee zu dem wurde, was es heute ist. Die ältere Geschichte – Kloster Tegernsee, die „Zelle am Slyrse“ von 779 und die Herrschaft Hohenwaldeck – steht auf den Seiten <a href="/content/regional/index.html">Region</a> und <a href="/content/kultur_geschichte/index.html">Kultur &amp; Geschichte</a>.'))
 
 b.append(H2('zeitleiste', '🕰️ Zeitleiste', 'Hütten, Almen und Bahnen rund um Spitzingsee, Valepp und Rotwand.'))
 b.append(TAB(['Jahr', 'Was geschah', 'Quelle'], [
+    ['Mittelsteinzeit', 'Nördlich der Rotwand (Sattel zwischen Tanzeck und Rauhkopf) und östlich des Soinsees werden drei Steingeräte aus Radiolarit und Feuerstein gefunden. Sie stammen aus der ältesten Phase der Mittelsteinzeit – Jäger und Sammler waren also schon damals hier oben unterwegs, vermutlich im Sommer. Bitte dort nichts suchen oder graben: Bodenfunde sind geschützt.', WRO],
     ['1841', 'Unter König Max II. entsteht das Forsthaus Valepp, wo Rote und Weiße Valepp zusammenfließen. Es ist heute denkmalgeschützt.', FV + ADAC],
     ['1872', 'In München gründet sich der Alpenklub „Turner-Alpen-Kränzchen“ – später Bauherr des Rotwandhauses.', TAK],
     ['1882', 'Die Kranzler bauen an der Rotwand ihre erste Schutzhütte, die „Böcklein-Hütte“.', KR],

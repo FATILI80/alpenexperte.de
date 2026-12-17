@@ -165,6 +165,7 @@ for idx, (rid, card, gp, g) in enumerate(touren):
     body += H2('hinweise', 'ℹ️ Gut zu wissen') + UL([
              'Gehzeiten nach DAV-Formel ohne Pausen. Trittsicherheit und Wetter entscheiden mehr als die Zahl – Tipps im <a href="/content/sicherheit/index.html">Sicherheits-Ratgeber</a>.',
              'Im Winter (1.12.–14.7.) gelten im Rotwandgebiet Betretungsverbote abseits der Wege: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.',
+             *(['Rund um die Rotwand – am Sattel zwischen Tanzeck und Rauhkopf und am Soinsee – wurden Steingeräte aus der Mittelsteinzeit gefunden: <a href="/content/kultur_geschichte/spitzing-chronik.html#zeitleiste">Spitzing-Chronik</a>. Bitte nichts suchen oder graben – Bodenfunde sind geschützt.'] if 'Rotwand' in name else []),
              'Einkehr unterwegs: <a href="/huetten.html">Hüttenführer</a> · mit Hund: <a href="/content/wandern/mit-hund.html">Regeln &amp; Tipps</a>.',
              'Wetter und Webcams vorab: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.',
              '<b>Ohne Gewähr:</b> Beschreibung, Zeiten und GPX sind eine unverbindliche Orientierungshilfe. Wetter, Lawinenlage und Sperrungen prüfst du selbst – unterwegs bist du auf eigene Verantwortung.'])
