@@ -112,7 +112,7 @@ moore = (b, q3)
 
 # ---------------- FORST ----------------
 q4 = q
-BWP = ('Bergwaldprojekt – Dossier Schliersee (PDF)', 'https://bergwaldprojekt.de/sites/default/files/bwp_schliersee_dossier.pdf')
+BWP = ('Bergwaldprojekt – Dossier Schliersee (PDF)', 'https://www.bergwaldprojekt.de/sites/default/files/2026-03/Dossier_Schliersee_Bergwaldprojekt.pdf')
 N2K = ('BaySF – Natura-2000-Gebiete im Forstbetrieb Schliersee (Stand 01.12.2025, PDF)', 'https://www.baysf.de/index.php/system/files/doc/natura-2000-schliersee.pdf')
 BWR = ('LWF aktuell 1/2019 – Die Bergwaldrichtlinie der BaySF (PDF)', 'https://lfl.bayern.de/mam/cms04/waldbau-bergwald/dateien/a120_bergwaldrichtlinie_baysf.pdf')
 JVS = ('Jahrbuch Verein zum Schutz der Bergwelt 72 (2007): Staatswald im Hochgebirge (PDF)', 'https://www.zobodat.at/pdf/Jb-Verein-Schutz-Bergwelt_72_2007_0133-0140.pdf')

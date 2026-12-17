@@ -4,7 +4,7 @@ import sys; sys.path.insert(0, 'routing')
 from kern import Q, CARD, seite, H2, P, BOX, GRID, FIG
 
 q = Q('Stand: 28. November 2026. Termine von Brauchtumsfesten können sich ändern – vor dem Besuch beim Veranstalter oder der Gemeinde nachfragen.')
-KRE = ('Tegernseer Tal Tourismus – Leonhardi Kreuth', 'https://tegernsee.com/en/leonhardi-kreuth')
+KRE = ('Tegernseer Tal Tourismus – Leonhardi Kreuth', 'https://www.tegernsee.com/en/leonhardi-kreuth')
 DAVK = ('DAV – Bergsteigerdorf Kreuth: Im Herzen des Mangfallgebirges', 'https://alpenverein.de/artikel/im-herzen-des-mangfallgebirges_dab3578e-4673-4baf-874f-76b76c9aa6c5')
 AZ = ('Abendzeitung (dpa) – Leonhardi-Wallfahrt Benediktbeuern', 'https://www.abendzeitung-muenchen.de/bayern/mehrere-tausend-bei-leonhardi-wallfahrt-in-benediktbeuern-art-645184')
 LIT = ('Literaturportal Bayern – Schillerndes Kreuth (PDF)', 'https://www.literaturportal-bayern.de/images/lpbplaces/2021/TELITO_Schillerndes_Kreuth.pdf')
