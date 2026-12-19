@@ -10,7 +10,7 @@ SOMMER = [('⛰️', 'Ein Gipfelkreuz', 'von unten sehen zählt auch'), ('🪧',
           ('🌸', 'Eine Alpenrose', 'nur anschauen, nicht abreißen'), ('💙', 'Einen Enzian', 'geschützt – nur anschauen'),
           ('💧', 'Einen Bergbach', 'Hör mal, wie er rauscht'), ('🐜', 'Einen Ameisenhaufen', 'nicht hineinstechen'),
           ('🌲', 'Einen Zapfen am Boden', 'Wie groß ist deiner?'), ('🦅', 'Einen Vogel, der hoch oben kreist', 'ganz ruhig schauen'),
-          ('🏞️', 'Den Spitzingsee von oben', 'Wo ist das Wasser am dunkelsten?'), ('🏠', 'Eine Almhütte', 'Wie viele Fenster hat sie?')]
+          ('🏞️', 'Den Spitzingsee von oben', 'Wo ist das Wasser am dunkelsten?'), ('👂', 'Einen Murmeltier-Pfiff hören', 'am besten morgens – ganz leise sein')]
 WINTER = [('⛰️', 'Ein Gipfelkreuz im Schnee', 'von unten sehen zählt auch'), ('🐾', 'Tierspuren im Schnee', 'Wer ist hier gelaufen?'),
           ('🧊', 'Einen Eiszapfen', 'nicht abbrechen, wo er über dem Weg hängt'), ('❄️', 'Eine Schneeflocke auf dem Handschuh', 'Wie viele Zacken hat sie?'),
           ('🛷', 'Eine Fahrt auf der Rodelbahn', 'immer auf der Bahn bleiben'), ('⛄', 'Einen Schneemann – gebaut oder entdeckt', ''),
