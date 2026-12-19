@@ -83,17 +83,61 @@ function aus(){an=false;v=null;off=0;geeicht=false;window.removeEventListener('d
 document.getElementById('pa-komp').addEventListener('click',function(){var Dv=window.DeviceOrientationEvent;
  if(Dv&&typeof Dv.requestPermission==='function'){Dv.requestPermission().then(function(r){if(r==='granted')ein();else document.getElementById('pa-info').textContent='Ohne Erlaubnis für Bewegungssensoren geht das nicht.'}).catch(function(){})}else ein()});
 document.getElementById('pa-stop').addEventListener('click',aus);
-geh(105,false);mitte();})();</script>'''
+window.PA={D:D,G:G,y:y,PX:PX,W:W,HH:HH,Hmax:Hmax,MIN:MIN,svg:sc.querySelector('svg'),geh:geh};geh(105,false);mitte();})();</script>'''
+
+SONNE_UI = ('<div id="so-box" style="background:#fff;border:1px solid #fed7aa;border-left:6px solid #ea580c;border-radius:12px;padding:12px 14px;margin:12px 0;">'
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">'
+            '<button type="button" id="so-zur" aria-label="Einen Tag zurück" style="border:2px solid #ea580c;background:#fff;color:#9a3412;border-radius:999px;min-width:44px;min-height:40px;font-weight:700;">◀</button>'
+            '<input type="date" id="so-tag" aria-label="Datum" style="padding:8px;border:2px solid #cbd5e1;border-radius:10px;font-size:1rem;">'
+            '<button type="button" id="so-vor" aria-label="Einen Tag weiter" style="border:2px solid #ea580c;background:#fff;color:#9a3412;border-radius:999px;min-width:44px;min-height:40px;font-weight:700;">▶</button>'
+            '<button type="button" id="so-heute" style="border:0;background:#ea580c;color:#fff;border-radius:999px;padding:8px 14px;min-height:40px;font-weight:700;">Heute</button></div>'
+            '<div id="so-txt" aria-live="polite">Wird berechnet …</div></div>')
+SONNE_JS = r"""<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script>window.addEventListener('load',function(){if(typeof Astronomy==='undefined'||!window.PA)return;var P=window.PA,D=P.D,ob=new Astronomy.Observer(47.6705,11.8544,1377),NS='http://www.w3.org/2000/svg';
+function hor(az){return D.h[Math.round(((az%360)+360)%360/D.s)%D.h.length]}
+function pos(k,t){var e=Astronomy.Equator(k,t,ob,true,true),h=Astronomy.Horizon(t,ob,e.ra,e.dec,'normal');return{az:h.azimuth,alt:h.altitude}}
+function uhr(t){return t.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})}
+function dauer(m){return Math.floor(m/60)+' Std. '+(m%60)+' Min.'}
+var R=['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'];function ri(az){return R[Math.round(az/45)%8]}
+function gipfel(az){var b=null;P.G.forEach(function(g){if(g.weg)return;var d=Math.abs(((g.az-az+540)%360)-180);if(d<4&&(!b||d<b.d))b={d:d,g:g}});return b?b.g:null}
+function tag(){var v=document.getElementById('so-tag').value.split('-');return new Date(+v[0],+v[1]-1,+v[2],0,0,0)}
+var gr=null;
+function rechne(){var t0=tag(),L={sun:[],moon:[]};
+ for(var m=0;m<=1440;m+=4){var t=new Date(t0.getTime()+m*60000);['sun','moon'].forEach(function(k){var p=pos(k==='sun'?Astronomy.Body.Sun:Astronomy.Body.Moon,t);p.t=t;p.m=m;p.frei=p.alt>hor(p.az);L[k].push(p)})}
+ function fenster(A){var auf=null,ab=null,min=0;for(var i=0;i<A.length;i++){if(A[i].frei){min+=4;if(!auf)auf=A[i];ab=A[i]}}return{auf:auf,ab:ab,min:min}}
+ var S=fenster(L.sun),M=fenster(L.moon),txt='';
+ var flach=L.sun.filter(function(p){return p.alt>-0.83}),mit=L.sun.reduce(function(a,b){return b.alt>a.alt?b:a});
+ if(S.auf){var ga=gipfel(S.auf.az),gb=gipfel(S.ab.az);
+  txt+='<p style="margin:0 0 6px;">☀️ <strong>Sonne an der Oberen Firstalm: '+uhr(S.auf.t)+' bis '+uhr(S.ab.t)+' Uhr</strong> ('+dauer(S.min)+').</p>'
+  +'<p style="margin:0 0 6px;">Sie kommt im '+ri(S.auf.az)+(ga?' über '+ga.n:'')+' hinter dem Berg hervor und verschwindet im '+ri(S.ab.az)+(gb?' hinter '+gb.n:'')+'.</p>';
+  if(flach.length)txt+='<p style="margin:0 0 6px;color:#4b5563;font-size:.92rem;">Am flachen Horizont wäre Sonnenaufgang um '+uhr(flach[0].t)+' und Sonnenuntergang um '+uhr(flach[flach.length-1].t)+' Uhr – die Berge kosten hier '+dauer(flach.length*4-S.min)+' Sonne. Mittags steht sie '+mit.alt.toFixed(0)+'° hoch.</p>'}
+ else txt+='<p style="margin:0 0 6px;">☀️ An diesem Tag schafft es die Sonne rechnerisch nicht über die Berge um die Alm.</p>';
+ var ill=Astronomy.Illumination(Astronomy.Body.Moon,new Date(t0.getTime()+720*60000));
+ var ev=[];for(var i=1;i<L.moon.length;i++){if(L.moon[i].frei&&!L.moon[i-1].frei)ev.push('kommt um '+uhr(L.moon[i].t)+' über die Berge');if(!L.moon[i].frei&&L.moon[i-1].frei)ev.push('verschwindet um '+uhr(L.moon[i].t)+' hinter den Bergen')}
+ txt+='<p style="margin:0;">🌙 Mond ('+Math.round(ill.phase_fraction*100)+' % beleuchtet): '+(ev.length?ev.join(', '):(M.min?'den ganzen Tag über den Bergen':'an diesem Tag nicht über den Bergen'))+'.</p>';
+ document.getElementById('so-txt').innerHTML=txt;zeichne(L)}
+function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e}
+function zeichne(L){if(gr)gr.remove();gr=el('g',{'pointer-events':'none'});
+ [['moon','#e2e8f0','5 6'],['sun','#fbbf24','']].forEach(function(z){for(var o=0;o<2;o++){var pts=[],pfad=[];L[z[0]].forEach(function(p,i){if(p.alt<P.MIN||p.alt>P.Hmax+3){if(pts.length>1)pfad.push(pts);pts=[];return}
+  var x=o*P.W+p.az*P.PX,yy=P.y(p.alt);if(pts.length&&Math.abs(x-pts[pts.length-1][0])>P.W/2){pfad.push(pts);pts=[]}pts.push([x,yy]);
+  if(z[0]==='sun'&&p.m%60===0){gr.appendChild(el('circle',{cx:x,cy:yy,r:p.frei?6:4,fill:p.frei?'#fbbf24':'#94a3b8',stroke:'#fff','stroke-width':1.5}));var tx=el('text',{x:x,y:yy-11,'font-size':13,'font-family':'system-ui','font-weight':700,fill:'#fff','text-anchor':'middle'});tx.textContent=(p.m/60)+' Uhr';gr.appendChild(tx)}});
+  if(pts.length>1)pfad.push(pts);pfad.forEach(function(q){gr.appendChild(el('polyline',{points:q.map(function(a){return a[0].toFixed(1)+','+a[1].toFixed(1)}).join(' '),fill:'none',stroke:z[1],'stroke-width':z[0]==='sun'?3:2,'stroke-dasharray':z[2],'stroke-opacity':.9}))})}});
+ P.svg.appendChild(gr)}
+var inp=document.getElementById('so-tag');function setz(d){inp.value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);rechne()}
+setz(new Date());inp.addEventListener('change',rechne);document.getElementById('so-heute').addEventListener('click',function(){setz(new Date())});
+document.getElementById('so-vor').addEventListener('click',function(){var d=tag();d.setDate(d.getDate()+1);setz(d)});document.getElementById('so-zur').addEventListener('click',function(){var d=tag();d.setDate(d.getDate()-1);setz(d)});
+});</script>"""
+
 body = (H2('blick', '🏔️ Rundumblick') + CSS + UI + JS
+        + H2('sonne', '☀️ Sonne und Mond an der Alm', 'Wann die Sonne wirklich hinter den Bergen hervorkommt und verschwindet – die gelbe Linie im Panorama ist ihre Bahn.') + SONNE_UI + SONNE_JS
         + P('<small>Wische nach links und rechts, um dich einmal im Kreis zu drehen. Mit „Handy auf den Berg halten“ zeigt das Bild, wohin die Rückseite deines Handys zeigt, und nennt den Gipfel im Fadenkreuz – wie bei den Sternen.</small>')
         + H2('wie', '🧮 So ist das berechnet')
         + P('Von der Oberen Firstalm aus (1.375 m, Augenhöhe 1,7 m) haben wir für jede Richtung in 0,1°-Schritten bis 155 km Entfernung den Horizont aus einem Geländemodell berechnet – mit Erdkrümmung und der üblichen Lichtbrechung in der Luft. '
             'Ein Gipfel steht im Bild, wenn er über allem liegt, was davor steht. Nach Westen und Norden steigen die Hänge direkt neben der Alm steil an, im Nordosten steht der Brecherspitz. Weit sieht man deshalb vor allem nach Osten und Südosten: zur Rotwand-Gruppe und bis zum Hinteren Sonnwendjoch und zum Guffert in Tirol.')
         + P('Gipfelnamen und Höhen stammen aus OpenStreetMap. „Nur knapp sichtbar“ heißt: Der Gipfel ragt rechnerisch weniger als 0,1° über das Gelände davor. Das Geländemodell enthält den Wald; für die Verdeckung ziehen wir deshalb 20 m ab, und die ersten 300 m rund um die Alm lassen wir weg. Grau stehen Gipfel, denen rechnerisch weniger als 80 m fehlen – zum Beispiel Aiplspitz und Brecherspitz-Hauptgipfel. Ob man sie sieht, hängt davon ab, wo genau du auf der Alm stehst.')
         + P('<small>Gelände: Copernicus GLO-30 DEM (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS durch die Europäische Union und die ESA). '
-            'Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL). Berechnung: eigene Auswertung, Dezember 2026.</small>'))
+            'Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL). Sonne und Mond: Astronomy Engine (Don Cross, MIT-Lizenz), mit Lichtbrechung; Zeiten beziehen sich auf die Mitte der Sonne, in 4-Minuten-Schritten. Berechnung: eigene Auswertung, Dezember 2026.</small>'))
 seite('content/panorama/index.html', 'Welcher Berg ist das? Rundumblick von der Oberen Firstalm', '🏔️ Welcher Berg ist das?',
       'Der Rundumblick von der Oberen Firstalm (1.375 m) mit den sichtbaren Gipfeln – berechnet aus Geländedaten, zum Wischen oder mit dem Handy-Kompass.', '',
-      [('blick', '🏔️ Rundumblick'), ('wie', '🧮 Berechnung')], body,
+      [('blick', '🏔️ Rundumblick'), ('sonne', '☀️ Sonne & Mond'), ('wie', '🧮 Berechnung')], body,
       'Welcher Berg ist das? Rundumblick von der Oberen Firstalm mit Rotwand, Hochmiesing, Sonnwendjoch und Guffert – berechnet aus Geländedaten und OpenStreetMap.',
       'Welcher Berg ist das?', 'Mehr zur Alm: <a href="/wetter-webcams.html">Webcams</a> · <a href="/content/wandern/index.html">Touren ab der Firstalm</a>')
