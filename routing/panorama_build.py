@@ -24,7 +24,14 @@ CSS = ('<style>.pa-w{position:relative;border-radius:14px;overflow:hidden;border
        '.pa-a button.an{background:#14532d;color:#fff}#pa-info{background:#fff;border:1px solid #d1e7d6;border-left:6px solid #2e7d32;border-radius:12px;padding:10px 14px;margin:10px 0;min-height:24px}</style>')
 UI = ('<div class="pa-w"><div class="pa-s" id="pa-s"></div><div class="pa-c" id="pa-c"></div><div class="pa-r" id="pa-r">Richtung</div></div>'
       '<div class="pa-a"><button type="button" data-go="0">N</button><button type="button" data-go="90">O</button><button type="button" data-go="180">S</button><button type="button" data-go="270">W</button>'
-      '<button type="button" id="pa-komp">🧭 Mit dem Handy drehen</button></div><div id="pa-info" aria-live="polite">Tippe auf einen Gipfelnamen.</div>')
+      '<button type="button" id="pa-komp">📱 Handy auf den Berg halten</button></div>'
+      '<div id="pa-handy" style="display:none;background:#0f2942;color:#fff;border-radius:12px;padding:12px 14px;margin:10px 0;">'
+      '<div id="pa-ziel" aria-live="polite" style="font-size:1.05rem;min-height:26px;">Halte das Handy hochkant vor dich, die Rückseite zum Berg.</div>'
+      '<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center;"><select id="pa-sel" aria-label="Bekannter Gipfel zum Eichen" style="padding:9px;border-radius:8px;max-width:100%;"></select>'
+      '<button type="button" id="pa-eich" style="padding:9px 14px;border-radius:8px;border:0;background:#ea580c;color:#fff;font-weight:700;">Eichen</button>'
+      '<button type="button" id="pa-stop" style="padding:9px 14px;border-radius:8px;border:0;background:#fff;color:#0f2942;font-weight:700;">Beenden</button></div>'
+      '<small style="display:block;margin-top:8px;color:#cbd5e1;">Die Sensordaten bleiben auf deinem Handy, es wird kein Kamerabild verwendet. Der Handy-Kompass liegt oft 5–15° daneben – deshalb einmal auf einen bekannten Gipfel eichen.</small></div>'
+      '<div id="pa-info" aria-live="polite">Tippe auf einen Gipfelnamen oder einen Punkt.</div>')
 JS = '<script>(function(){var D=' + DATA + r''';
 var PX=9,TOP=170,BASE=60,MIN=-2,W=360*PX,Hmax=Math.max.apply(null,D.h),HH=TOP+(Hmax-MIN)*PX+BASE;
 function y(a){return TOP+(Hmax-a)*PX}
@@ -56,14 +63,29 @@ function mitte(){var a=((sc.scrollLeft+sc.clientWidth/2)/PX)%360;document.getEle
 function geh(a,glatt){sc.style.scrollBehavior=glatt?'smooth':'auto';var x=((a%360)+360)%360*PX-sc.clientWidth/2;if(x<0)x+=W;sc.scrollLeft=x}
 sc.addEventListener('scroll',function(){if(sc.scrollLeft>W+W/2)sc.scrollLeft-=W;else if(sc.scrollLeft<W/4&&sc.scrollLeft<1)sc.scrollLeft+=W;mitte()});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){geh(+b.getAttribute('data-go'),true)})});
-var komp=false;function ori(e){var h=(e.webkitCompassHeading!=null)?e.webkitCompassHeading:(e.absolute&&e.alpha!=null?360-e.alpha:null);if(h==null)return;
- var sw=(screen.orientation&&screen.orientation.angle)||0;geh(h+sw,false)}
-document.getElementById('pa-komp').addEventListener('click',function(){var b=this;if(komp){window.removeEventListener('deviceorientationabsolute',ori);window.removeEventListener('deviceorientation',ori);komp=false;b.classList.remove('an');b.textContent='🧭 Mit dem Handy drehen';document.getElementById('pa-c').style.display='none';return}
- function an(){window.addEventListener('deviceorientationabsolute',ori);window.addEventListener('deviceorientation',ori);komp=true;b.classList.add('an');b.textContent='🧭 Drehen beenden';document.getElementById('pa-c').style.display='block'}
- if(window.DeviceOrientationEvent&&typeof DeviceOrientationEvent.requestPermission==='function'){DeviceOrientationEvent.requestPermission().then(function(r){if(r==='granted')an()}).catch(function(){})}else an()});
+var RAD=Math.PI/180,an=false,v=null,off=0,gesehen=false,geeicht=false,letzt=0;
+function zeiger(a,b,g){a*=RAD;b*=RAD;g*=RAD;var sA=Math.sin(a),cA=Math.cos(a),sB=Math.sin(b),cB=Math.cos(b),sG=Math.sin(g),cG=Math.cos(g);return[-(cG*sA*sB+cA*sG),-(sA*sG-cA*cG*sB),-cB*cG]}
+function roh(){return Math.atan2(v[0],v[1])/RAD}
+function ziel(az){var best=null;G.forEach(function(g){var d=Math.abs(((g.az-az+540)%360)-180)+(g.weg?1.5:0);if(d<3.5&&(!best||d<best.d||(Math.abs(d-best.d)<.6&&g.e>best.g.e)))best={d:d,g:g}});return best}
+function ereignis(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;gesehen=true;var z=zeiger(e.alpha,e.beta,e.gamma);
+ v=v?[v[0]*.8+z[0]*.2,v[1]*.8+z[1]*.2,v[2]*.8+z[2]*.2]:z;var t=Date.now();if(t-letzt<80)return;letzt=t;
+ var az=((roh()+off)%360+360)%360;geh(az,false);var b=ziel(az),info=document.getElementById('pa-ziel');
+ info.innerHTML=b?'🎯 <strong>'+b.g.n+'</strong> · '+b.g.e.toLocaleString('de-DE')+' m · '+b.g.d.toString().replace('.',',')+' km'+(b.g.weg?' · eher verdeckt':''):'🎯 Kein Gipfel im Fadenkreuz – langsam weiterdrehen';
+ if(!geeicht)info.innerHTML+='<br><small>Noch nicht geeicht: auf einen Gipfel zielen, den du sicher kennst, und „Eichen“ tippen.</small>'}
+var sel=document.getElementById('pa-sel');G.filter(function(g){return !g.weg}).slice().sort(function(a,b){return b.e-a.e}).forEach(function(g){var o=document.createElement('option');o.value=G.indexOf(g);o.textContent=g.n+' ('+g.e+' m)';sel.appendChild(o)});
+document.getElementById('pa-eich').addEventListener('click',function(){if(!v)return;var g=G[+sel.value];off=g.az-roh();geeicht=true;document.getElementById('pa-ziel').innerHTML='✅ Geeicht auf <strong>'+g.n+'</strong>.'});
+function ein(){an=true;gesehen=false;var ev=('ondeviceorientationabsolute' in window)?'deviceorientationabsolute':'deviceorientation';window.addEventListener(ev,ereignis,true);
+ if(ev==='deviceorientationabsolute')window.addEventListener('deviceorientation',function f(e){if(!gesehen){window.removeEventListener('deviceorientation',f,true);window.addEventListener('deviceorientation',ereignis,true)}},true);
+ document.getElementById('pa-handy').style.display='block';document.getElementById('pa-c').style.display='block';document.getElementById('pa-komp').style.display='none';
+ setTimeout(function(){if(!gesehen)document.getElementById('pa-ziel').textContent='Dein Gerät liefert keine Sensordaten. Das geht nur mit einem Handy mit Kompass – und der Erlaubnis im Browser.'},2500)}
+function aus(){an=false;v=null;off=0;geeicht=false;window.removeEventListener('deviceorientationabsolute',ereignis,true);window.removeEventListener('deviceorientation',ereignis,true);
+ document.getElementById('pa-handy').style.display='none';document.getElementById('pa-c').style.display='none';document.getElementById('pa-komp').style.display=''}
+document.getElementById('pa-komp').addEventListener('click',function(){var Dv=window.DeviceOrientationEvent;
+ if(Dv&&typeof Dv.requestPermission==='function'){Dv.requestPermission().then(function(r){if(r==='granted')ein();else document.getElementById('pa-info').textContent='Ohne Erlaubnis für Bewegungssensoren geht das nicht.'}).catch(function(){})}else ein()});
+document.getElementById('pa-stop').addEventListener('click',aus);
 geh(105,false);mitte();})();</script>'''
 body = (H2('blick', '🏔️ Rundumblick') + CSS + UI + JS
-        + P('<small>Wische nach links und rechts, um dich einmal im Kreis zu drehen. Mit „Mit dem Handy drehen“ folgt das Bild deinem Handy-Kompass – der ist oft ein paar Grad ungenau, deshalb lieber am Gipfel orientieren, den du sicher kennst.</small>')
+        + P('<small>Wische nach links und rechts, um dich einmal im Kreis zu drehen. Mit „Handy auf den Berg halten“ zeigt das Bild, wohin die Rückseite deines Handys zeigt, und nennt den Gipfel im Fadenkreuz – wie bei den Sternen.</small>')
         + H2('wie', '🧮 So ist das berechnet')
         + P('Von der Oberen Firstalm aus (1.375 m, Augenhöhe 1,7 m) haben wir für jede Richtung in 0,1°-Schritten bis 155 km Entfernung den Horizont aus einem Geländemodell berechnet – mit Erdkrümmung und der üblichen Lichtbrechung in der Luft. '
             'Ein Gipfel steht im Bild, wenn er über allem liegt, was davor steht. Nach Westen und Norden steigen die Hänge direkt neben der Alm steil an, im Nordosten steht der Brecherspitz. Weit sieht man deshalb vor allem nach Osten und Südosten: zur Rotwand-Gruppe und bis zum Hinteren Sonnwendjoch und zum Guffert in Tirol.')
