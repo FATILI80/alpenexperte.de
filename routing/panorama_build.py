@@ -15,13 +15,14 @@ for g in d['alle']:   # knapp verdeckt: weniger als 80 m fehlen (Wald und Stando
     fehl = -g['frei'] * math.pi / 180 * g['d'] * 1000
     if not g['sicht'] and fehl < 80 and g['e'] >= 1300:
         G.append(dict(n=g['n'], e=g['e'], az=g['az'], w=g['w'], d=g['d'], knapp=False, weg=round(fehl)))
-DATA = json.dumps(dict(h=H, s=0.25, g=G), ensure_ascii=False, separators=(',', ':'))
+HU = json.load(open('routing/panorama_huetten.json', encoding='utf-8'))['huetten']
+DATA = json.dumps(dict(h=H, s=0.25, g=G, hu=HU), ensure_ascii=False, separators=(',', ':'))
 CSS = ('<style>.pa-w{position:relative;border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;background:#0f2942}'
        '.pa-s{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}.pa-s svg{display:block}'
        '.pa-c{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(234,88,12,.9);pointer-events:none;display:none}'
        '.pa-r{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;background:rgba(15,41,66,.85);color:#fff;border-radius:999px;padding:4px 12px;font:700 .9rem system-ui;pointer-events:none}'
        '.pa-a{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pa-a button{border:2px solid #2e7d32;background:#fff;color:#14532d;border-radius:999px;padding:9px 14px;font:700 .92rem system-ui;min-height:44px;cursor:pointer}'
-       '.pa-a button.an{background:#14532d;color:#fff}#pa-info{background:#fff;border:1px solid #d1e7d6;border-left:6px solid #2e7d32;border-radius:12px;padding:10px 14px;margin:10px 0;min-height:24px}</style>')
+       '.pa-a button.an{background:#14532d;color:#fff}#pa-ziel a{color:#fde68a}#pa-info{background:#fff;border:1px solid #d1e7d6;border-left:6px solid #2e7d32;border-radius:12px;padding:10px 14px;margin:10px 0;min-height:24px}</style>')
 UI = ('<div class="pa-w"><div class="pa-s" id="pa-s"></div><div class="pa-c" id="pa-c"></div><div class="pa-r" id="pa-r">Richtung</div></div>'
       '<div class="pa-a"><button type="button" data-go="0">N</button><button type="button" data-go="90">O</button><button type="button" data-go="180">S</button><button type="button" data-go="270">W</button>'
       '<button type="button" id="pa-komp">📱 Handy auf den Berg halten</button></div>'
@@ -55,9 +56,15 @@ for(var o=0;o<2;o++)G.forEach(function(g,i){var x=o*W+g.az*PX,yy=g.yy,ty=24+g.lv
   +'<g class="pa-g" data-i="'+i+'" style="cursor:pointer"><rect x="'+(x-4)+'" y="'+(ty-17)+'" width="'+g.lw+'" height="25" rx="6" fill="'+(g.weg?'rgba(100,116,139,.75)':'rgba(15,41,66,.8)')+'"/>'
   +'<text x="'+(x+4)+'" y="'+ty+'" fill="#fff" font-size="15" font-family="system-ui" font-weight="600">'+g.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' · '+g.e+'</text></g>';
  s+='<g class="pa-g" data-i="'+i+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+yy+'" r="13" fill="transparent"/><circle cx="'+x+'" cy="'+yy+'" r="4.5" fill="'+(g.weg?'#94a3b8':'#ea580c')+'" stroke="#fff" stroke-width="1.5"/></g>'});
+var HU=D.hu;HU.forEach(function(h,i){h.lv=i%2});
+for(var o=0;o<2;o++)HU.forEach(function(h,i){var x=o*W+h.az*PX,yy=HH-64-h.lv*18;
+ s+='<g class="pa-h" data-h="'+i+'" style="cursor:pointer"><rect x="'+(x-11)+'" y="'+(yy-11)+'" width="22" height="22" fill="transparent"/><path d="M'+(x-6)+' '+(yy+5)+'V'+(yy-1)+'L'+x+' '+(yy-7)+'L'+(x+6)+' '+(yy-1)+'V'+(yy+5)+'Z" fill="#fde68a" stroke="#78350f" stroke-width="1.3"/></g>'});
 s+='</svg>';var sc=document.getElementById('pa-s');sc.innerHTML=s;
 sc.querySelectorAll('.pa-g').forEach(function(el){el.addEventListener('click',function(){var g=G[+el.getAttribute('data-i')];
  document.getElementById('pa-info').innerHTML='<strong>'+g.n+'</strong> · '+g.e.toLocaleString('de-DE')+' m · '+g.d.toString().replace('.',',')+' km entfernt · Richtung '+Math.round(g.az)+'°'+(g.knapp?' · nur knapp sichtbar':'')+(g.weg?' · rechnerisch knapp verdeckt (es fehlen rund '+g.weg+' m) – je nach Standort auf der Alm vielleicht zu sehen':'')})});
+function hinfo(h){return '🏠 <a href="/huetten.html#'+h.id+'"><strong>'+h.n+'</strong></a> · Luftlinie '+h.d.toFixed(1).replace('.',',')+' km · '+h.hg.toLocaleString('de-DE')+' m · Richtung '+Math.round(h.az)+'°'}
+sc.querySelectorAll('.pa-h').forEach(function(el){el.addEventListener('click',function(){var h=HU[+el.getAttribute('data-h')];
+ document.getElementById('pa-info').innerHTML=hinfo(h)+'<br><small>Die meisten Hütten liegen hinter einem Bergrücken – das Häuschen zeigt nur die Richtung.</small>'})});
 var R2=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
 function mitte(){var a=((sc.scrollLeft+sc.clientWidth/2)/PX)%360;document.getElementById('pa-r').textContent=R2[Math.round(a/45)%8]+' · '+Math.round(a)+'°'}
 function geh(a,glatt){sc.style.scrollBehavior=glatt?'smooth':'auto';var x=((a%360)+360)%360*PX-sc.clientWidth/2;if(x<0)x+=W;sc.scrollLeft=x}
@@ -69,8 +76,9 @@ function roh(){return Math.atan2(v[0],v[1])/RAD}
 function ziel(az){var best=null;G.forEach(function(g){var d=Math.abs(((g.az-az+540)%360)-180)+(g.weg?1.5:0);if(d<3.5&&(!best||d<best.d||(Math.abs(d-best.d)<.6&&g.e>best.g.e)))best={d:d,g:g}});return best}
 function ereignis(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;gesehen=true;var z=zeiger(e.alpha,e.beta,e.gamma);
  v=v?[v[0]*.8+z[0]*.2,v[1]*.8+z[1]*.2,v[2]*.8+z[2]*.2]:z;var t=Date.now();if(t-letzt<80)return;letzt=t;
- var az=((roh()+off)%360+360)%360;geh(az,false);var b=ziel(az),info=document.getElementById('pa-ziel');
+ var az=((roh()+off)%360+360)%360;geh(az,false);var b=ziel(az),info=document.getElementById('pa-ziel'),hb=null;HU.forEach(function(h){var dd=Math.abs(((h.az-az+540)%360)-180);if(dd<4&&(!hb||dd<hb.dd||(Math.abs(dd-hb.dd)<1&&h.d<hb.h.d)))hb={dd:dd,h:h}});
  info.innerHTML=b?'🎯 <strong>'+b.g.n+'</strong> · '+b.g.e.toLocaleString('de-DE')+' m · '+b.g.d.toString().replace('.',',')+' km'+(b.g.weg?' · eher verdeckt':''):'🎯 Kein Gipfel im Fadenkreuz – langsam weiterdrehen';
+ if(hb)info.innerHTML+='<br><span style="font-size:.95rem">In dieser Richtung: '+hinfo(hb.h)+'</span>';
  if(!geeicht)info.innerHTML+='<br><small>Noch nicht geeicht: auf einen Gipfel zielen, den du sicher kennst, und „Eichen“ tippen.</small>'}
 var sel=document.getElementById('pa-sel');G.filter(function(g){return !g.weg}).slice().sort(function(a,b){return b.e-a.e}).forEach(function(g){var o=document.createElement('option');o.value=G.indexOf(g);o.textContent=g.n+' ('+g.e+' m)';sel.appendChild(o)});
 document.getElementById('pa-eich').addEventListener('click',function(){if(!v)return;var g=G[+sel.value];off=g.az-roh();geeicht=true;document.getElementById('pa-ziel').innerHTML='✅ Geeicht auf <strong>'+g.n+'</strong>.'});
@@ -127,17 +135,26 @@ setz(new Date());inp.addEventListener('change',rechne);document.getElementById('
 document.getElementById('so-vor').addEventListener('click',function(){var d=tag();d.setDate(d.getDate()+1);setz(d)});document.getElementById('so-zur').addEventListener('click',function(){var d=tag();d.setDate(d.getDate()-1);setz(d)});
 });</script>"""
 
+from kern import TAB
+RI = ['N', 'NO', 'O', 'SO', 'S', 'SW', 'W', 'NW']
+HUETTEN = (P('Tippe im Bild auf ein Häuschen, oder halte das Handy in eine Richtung: Unter dem Gipfelnamen steht dann die Hütte, die in dieser Richtung liegt. '
+             'Die meisten Hütten liegen hinter einem Bergrücken und sind von der Alm aus nicht zu sehen – das Häuschen zeigt nur, wohin es geht. '
+             'Die Entfernung ist Luftlinie; wie lange man geht, steht beim jeweiligen Eintrag im Hüttenführer.')
+           + '<ul style="list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px;">'
+           + ''.join(f'<li style="padding:6px 0;border-bottom:1px solid #e5e7eb;">🏠 <a href="/huetten.html#{h["id"]}">{h["n"]}</a><br><small style="color:#4b5563;">{RI[round(h["az"]/45) % 8]} ({round(h["az"])}°) · {h["d"]:.1f} km Luftlinie · {h["hg"]:,} m</small></li>'.replace(',', '§').replace('.', ',').replace('§', '.').replace('/huetten,html', '/huetten.html') for h in sorted(HU, key=lambda h: h['d']))
+           + '</ul>')
 body = (H2('blick', '🏔️ Rundumblick') + CSS + UI + JS
         + H2('sonne', '☀️ Sonne und Mond an der Alm', 'Wann die Sonne wirklich hinter den Bergen hervorkommt und verschwindet – die gelbe Linie im Panorama ist ihre Bahn.') + SONNE_UI + SONNE_JS
         + P('<small>Wische nach links und rechts, um dich einmal im Kreis zu drehen. Mit „Handy auf den Berg halten“ zeigt das Bild, wohin die Rückseite deines Handys zeigt, und nennt den Gipfel im Fadenkreuz – wie bei den Sternen.</small>')
+        + H2('huetten', '🏠 Wo liegt welche Hütte?', 'Die gelben Häuschen im Rundumblick zeigen die Richtung zu den Hütten aus unserem Hüttenführer.') + HUETTEN
         + H2('wie', '🧮 So ist das berechnet')
         + P('Von der Oberen Firstalm aus (1.375 m, Augenhöhe 1,7 m) haben wir für jede Richtung in 0,1°-Schritten bis 155 km Entfernung den Horizont aus einem Geländemodell berechnet – mit Erdkrümmung und der üblichen Lichtbrechung in der Luft. '
             'Ein Gipfel steht im Bild, wenn er über allem liegt, was davor steht. Nach Westen und Norden steigen die Hänge direkt neben der Alm steil an, im Nordosten steht der Brecherspitz. Weit sieht man deshalb vor allem nach Osten und Südosten: zur Rotwand-Gruppe und bis zum Hinteren Sonnwendjoch und zum Guffert in Tirol.')
         + P('Gipfelnamen und Höhen stammen aus OpenStreetMap. „Nur knapp sichtbar“ heißt: Der Gipfel ragt rechnerisch weniger als 0,1° über das Gelände davor. Das Geländemodell enthält den Wald; für die Verdeckung ziehen wir deshalb 20 m ab, und die ersten 300 m rund um die Alm lassen wir weg. Grau stehen Gipfel, denen rechnerisch weniger als 80 m fehlen – zum Beispiel Aiplspitz und Brecherspitz-Hauptgipfel. Ob man sie sieht, hängt davon ab, wo genau du auf der Alm stehst.')
         + P('<small>Gelände: Copernicus GLO-30 DEM (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS durch die Europäische Union und die ESA). '
-            'Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL). Sonne und Mond: Astronomy Engine (Don Cross, MIT-Lizenz), mit Lichtbrechung; Zeiten beziehen sich auf die Mitte der Sonne, in 4-Minuten-Schritten. Berechnung: eigene Auswertung, Dezember 2026.</small>'))
+            'Gipfel und Lage der Hütten: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL); Höhe der Hütten aus dem Geländemodell, auf wenige Meter genau. Sonne und Mond: Astronomy Engine (Don Cross, MIT-Lizenz), mit Lichtbrechung; Zeiten beziehen sich auf die Mitte der Sonne, in 4-Minuten-Schritten. Berechnung: eigene Auswertung, Dezember 2026.</small>'))
 seite('content/panorama/index.html', 'Welcher Berg ist das? Rundumblick von der Oberen Firstalm', '🏔️ Welcher Berg ist das?',
       'Der Rundumblick von der Oberen Firstalm (1.375 m) mit den sichtbaren Gipfeln – berechnet aus Geländedaten, zum Wischen oder mit dem Handy-Kompass.', '',
-      [('blick', '🏔️ Rundumblick'), ('sonne', '☀️ Sonne & Mond'), ('wie', '🧮 Berechnung')], body,
+      [('blick', '🏔️ Rundumblick'), ('sonne', '☀️ Sonne & Mond'), ('huetten', '🏠 Hütten'), ('wie', '🧮 Berechnung')], body,
       'Welcher Berg ist das? Rundumblick von der Oberen Firstalm mit Rotwand, Hochmiesing, Sonnwendjoch und Guffert – berechnet aus Geländedaten und OpenStreetMap.',
       'Welcher Berg ist das?', 'Mehr zur Alm: <a href="/wetter-webcams.html">Webcams</a> · <a href="/content/wandern/index.html">Touren ab der Firstalm</a>')

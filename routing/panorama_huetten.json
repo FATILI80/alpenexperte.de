@@ -1,0 +1,257 @@
+{
+"quelle": "OpenStreetMap-Mitwirkende (ODbL), Höhe Copernicus GLO-30; Auswertung 19.12.2026",
+"huetten": [
+{
+"id": "schliersbergalm",
+"n": "Schliersbergalm",
+"az": 10.5,
+"d": 7.96,
+"hg": 1062
+},
+{
+"id": "ankelalm",
+"n": "Ankelalm",
+"az": 36.3,
+"d": 1.84,
+"hg": 1284
+},
+{
+"id": "kesselalm",
+"n": "Kesselalm",
+"az": 62.6,
+"d": 10.58,
+"hg": 1280
+},
+{
+"id": "mitteralm",
+"n": "Mitteralm",
+"az": 73.0,
+"d": 14.41,
+"hg": 1187
+},
+{
+"id": "wendelsteinhaus",
+"n": "Wendelsteinhaus",
+"az": 73.3,
+"d": 12.33,
+"hg": 1730
+},
+{
+"id": "dav-haus-spitzingsee",
+"n": "DAV-Haus Spitzingsee",
+"az": 91.5,
+"d": 2.15,
+"hg": 1127
+},
+{
+"id": "schoenfeldhuette",
+"n": "Schönfeldhütte",
+"az": 98.8,
+"d": 3.92,
+"hg": 1420
+},
+{
+"id": "taubensteinhaus",
+"n": "Taubensteinhaus",
+"az": 101.4,
+"d": 5.43,
+"hg": 1564
+},
+{
+"id": "obere-maxlraineralm",
+"n": "Obere Maxlraineralm",
+"az": 106.9,
+"d": 4.85,
+"hg": 1510
+},
+{
+"id": "rotwandhaus",
+"n": "Rotwandhaus",
+"az": 114.1,
+"d": 6.63,
+"hg": 1733
+},
+{
+"id": "wurzhuette",
+"n": "Alte Wurzhütte",
+"az": 115.1,
+"d": 2.6,
+"hg": 1089
+},
+{
+"id": "lyra-alm",
+"n": "Lyra Alm Schirmbar",
+"az": 120.5,
+"d": 2.11,
+"hg": 1112
+},
+{
+"id": "albert-link-huette",
+"n": "Albert-Link-Hütte",
+"az": 125.5,
+"d": 2.98,
+"hg": 1052
+},
+{
+"id": "blecksteinhaus",
+"n": "Blecksteinhaus",
+"az": 132.7,
+"d": 3.69,
+"hg": 1027
+},
+{
+"id": "forsthaus-valepp",
+"n": "Forsthaus Valepp",
+"az": 153.8,
+"d": 6.71,
+"hg": 888
+},
+{
+"id": "erzherzog-johann-klause",
+"n": "Erzherzog-Johann-Klause",
+"az": 165.7,
+"d": 10.23,
+"hg": 818
+},
+{
+"id": "gufferthuette",
+"n": "Gufferthütte",
+"az": 202.6,
+"d": 10.71,
+"hg": 1475
+},
+{
+"id": "lukas-alm",
+"n": "Lukas-Alm",
+"az": 211.1,
+"d": 2.0,
+"hg": 1108
+},
+{
+"id": "moni-alm",
+"n": "Moni-Alm",
+"az": 220.3,
+"d": 2.32,
+"hg": 993
+},
+{
+"id": "untere-firstalm",
+"n": "Untere Firstalm",
+"az": 223.2,
+"d": 0.42,
+"hg": 1320
+},
+{
+"id": "blaubergalm",
+"n": "Blaubergalm",
+"az": 223.6,
+"d": 12.77,
+"hg": 1550
+},
+{
+"id": "siebenhuetten",
+"n": "Siebenhütten",
+"az": 231.4,
+"d": 10.59,
+"hg": 836
+},
+{
+"id": "koenigsalm",
+"n": "Königsalm",
+"az": 234.6,
+"d": 13.11,
+"hg": 1119
+},
+{
+"id": "altes-wallberghaus",
+"n": "Altes Wallberghaus",
+"az": 251.5,
+"d": 5.21,
+"hg": 1490
+},
+{
+"id": "tegernseer-huette",
+"n": "Tegernseer Hütte",
+"az": 252.4,
+"d": 13.84,
+"hg": 1637
+},
+{
+"id": "buchsteinhuette",
+"n": "Buchsteinhütte",
+"az": 255.4,
+"d": 13.53,
+"hg": 1275
+},
+{
+"id": "wallbergmoosalm",
+"n": "Wallbergmoosalm",
+"az": 260.6,
+"d": 6.17,
+"hg": 1107
+},
+{
+"id": "lenggrieser-huette",
+"n": "Lenggrieser Hütte",
+"az": 263.0,
+"d": 16.85,
+"hg": 1351
+},
+{
+"id": "hirschberghaus",
+"n": "Hirschberghaus",
+"az": 267.5,
+"d": 11.35,
+"hg": 1505
+},
+{
+"id": "aueralm",
+"n": "Aueralm",
+"az": 278.7,
+"d": 13.72,
+"hg": 1262
+},
+{
+"id": "bodenschneidhaus",
+"n": "Bodenschneidhaus",
+"az": 304.9,
+"d": 1.4,
+"hg": 1354
+},
+{
+"id": "neureuth",
+"n": "Berggasthof Neureuth",
+"az": 316.4,
+"d": 8.93,
+"hg": 1261
+},
+{
+"id": "kreuzbergalm",
+"n": "Kreuzbergalm",
+"az": 325.0,
+"d": 6.2,
+"hg": 1216
+},
+{
+"id": "gindelalm",
+"n": "Gindelalm",
+"az": 328.0,
+"d": 7.35,
+"hg": 1246
+},
+{
+"id": "almbad-huberspitz",
+"n": "Almbad Huberspitz",
+"az": 347.8,
+"d": 7.53,
+"hg": 1048
+},
+{
+"id": "freudenreichalm",
+"n": "Freudenreichalm",
+"az": 348.4,
+"d": 0.78,
+"hg": 1262
+}
+]
+}
