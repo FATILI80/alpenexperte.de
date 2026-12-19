@@ -79,7 +79,7 @@ function wahl(wx){var g=GR[st.zeit],L=[],gruende=[];
 function zeig(wx){var r=wahl(wx),o='';
  if(wx)o+='<div class="hw-wx">🌤️ <strong>Heute an der Oberen Firstalm (Modell):</strong> '+Math.round(wx.tmin)+' bis '+Math.round(wx.tmax)+' °C, Niederschlag '+wx.reg.toFixed(1).replace('.',',')+' mm (Wahrscheinlichkeit bis '+Math.round(wx.p)+' %), Böen bis '+Math.round(wx.boe)+' km/h. <a href="/wetter-webcams.html">Webcams &amp; Messwerte</a></div>';
  if(!r.L.length)o+='<div class="hw-k"><h4>Heute passt nichts genau</h4><div class="m">Probier eine andere Zeit – oder geh gemütlich einkehren: <a href="/huetten.html">Hüttenführer</a>.</div></div>';
- r.L.forEach(function(t,i){o+='<div class="hw-k"><h4>'+(i+1)+'. <a href="'+t.url+'">'+esc(t.t)+'</a></h4><div class="m">'+esc(t.m)+'</div>'+(t.w?'<div class="w">'+esc(t.w)+'</div>':'')+'</div>'});
+ r.L.forEach(function(t,i){o+='<div class="hw-k"><h4>'+(i+1)+'. <a data-u="1" hr'+'ef="'+t.url+'">'+esc(t.t)+'</a></h4><div class="m">'+esc(t.m)+'</div>'+(t.w?'<div class="w">'+esc(t.w)+'</div>':'')+'</div>'});
  if(r.g.length)o+='<div class="hw-h">'+r.g.join('<br>')+'</div>';
  o+='<p style="font-size:.85rem;color:#4b5563;">Gehzeiten nach DAV-Formel aus unseren Tourenseiten; Wetter sind Modellwerte, keine Messung. Vor Ort zählt dein eigener Blick.</p>';
  var el=document.getElementById('hw-out');el.innerHTML=o;el.scrollIntoView({behavior:'smooth',block:'start'})}
