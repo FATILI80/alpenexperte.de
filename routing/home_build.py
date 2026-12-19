@@ -123,8 +123,20 @@ NEU = [('19.12.2026', '/content/winter/rodeln-familie.html#wildkogel', 'Rodeln: 
 teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Neu auf der Seite')
              + '<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
              + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'
-                       f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU)
-             + '</ul></section>')
+                       f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU[:8])
+             + '</ul><p style="margin:10px 0 0;"><a href="/neuigkeiten.html" style="color:#14532d;font-weight:700;">Alle Neuigkeiten →</a></p></section>')
+
+# Volle Liste auf eigener Seite (19.12.2026, von Fatih freigegeben: Startseite zeigt nur die 8 neuesten)
+def _neuigkeiten_seite():
+    from kern import seite as _seite
+    _ul = ('<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
+           + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'
+                     f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU) + '</ul>')
+    _seite('neuigkeiten.html', 'Neu auf alpenexperte.de', '🆕 Neu auf der Seite',
+           'Alle neuen und überarbeiteten Seiten der letzten Wochen, das Neueste oben.', '',
+           [('liste', '🆕 Liste')], '<section id="liste">' + _ul + '</section>',
+           'Alle Neuigkeiten auf alpenexperte.de: neue Seiten, Werkzeuge und Überarbeitungen rund um Spitzingsee, Schliersee und Tegernsee.',
+           'Neuigkeiten', 'Zurück zur <a href="/">Startseite</a>')
 
 
 # HERO mit Schalter Winter/Sommer/Nacht (14.12.2026, von Fatih freigegeben)
@@ -169,6 +181,7 @@ s = s[:a] + HERO + '\n\n    ' + s[b:]
 s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-title">.*?</section>\s*', '', s, flags=re.S)
 open(P, 'w', encoding='utf-8').write(s)
 print('home ok')
+_neuigkeiten_seite()
 import webp_inject; webp_inject.main()
 
 
