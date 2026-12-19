@@ -11,7 +11,7 @@ def get(u, data=None, n=0):
     try:
         with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=UA), timeout=300) as r: return r.read()
     except Exception as e:
-        if n < 4: time.sleep(30); return get(u, data, n + 1)
+        if n < 2: time.sleep(20); return get(u, data, n + 1)
         raise
 os.makedirs('/tmp/dem', exist_ok=True)
 NY, NX = 3600, 3600
@@ -57,7 +57,13 @@ for k, az in enumerate(AZ):
     w = np.where(np.isnan(w), -90, w); m = int(np.argmax(w)); hor[k] = w[m]; hor_d[k] = D[ok][m]
 print('Horizont fertig', flush=True)
 q = '[out:json][timeout:180];node["natural"="peak"]["name"](46.2,10.05,47.95,13.95);out body;'
-el = json.loads(get('https://overpass-api.de/api/interpreter', data=urllib.parse.urlencode({'data': q}).encode()))['elements']
+el = None
+for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']:
+    try:
+        el = json.loads(get(ep, data=urllib.parse.urlencode({'data': q}).encode()))['elements']; print('Overpass', ep); break
+    except Exception as e:
+        print('Overpass fehlgeschlagen', ep, e)
+if el is None: raise SystemExit('kein Overpass erreichbar')
 gip = []
 for e in el:
     t = e.get('tags', {}); la, lo = e['lat'], e['lon']
