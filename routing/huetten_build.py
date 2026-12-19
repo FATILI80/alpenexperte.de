@@ -162,7 +162,7 @@ SCHLIERSEE = [
       q=[('Bayern Tourismus – Reisen für Alle', 'https://bavaria.travel/accessible-holidays/almbad-huberspitz/')]),
 ]
 BAYRISCHZELL = [
- dict(id='wendelsteinhaus', symbol=True, name='Wendelsteinhaus', hoehe='1.724 m', kopf='Berggasthaus · an Zahnrad- und Seilbahn', bild='wandern-bergweg.jpg', tags='ewb',
+ dict(id='wendelsteinhaus', symbol=True, name='Wendelsteinhaus', hoehe='1.724 m', kopf='Berggasthaus · an Zahnrad- und Seilbahn', bild='bodenschneid-cc.jpg', tags='ewb',
       text='Rund 100 m unter dem Gipfel, 1882/83 erbaut, direkt an beiden Bergstationen. Die höchste Einkehr der Region; übernachten ist aus Brandschutzgründen nicht mehr möglich.',
       f=[('Geöffnet', 'gekoppelt an die Bahnbetriebszeiten (wendelsteinbahn.de)'), ('Übernachtung', 'nein')],
       q=[('muenchen.de', MU + 'berghuetten-am-wendelstein')]),
@@ -197,11 +197,11 @@ TEGERNSEE = [
       f=[('Geöffnet', 'ganzjährig, Montag Ruhetag; Betriebsurlaub im Spätherbst'), ('Übernachtung', 'nein'), ('Zustieg', 'ca. 1:30 h ab Bad Wiessee (Parkplatz Sonnenbichl)'),
          ('Kontakt', tel('+49802283600', '08022 83600') + ' · aueralm.de')],
       q=[('muenchen.de', MU + 'tegernsee'), ('bergwelten', BW + 'aueralm')]),
- dict(id='hirschberghaus', symbol=True, name='Hirschberghaus', hoehe='1.511 m', kopf='Privat · unter dem Hirschberg', bild='wandern-motiv.jpg', tags='',
+ dict(id='hirschberghaus', symbol=True, name='Hirschberghaus', hoehe='1.511 m', kopf='Privat · unter dem Hirschberg', bild='rotwand-stufen-cc.jpg', tags='',
       hinweis='Derzeit geschlossen – Pächtersuche (hoehenrausch, komoot 07/2025).',
       text='Klassiker am Tegernsee unterhalb des Hirschberg-Gipfels, Aufstieg meist ab Scharling (ca. 2,5 h).',
       f=[('Status', 'geschlossen, Wiedereröffnung offen')], q=[('hoehenrausch', HR + 'hirschberghaus/'), ('komoot', 'https://www.komoot.com/ja-jp/highlight/114857')]),
- dict(id='altes-wallberghaus', symbol=True, name='Altes Wallberghaus', hoehe='1.512 m', kopf='Berghotel · Wallberg', bild='wandern-alpen.jpg', tags='eub',
+ dict(id='altes-wallberghaus', symbol=True, name='Altes Wallberghaus', hoehe='1.512 m', kopf='Berghotel · Wallberg', bild='rotwand-weg-cc.jpg', tags='eub',
       text='Seit 1899 zwischen Wallberg und Setzberg; mit der Wallbergbahn oder in ca. 2 h zu Fuß.',
       f=[('Geöffnet', 'Mo/Di Ruhetag; geschlossen während der Bahn-Revision (April, Mitte Nov.–Anf. Dez.)'), ('Übernachtung', 'Zimmer (muenchen.de)'), ('Kontakt', tel('+498022278523', '08022 278523'))],
       q=[('muenchen.de', MU + 'tegernsee'), ('bergwelten', BW + 'wallberghaus')]),
@@ -213,7 +213,7 @@ TEGERNSEE = [
       f=[('Geöffnet', 'ganzjährig täglich ab 9 Uhr (servus-tegernsee)'), ('Adresse', 'Sutten 42, 83700 Rottach-Egern'), ('Anfahrt', 'Mautstraße Enterrottach; MVV-Regionalbus 360 (Tegernsee – Rottach-Egern – Moni-Alm) bis Haltestelle „Moni-Alm“'),
          ('Kontakt', tel('+498022664154', '08022 664154') + ' · moni-alm.de')],
       q=[('servus-tegernsee', 'https://servus-tegernsee.de/en/eating-out/moni-alm-2/'), ('Tegernsee-Flyer „Sutten – Natur pur“', 'https://www.tegernsee.com/flyer-sutten-natur-pur-1'), ('bergwelten – Winterwanderung', 'https://www.bergwelten.com/t/ww/7552'), ('DAV München & Oberland – Netz Oberland 05/2026 (Bus 360)', 'https://www.alpenverein-muenchen-oberland.de/uploads/images/mHHnkg3WjZkU16C84XpGng/netz-oberland-2026-05-03.pdf')]),
- dict(id='lukas-alm', symbol=True, name='Lukas-Alm', hoehe='ca. 1.100 m', kopf='Alm · Sutten (Rottach-Egern)', bild='alm-wirtschaft.jpg', tags='eu',
+ dict(id='lukas-alm', symbol=True, name='Lukas-Alm', hoehe='ca. 1.100 m', kopf='Alm · Sutten (Rottach-Egern)', bild='valepper-almen-cc.jpg', tags='eu',
       text='Gemütliche Alm oberhalb der Sutten mit Blick zu Wallberg und Risserkogel; Übernachtung möglich. Vom Parkplatz Moni-Alm steil auf Asphalt hinauf, Radler nehmen besser die Schotterauffahrt.',
       f=[('Ruhetage', 'Montag und Dienstag (komoot)'), ('Zustieg', 'ca. 1:15 h ab Mautstation Enterrottach bzw. kurz ab Parkplatz Moni-Alm'), ('Web', 'lukas-alm.de')],
       q=[('komoot', 'https://www.komoot.com/highlight/159373'), ('bergtour-online', 'https://www.bergtour-online.de/bergtouren/bergwanderungen/leicht/lukas-alm/')]),
@@ -349,7 +349,7 @@ b.append(H2('quellen', '📚 Quellen') + P('Die Quellen stehen bei jeder Hütte 
          f'<a href="{MU}berghuetten-am-wendelstein" target="_blank" rel="noopener">Wendelstein</a>; <a href="https://www.bergwelten.com" target="_blank" rel="noopener">bergwelten</a>; '
          '<a href="https://www.hoehenrausch.de" target="_blank" rel="noopener">hoehenrausch</a>; Alpenverein München &amp; Oberland; '
          '<a href="https://www.alpenverein.de/artikel/oeffnungstermine-der-dav-huetten-im-sommer-2026_eb1fadf9-64a1-4733-89be-d70d47caa33b" target="_blank" rel="noopener">DAV-Öffnungstermine 2026</a>. '
-         'Obere Firstalm und Lyra Alm: Angaben der Hütte. Alle Fotos sind eigene Aufnahmen. Fotos ohne Hinweis zeigen die jeweilige Hütte; „Symbolbild“ heißt: eigenes Foto aus der Gegend, nicht von dieser Hütte.')
+         'Obere Firstalm und Lyra Alm: Angaben der Hütte. Fotos: eigene Aufnahmen oder freie Bilder von Wikimedia Commons (Urheber im Bildnachweis). Fotos ohne Hinweis zeigen die jeweilige Hütte; „Symbolbild“ heißt: Foto aus der Gegend, nicht von dieser Hütte.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
 JS = '''<script>

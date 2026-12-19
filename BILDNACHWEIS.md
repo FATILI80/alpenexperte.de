@@ -1,9 +1,31 @@
 # Bildnachweis – Alpen-Experte
 
-Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-Bilder mit Urheber und Lizenz; eigene Fotos als eigenes Werk.
+Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-Bilder mit Urheber und Lizenz; eigene Fotos als eigenes Werk.
 
 | Bild | Quelle / Urheber | Lizenz |
 |------|------------------|--------|
+| steinadler-cc.jpg | 015 Wild Golden Eagle in flight at Pfyn-Finges (Switzerland) Photo by Giles Laurent.jpg – Giles Laurent (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| auerhahn-cc.jpg | Auerhahn zwischen Heidelbeeren.jpg – Zwerger-r-leben (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| birkhahn-cc.jpg | Black Grouse (48203419332).jpg – Mike Prince from Bangalore, India (Wikimedia Commons, zugeschnitten) | CC BY 2.0 |
+| gaemse-cc.jpg | Rupicapra rupicapra tatrica.jpg – Jacek rybak (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| rothirsch-cc.jpg | Red Deer Cervus Elaphus Richmond Park 2025 01.jpg – Julian Herzog (Website) (Wikimedia Commons, zugeschnitten) | CC BY 4.0 |
+| sperlingskauz-cc.jpg | Glaucidium passerinum 266487182.jpg – Tomas Broucek (Wikimedia Commons, zugeschnitten) | CC BY 4.0 |
+| uhu-cc.jpg | Bubo bubo sibiricus - 01.JPG – Carlos Delgado (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| valepper-almen-cc.jpg | Valepper-Almen Bild 2 2025-07-19.jpg – Strubbl (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| rotwand-weg-cc.jpg | Rotwand-1.jpg – Cookies4ever (Wikimedia Commons, zugeschnitten) | CC0 |
+| bodenschneid-cc.jpg | Bodenschneid - Gipfelkreuz.jpg – Amrei-Marie (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| rotwand-stufen-cc.jpg | Rotwand 3.jpg – Cookies4ever (Wikimedia Commons, zugeschnitten) | CC0 |
+| hausham-foerderturm-cc.jpg | Hausham Förderturm.jpg – Gras-Ober (Wikimedia Commons, zugeschnitten) | CC BY-SA 3.0 |
+| wanderschuhe-cc.jpg | Wanderschuhe.jpg – Liesel (Wikimedia Commons, zugeschnitten) | Gemeinfrei |
+| spitzingsee-luft-cc.jpg | Luftbild-Panorama vom Spitzingsee.jpg – Stefan V. Baumgartner (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| raineralm-mtb-cc.jpg | 2009-05-23 Schlierseer Berge und Raineralm (D100-3) by Achim Lammerts.jpg – Achim Lammerts (Syntaxys) (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| bucher-alm-panorama-cc.jpg | Panorama über der Bucher Alm 2021-09-18.jpg – Strubbl (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| soinsee-ruchenkoepfe-cc.jpg | Soinsee ruchenköpfe.jpg – Stefan.straub (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| birkenstein-cc.jpg | Wallfahrtskapelle Maria Himmelfahrt (Birkenstein), 2012-09-09.jpg – 2015 Michael 2015 (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| schliersee-luft-cc.jpg | Aerial image of the Schliersee (view from the south).jpg – Carsten Steger (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| nordic-walking-cc.jpg | Nordic walking at winter in Vilnius.JPG – Bearas (Wikimedia Commons, zugeschnitten) | CC BY-SA 3.0 |
+| ruchenkoepfe-cc.jpg | Ruchenköpfe Gipfelkreuz Soinalm.jpg – Wasquewhat (Wikimedia Commons, zugeschnitten) | CC BY-SA 4.0 |
+| rodeln-wildkogel-2026.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Standbild aus eigenem Video, Rodelbahn Wildkogel, 18.12.2026; anderer Ausschnitt) | Eigenes Werk |
 | rodel-wildkogel-2026-12-18.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Standbild aus eigenem Video, Rodelbahn Wildkogel, 18.12.2026) | Eigenes Werk |
 | apian-1568-tafel22-spitzing.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Ausschnitt Schliersee–Spitzing) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
 | apian-1568-ainhaus-kreuz.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Detail Ainhaus) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
@@ -117,25 +139,3 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | blume-enzian.jpg | Alpen-Enzian – Wikimedia Commons, Urheber wird nachgetragen | CC BY-SA 4.0 |
 | klettern-klettersteig.jpg | Absamer Klettersteig 01.jpg – Simon Legner (User:simon04), Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Absamer_Klettersteig_01.jpg), verkleinert | CC BY-SA 4.0 |
 | nordic-walking.jpg | Nordic Walking – Wikimedia Commons, Urheber wird nachgetragen | freie Commons-Lizenz |
-| Klettern.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| MTB Touren.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| Nordic Walking.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| Rodelpisten.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| Steinadler.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| alm-wirtschaft.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| auerhahn-portrait.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| ausruestung-schuhe.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| bergpanorama-see.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| birkhahn-balz.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| felsformation.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| gaemse.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| geologie.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| kultur-kirche.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| limnologie.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| panorama-sommer.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| rothirsch-und-almen.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| sperlingskauz.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| uhu.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| wandern-alpen.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| wandern-bergweg.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |
-| wandern-motiv.jpg | Frei lizenziertes Stockfoto (Unsplash o. ä.), Symbolbild | Unsplash-Lizenz |

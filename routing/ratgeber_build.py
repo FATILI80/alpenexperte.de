@@ -94,7 +94,7 @@ b.append(H2('fehlkauf', '⚠️ Fehlkäufe vermeiden')
 b.append(q.liste())
 seite('content/ausruestung/index.html', 'Ausrüstung fürs Bergwandern – Schuhe, Rucksack, Wanderstöcke, Fehlkäufe',
       '🎒 Ausrüstung fürs Bergwandern', 'Welcher Schuh für welches Gelände, was in den Rucksack gehört, wie lang die Stöcke sein sollten – und welche Fehlkäufe du dir sparen kannst. Alles mit Quellen, bezogen auf die Touren rund um Spitzingsee und Obere Firstalm.',
-      IMG('ausruestung-schuhe.jpg', 'Wanderschuhe'), [('schuhe', '🥾 Schuhe'), ('rucksack', '🎒 Rucksack'), ('stoecke', '🥢 Wanderstöcke'), ('fehlkauf', '⚠️ Fehlkäufe'), ('quellen', '📚 Quellen')],
+      IMG('wanderschuhe-cc.jpg', 'Wanderschuhe'), [('schuhe', '🥾 Schuhe'), ('rucksack', '🎒 Rucksack'), ('stoecke', '🥢 Wanderstöcke'), ('fehlkauf', '⚠️ Fehlkäufe'), ('quellen', '📚 Quellen')],
       ''.join(b), 'Bergwander-Ausrüstung mit Quellen: Schuhkategorien A–D, Rucksack und DAV-Packliste, Wanderstöcke richtig einstellen und die häufigsten Fehlkäufe.', 'Ausrüstung')
 
 # ============ LAYERING ============

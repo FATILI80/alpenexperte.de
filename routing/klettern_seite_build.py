@@ -61,8 +61,8 @@ H2 = lambda i, t: f'<h2 id="{i}" style="color:#14532d;margin:34px 0 10px;scroll-
 P = lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 
 SPITZING = [
- karte('krettenburg', 'Klettern.jpg', '⭐ Hausgebiet · 1.414–1.488 m · 120–124 Routen · 5 bis 10- · bis 40 m',
-       'Krettenburg – Sportklettern über der Oberen Firstalm', 'Das Sportklettergebiet direkt über der Oberen Firstalm: südseitiger, senkrechter bis überhängender Kalk, gut gebohrt, und die Einkehr liegt auf dem Zustieg. In den letzten Jahren eines der beliebtesten Sportklettergebiete südlich von München.',
+ karte('krettenburg', 'ruchenkoepfe-cc.jpg', '⭐ Hausgebiet · 1.414–1.488 m · 120–124 Routen · 5 bis 10- · bis 40 m',
+       'Kletterfels (Symbolbild: Ruchenköpfe)', 'Das Sportklettergebiet direkt über der Oberen Firstalm: südseitiger, senkrechter bis überhängender Kalk, gut gebohrt, und die Einkehr liegt auf dem Zustieg. In den letzten Jahren eines der beliebtesten Sportklettergebiete südlich von München.',
        [('Routen', '120 laut Panico 2024, 124 laut theCrag (Stand November 2026)'),
         ('Schwierigkeit', '5 bis 10-, Schwerpunkt im 6. bis 9. Grad'),
         ('Wandhöhe', 'bis 40 m, häufig 12–25 m'),

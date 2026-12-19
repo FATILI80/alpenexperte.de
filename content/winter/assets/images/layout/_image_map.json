@@ -1,11 +1,11 @@
 {
   "geologie": [
-    "/images/felsformation.jpg",
+    "/images/soinsee-ruchenkoepfe-cc.jpg",
     "/images/alpenpanorama.jpg"
   ],
   "limnologie": [
     "/images/bergsee-spiegelung.jpg",
-    "/images/bergpanorama-see.jpg"
+    "/images/spitzingsee-luft-cc.jpg"
   ],
   "botanik": [
     "/images/natur.jpg",
@@ -35,7 +35,7 @@
     "/images/alpenpanorama.jpg"
   ],
   "alpinismus_sicherheit": [
-    "/images/felsformation.jpg"
+    "/images/soinsee-ruchenkoepfe-cc.jpg"
   ],
   "_layout": {
     "hero-alpenpanorama": "/images/alpenpanorama.jpg",

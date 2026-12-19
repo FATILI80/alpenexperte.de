@@ -56,7 +56,7 @@ jobs:
                           'description': (row.get('description') or 'Outdoor & Sport')[:200],
                           'price': bester_preis(row) or 'Auf Anfrage',
                           'category': row.get('product_type') or 'Outdoor',
-                          'imageUrl': row.get('image_link') or row.get('image') or '/images/bergpanorama-see.jpg',
+                          'imageUrl': row.get('image_link') or row.get('image') or '/images/spitzingsee-luft-cc.jpg',
                           'affiliateUrl': link,
                           'brand': row.get('brand') or row.get('program_name') or 'Partner'
                       })
@@ -69,7 +69,7 @@ jobs:
           else:
               if not products:
                   products = [
-                      {'id': 'fb-1', 'title': 'Urwahn Platzhirsch E-Gravel Bike', 'description': 'Edles E-Bike made in Germany mit 3D-Druck Stahlrahmen.', 'price': '4.499 €', 'category': 'E-Bikes', 'imageUrl': '/images/bergpanorama-see.jpg', 'affiliateUrl': 'https://www.awin1.com/cread.php?awinmid=68034&awinaffid=3134996&clickref=Fallback&ued=https%3A%2F%2Falpenexperte.de', 'brand': 'Urwahn'},
+                      {'id': 'fb-1', 'title': 'Urwahn Platzhirsch E-Gravel Bike', 'description': 'Edles E-Bike made in Germany mit 3D-Druck Stahlrahmen.', 'price': '4.499 €', 'category': 'E-Bikes', 'imageUrl': '/images/spitzingsee-luft-cc.jpg', 'affiliateUrl': 'https://www.awin1.com/cread.php?awinmid=68034&awinaffid=3134996&clickref=Fallback&ued=https%3A%2F%2Falpenexperte.de', 'brand': 'Urwahn'},
                       {'id': 'fb-2', 'title': 'Ortlieb Rahmentasche Bikepacking', 'description': 'Wasserdichte Rahmentasche für lange Alpentouren.', 'price': '119 €', 'category': 'Zubehör', 'imageUrl': '/images/ausruestung-rucksack.jpg', 'affiliateUrl': 'https://www.amazon.de/s?k=ortlieb+rahmentasche&tag=bb8ozi-21', 'brand': 'Ortlieb'}
                   ]
               os.makedirs('data', exist_ok=True)

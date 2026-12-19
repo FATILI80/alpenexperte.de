@@ -7,6 +7,7 @@ from kern import seite, H2, P, TAB
 
 LIZ = {
     'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/deed.de',
+    'CC BY 2.0': 'https://creativecommons.org/licenses/by/2.0/deed.de',
     'CC BY 3.0': 'https://creativecommons.org/licenses/by/3.0/deed.de',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/deed.de',
     'CC BY-SA 3.0': 'https://creativecommons.org/licenses/by-sa/3.0/deed.de',
@@ -34,17 +35,16 @@ for z in open('BILDNACHWEIS.md', encoding='utf-8'):
 
 body = (P('Viele Fotos auf alpenexperte.de habe ich selbst aufgenommen. Die Nachthimmel-Fotos auf der Sternenseite stammen von Aysel Özhan. '
           'Einige Bilder stammen von Wikimedia Commons und stehen unter freien Lizenzen; hier stehen Urheber und Lizenz. '
-          'Einige Symbolbilder (vor allem Tiere, Klettern und Panoramen) sind frei lizenzierte Stockfotos nach der <a href="https://unsplash.com/de/lizenz" target="_blank" rel="noopener">Unsplash-Lizenz</a>. '
           'Grafiken wie Logo und Icons sind teils mit KI erstellt.')
         + H2('fremdbilder', '📷 Alle Bilder dieser Website', 'Dateiname, Quelle bzw. Urheber und Lizenz.')
         + TAB(['Datei', 'Quelle / Urheber', 'Lizenz'], zeilen)
         + P('<small>Bilder mit CC-BY-SA-Lizenz wurden für diese Website zugeschnitten, verkleinert und ins WebP-Format umgewandelt. Diese bearbeiteten Fassungen stehen unter derselben Lizenz wie das Original. '
-            'Alle Bilder werden von unserem eigenen Server ausgeliefert; beim Ansehen werden keine Daten an Wikimedia oder Unsplash übertragen. '
+            'Alle Bilder werden von unserem eigenen Server ausgeliefert; beim Ansehen werden keine Daten an Wikimedia übertragen. '
             'Du hast ein Bild entdeckt, das hier fehlt oder falsch zugeordnet ist? Schreib mir an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.</small>'))
 
 seite('bildnachweis.html', 'Bildnachweis – Fotos, Urheber und Lizenzen', '📷 Bildnachweis',
-      'Woher die Fotos auf alpenexperte.de stammen: eigene Aufnahmen, Bilder von Wikimedia Commons mit Urheber und Lizenz sowie Unsplash.',
+      'Woher die Fotos auf alpenexperte.de stammen: eigene Aufnahmen, Bilder von Wikimedia Commons mit Urheber und Lizenz.',
       '', [('fremdbilder', '📷 Liste')], body,
-      'Bildnachweis von alpenexperte.de: eigene Fotos, Wikimedia-Commons-Bilder mit Urheber und Lizenz, Unsplash.',
+      'Bildnachweis von alpenexperte.de: eigene Fotos, Wikimedia-Commons-Bilder mit Urheber und Lizenz.',
       'Bildnachweis', 'Weiter: <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a>')
 import seo_inject; seo_inject.main()

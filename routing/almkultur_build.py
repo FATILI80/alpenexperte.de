@@ -66,7 +66,7 @@ b.append(GRID([
 ]))
 
 b.append(H2('alm', '🧀 Auf der Alm', 'Almkultur heißt hier vor allem: Brotzeit, Milch und Käse dort, wo das Vieh im Sommer steht.'))
-b.append(FIG('alm-wirtschaft.jpg', 'Sennküche mit Kupferkessel über offenem Feuer', 'In der Sennküche wird die Milch im Kupferkessel über dem Feuer verarbeitet (Symbolbild).'))
+b.append(FIG('valepper-almen-cc.jpg', 'Die Valepper Almen südlich vom Spitzingsee', 'Die Valepper Almen südlich vom Spitzingsee. Foto: Strubbl, CC BY-SA 4.0, Wikimedia Commons.'))
 b.append(P('Welche Almen rund um den Spitzingsee bewirtschaftet sind, was es dort gibt und wann sie offen haben, steht im <a href="/huetten.html">Hüttenführer</a> – jede Alm mit Quelle. Wie die Almwirtschaft selbst funktioniert, behandeln wir in der Kategorie <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.'))
 b.append(BOX('<strong>Von der Oberen Firstalm aus:</strong> Die <a href="/huetten.html#ankelalm">Ankelalm</a> (1.311 m) im Kessel unter dem Brecherspitz ist eine der kleinen Brotzeitalmen, die im Sommer Käse und Milch von der eigenen Alm anbieten.'))
 b.append(q.liste())
