@@ -56,7 +56,7 @@ SKIG=[('Höhe','983–1.570 m'),('Lifte','10 Bahnen und Lifte (manche Portale z�
       ('Bereiche','Spitzingsee/Firstalm, Stümpfling, Roßkopf, Sutten (Tegernseer Seite)'),
       ('Bahnen','zwei kuppelbare 4er-Sesselbahnen mit Wetterschutzhauben auf den Stümpfling – von Spitzingsee und vom Tegernseer Tal (Sutten)'),
       ('Taubenstein','Skibetrieb 2015 eingestellt, heute Tourengebiet'),
-      ('Tageskarte','51 € Erwachsene (laut skiresort.info / schneehoehen.de – aktuellen Preis beim Betreiber prüfen)')]
+      ('Tageskarte','53 € Erwachsene in der Hauptsaison 2026/27 (laut Alpenbahnen Spitzingsee – aktuellen Preis beim Betreiber prüfen)')]
 tab='<table style="width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0;">'+''.join(
     f'<tr><th style="text-align:left;padding:7px 10px;border-bottom:1px solid #e5e7eb;width:28%;color:#14532d;vertical-align:top;">{E(k)}</th><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#1f2933;">{E(v)}</td></tr>' for k,v in SKIG)+'</table>'
 
@@ -265,7 +265,7 @@ body.append(H2('rodeln','🛷 Rodeln')+P('Die bekannteste Rodelbahn am Spitzings
             'Zum <strong>Rotwandhaus</strong> führt eine breite Forststraße, die aber nicht als Rodelbahn präpariert ist – mit eigenem Schlitten nur bei passender Schneelage.')+
             '<p><a href="/content/winter/firstalm-rodelbahn.html">→ Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></p>')
 body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skigebiet reicht vom Spitzingsee über die Firstalmen, Stümpfling und Roßkopf bis zum Sutten auf der Tegernseer Seite. Die Portale zählen unterschiedlich – deshalb hier die Spanne mit Quelle:')+tab+
-            '<p><a href="/content/skigebiete/index.html">→ Skigebiet-Guide</a> · Saisonzeiten und Liftstatus tagesaktuell bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</p>')
+            '<p><a href="/content/skigebiete/index.html">→ Skigebiet-Guide</a> · <a href="/content/skigebiete/index.html#umgebung">Weitere Skigebiete in der Umgebung →</a> · Saisonzeiten und Liftstatus tagesaktuell bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</p>')
 body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen an den <strong>Valepper Almen</strong>: die Valepper-Almen-Loipe ist rund 6,5 km lang, startet am Roßkopfweg (ca. 1.100 m), ist klassisch und für Skating gespurt und läuft teils entlang der Roten Valepp. Das Langlaufzentrum liegt an der Albert-Link-Hütte. '
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(RUHE)

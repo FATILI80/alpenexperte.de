@@ -4,7 +4,9 @@
 Hauptgebiet Spitzingsee-Tegernsee, Einkehr (Lyra Alm Schirmbar, Angaben von Fatih/Obere Firstalm),
 Skipass 2026/27, Anreise, umliegende Gebiete. Kopf und Footer der bestehenden Seite bleiben.
 """
-import re, html
+import re, html, sys
+sys.path.insert(0, 'routing')
+from kern import TAB
 F = 'content/skigebiete/index.html'
 E = lambda t: html.escape(t, quote=False)
 H2 = lambda i, t: f'<h2 id="{i}" style="color:#14532d;margin:34px 0 10px;scroll-margin-top:140px;">{t}</h2>'
@@ -105,11 +107,16 @@ b.append(H2('anreise', '🚌 Anreise &amp; Parken') +
          P('Mit dem MVV-Skipass ist die Fahrt enthalten: mit der Bahn im MVV-Netz bis Schliersee, dann mit dem Bustransfer zur Talstation. Parkplätze gibt es am Spitzingsattel (8 € pro Tag, Stand November 2026), am Kurvenlift und im Ort. <a href="/anreise.html">Alles zur Anreise</a>'))
 
 # Umgebung
-b.append(H2('umgebung', '🗺️ Umliegende Skigebiete') + tab(['Gebiet', 'Ort', 'Kennzahlen', 'Besonderheit', 'Alpen Plus'], [
-    ['Skiparadies Sudelfeld', 'Bayrischzell / Oberaudorf', '27 Abfahrten, rund 31 km, 14 Lifte', 'eines der größten zusammenhängenden Skigebiete Deutschlands, rund 70 % beschneibar', 'ja'],
-    ['Brauneck-Wegscheid', 'Lenggries', '716–1.712 m, 15 Lifte, knapp 31 km', 'Mischung aus Übungshängen, langen Abfahrten und der schwarzen Weltcupabfahrt; viele Hütten', 'ja'],
+b.append(H2('umgebung', '🗺️ Umliegende Skigebiete') + P('Sortiert nach Luftlinie ab der Oberen Firstalm – vom nächsten zum entferntesten Gebiet. Saisonzeiten sind Planungen der Betreiber und hängen vom Schnee ab.') + TAB(['Gebiet', 'Ort', 'Kennzahlen', 'Besonderheit', 'Alpen Plus'], [
     ['Wallberg', 'Rottach-Egern', '1 Kabinenbahn, 3,2 km Skiroute, Bergstation 1.620 m', '6,5 km Naturrodelbahn, eine der längsten Deutschlands; Skiroute am Glaslhang für Freerider', 'ja'],
-    ['Oedberg', 'Gmund-Ostin', 'Hauptpiste 1 km · 170 Hm', 'kleines Familiengebiet mit Kinderland, Flutlicht täglich bis 21 Uhr, Rodel- und Snowtubingbahn', 'nein']]))
+    ['Hirschberg- und Kirchberglifte', 'Kreuth', 'kleine Schlepplifte, rund 2 km Pisten', 'Familiengebiet mit zwei Liftstüberl; geplanter Start 25.12.2026', 'nein'],
+    ['Wendelstein', 'Bayrischzell-Osterhofen / Brannenburg', '788–1.704 m, 4 Anlagen (Seilbahn, Zahnradbahn, 2 Schlepplifte), rund 11 km', 'nur rote und schwarze Pisten, keine Beschneiung; 5 km lange Westabfahrt über die Wendelsteiner Almen nach Osterhofen. Saison laut skiresort.info 26.12.2026–07.03.2027', 'nein'],
+    ['Oedberg', 'Gmund-Ostin', 'Hauptpiste 1 km · 170 Hm', 'kleines Familiengebiet mit Kinderland, Flutlicht täglich bis 21 Uhr, Rodel- und Snowtubingbahn', 'nein'],
+    ['Skiparadies Sudelfeld', 'Bayrischzell / Oberaudorf', '27 Abfahrten, rund 31 km, 14 Lifte', 'eines der größten zusammenhängenden Skigebiete Deutschlands, rund 70 % beschneibar', 'ja'],
+    ['Christlum (Tirol)', 'Achenkirch, über den Achenpass', '930–1.800 m, 10 Lifte, 27 km (6 leicht / 16 mittel / 5 schwer)', 'alle Pisten beschneibar; Saison laut Tirol Werbung 27.11.2026–29.03.2027; eigener Skipass (Snow Card Tirol gilt)', 'nein'],
+    ['Brauneck-Wegscheid', 'Lenggries', '716–1.712 m, 15 Lifte, knapp 31 km', 'Mischung aus Übungshängen, langen Abfahrten und der schwarzen Weltcupabfahrt; viele Hütten', 'ja'],
+    ['Hocheck', 'Oberaudorf (Inntal)', '4er-Sesselbahn, 4 Schlepplifte, Förderbänder im Übungsgelände', 'eine der längsten Flutlichtpisten Deutschlands; Rodelbahn mit 25 Kurven auf 3 km', 'nein']]) +
+    P('<small><strong>Nicht mehr für alle:</strong> Das Skigebiet Sonnenbichl in Bad Wiessee ist heute ein Trainings- und Rennzentrum und nur noch für Gruppen und Skivereine buchbar. Am Skilift Raffelmoos in Elbach (Fischbachau) ist der Skibetrieb bis auf Weiteres eingestellt.</small>'))
 
 b.append('<aside style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;font-size:.95rem;color:#1f2933;margin-top:22px;"><span style="font-size:.75rem;text-transform:uppercase;color:#6b7280;">Anzeige</span><br>'
          '<a href="https://www.amazon.de/s?k=Skihelm&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">Skihelme</a> · '
@@ -128,16 +135,27 @@ QUELLEN = [('Alpenbahnen Spitzingsee – Aktionsangebote 2026/27 (Mittwochskrach
  ('skiresort.info – Brauneck Pisten, Weltcupabfahrt', 'https://www.skiresort.info/ski-resort/brauneck-lenggries-wegscheid/slope-offering/'),
  ('schneehoehen.de – Wallberg', 'https://www.schneehoehen.de/skigebiete/info/wallberg'),
  ('mountvacation – Wallberg Skiroute Glaslhang', 'https://mountvacation.co.uk/germany/wallberg'),
- ('schneehoehen.de – Oedberg', 'https://www.schneehoehen.de/skigebiete/info/oedberg'),]
+ ('schneehoehen.de – Oedberg', 'https://www.schneehoehen.de/skigebiete/info/oedberg'),
+ ('schneehoehen.de – Wendelstein (Höhe, Lifte, Pisten, Beschneiung)', 'https://www.schneehoehen.de/skigebiete/info/wendelstein'),
+ ('Wendelsteinbahn – Wendelstein Ski Arena (Westabfahrt)', 'https://www.wendelsteinbahn.de/en/wendelstein-ski-arena'),
+ ('skiresort.info – Wendelstein: Saison 2026/27, Pistenverteilung', 'https://www.skiresort.info/ski-resort/wendelstein-brannenburg-osterhofen/'),
+ ('schneehoehen.de – Kreuth, Hirschberg- und Kirchberglifte', 'https://www.schneehoehen.de/skigebiete/info/kreuth-hirschberglifte-kirchberglifte'),
+ ('skiresort.com – Kirchberglifte Kreuth: geplanter Saisonstart', 'https://www.skiresort.com/en/ski-resort/kirchberglifte-kreuth/snow-report/'),
+ ('Tirol Werbung – Skigebiet Hochalmlifte Christlum (Saison)', 'https://www.tirol.at/orte/a-achenkirch/skifahren'),
+ ('tirol.tl – Skigebiet Christlum: Höhe, Pisten, Beschneiung, Lifte', 'https://www.tirol.tl/de/freizeit-aktiv/wintersport/skigebiete-in-tirol/christlum-achensee/'),
+ ('muenchen.de – Skigebiet Hocheck Oberaudorf', 'https://www.muenchen.de/freizeit/skigebiete/skigebiet-hocheck-oberaudorf'),
+ ('ADAC – Rodelbahn Hocheck', 'https://maps.adac.de/poi/rodelbahn-hocheck-oberaudorf'),
+ ('muenchen.de – Skigebiete im Tegernseer Tal (Sonnenbichl)', 'https://www.muenchen.de/freizeit/berge-uebersicht/skigebiete/tegernseer-tal.html'),
+ ('schneehoehen.de – Fischbachau/Leitzachtal (Skilift Raffelmoos eingestellt)', 'https://www.schneehoehen.de/skigebiete/info/fischbachau-leitzachtal'),]
 b.append(H2('quellen', '📚 Quellen') + '<ul style="line-height:1.7;font-size:.92rem;">' + ''.join(f'<li><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for t, u in QUELLEN) +
          '<li>Lyra Alm Schirmbar und Obere Firstalm: Angaben der Obere Firstalm (Stand November 2026), Öffnungszeiten der Schirmbar laut Google</li></ul>'
-         '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Alle Angaben ohne Gewähr – Liftbetrieb, Preise und Öffnungszeiten vor Ort prüfen.</p>')
+         '<p style="font-size:.82rem;color:#4b5563;">Stand: 19. Dezember 2026. Alle Angaben ohne Gewähr – Liftbetrieb, Preise und Öffnungszeiten vor Ort prüfen.</p>')
 b.append('</article></main>')
 
 s = open(F, encoding='utf-8').read()
 a = s.find('<main'); z = s.find('</main>') + 7
 head, tail = s[:a], s[z:]
-DESC = 'Skigebiet Spitzingsee-Tegernsee: Pisten, Snowpark, Nachtskilauf, Skipass 2026/27, Lyra Alm Schirmbar am Pistenende – dazu Sudelfeld, Brauneck, Wallberg und Oedberg. Mit Quellen.'
+DESC = 'Skigebiet Spitzingsee-Tegernsee: Pisten, Snowpark, Nachtskilauf, Skipass 2026/27, Lyra Alm Schirmbar am Pistenende – dazu Sudelfeld, Wendelstein, Brauneck, Wallberg, Kreuth, Oedberg, Hocheck und Christlum. Mit Quellen.'
 head = re.sub(r'<title>.*?</title>', '<title>Skigebiete am Spitzingsee &amp; Tegernsee – Pisten, Skipass 2026/27, Einkehr | alpenexperte.de</title>', head, count=1, flags=re.S)
 for prop in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
     head = re.sub(r'(<meta ' + prop + r'\s+content=")[^"]*(")', lambda m: m.group(1) + html.escape(DESC) + m.group(2), head)
