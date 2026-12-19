@@ -29,9 +29,10 @@ def ziel(az, d):
     p1, l1, t = math.radians(LAT0), math.radians(LON0), math.radians(az); dr = d/R
     p2 = np.arcsin(np.sin(p1)*np.cos(dr)+np.cos(p1)*np.sin(dr)*np.cos(t))
     return np.degrees(p2), np.degrees(l1+np.arctan2(np.sin(t)*np.sin(dr)*np.cos(p1), np.cos(dr)-np.sin(p1)*np.sin(p2)))
-q = '[out:json][timeout:180];nwr["name"](47.40,11.30,47.85,12.35)[~"^(tourism|amenity|building)$"~"."];out center tags;'
+BB = '(47.40,11.30,47.85,12.35)'
+q = f'[out:json][timeout:180];(nwr["tourism"~"^(alpine_hut|wilderness_hut|guest_house|hotel|chalet|hostel)$"]["name"]{BB};nwr["amenity"~"^(restaurant|cafe|biergarten|pub)$"]["name"]{BB};nwr["building"~"^(hut|cabin|farm_auxiliary)$"]["name"]{BB};);out center tags;'
 el = None
-for ep in ['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']:
+for ep in ['https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://maps.mail.ru/osm/tools/overpass/api/interpreter']:
     try: el = json.loads(get(ep, data=urllib.parse.urlencode({'data': q}).encode()))['elements']; print('Overpass', ep); break
     except Exception as e: print('fehlgeschlagen', ep, e)
 if el is None: raise SystemExit('kein Overpass')
