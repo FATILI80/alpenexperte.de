@@ -10,8 +10,8 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/ersatzbilder.py
-      - run: ls -la ersatz
+      - run: python3 scripts/ersatz_holen.py
+      - run: ls -la ersatz/voll
       - name: Daten in Branch ablegen
         run: |
           git config user.name "github-actions[bot]"
