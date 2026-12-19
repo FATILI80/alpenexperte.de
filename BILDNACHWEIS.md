@@ -134,8 +134,8 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | tegernseer-huette.jpg | Tegernseer Huette Sept2011.jpg – Daniel Coral | CC BY 3.0 |
 | untere-firstalm.jpg | Untere Firstalm.jpg – Martin Geisler | CC BY-SA 4.0 |
 | alm-weide.jpg | Almabtrieb Freiburger Alpe – Anna schmückt ein Schild … – Jan Czeczotka, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Almabtrieb_Freiburger_Alpe_-_Anna_schm%C3%BCckt_ein_Schild_mit_dem_Namen_der_Alpe,_der_Max_unterst%C3%BCtzt_seine_Mama.jpg), verkleinert | CC BY-SA 4.0 |
-| almvieh-kuehe.jpg | Braunvieh-Kälber – Wikimedia Commons, Urheber wird nachgetragen | CC BY-SA 4.0 |
+| almvieh-kuehe.jpg | Braunvieh-Kälber 01.JPG – Wald1siedel (Wikimedia Commons) | CC BY-SA 4.0 |
 | blume-alpenrose.jpg | Rhododendron ferrugineum Ankogel 20190730.jpg – Uoaei1, Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Rhododendron_ferrugineum_Ankogel_20190730.jpg), verkleinert | CC BY-SA 4.0 |
-| blume-enzian.jpg | Alpen-Enzian – Wikimedia Commons, Urheber wird nachgetragen | CC BY-SA 4.0 |
+| blume-enzian.jpg | Hinterstoder, Alpen-Enzian (2).jpg – Palickap (Wikimedia Commons) | CC BY-SA 4.0 |
 | klettern-klettersteig.jpg | Absamer Klettersteig 01.jpg – Simon Legner (User:simon04), Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Absamer_Klettersteig_01.jpg), verkleinert | CC BY-SA 4.0 |
-| nordic-walking.jpg | Nordic Walking – Wikimedia Commons, Urheber wird nachgetragen | freie Commons-Lizenz |
+| nordic-walking.jpg | A man doing Isometric walking.jpg – Vlad Kozh (Wikimedia Commons) | CC0 |
