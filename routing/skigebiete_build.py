@@ -58,7 +58,7 @@ b.append(H2('hauptgebiet', '⛷️ Das Hauptgebiet: Spitzingsee-Tegernsee') +
          '<p style="font-size:.88rem;"><a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">→ Liftstatus und Pistenplan bei den Alpenbahnen Spitzingsee</a></p>')
 
 # Pisten & Parks
-b.append(H2('pisten', '🎿 Pisten, Parks &amp; Kinderbereiche') + tab(['Abfahrt / Angebot', 'Daten', 'Charakter'], [
+b.append(H2('pisten', '🎿 Pisten, Parks &amp; Kinderbereiche') + TAB(['Abfahrt / Angebot', 'Daten', 'Charakter'], [
     ['Grünsee-Abfahrt', '3,5 km · 530 Hm', 'lange, anspruchsvolle schwarze Abfahrt vom Roßkopf'],
     ['Roßkopf-Abfahrt', '0,5 km · 150 Hm', 'kurz, aber die schwierigste Piste im Gebiet'],
     ['Sutten-Abfahrt', 'ca. 3,2 km', 'abwechslungsreiche rote Abfahrt hinunter zur Suttenbahn (Tegernseer Seite)'],
@@ -95,7 +95,7 @@ b.append(H2('einkehr', '🍕 Einkehr im Skigebiet') + GRID + LYRA + FIRST + '</d
          P('Weitere Hütten rund um den Spitzingsee: <a href="/huetten.html">Hütten &amp; Almen</a>.'))
 
 # Skipass
-b.append(H2('skipass', '💶 Skipass 2026/27') + tab(['Ticket', 'Erwachsene', 'Jugendliche', 'Kinder'], [
+b.append(H2('skipass', '💶 Skipass 2026/27') + TAB(['Ticket', 'Erwachsene', 'Jugendliche', 'Kinder'], [
     ['Tageskarte Hauptsaison', '53 €', '46 €', '25 €'],
     ['Mittwochskracher (ab 13.01.2027, nicht am Aschermittwoch)', '39 €', '39 €', '25 €'],
     ['Happy-Hour-Skipass ab 14 Uhr', '24 €', '24 €', '12 €'],
