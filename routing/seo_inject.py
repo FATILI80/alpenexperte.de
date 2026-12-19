@@ -217,6 +217,7 @@ def _wz():
 _alt_main = main
 def main():
     _alt_main(); _wz()
+    import rtab_inject; rtab_inject.main()
 
 if __name__ == '__main__':
     main()
