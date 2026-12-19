@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/commons_pruef.py
+      - run: pip install --quiet pillow && python3 scripts/commons_pruef.py
       - run: ls -la pruef
       - name: Daten in Branch ablegen
         run: |
