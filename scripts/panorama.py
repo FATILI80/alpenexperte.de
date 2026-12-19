@@ -6,6 +6,7 @@ UA = {'User-Agent': 'alpenexperte.de Panorama (Kontakt: siehe Impressum alpenexp
 LAT0, LON0, H_ALM, AUGE = 47.6705, 11.8544, None, 1.7
 LATS, LONS = range(46, 48), range(10, 14)   # Kacheln N46..N47, E010..E013
 R, K = 6371000.0, 0.13
+BAUM = 20.0  # Copernicus ist ein Oberflächenmodell (Wald enthalten): für die Verdeckung 20 m abziehen
 def get(u, data=None, n=0):
     try:
         with urllib.request.urlopen(urllib.request.Request(u, data=data, headers=UA), timeout=300) as r: return r.read()
@@ -43,7 +44,7 @@ def ziel(az, d):
     p2 = np.arcsin(np.sin(p1)*np.cos(dr) + np.cos(p1)*np.sin(dr)*np.cos(t))
     l2 = l1 + np.arctan2(np.sin(t)*np.sin(dr)*np.cos(p1), np.cos(dr) - np.sin(p1)*np.sin(p2))
     return np.degrees(p2), np.degrees(l2)
-D = np.concatenate([np.arange(60, 5000, 15), np.arange(5000, 30000, 30), np.arange(30000, 160000, 60)]).astype(np.float64)
+D = np.concatenate([np.arange(300, 5000, 15), np.arange(5000, 30000, 30), np.arange(30000, 160000, 60)]).astype(np.float64)
 def winkel(h, d): return np.degrees(np.arctan2(h - d*d/(2*R)*(1-K) - H0, d))
 STEP = 0.1
 AZ = np.arange(0, 360, STEP)
@@ -70,12 +71,12 @@ for e in el:
     # Sicht: maximaler Winkel davor auf dem Strahl
     dd = D[D < d - 200]
     if len(dd):
-        a2, o2 = ziel(az, dd); hh = hoehe(a2, o2); vor = float(np.nanmax(winkel(hh, dd)))
+        a2, o2 = ziel(az, dd); hh = hoehe(a2, o2) - BAUM; vor = float(np.nanmax(winkel(hh, dd)))
     else: vor = -90
-    gip.append(dict(n=t['name'], e=round(ele), az=round(az, 2), w=round(w, 3), d=round(d/1000, 1), sicht=w >= vor - 0.03, frei=round(w - vor, 3),
+    gip.append(dict(n=t['name'], e=round(ele), az=round(az, 2), w=round(w, 3), d=round(d/1000, 1), sicht=w >= vor - 0.03, vor=round(vor, 3), frei=round(w - vor, 3),
                     osm=e['id'], wiki=t.get('wikipedia', '') or t.get('wikidata', '')))
 json.dump(dict(standort=dict(lat=LAT0, lon=LON0, h=H0, h_dem=h_dem), schritt=STEP, horizont=[round(x, 3) for x in hor], hor_d=[int(x) for x in hor_d],
-               gipfel=sorted([g for g in gip if g['sicht']], key=lambda g: g['az']),
+               gipfel=sorted([g for g in gip if g['sicht']], key=lambda g: g['az']), alle=sorted([g for g in gip if g['d'] < 40], key=lambda g: g['az']),
                quellen=['Copernicus GLO-30 DEM (ESA, © DLR/Airbus, über AWS Open Data)', 'OpenStreetMap-Mitwirkende (ODbL)']),
           open('panorama/panorama.json', 'w'), ensure_ascii=False)
 print('sichtbare Gipfel:', sum(g['sicht'] for g in gip), 'von', len(gip))
