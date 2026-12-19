@@ -9,7 +9,12 @@ from kern import seite, H2, P
 d = json.load(open('routing/panorama_firstalm.json', encoding='utf-8'))
 hz = d['horizont']; st = d['schritt']; k = int(round(0.25 / st))
 H = [round(max(hz[i:i + k]), 2) for i in range(0, len(hz), k)]   # 0,25°-Raster, Maximum je Zelle
-G = [dict(n=g['n'], e=g['e'], az=g['az'], w=g['w'], d=g['d'], knapp=g['frei'] < 0.1) for g in d['gipfel']]
+import math
+G = [dict(n=g['n'], e=g['e'], az=g['az'], w=g['w'], d=g['d'], knapp=g['frei'] < 0.1, weg=0) for g in d['gipfel']]
+for g in d['alle']:   # knapp verdeckt: weniger als 80 m fehlen (Wald und Standort auf der Alm machen hier den Unterschied)
+    fehl = -g['frei'] * math.pi / 180 * g['d'] * 1000
+    if not g['sicht'] and fehl < 80 and g['e'] >= 1300:
+        G.append(dict(n=g['n'], e=g['e'], az=g['az'], w=g['w'], d=g['d'], knapp=False, weg=round(fehl)))
 DATA = json.dumps(dict(h=H, s=0.25, g=G), ensure_ascii=False, separators=(',', ':'))
 CSS = ('<style>.pa-w{position:relative;border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;background:#0f2942}'
        '.pa-s{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}.pa-s svg{display:block}'
@@ -40,12 +45,12 @@ G.slice().sort(function(a,b){return b.e-a.e}).forEach(function(g){var x0=g.az*PX
   if(frei&&EB[k].every(function(r){return x1+6<r[0]||x0>r[1]+6})){EB[k].push([x0,x1]);g.lv=k;break}}});
 for(var o=0;o<2;o++)G.forEach(function(g,i){var x=o*W+g.az*PX,yy=g.yy,ty=24+g.lv*28;
  if(g.lv>=0)s+='<line x1="'+x+'" y1="'+(ty+6)+'" x2="'+x+'" y2="'+(yy-2)+'" stroke="#fff" stroke-width="1.2" stroke-opacity=".75"/>'
-  +'<g class="pa-g" data-i="'+i+'" style="cursor:pointer"><rect x="'+(x-4)+'" y="'+(ty-17)+'" width="'+g.lw+'" height="25" rx="6" fill="rgba(15,41,66,.8)"/>'
+  +'<g class="pa-g" data-i="'+i+'" style="cursor:pointer"><rect x="'+(x-4)+'" y="'+(ty-17)+'" width="'+g.lw+'" height="25" rx="6" fill="'+(g.weg?'rgba(100,116,139,.75)':'rgba(15,41,66,.8)')+'"/>'
   +'<text x="'+(x+4)+'" y="'+ty+'" fill="#fff" font-size="15" font-family="system-ui" font-weight="600">'+g.n.replace(/&/g,'&amp;').replace(/</g,'&lt;')+' · '+g.e+'</text></g>';
- s+='<g class="pa-g" data-i="'+i+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+yy+'" r="13" fill="transparent"/><circle cx="'+x+'" cy="'+yy+'" r="4.5" fill="#ea580c" stroke="#fff" stroke-width="1.5"/></g>'});
+ s+='<g class="pa-g" data-i="'+i+'" style="cursor:pointer"><circle cx="'+x+'" cy="'+yy+'" r="13" fill="transparent"/><circle cx="'+x+'" cy="'+yy+'" r="4.5" fill="'+(g.weg?'#94a3b8':'#ea580c')+'" stroke="#fff" stroke-width="1.5"/></g>'});
 s+='</svg>';var sc=document.getElementById('pa-s');sc.innerHTML=s;
 sc.querySelectorAll('.pa-g').forEach(function(el){el.addEventListener('click',function(){var g=G[+el.getAttribute('data-i')];
- document.getElementById('pa-info').innerHTML='<strong>'+g.n+'</strong> · '+g.e.toLocaleString('de-DE')+' m · '+g.d.toString().replace('.',',')+' km entfernt · Richtung '+Math.round(g.az)+'°'+(g.knapp?' · nur knapp sichtbar':'')})});
+ document.getElementById('pa-info').innerHTML='<strong>'+g.n+'</strong> · '+g.e.toLocaleString('de-DE')+' m · '+g.d.toString().replace('.',',')+' km entfernt · Richtung '+Math.round(g.az)+'°'+(g.knapp?' · nur knapp sichtbar':'')+(g.weg?' · rechnerisch knapp verdeckt (es fehlen rund '+g.weg+' m) – je nach Standort auf der Alm vielleicht zu sehen':'')})});
 var R2=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
 function mitte(){var a=((sc.scrollLeft+sc.clientWidth/2)/PX)%360;document.getElementById('pa-r').textContent=R2[Math.round(a/45)%8]+' · '+Math.round(a)+'°'}
 function geh(a,glatt){sc.style.scrollBehavior=glatt?'smooth':'auto';var x=((a%360)+360)%360*PX-sc.clientWidth/2;if(x<0)x+=W;sc.scrollLeft=x}
@@ -62,11 +67,11 @@ body = (H2('blick', '🏔️ Rundumblick') + CSS + UI + JS
         + H2('wie', '🧮 So ist das berechnet')
         + P('Von der Oberen Firstalm aus (1.375 m, Augenhöhe 1,7 m) haben wir für jede Richtung in 0,1°-Schritten bis 155 km Entfernung den Horizont aus einem Geländemodell berechnet – mit Erdkrümmung und der üblichen Lichtbrechung in der Luft. '
             'Ein Gipfel steht im Bild, wenn er über allem liegt, was davor steht. Nach Westen und Norden steigen die Hänge direkt neben der Alm steil an, im Nordosten steht der Brecherspitz. Weit sieht man deshalb vor allem nach Osten und Südosten: zur Rotwand-Gruppe und bis zum Hinteren Sonnwendjoch und zum Guffert in Tirol.')
-        + P('Gipfelnamen und Höhen stammen aus OpenStreetMap. „Nur knapp sichtbar“ heißt: Der Gipfel ragt rechnerisch weniger als 0,1° über das Gelände davor – da entscheidet die Sicht am Tag. Bäume und Gebäude sind im Modell nicht enthalten.')
+        + P('Gipfelnamen und Höhen stammen aus OpenStreetMap. „Nur knapp sichtbar“ heißt: Der Gipfel ragt rechnerisch weniger als 0,1° über das Gelände davor. Das Geländemodell enthält den Wald; für die Verdeckung ziehen wir deshalb 20 m ab, und die ersten 300 m rund um die Alm lassen wir weg. Grau stehen Gipfel, denen rechnerisch weniger als 80 m fehlen – zum Beispiel Aiplspitz und Brecherspitz-Hauptgipfel. Ob man sie sieht, hängt davon ab, wo genau du auf der Alm stehst.')
         + P('<small>Gelände: Copernicus GLO-30 DEM (© DLR e.V. 2010–2014 und © Airbus Defence and Space GmbH 2014–2018, bereitgestellt unter COPERNICUS durch die Europäische Union und die ESA). '
             'Gipfel: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>-Mitwirkende (ODbL). Berechnung: eigene Auswertung, Dezember 2026.</small>'))
 seite('content/panorama/index.html', 'Welcher Berg ist das? Rundumblick von der Oberen Firstalm', '🏔️ Welcher Berg ist das?',
-      'Der Rundumblick von der Oberen Firstalm (1.375 m) mit allen sichtbaren Gipfeln – berechnet aus Geländedaten, zum Wischen oder mit dem Handy-Kompass.', '',
+      'Der Rundumblick von der Oberen Firstalm (1.375 m) mit den sichtbaren Gipfeln – berechnet aus Geländedaten, zum Wischen oder mit dem Handy-Kompass.', '',
       [('blick', '🏔️ Rundumblick'), ('wie', '🧮 Berechnung')], body,
       'Welcher Berg ist das? Rundumblick von der Oberen Firstalm mit Rotwand, Hochmiesing, Sonnwendjoch und Guffert – berechnet aus Geländedaten und OpenStreetMap.',
       'Welcher Berg ist das?', 'Mehr zur Alm: <a href="/wetter-webcams.html">Webcams</a> · <a href="/content/wandern/index.html">Touren ab der Firstalm</a>')
