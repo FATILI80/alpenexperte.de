@@ -47,7 +47,7 @@ b.append(H2('seen', '💧 Drei Seen, drei Charaktere', 'Höhe, Fläche und Tiefe
 b.append(P('Der <a href="/content/regional/index.html#vergleich">Seen-Vergleich</a> zeigt Spitzingsee, Schliersee und Tegernsee nebeneinander – mit Quellen für jede Zahl. Hier geht es darum, wie die Seen funktionieren.'))
 b.append(GRID([
  CARD('spitzingsee', 'Spitzingsee', '1.084 m · 28 ha',
-      'Mit 28 Hektar ist er laut Schlösserverwaltung Bayerns größter Bergsee.' + q2(*SV) + ' Er hat mit 7,51 km² ein vergleichsweise großes Einzugsgebiet; Zuflüsse sind Lochgraben und Firstgraben, der Abfluss ist die Rote Valepp.' + q2(*WEN),
+      'Die Schlösserverwaltung nennt ihn mit 28 Hektar Bayerns größten Hochgebirgssee.' + q2('Bayer. Schlösserverwaltung – Spitzingsee', 'https://www.schloesser.bayern.de/deutsch/seen/objekte/spitzing.htm') + ' Er hat mit 7,51 km² ein vergleichsweise großes Einzugsgebiet; Zuflüsse sind Lochgraben und Firstgraben, der Abfluss ist die Rote Valepp.' + q2(*WEN),
       [('Winter', 'Durch die Höhe trägt er im Winter bald eine Eisdecke, auf der sich dann Schnee sammelt' + q2(*WVS)),
        ('Wasserscheide', 'Der Abfluss geht nach Süden zum Inn, nicht zur Mangfall – siehe <a href="/content/regional/index.html#vergleich">Region</a>')], icon='🏔️'),
  CARD('tegernsee', 'Tegernsee', 'Vorbild der Seensanierung',
@@ -69,7 +69,7 @@ LRA_MB = ('Landratsamt Miesbach – Schutzzonen an Tegernsee, Schliersee, Spitzi
 b.append(H2('baden', '🏊 Baden: Wo, wie warm, wie sauber', 'Im Sommer die häufigste Frage der Gäste auf der Alm.'))
 b.append(TAB(['See', 'Kennzahlen', 'Baden'], [
     ('<b>Spitzingsee</b>', '950 m lang, 300 m breit, bis 16,3 m tief' + q2(*TP_SP), 'wird im Sommer bis zu etwa 18 °C warm' + q2(*MUC_SP) + ' – kühler als der Schliersee, weil er fast 300 m höher liegt' + q2(*TP_SP) + '. Liegeflächen, Tret- und Ruderbootverleih' + q2(*TP_SP) + '.'),
-    ('<b>Schliersee</b>', '2,22 km², bis 44 m tief' + q2(*TP_W), 'Parkstrandbad mit Nichtschwimmerbereich und Badeaufsicht, Aquapark, Sprungturm und Spielplatz' + q2(*MT_SL) + '. Offizielle EU-Badestellen: Strandbad, Fischhausen und Westerberg' + q2(*LGL) + '.'),
+    ('<b>Schliersee</b>', '2,2 km², an der tiefsten Stelle knapp 40 m' + q2('Statistisches Jahrbuch für die Bundesrepublik Deutschland 1989 – Seen (Uni Mannheim, PDF)', 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1989/pdf/514402342_0013.pdf'), 'Parkstrandbad mit Nichtschwimmerbereich und Badeaufsicht, Aquapark, Sprungturm und Spielplatz' + q2(*MT_SL) + '. Offizielle EU-Badestellen: Strandbad, Fischhausen und Westerberg' + q2(*LGL) + '.'),
     ('<b>Tegernsee</b>', '8,93 km², bis 73 m tief' + q2(*TP_W), 'Gmund, Bad Wiessee und Rottach-Egern haben eigene Strandbäder; an der Point gibt es einen feinen Sandstrand' + q2(*TP_TE) + '. Familienfreundlich, weil flach: Seeglas und Kaltenbrunn in Gmund' + q2(*MUC_TE) + '.'),
 ]))
 b.append(UL([

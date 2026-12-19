@@ -125,17 +125,18 @@ seite("topografie-klimawandel", 3, "Bröckelnde Riesen: Klimawandel in den Alpen
 <p>Für Österreich nennt der DAV einen Anstieg von fast 2 °C seit 1880, während es im globalen Mittel im gleichen Zeitraum 0,9 °C waren. Grundlage solcher Reihen ist der HISTALP-Datensatz mit homogenisierten Messreihen für den Alpenraum.</p>
 
 <h2>Gletscher: Bayern wird eisfrei</h2>
-<p>Alpenweit haben die Gletscher seit 1850 mehr als die Hälfte ihrer Fläche und ein Drittel ihres Volumens verloren. 1970 bedeckten sie noch rund 2.900 km², heute knapp 2.000 km².</p>
-<p>In Bayern hat der Südliche Schneeferner an der Zugspitze im September 2022 seinen Gletscher-Status verloren, so die Bayerische Akademie der Wissenschaften: Das Eis ist zu dünn, um sich noch zu bewegen. Übrig sind Nördlicher Schneeferner und Höllentalferner an der Zugspitze sowie Blaueis und Watzmanngletscher in den Berchtesgadener Alpen. Bayern dürfte im Laufe der 2030er-Jahre gletscherfrei sein.</p>
+<p>Laut DAV haben die Gletscher der Alpen seit 1850 mehr als die Hälfte ihrer Fläche verloren. 1970 bedeckten sie noch rund 2.900 km², heute knapp 2.000 km².</p>
+<p>In Bayern hat der Südliche Schneeferner an der Zugspitze im September 2022 seinen Gletscher-Status verloren, so die Bayerische Akademie der Wissenschaften: Das Eis ist zu dünn, um sich noch zu bewegen. Übrig sind Nördlicher Schneeferner und Höllentalferner an der Zugspitze sowie Blaueis und Watzmanngletscher in den Berchtesgadener Alpen. Bei der Vermessung im Herbst 2025 hatten die bayerischen Gletscher seit 2023 mehr als ein Viertel ihrer Fläche eingebüßt; Blaueis und Watzmanngletscher sogar über 40 %, der schattige Höllentalferner nur 9 %. Bayern dürfte im Laufe der 2030er-Jahre gletscherfrei sein.</p>
 
 <h2>Schnee und Steinschlag</h2>
 <p>Seit 1950 ist die Schneefallgrenze in den Alpen um mehr als 100 m gestiegen. Tauender Permafrost und schwindendes Eis führen laut DAV zu Steinschlag, Bergstürzen und Überschwemmungen. Manche Anstiege müssen deshalb neu angelegt oder während der Saison umverlegt werden – etwa der Normalweg auf den Großglockner von der Hochalpenstraße aus.</p>
 <div class="merke"><strong>Einordnung:</strong> Frühere Angaben auf dieser Seite („Nullgradgrenze in 40 Jahren über 300 m höher“, „DAV-Stützpunkte brauchen metertiefe Mikropfähle“) konnten wir nicht belegen. Sie sind gestrichen und durch belegte Zahlen ersetzt.</div>
 
-<div class="firstalm"><strong>Firstalm-Praxis:</strong> Am Spitzing gibt es keinen Gletscher und kaum Permafrost – aber auch hier liegt der Schnee später und kürzer. Wer im Spätherbst auf die Rotwand steigt, sollte trotzdem mit Steinschlag in den Rinnen rechnen.</div>
+<div class="firstalm"><strong>Firstalm-Praxis:</strong> Am Spitzing gibt es keinen Gletscher und kaum Permafrost – und bei der Schneelage zeigen die 20 Messwinter am Spitzingsee bisher keinen klaren Trend, nur sehr starke Schwankungen (siehe <a href="/wetter-webcams.html#langzeit-schnee">Wetter</a>). Wer im Spätherbst auf die Rotwand steigt, sollte trotzdem mit Steinschlag in den Rinnen rechnen.</div>
 """,
 [("DAV – Die Klimakrise im Alpenraum (doppelt so schnell, +2 °C, 0,5 °C/Jahrzehnt)", "https://www.alpenverein.de/artikel/die-klimakrise-im-alpenraum_f31acb6e-6397-4c12-a81f-41fc2c613861"),
  ("DAV – Gletscher schmelzen, Permafrost taut (Österreich, Gletscherflächen)", "https://www.alpenverein.de/artikel/gletscher-schmelzen-permafrost-taut_3488e2d8-d095-4b44-a8d9-2ed88a5ba36d"),
+ ("idw / Hochschule München & BAdW – Vermessung der bayerischen Gletscher 2025", "https://idw-online.de/de/news867916"),
  ("DAV – Klimawandel verändert die Alpen (Schneefallgrenze)", "https://www.alpenverein.de/artikel/klimawandel-verandert-die-alpen_22fb74e3-1dd9-451b-9490-0323eaed7606"),
  ("DAV – Folgen: Steinschlag, Großglockner-Normalweg", "https://www.alpenverein.de/natur/gletscher-schmelzen-permafrost-taut_aid_37228.html"),
  ("GeoSphere Austria – HISTALP", "https://www.zamg.ac.at/histalp"),
