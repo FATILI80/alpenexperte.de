@@ -5,10 +5,10 @@ def get(u, n=0):
     try:
         with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=180) as r: return r.read()
     except Exception:
-        if n < 4: time.sleep(20); return get(u, n + 1)
+        if n < 4: time.sleep(60); return get(u, n + 1)
         raise
 for alt, k in A.items():
-    q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'titles': k['titel'], 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': 3000})
+    q = urllib.parse.urlencode({'action': 'query', 'format': 'json', 'titles': k['titel'], 'prop': 'imageinfo', 'iiprop': 'url', 'iiurlwidth': 1920})
     ii = list(json.loads(get('https://commons.wikimedia.org/w/api.php?' + q))['query']['pages'].values())[0]['imageinfo'][0]
-    u = ii.get('thumburl') if k['b'] > 3000 else ii['url']
-    fn = 'ersatz/voll/' + alt.replace(' ', '_') + '.jpg'; open(fn, 'wb').write(get(u)); print(alt, os.path.getsize(fn)); time.sleep(2)
+    u = ii.get('thumburl') if k['b'] > 1920 else ii['url']
+    fn = 'ersatz/voll/' + alt.replace(' ', '_') + '.jpg'; open(fn, 'wb').write(get(u)); print(alt, os.path.getsize(fn)); time.sleep(6)
