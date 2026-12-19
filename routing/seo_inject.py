@@ -218,6 +218,7 @@ _alt_main = main
 def main():
     _alt_main(); _wz()
     import rtab_inject; rtab_inject.main()
+    import css_build; css_build.main()
 
 if __name__ == '__main__':
     main()
