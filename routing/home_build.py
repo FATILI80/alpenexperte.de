@@ -71,6 +71,19 @@ teile.append('<div class="modus-block" data-m="nacht">' + f'<section aria-labell
              + '</div></section></div>')
 
 # 2) Aus erster Hand
+# Für unterwegs (19.12.2026, von Fatih freigegeben)
+def werkzeug(href, icon, titel, text):
+    return (f'<a href="{href}" style="display:flex;gap:12px;align-items:flex-start;background:#fff;border:1px solid #d1e7d6;border-left:5px solid #ea580c;border-radius:12px;padding:12px 14px;text-decoration:none;color:#0f2942;">'
+            f'<span style="font-size:1.9rem;line-height:1;" aria-hidden="true">{icon}</span><span><strong style="color:#14532d;font-size:1.02rem;">{titel}</strong>'
+            f'<span style="display:block;margin-top:3px;font-size:.88rem;line-height:1.4;color:#374151;">{text}</span></span></a>')
+teile.append(f'<section aria-labelledby="unterwegs" style="{W}">' + H2('unterwegs', '🎒 Für unterwegs', 'Kleine Helfer für deinen Tag an der Oberen Firstalm.')
+             + f'<div style="{GRID}">'
+             + werkzeug('/content/heute/index.html', '🤔', 'Was machen wir heute?', 'Vier Fragen – passende Touren mit dem Wetter von heute.')
+             + werkzeug('/content/panorama/index.html', '🏔️', 'Welcher Berg ist das?', 'Rundumblick von der Alm mit allen sichtbaren Gipfeln.')
+             + werkzeug('/content/postkarte/index.html', '💌', 'Alm-Postkarte', 'Bild wählen, Gruß schreiben, per WhatsApp teilen.')
+             + werkzeug('/content/entdecker/index.html', '🔎', 'Entdeckerpass für Kinder', 'Zwölf Dinge finden – mit Urkunde zum Ausdrucken.')
+             + '</div></section>')
+
 teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Das hier kommt nicht aus dem Reiseführer.')
              + f'<div style="{GRID}">'
              + bildkarte('/restaurants.html', 'klosterhof-zur-post-spareribs.jpg', 'Spareribs mit Pommes auf der Terrasse des Klosterhofs zur Post in Bayrischzell', '🍽️ Meine Lieblingslokale im Tal',
@@ -96,7 +109,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('19.12.2026', '/content/skigebiete/index.html#umgebung', 'Skigebiete in der Umgebung: Wendelstein, Kreuth, Hocheck Oberaudorf und Christlum ergänzt'),
+NEU = [('19.12.2026', '/content/heute/index.html', 'Neu für unterwegs: Was machen wir heute?, Welcher Berg ist das?, Alm-Postkarte und Entdeckerpass für Kinder'),
+       ('19.12.2026', '/content/skigebiete/index.html#umgebung', 'Skigebiete in der Umgebung: Wendelstein, Kreuth, Hocheck Oberaudorf und Christlum ergänzt'),
        ('19.12.2026', '/content/winter/rodeln-familie.html#wildkogel', 'Rodeln: Wildkogel selbst gefahren – Eindruck, Preise 2026/27, Anfahrt von der Firstalm, eigenes Foto'),
        ('17.12.2026', '/content/kultur_geschichte/index.html#vorzeit', 'Geschichte: Von der Steinzeit bis zur ersten Landkarte – Kupfer, Kelten, Römer, Handschriften, Apians Karte von 1568'),
        ('17.12.2026', '/content/natur/index.html#waldkrank', 'Natur: „Der Wald ist krank“ – Waldsterben damals, Borkenkäfer und Verbiss heute, mit amtlichen Zahlen'),

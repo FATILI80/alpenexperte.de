@@ -148,4 +148,8 @@
   <url><loc>https://alpenexperte.de/suche.html</loc><lastmod>2026-12-10</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/wetter-webcams.html</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://alpenexperte.de/neuigkeiten.html</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/content/heute/index.html</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/content/panorama/index.html</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/content/postkarte/index.html</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority></url>
+  <url><loc>https://alpenexperte.de/content/entdecker/index.html</loc><lastmod>2026-12-19</lastmod><priority>0.5</priority></url>
 </urlset>
