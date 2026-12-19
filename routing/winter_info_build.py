@@ -213,6 +213,8 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird uns von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
  H2i('wildkogel','🏆 Ausflugstipp: Wildkogel – längste beleuchtete Rodelbahn der Welt')+bahnen([
    ('Wildkogel → Bramberg (Salzburger Pinzgau)','14 km','mittel, lang','Start auf rund 2.100 m an der Bergstation der Smaragdbahn (Bramberg), ca. 1.300 Hm bergab, Fahrzeit laut Bergbahnen etwa 30–50 Min.; bis 22 Uhr beleuchtet (montags bis 18 Uhr)')])+
+ '<figure style="margin:8px 0 12px;max-width:420px;"><img src="/images/rodel-wildkogel-2026-12-18.jpg" alt="Präparierte Rodelbahn am Wildkogel zwischen Lärchen, im Hintergrund verschneite Berge des Pinzgaus" width="1080" height="1350" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px;">'
+ '<figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Auf der Rodelbahn A5 am 18.12.2026 (Standbild aus einem eigenen Video). Foto: Fatih Özhan.</figcaption></figure>'
  '<div style="background:#e8f5e9;border-left:5px solid #2e7d32;padding:12px 16px;border-radius:10px;margin:8px 0 12px;color:#1f2933;line-height:1.6;">'
  '<b>Selbst gefahren am 18.12.2026:</b> Die Bahn war hervorragend, nur zum Ende hin stellenweise aper und sulzig. Bei mittlerem Tempo haben wir etwa 30 Minuten gebraucht. '
  'Den Schlitten haben wir unten für 10 € (ganzer Tag) geliehen, die Bergfahrt kostete 24 € pro Person. '

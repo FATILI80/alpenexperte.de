@@ -4,6 +4,7 @@ Stand: 10.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 
 | Bild | Quelle / Urheber | Lizenz |
 |------|------------------|--------|
+| rodel-wildkogel-2026-12-18.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Standbild aus eigenem Video, Rodelbahn Wildkogel, 18.12.2026) | Eigenes Werk |
 | apian-1568-tafel22-spitzing.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Ausschnitt Schliersee–Spitzing) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
 | apian-1568-ainhaus-kreuz.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Detail Ainhaus) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
 | apian-1568-amman-monogramm.jpg | Philipp Apian: Bairische Landtafeln 1568, Tafel 22 (Detail Monogramm Jost Amman) – Digitalisat: Bayerische Landesbibliothek Online, über Wikimedia Commons | Gemeinfrei |
