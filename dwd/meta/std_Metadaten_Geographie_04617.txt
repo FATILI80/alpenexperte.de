@@ -1,0 +1,6 @@
+Stations_id;Stationshoehe;Geogr.Breite;Geogr.Laenge;von_datum;bis_datum;Stationsname
+  4617; 1336.00; 47.6612; 11.9069;19280701;19420630;Obere Firstalm/Schlierseer Berge
+  4617; 1336.00; 47.6612; 11.9069;19491110;19990930;Obere Firstalm/Schlierseer Berge
+  4617; 1336.00; 47.6612; 11.9069;20000601;20061031;Obere Firstalm/Schlierseer Berge
+  4617; 1367.50; 47.6701; 11.8544;20061101;20220721;Obere Firstalm/Schlierseer Berge
+  4617; 1373.00; 47.6705; 11.8539;20220722;        ;Obere Firstalm/Schlierseer Berge

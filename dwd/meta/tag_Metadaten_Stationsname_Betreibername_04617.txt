@@ -1,0 +1,12 @@
+Stations_ID;Stationsname;Von_Datum;Bis_Datum
+  4617;Schwarzenkopfhütte;19280701;19420630
+  4617;Schwarzenkopfhütte;19491110;19990930
+  4617;Schwarzenkopfhütte;20000601;20061031
+  4617;Obere Firstalm/Schlierseer Berge;20061101;
+
+Stations_ID;Betreibername;Von_Datum;Bis_Datum
+  4617;Wetterdienst;19280701;19420630
+  4617;Wetterdienst;19491110;19521110
+  4617;DWD;19521111;19990930
+  4617;DWD;20000601;
+generiert: 28.04.2026 --  Deutscher Wetterdienst  --
