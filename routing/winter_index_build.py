@@ -180,7 +180,7 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<div style="margin-top:8px;max-width:360px;">'+regler('r-auf','Aufstieg',20,140,10,140)+'</div>'
  '<p id="r-stand" style="font-weight:700;color:#312e81;margin:8px 0 4px;"></p><div id="r-liste" style="max-height:520px;overflow-y:auto;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: rodelfuehrer.de, Übersicht „Rodelbahnen in Bayern und Österreich“ (Stand November 2026); Söll: SkiWelt. Gefälle = Höhenmeter ÷ Länge, ein Mittelwert – einzelne Stellen sind steiler. Zustand und Betrieb vorher prüfen. Mehr auf <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a>.</p></div>'
- '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261220c" defer></script><script src="/js/winter-plus.js?v=20261220c" defer></script><script src="/js/winter-paket3.js?v=20261220c" defer></script></section>')
+ '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261220c" defer></script><script src="/js/winter-plus.js?v=20261220d" defer></script><script src="/js/winter-paket3.js?v=20261220c" defer></script></section>')
 
 ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast und Handy-Akku')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
@@ -191,6 +191,7 @@ ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-tite
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">📱 Hält der Handy-Akku?</h3>'+regler('ak-t','Temperatur am Handy',-25,20,1,-10)+regler('ak-pro','Akkustand jetzt',5,100,5,80)+
  '<div style="margin-top:6px;">'+feld('ak-std','Laufzeit bei voller Ladung im Warmen (Stunden)',wert='10',extra='min="1" step="1"')+'</div><div id="ak-out" style="margin-top:10px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Grobe Näherung: Laut Battery University (Cadex) liefert ein Lithium-Ionen-Akku bei −18 °C nur noch etwa die Hälfte; dazwischen rechnen wir linear. Hersteller wie Apple nennen 0–35 °C als Betriebsbereich. Echte Werte hängen von Handy und Akku-Alter ab.</p></div>'
+ f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🎿 Welches Wachs?</h3>'+regler('wx-t','Lufttemperatur',-25,8,1,-5)+'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;"><input type="checkbox" id="wx-neu"> frischer Neuschnee</label><div id="wx-out" style="margin-top:10px;"></div>''<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Wachse sind nach Schneetemperatur eingeteilt – meist warm/nass, mittel (etwa 0 bis −8 °C) und kalt (ab etwa −10 °C). Die Farben unterscheiden sich je nach Hersteller; maßgeblich ist die Angabe auf der Packung.</p></div>'
  '</div></section>')
 
 WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wetter-plus-titel','🌦️ Föhn und Tauwetter')+

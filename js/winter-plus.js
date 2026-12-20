@@ -43,4 +43,17 @@
       (aus ? '<p style="margin:8px 0 0;">⚠️ Ab etwa −5 bis −10 °C bricht die Spannung unter Last ein – das Handy kann sich schon bei 20–30 % Anzeige abschalten. Nah am Körper tragen, nicht in der Kälte laden.</p>' : '<p style="margin:8px 0 0;">Tipp: Handy in der Innentasche tragen, Powerbank warm halten, für den Notruf Akku sparen.</p>');
   }
   on(['ak-t', 'ak-std', 'ak-pro'], akku); akku();
+  /* ---------- Wachs-Wahl ---------- */
+  function wachs() {
+    if (!$('wx-t')) return;
+    var T = v('wx-t'), neu = $('wx-neu').checked; w('wx-t', z(T) + ' °C');
+    var schnee = Math.min(0, T), typ, farbe, text;
+    if (T > -1) { typ = 'Warm / nass'; farbe = '#dc2626'; text = 'Nasser, schwerer Schnee um 0 °C: Wachs für warme Bedingungen (meist rot oder gelb gekennzeichnet).'; }
+    else if (T > -9) { typ = 'Mittel'; farbe = '#7c3aed'; text = 'Etwa 0 bis −8 °C: Wachs für mittlere Temperaturen – im Zweifel ein Universalwachs.'; }
+    else { typ = 'Kalt'; farbe = '#2563eb'; text = 'Ab etwa −10 °C: Kaltwachs (meist blau oder grün), härter und für trockenen, stumpfen Schnee.'; }
+    $('wx-out').innerHTML = '<div style="display:flex;gap:12px;align-items:center;"><div style="width:54px;height:54px;border-radius:12px;background:' + farbe + ';"></div><div><div style="font-size:1.3rem;font-weight:800;color:' + farbe + ';">' + typ + '</div><div style="font-size:.85rem;color:#475569;">Schneetemperatur ca. ' + z(schnee) + ' °C (Schnee wird nicht wärmer als 0 °C)</div></div></div>' +
+      '<p style="margin:8px 0 0;">' + text + (neu ? ' Frischer Neuschnee ist „aggressiver“ – eher die kältere Stufe wählen.' : '') + '</p>' +
+      '<p style="margin:4px 0 0;font-size:.85rem;">Für Tourenski reicht meist ein Universalwachs; wichtiger ist, dass die Felle nicht stollen.</p>';
+  }
+  on(['wx-t', 'wx-neu'], wachs); wachs();
 })();
