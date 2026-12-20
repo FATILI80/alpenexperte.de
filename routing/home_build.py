@@ -40,6 +40,18 @@ import alm_notizen
 # Kachel "Heute an der Alm" auf Fatihs Wunsch (15.12.2026) von der Startseite genommen; bleibt im Winter-Guide.
 # if alm_notizen.NOTIZEN:
 #     teile.append(f'<section aria-label="Heute an der Alm" style="{W}">' + alm_notizen.kachel() + '</section>')
+# 0) Schnell zu den Werkzeugen (20.12.2026, von Fatih freigegeben) – je Modus 6 Knöpfe + "Alle Werkzeuge"
+import werkzeug_liste as _WL
+def _schnell(modus):
+    knoepfe = ''.join(f'<a href="{_WL.LINK[n]}" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#e8f5e9;color:#14532d;border:1px solid #a5d6a7;border-radius:999px;padding:8px 14px;text-decoration:none;font-weight:600;font-size:.95rem;">{n}</a>' for n in _WL.SCHNELL[modus])
+    return (f'<div class="modus-block" data-m="{modus}"><section aria-label="Schnell zu den Werkzeugen" style="{W}">'
+            '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:14px 16px;">'
+            '<h2 style="color:#14532d;margin:0 0 10px;font-size:1.25rem;">🧰 Schnell zu</h2>'
+            '<div style="display:flex;flex-wrap:wrap;gap:8px;">' + knoepfe +
+            '<a href="/content/werkzeuge/index.html#alle" style="display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#14532d;color:#fff;border-radius:999px;padding:8px 16px;text-decoration:none;font-weight:700;font-size:.95rem;">Alle Werkzeuge →</a>'
+            '</div></div></section></div>')
+for _m in ('winter', 'sommer', 'nacht'):
+    teile.append(_schnell(_m))
 # 1) Saison-Block Winter (Schalter Winter/Sommer/Nacht, siehe HERO unten)
 teile.append('<div class="modus-block" data-m="winter">' + f'<section aria-labelledby="saison" style="{W}">' + H2('saison', '❄️ Winter am Spitzing', 'Was jetzt geht – direkt von der Oberen Firstalm aus.')
              + f'<div style="{GRID}">'

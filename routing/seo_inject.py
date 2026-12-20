@@ -220,6 +220,7 @@ def main():
     import amazon_hinweis_inject; amazon_hinweis_inject.main()
     import tageslicht_inject; tageslicht_inject.main()
     import rtab_inject; rtab_inject.main()
+    import nav_werkzeuge_inject; nav_werkzeuge_inject.main()
     import css_build; css_build.main()
 
 if __name__ == '__main__':
