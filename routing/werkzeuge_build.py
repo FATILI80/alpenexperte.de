@@ -5,13 +5,14 @@ import sys
 sys.path.insert(0, 'routing')
 from kern import seite, H2, P
 
-V = '20261220b'
+V = '20261220c'
 GRUPPEN = [
     ('winter', '❄️ Winter am Spitzing', [
         ('lawine', '🏔️ Lawinenlage heute', 'Gefahrenstufe und Lawinenprobleme für unsere Region – direkt vom Lawinenwarndienst Bayern, verständlich aufbereitet.', 'Lagebericht laden'),
         ('regenschnee', '🌨️ Regen oder Schnee an der Alm?', 'Schneefallgrenze der nächsten 48 Stunden – abgeglichen mit der gemessenen Temperatur an der Brecherspitz.', 'Prüfen'),
         ('mond', '🌕 Mondschein-Planer fürs Rodeln', 'An welchen Abenden steht der Mond wirklich über den Bergen der Oberen Firstalm? Gerechnet mit unserem eigenen Horizont.', 'Abende berechnen')]),
     ('wetter', '🌦️ Wetter & Messung', [
+        ('niederschlag', '🌧️ Fällt gerade was an der Alm?', 'Gemessener Niederschlag der Wetterdienst-Station direkt an der Oberen Firstalm – alle 10 Minuten.', 'Messwerte laden'),
         ('prognose', '📊 Wie gut war die Prognose?', 'Unsere stündliche Mitschrift: Wettermodell gegen Messung am Spitzingsee – ehrlich, mit allen Abweichungen.', 'Auswertung zeigen'),
         ('hoehenmesser', '🧭 Höhenmesser einstellen', 'Aktueller Luftdruck vom Deutschen Wetterdienst – und warum dein Höhenmesser bei Wetterumschwung danebenliegt.', 'Luftdruck laden'),
         ('fernsicht', '🔭 Fernsicht heute', 'Gemessene Sichtweite – und welche Gipfel aus unserem Panorama damit in Reichweite liegen.', 'Sicht laden')]),
