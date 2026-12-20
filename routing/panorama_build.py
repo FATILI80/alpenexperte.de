@@ -16,7 +16,7 @@ for g in d['alle']:   # knapp verdeckt: weniger als 80 m fehlen (Wald und Stando
     if not g['sicht'] and fehl < 80 and g['e'] >= 1300:
         G.append(dict(n=g['n'], e=g['e'], az=g['az'], w=g['w'], d=g['d'], knapp=False, weg=round(fehl)))
 HU = json.load(open('routing/panorama_huetten.json', encoding='utf-8'))['huetten']
-DATA = json.dumps(dict(h=H, s=0.25, g=G, hu=HU), ensure_ascii=False, separators=(',', ':'))
+DATA = json.dumps(dict(h=H, s=round(k * st, 4), g=G, hu=HU), ensure_ascii=False, separators=(',', ':'))
 CSS = ('<style>.pa-w{position:relative;border-radius:14px;overflow:hidden;border:1px solid #cbd5e1;background:#0f2942}'
        '.pa-s{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}.pa-s svg{display:block}'
        '.pa-c{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(234,88,12,.9);pointer-events:none;display:none}'
