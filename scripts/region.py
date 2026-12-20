@@ -8,8 +8,13 @@ def inpoly(x, y, ring):
         if ((yi > y) != (yj > y)) and (x < (xj-xi)*(y-yi)/(yj-yi+1e-15)+xi): c = not c
         j = i
     return c
-u = 'https://raw.githubusercontent.com/eaws/eaws-regions/master/public/micro-regions/DE-BY_micro-regions.geojson.json'
-with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r: gj = json.loads(r.read())
+gj = None
+for u in ['https://raw.githubusercontent.com/eaws/eaws-regions/main/public/micro-regions/DE-BY_micro-regions.geojson.json',
+          'https://regions.avalanches.org/micro-regions/DE-BY_micro-regions.geojson.json',
+          'https://raw.githubusercontent.com/eaws/eaws-regions/master/public/micro-regions/DE-BY_micro-regions.geojson.json']:
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60) as r: gj = json.loads(r.read()); print('von', u); break
+    except Exception as e: print('fehlgeschlagen', u, e)
 res = {}
 for ft in gj['features']:
     p = ft['properties']
