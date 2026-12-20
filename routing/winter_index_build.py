@@ -180,7 +180,7 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<div style="margin-top:8px;max-width:360px;">'+regler('r-auf','Aufstieg',20,140,10,140)+'</div>'
  '<p id="r-stand" style="font-weight:700;color:#312e81;margin:8px 0 4px;"></p><div id="r-liste" style="max-height:520px;overflow-y:auto;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: rodelfuehrer.de, Übersicht „Rodelbahnen in Bayern und Österreich“ (Stand November 2026); Söll: SkiWelt. Gefälle = Höhenmeter ÷ Länge, ein Mittelwert – einzelne Stellen sind steiler. Zustand und Betrieb vorher prüfen. Mehr auf <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a>.</p></div>'
- '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261211" defer></script><script src="/js/winter-plus.js?v=20261211" defer></script><script src="/js/winter-paket3.js?v=20261212" defer></script></section>')
+ '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261220c" defer></script><script src="/js/winter-plus.js?v=20261220c" defer></script><script src="/js/winter-paket3.js?v=20261220c" defer></script></section>')
 
 ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast und Handy-Akku')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
@@ -199,7 +199,7 @@ WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wette
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Luftdruck-Unterschied zwischen Bozen und Innsbruck (Modellprognose Open-Meteo). Als Faustregel für Föhn am bayerischen Alpenrand gelten etwa 4 hPa, ab 8 hPa wird es heftig; schon ab 3–4 hPa kann es örtlich föhnig sein (DHV, Meteorologe Michael Sachweh).</p></div>'
  f'<div id="tw-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b45309;">💧 Tauwetter &amp; Dachlawinen</h3><div id="tw-out">Lade …</div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hinweis, wenn laut Modell an der Oberen Firstalm Schnee liegt und es über 2 °C warm wird, Regen auf Schnee fällt oder nach Tauwetter Nachtfrost folgt.</p></div>'
- '</div><script src="/js/winter-wetter2.js?v=20261220" defer></script></section>')
+ '</div><script src="/js/winter-wetter2.js?v=20261220c" defer></script></section>')
 RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeiten-titel','🦊 Ruhezeiten für Wildtiere – heute')+
  f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Wir markieren dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (unsere Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
@@ -241,7 +241,7 @@ ABENDPLAN=('<section id="abendplan" style="scroll-margin-top:140px;">'+H2('abend
  '<div>'+feld('wa-an','Start am Spitzingsattel','time','18:00')+'</div><div>'+feld('wa-pers','Personen',wert='4',extra='min="1" step="1"')+'</div><div>'+feld('wa-leih','Leihschlitten',wert='2',extra='min="0" step="1"')+'</div></div>'
  '<div id="wa-grafik" style="margin-top:10px;"></div><div id="wa-out" style="margin-top:8px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div>'
- '<script src="/js/winter-paket4.js?v=20261212b" defer></script></section>')
+ '<script src="/js/winter-paket4.js?v=20261220c" defer></script></section>')
 
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')

@@ -87,21 +87,6 @@
     }
   }).catch(function () { if ($('bt-out')) $('bt-out').innerHTML = FEHL; if ($('tw-out')) $('tw-out').innerHTML = FEHL; });
 
-  /* ---------- Schneehöhen im Vergleich (Modell) ---------- */
-  var ORTE = [['Obere Firstalm', 47.6701, 11.854, 1375], ['Stümpfling', 47.6567, 11.8556, 1500], ['Sudelfeld', 47.6747, 12.0472, 1450], ['Brauneck', 47.6638, 11.5240, 1550], ['Garmisch Kreuzeck', 47.4570, 11.0870, 1650], ['Kitzbühel Hahnenkamm', 47.4250, 12.3630, 1660], ['Zugspitzplatt', 47.4100, 10.9800, 2600]];
-  if ($('sh-box')) hol(OM + 'latitude=' + ORTE.map(function (o) { return o[1]; }).join(',') + '&longitude=' + ORTE.map(function (o) { return o[2]; }).join(',') + '&elevation=' + ORTE.map(function (o) { return o[3]; }).join(',') + '&current=snow_depth&timezone=Europe%2FBerlin').then(function (j) { return MESS.then(function (sm) { return [j, sm]; }); }).then(function (a) {
-    var j = a[0], sm = a[1];
-    if (!Array.isArray(j)) j = [j];
-    var v = j.map(function (o) { return Math.round((o.current.snow_depth || 0) * 100); });
-    var mod0 = v[0]; if (sm) v[0] = Math.max(v[0], Math.round(sm.wert));
-    var mx = Math.max(50, Math.max.apply(null, v));
-    $('sh-grafik').innerHTML = ORTE.map(function (o, i) {
-      var eig = i === 0;
-      return '<div style="display:grid;grid-template-columns:minmax(110px,1fr) 2fr 52px;gap:8px;align-items:center;margin:5px 0;' + (eig ? 'font-weight:800;' : '') + '"><span style="font-size:.88rem;">' + (eig ? '⭐ ' : '') + o[0] + ' <span style="color:#64748b;font-weight:400;font-size:.75rem;">' + z(o[3]) + ' m</span></span>' +
-        '<div style="background:#e2e8f0;border-radius:8px;height:18px;"><div style="height:18px;border-radius:8px;background:linear-gradient(90deg,#bae6fd,#0284c7);width:' + (v[i] / mx * 100) + '%;"></div></div><span style="text-align:right;">' + v[i] + ' cm</span></div>';
-    }).join('') + QS + (sm ? '⭐ Obere Firstalm: gemessen an der LfU-Messstelle Spitzingsee (1.100 m, ' + sm.zeit.slice(11, 16) + ' Uhr: ' + Math.round(sm.wert) + ' cm; das Modell allein sagt ' + mod0 + ' cm). Alle anderen Orte: Modellwerte ohne Messabgleich – das Modell liegt bei Schneehöhen oft deutlich zu niedrig.' : 'Alle Werte vom Modell, ohne Messabgleich (Messwert gerade nicht verfügbar).') + ' Quelle Messung: Bayerisches Landesamt für Umwelt (CC BY 4.0).</div>';
-  }).catch(function () { $('sh-grafik').innerHTML = FEHL; });
-
   /* ---------- Wildtier-Ruhezeiten (Dämmerung) ---------- */
   function ruhe() {
     if (!$('wr-box') || typeof Astronomy === 'undefined') return;

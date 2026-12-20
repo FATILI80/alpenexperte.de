@@ -25,29 +25,6 @@
   }
   if ($('fl-datum')) { $('fl-datum').value = heuteIso(); $('fl-datum').addEventListener('change', foto); if (typeof Astronomy === 'undefined') window.addEventListener('load', foto); else foto(); }
 
-  /* ---------- Winter-Bingo ---------- */
-  var FELDER = ['Spur vom Fuchs', 'Eiszapfen', 'Schneeengel gemacht', 'Rodel bergab', 'Vogel am Futterplatz', 'Schneekristall auf dem Ärmel', 'Atemwolke', 'Gipfelkreuz im Schnee', 'Hasenspur (Y-Form)', 'Pistenraupe', 'Schneeball geworfen', 'Raureif am Zweig', 'Sonnenuntergang', 'Erster Stern am Himmel', 'Kaiserschmarrn', 'Schneemann', 'Spur eines Rehs', 'Eichhörnchen', 'Langläufer', 'Skitourengeher', 'Schneeschuh-Spur', 'Bergdohle', 'Lift oder Bahn', 'Tannenzapfen', 'Heiße Schokolade'];
-  var BKEY = 'ae-winter-bingo';
-  function lade() { try { return JSON.parse(localStorage.getItem(BKEY) || 'null'); } catch (e) { return null; } }
-  function sichere(o) { try { localStorage.setItem(BKEY, JSON.stringify(o)); } catch (e) { } }
-  function neu() { var a = FELDER.slice().sort(function () { return Math.random() - .5; }).slice(0, 16); var o = { f: a, an: {} }; sichere(o); return o; }
-  function bingo(o) {
-    if (!$('bg-feld')) return;
-    o = o || lade() || neu();
-    var an = o.an, reihen = [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9, 10, 11], [12, 13, 14, 15], [0, 4, 8, 12], [1, 5, 9, 13], [2, 6, 10, 14], [3, 7, 11, 15], [0, 5, 10, 15], [3, 6, 9, 12]];
-    var bing = reihen.some(function (r) { return r.every(function (i) { return an[i]; }); });
-    $('bg-feld').innerHTML = o.f.map(function (t, i) {
-      return '<button type="button" data-i="' + i + '" style="aspect-ratio:1;border-radius:12px;border:2px solid ' + (an[i] ? '#15803d' : '#cbd5e1') + ';background:' + (an[i] ? '#dcfce7' : '#fff') + ';font-size:.72rem;line-height:1.15;font-weight:700;color:#0f172a;padding:3px;cursor:pointer;overflow-wrap:anywhere;hyphens:auto;min-width:0;">' + (an[i] ? '✅<br>' : '') + t + '</button>';
-    }).join('');
-    $('bg-stand').innerHTML = bing ? '🎉 <strong>BINGO!</strong> Eine Reihe ist voll.' : Object.keys(an).filter(function (k) { return an[k]; }).length + ' von 16 gefunden';
-    [].forEach.call($('bg-feld').querySelectorAll('button'), function (b) { b.addEventListener('click', function () { o.an[b.dataset.i] = !o.an[b.dataset.i]; sichere(o); bingo(o); }); });
-  }
-  if ($('bg-feld')) {
-    $('bg-neu').addEventListener('click', function () { bingo(neu()); });
-    $('bg-druck').addEventListener('click', function () { document.body.classList.add('nur-bingo'); window.print(); setTimeout(function () { document.body.classList.remove('nur-bingo'); }, 500); });
-    bingo();
-  }
-
   /* ---------- Winterabend an der Oberen Firstalm planen ---------- */
   function abend() {
     if (!$('wa-an')) return;
@@ -73,21 +50,6 @@
       (pers >= 8 ? '<p style="margin:4px 0 0;">Ab einer größeren Gruppe bitte vorher reservieren (firstalm.de).</p>' : '');
   }
   ['wa-an', 'wa-pers', 'wa-leih'].forEach(function (i) { var e = $(i); if (e) { e.addEventListener('input', abend); e.addEventListener('change', abend); } }); abend();
-
-  /* ---------- Countdown ---------- */
-  var TERMINE = [['🌑', 'Längste Nacht (Wintersonnenwende)', '2026-12-21'], ['🎄', 'Heiligabend', '2026-12-24'], ['🎆', 'Silvester', '2026-12-31'],
-    ['☄️', 'Quadrantiden-Maximum (Nacht 3./4.1.)', '2027-01-03'], ['🎭', 'Faschingsdienstag', '2027-02-09'], ['🌷', 'Frühlingsanfang', '2027-03-20'], ['⛷️', 'Geplantes Saisonende Skigebiet', '2027-04-04'], ['🐦', 'Ende Betretungsverbot Wildschutzgebiete', '2027-07-14']];
-  function countdown() {
-    if (!$('cd-liste')) return;
-    var h = new Date(); h.setHours(0, 0, 0, 0);
-    $('cd-liste').innerHTML = TERMINE.map(function (t) {
-      var d = new Date(t[2] + 'T00:00:00'), n = Math.round((d - h) / 864e5), vorbei = n < 0;
-      return '<div style="display:flex;gap:10px;align-items:center;background:' + (n === 0 ? '#fef3c7' : '#fff') + ';border:1px solid #e2e8f0;border-radius:12px;padding:8px 12px;' + (vorbei ? 'opacity:.45;' : '') + '">' +
-        '<span style="font-size:1.5rem;">' + t[0] + '</span><span style="flex:1;"><strong>' + t[1] + '</strong><br><span style="font-size:.8rem;color:#64748b;">' + d.toLocaleDateString('de-DE', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) + '</span></span>' +
-        '<span style="font-size:1.3rem;font-weight:800;color:#1e3a8a;min-width:70px;text-align:right;">' + (vorbei ? 'vorbei' : n === 0 ? 'heute!' : n === 1 ? 'morgen' : 'in ' + n + ' T.') + '</span></div>';
-    }).join('');
-  }
-  countdown();
 
   /* ---------- Notfallkarte drucken ---------- */
   if ($('nk-druck')) $('nk-druck').addEventListener('click', function () { document.body.classList.add('nur-notfall'); window.print(); setTimeout(function () { document.body.classList.remove('nur-notfall'); }, 500); });
