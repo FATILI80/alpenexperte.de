@@ -11,7 +11,7 @@ KAPITEL=[
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
  ('k-erleben','🦌 Erleben &amp; Natur','Ruhezeiten der Wildtiere, Spuren bestimmen, Fotolicht, Winterabend planen',['ruhezeiten','spuren','fotolicht','abendplan'],False),
  ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte',['alltag'],False),
- ('k-labor','🔬 Winter-Labor','Schneekristall, Rodelbahnen im Vergleich',['labor'],False),
+ ('k-labor','🔬 Winter-Labor','Schneekristall, Rodelbahnen, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Schneemann',['labor'],False),
  ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Kälte-Notfall, Hangneigung, Schneedecke, Lawine und Notruf, Ausrüstung',['notfallkarte','lawinenwissen','lawine','ausruestung','mehr'],False),
 ]
 NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
@@ -181,6 +181,7 @@ LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<p id="r-stand" style="font-weight:700;color:#312e81;margin:8px 0 4px;"></p><div id="r-liste" style="max-height:520px;overflow-y:auto;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Daten: rodelfuehrer.de, Übersicht „Rodelbahnen in Bayern und Österreich“ (Stand November 2026); Söll: SkiWelt. Gefälle = Höhenmeter ÷ Länge, ein Mittelwert – einzelne Stellen sind steiler. Zustand und Betrieb vorher prüfen. Mehr auf <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a>.</p></div>'
  '<script>window.RODELBAHNEN='+_RB+';</script><script src="/js/winter-labor.js?v=20261220c" defer></script><script src="/js/winter-plus.js?v=20261220d" defer></script><script src="/js/winter-paket3.js?v=20261220c" defer></script></section>')
+LABOR = LABOR[:-len('</section>')] + open('routing/winter_labor_extra.html', encoding='utf-8').read() + '</section>'
 
 ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-titel','🧰 Winter-Alltag: Schneelast und Handy-Akku')+
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
