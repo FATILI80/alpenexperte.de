@@ -82,6 +82,7 @@ teile.append(f'<section aria-labelledby="unterwegs" style="{W}">' + H2('unterweg
              + werkzeug('/content/panorama/index.html', '🏔️', 'Welcher Berg ist das?', 'Rundumblick von der Alm mit allen sichtbaren Gipfeln.')
              + werkzeug('/content/postkarte/index.html', '💌', 'Alm-Postkarte', 'Bild wählen, Gruß schreiben, per WhatsApp teilen.')
              + werkzeug('/content/entdecker/index.html', '🔎', 'Entdeckerpass für Kinder', 'Zwölf Dinge finden – mit Urkunde zum Ausdrucken.')
+             + werkzeug('/content/werkzeuge/index.html', '🧰', 'Werkzeugkasten', 'Lawinenlage, Mondschein-Planer, Höhenmesser, ISS und mehr.')
              + '</div></section>')
 
 teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-hand', '⭐ Aus erster Hand', 'Das hier kommt nicht aus dem Reiseführer.')
