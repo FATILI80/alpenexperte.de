@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet pillow numpy rasterio && python3 scripts/daten_ae4.py
+      - run: pip install --quiet pillow numpy rasterio && mkdir -p /tmp/z && python3 scripts/zusatzlog.py /tmp/z && python3 scripts/zusatzlog.py /tmp/z && head -5 /tmp/z/inversion.csv && wc -l /tmp/z/*.csv && cat /tmp/z/lawine.csv
       - name: Daten in Branch ablegen
         run: |
           git config user.name "github-actions[bot]"
