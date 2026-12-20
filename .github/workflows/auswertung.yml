@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
-      - run: pip install --quiet pillow numpy rasterio && python3 scripts/daten_ae.py
+      - run: pip install --quiet pillow numpy rasterio && python3 scripts/tirol_disc.py
       - name: Daten in Branch ablegen
         run: |
           git config user.name "github-actions[bot]"
