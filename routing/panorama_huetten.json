@@ -1,5 +1,5 @@
 {
-"quelle": "OpenStreetMap-Mitwirkende (ODbL), Höhe Copernicus GLO-30; Auswertung 19.12.2026",
+"quelle": "OpenStreetMap-Mitwirkende (ODbL), Höhe Copernicus GLO-30; Auswertung 19.12.2026; Nachtrag 20.12.2026 (Walleralm, Wendelsteinalm, Riederstein, Schwaigeralm)",
 "huetten": [
 {
 "id": "schliersbergalm",
@@ -37,11 +37,25 @@
 "hg": 1730
 },
 {
+"id": "wendelsteinalm",
+"n": "Wendelsteinalm",
+"az": 76.3,
+"d": 12.37,
+"hg": 1420
+},
+{
 "id": "dav-haus-spitzingsee",
 "n": "DAV-Haus Spitzingsee",
 "az": 91.5,
 "d": 2.15,
 "hg": 1127
+},
+{
+"id": "walleralm",
+"n": "Walleralm",
+"az": 93.0,
+"d": 13.79,
+"hg": 1413
 },
 {
 "id": "schoenfeldhuette",
@@ -170,6 +184,13 @@
 "hg": 1119
 },
 {
+"id": "schwaigeralm",
+"n": "Schwaigeralm",
+"az": 236.8,
+"d": 8.63,
+"hg": 818
+},
+{
 "id": "altes-wallberghaus",
 "n": "Altes Wallberghaus",
 "az": 251.5,
@@ -224,6 +245,13 @@
 "az": 304.9,
 "d": 1.4,
 "hg": 1354
+},
+{
+"id": "riederstein",
+"n": "Berggasthaus Riederstein am Galaun",
+"az": 306.8,
+"d": 6.17,
+"hg": 1069
 },
 {
 "id": "neureuth",
