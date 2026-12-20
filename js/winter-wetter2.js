@@ -32,10 +32,21 @@
       'Bei Föhn: warm, trocken, sehr klare Sicht – aber Sturmböen am Grat und schneller Schneeumbau.</p>';
   }).catch(function () { $('fo-out').innerHTML = FEHL; });
 
+  /* ---------- Messabgleich Schneehöhe (LfU-Messstelle Spitzingsee, 1.100 m) ---------- */
+  var MESS = ($('bt-box') || $('tw-box') || $('sh-box')) ? fetch('/api/brecherspitz').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+    var S = d && d.schnee || []; if (!S.length) return null;
+    var v = S.map(function (x) { return x.wert; }).slice(0, 4);
+    for (var i = 1; i < v.length; i++) if (Math.abs(v[i] - v[i - 1]) > 30) return null; // Sprung = Messstörung
+    return v[0] >= 0 && v[0] < 500 ? S[0] : null;
+  }).catch(function () { return null; }) : Promise.resolve(null);
+  var QS = '<div style="font-size:.8rem;color:#64748b;margin-top:6px;">';
+
   /* ---------- Firstalm 7 Tage: bester Tag + Tauwetter ---------- */
-  if ($('bt-box') || $('tw-box')) hol(OM + 'latitude=47.6701&longitude=11.854&elevation=1375&daily=sunshine_duration,wind_gusts_10m_max,snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min&hourly=snow_depth&forecast_days=7&timezone=Europe%2FBerlin').then(function (j) {
-    var d = j.daily, n = d.time.length, sd = j.hourly.snow_depth;
-    var schnee = d.time.map(function (_, i) { var a = sd.slice(i * 24, i * 24 + 24).filter(function (v) { return v != null; }); return a.length ? Math.max.apply(null, a) * 100 : 0; });
+  if ($('bt-box') || $('tw-box')) hol(OM + 'latitude=47.6701&longitude=11.854&elevation=1375&daily=sunshine_duration,wind_gusts_10m_max,snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min&hourly=snow_depth&forecast_days=7&timezone=Europe%2FBerlin').then(function (j) { return MESS.then(function (sm) { return [j, sm]; }); }).then(function (a) {
+    var j = a[0], sm = a[1], d = j.daily, n = d.time.length, sd = j.hourly.snow_depth, korr = 0;
+    if (sm) { var ki = j.hourly.time.indexOf(sm.zeit); if (ki < 0) ki = 0; korr = Math.max(0, sm.wert - (sd[ki] || 0) * 100); }
+    var schnee = d.time.map(function (_, i) { var a = sd.slice(i * 24, i * 24 + 24).filter(function (v) { return v != null; }); return (a.length ? Math.max.apply(null, a) * 100 : 0) + korr; });
+    window.__wwKorr = sm ? korr : null;
     // bester Tag (eigene Punkte-Regel)
     var pkt = d.time.map(function (_, i) {
       var sonne = (d.sunshine_duration[i] || 0) / 3600, p = Math.min(40, sonne * 5);
@@ -60,7 +71,7 @@
       if (best > 0 && d.snowfall_sum[best - 1] >= 5) gr.push(z(d.snowfall_sum[best - 1]) + ' cm Neuschnee vom Vortag');
       if (d.wind_gusts_10m_max[best] < 40) gr.push('wenig Wind');
       $('bt-liste').innerHTML = html;
-      $('bt-out').innerHTML = '🏆 <strong>' + tag(d.time[best]) + '</strong> sieht nach dem besten Wintertag der Woche aus' + (gr.length ? ': ' + gr.join(', ') : '') + '.';
+      $('bt-out').innerHTML = '🏆 <strong>' + tag(d.time[best]) + '</strong> sieht nach dem besten Wintertag der Woche aus' + (gr.length ? ': ' + gr.join(', ') : '') + '.' + (window.__wwKorr != null ? QS + 'Schneehöhe mit Messabgleich (LfU-Messstelle Spitzingsee, 1.100 m); Prognose vom Modell.</div>' : '');
     }
     if ($('tw-box')) {
       var warn = [];
@@ -78,14 +89,17 @@
 
   /* ---------- Schneehöhen im Vergleich (Modell) ---------- */
   var ORTE = [['Obere Firstalm', 47.6701, 11.854, 1375], ['Stümpfling', 47.6567, 11.8556, 1500], ['Sudelfeld', 47.6747, 12.0472, 1450], ['Brauneck', 47.6638, 11.5240, 1550], ['Garmisch Kreuzeck', 47.4570, 11.0870, 1650], ['Kitzbühel Hahnenkamm', 47.4250, 12.3630, 1660], ['Zugspitzplatt', 47.4100, 10.9800, 2600]];
-  if ($('sh-box')) hol(OM + 'latitude=' + ORTE.map(function (o) { return o[1]; }).join(',') + '&longitude=' + ORTE.map(function (o) { return o[2]; }).join(',') + '&elevation=' + ORTE.map(function (o) { return o[3]; }).join(',') + '&current=snow_depth&timezone=Europe%2FBerlin').then(function (j) {
+  if ($('sh-box')) hol(OM + 'latitude=' + ORTE.map(function (o) { return o[1]; }).join(',') + '&longitude=' + ORTE.map(function (o) { return o[2]; }).join(',') + '&elevation=' + ORTE.map(function (o) { return o[3]; }).join(',') + '&current=snow_depth&timezone=Europe%2FBerlin').then(function (j) { return MESS.then(function (sm) { return [j, sm]; }); }).then(function (a) {
+    var j = a[0], sm = a[1];
     if (!Array.isArray(j)) j = [j];
-    var v = j.map(function (o) { return Math.round((o.current.snow_depth || 0) * 100); }), mx = Math.max(50, Math.max.apply(null, v));
+    var v = j.map(function (o) { return Math.round((o.current.snow_depth || 0) * 100); });
+    var mod0 = v[0]; if (sm) v[0] = Math.max(v[0], Math.round(sm.wert));
+    var mx = Math.max(50, Math.max.apply(null, v));
     $('sh-grafik').innerHTML = ORTE.map(function (o, i) {
       var eig = i === 0;
       return '<div style="display:grid;grid-template-columns:minmax(110px,1fr) 2fr 52px;gap:8px;align-items:center;margin:5px 0;' + (eig ? 'font-weight:800;' : '') + '"><span style="font-size:.88rem;">' + (eig ? '⭐ ' : '') + o[0] + ' <span style="color:#64748b;font-weight:400;font-size:.75rem;">' + z(o[3]) + ' m</span></span>' +
         '<div style="background:#e2e8f0;border-radius:8px;height:18px;"><div style="height:18px;border-radius:8px;background:linear-gradient(90deg,#bae6fd,#0284c7);width:' + (v[i] / mx * 100) + '%;"></div></div><span style="text-align:right;">' + v[i] + ' cm</span></div>';
-    }).join('');
+    }).join('') + QS + (sm ? '⭐ Obere Firstalm: gemessen an der LfU-Messstelle Spitzingsee (1.100 m, ' + sm.zeit.slice(11, 16) + ' Uhr: ' + Math.round(sm.wert) + ' cm; das Modell allein sagt ' + mod0 + ' cm). Alle anderen Orte: Modellwerte ohne Messabgleich – das Modell liegt bei Schneehöhen oft deutlich zu niedrig.' : 'Alle Werte vom Modell, ohne Messabgleich (Messwert gerade nicht verfügbar).') + ' Quelle Messung: Bayerisches Landesamt für Umwelt (CC BY 4.0).</div>';
   }).catch(function () { $('sh-grafik').innerHTML = FEHL; });
 
   /* ---------- Wildtier-Ruhezeiten (Dämmerung) ---------- */
