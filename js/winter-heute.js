@@ -174,7 +174,18 @@
       'Modellwerte in groben Stufen (cm). Bei Nordstau fällt an der Alm oft deutlich mehr als vorhergesagt.</p>';
   }
 
-  function inversion(j) {
+  function invMess(d) {
+    // Gemessene Schichtung: Spitzingsee Freiland 1 (1.100 m) gegen Brecherspitz (1.625 m), gleiche Messstunde
+    var A = d && d.temp_see || [], B = d && d.temperatur || [], a = null, b = null;
+    for (var i = 0; i < A.length && !b; i++) for (var k = 0; k < B.length; k++) if (B[k].zeit === A[i].zeit) { a = A[i]; b = B[k]; break; }
+    if (!a || Date.now() - new Date(a.zeit).getTime() > 4 * 3600e3) return '';
+    var diff = b.wert - a.wert, txt;
+    if (diff > 0.3) txt = '🔁 <strong>Inversion gemessen:</strong> Am Brecherspitz ist es ' + z(diff, 1) + ' °C <em>wärmer</em> als am Spitzingsee. Normal wäre es oben rund 3,4 °C kälter.';
+    else if (diff > -1.5) txt = '➖ <strong>Kaum Abkühlung nach oben</strong> (' + z(diff, 1).replace('-', '−') + ' °C auf 525 m): stabile Luft, normal wären rund −3,4 °C.';
+    else txt = '↘️ <strong>Normale Schichtung gemessen:</strong> oben ' + z(-diff, 1) + ' °C kälter (normal rund 3,4 °C auf 525 m).';
+    return '<p style="font-size:.95rem;margin:0 0 10px;background:#ecfeff;border:1px solid #a5f3fc;border-radius:10px;padding:8px 12px;">📡 Gemessen um ' + a.zeit.slice(11) + ' Uhr: Spitzingsee (1.100 m) <strong>' + z(a.wert, 1) + ' °C</strong> · Brecherspitz (1.625 m) <strong>' + z(b.wert, 1) + ' °C</strong>.<br>' + txt + '</p>';
+  }
+  function inversion(j, d) {
     var jetzt = new Date(), key = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0') + 'T' + String(jetzt.getHours()).padStart(2, '0') + ':00';
     var i = j[1].hourly.time.indexOf(key); if (i < 0) i = 0;
     var T = j.map(function (o) { return o.hourly.temperature_2m[i]; }), L = j.map(function (o) { return o.hourly.cloud_cover_low[i]; });
@@ -184,11 +195,11 @@
     var nebelBand = nebel ? '<rect x="0" y="' + y(1150) + '" width="' + W + '" height="' + (y(700) - y(1150)) + '" fill="#e5e7eb" opacity=".8"/><text x="150" y="' + (y(950)) + '" font-size="13" fill="#475569" font-weight="700">Nebel / Hochnebel im Tal</text>' : '';
     var sonne = inv || nebel ? '<circle cx="300" cy="38" r="18" fill="#facc15"/><g stroke="#facc15" stroke-width="3">' +
       [0, 45, 90, 135, 180, 225, 270, 315].map(function (a) { var r = a * Math.PI / 180; return '<line x1="' + (300 + Math.cos(r) * 24) + '" y1="' + (38 + Math.sin(r) * 24) + '" x2="' + (300 + Math.cos(r) * 32) + '" y2="' + (38 + Math.sin(r) * 32) + '"/>'; }).join('') + '</g>' : '';
-    $('wh-inversion').innerHTML = profil(sonne + nebelBand + ortMarken(T.map(farbe), T.map(function (t) { return z(t, 1) + ' °C'; }))) +
+    $('wh-inversion').innerHTML = invMess(d) + profil(sonne + nebelBand + ortMarken(T.map(farbe), T.map(function (t) { return z(t, 1) + ' °C'; }))) +
       '<p style="font-size:.95rem;margin:8px 0 0;">' + (inv ? '🔁 <strong>Inversion:</strong> Oben ist es gerade wärmer als im Tal. Normal wäre an der Firstalm etwa ' + z(soll1, 1) + ' °C (0,65 °C kälter je 100 m) – gemeldet sind ' + z(T[1], 1) + ' °C.' :
         '↘️ <strong>Normale Schichtung:</strong> Es wird nach oben kälter, wie üblich (rund 0,65 °C je 100 m).') +
       (nebel ? ' ☁️ Im Tal tiefe Wolken (' + z(L[0]) + ' %), an der Alm kaum (' + z(L[1]) + ' %) – gute Chance auf <strong>Sonne über dem Nebelmeer</strong>.' : '') +
-      ' <span style="color:#64748b;">Stand ' + j[1].hourly.time[i].slice(11) + ' Uhr, Modellwerte.</span></p>';
+      ' <span style="color:#64748b;">Grafik: Stand ' + j[1].hourly.time[i].slice(11) + ' Uhr, Modellwerte für Schliersee, Firstalm und Rotwand.</span></p>';
   }
 
   function schneeMess(d) {
@@ -213,7 +224,7 @@
     }
     $('wh-drei').innerHTML = '<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.92rem;min-width:520px;"><thead><tr style="background:#e0f2fe;">' +
       '<th style="text-align:left;padding:8px;">Tag (9–17 Uhr)</th><th style="text-align:left;padding:8px;">Temperatur Alm</th><th style="text-align:left;padding:8px;">Schnee (Neuschnee)</th><th style="padding:8px;">🛷</th><th style="padding:8px;">👣</th><th style="padding:8px;">🎿</th></tr></thead><tbody>' + zeilen + '</tbody></table></div>';
-    schneegrenze(j); neuschnee(j); inversion(j); messung(j, d, sm);
+    schneegrenze(j); neuschnee(j); inversion(j, d); messung(j, d, sm);
     var schneit = (j[1].hourly.snowfall || []).some(function (v, i) { return v > 0.2 && j[1].hourly.time[i].slice(0, 10) === j[1].daily.time[0]; });
     if (schneit) flocken();
   }
