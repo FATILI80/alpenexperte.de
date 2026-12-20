@@ -10,6 +10,14 @@
     $('rw-mond').innerHTML = '🌙 Mond heute um 20 Uhr: <strong>' + z(ill) + ' % beleuchtet</strong>, ' + (hor.altitude > 0 ? z(hor.altitude) + '° über dem Horizont' : 'unter dem Horizont') + ' (berechnet).';
   }
   if (typeof Astronomy === 'undefined') window.addEventListener('load', mond); else mond();
+  function gemessen(box) { // Messwerte Spitzingsee (1.100 m) vor dem Modell – LfU über /api/brecherspitz
+    fetch('/api/brecherspitz').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      var S = d && d.schnee || [], T = d && d.temp_see || [], s0 = S[0], t0 = T[0], teile = [];
+      if (s0 && s0.wert >= 0 && s0.wert < 500) teile.push(z(s0.wert) + ' cm Schnee');
+      if (t0) teile.push(z(t0.wert, 1) + ' °C');
+      if (teile.length) box.insertAdjacentHTML('afterbegin', '📡 <strong>Gemessen am Spitzingsee (1.100 m):</strong> ' + teile.join(', ') + ' (' + (t0 || s0).zeit.slice(11) + ' Uhr). An der Alm, 275 m höher, liegt meist mehr Schnee.<br>');
+    }).catch(function () {});
+  }
   var b = $('rw-laden'); if (!b) return;
   b.addEventListener('click', function () {
     var box = $('rw-wetter'); box.textContent = 'lädt …';
@@ -22,7 +30,7 @@
         else if (rg >= 0.5) hinweis.push(tmax > 0.5 ? '🌧️ Regen möglich (' + z(rg, 1) + ' mm), Bahn kann weich oder nass werden' : '🌨️ Niederschlag möglich (' + z(rg, 1) + ' mm)');
         if (g >= 50) hinweis.push('💨 Böen bis ' + z(g) + ' km/h');
         if (gf <= -10) hinweis.push('🥶 gefühlt bis ' + z(gf) + ' °C – warm anziehen');
-        box.innerHTML = '🌡️ ' + z(tmin) + ' bis ' + z(tmax) + ' °C (gefühlt bis ' + z(gf) + ' °C) · Böen bis ' + z(g) + ' km/h' + (hinweis.length ? '<br>' + hinweis.join(' · ') : '<br>✅ Trocken laut Modell.');
-      }).catch(function () { box.innerHTML = 'Wetter konnte nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.'; });
+        box.innerHTML = 'Laut Modell für 17–22 Uhr an der Alm: 🌡️ ' + z(tmin) + ' bis ' + z(tmax) + ' °C (gefühlt bis ' + z(gf) + ' °C) · Böen bis ' + z(g) + ' km/h' + (hinweis.length ? '<br>' + hinweis.join(' · ') : '<br>✅ Trocken laut Modell.'); gemessen(box);
+      }).catch(function () { box.innerHTML = 'Wetter konnte nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.'; gemessen(box); });
   });
 })();

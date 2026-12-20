@@ -1,18 +1,21 @@
 #!/usr/bin/env python3
 """Baut den Inhalt von content/winter/index.html neu (Gravel-Schema: Sprungmenü, Bildkarten, Quellen).
 Kopf und Footer der Seite bleiben erhalten. Alle Zahlen mit Quelle."""
-import re, html
+import re, html, json
 F='content/winter/index.html'
 E=lambda t: html.escape(t, quote=False)
 
 KAPITEL=[
- ('k-live','❄️ Heute &amp; live','Messwerte Brecherspitz, Ampel, Schneefallgrenze, Neuschnee, Nebelmeer, Föhn, Tauwetter',['heute','wetter-plus'],True),
+ ('k-live','❄️ Heute &amp; live','Messwerte Brecherspitz und Spitzingsee, Ampel, Schneefallgrenze, Neuschnee, Inversion, Föhn, Tauwetter',['heute','wetter-plus'],True),
  ('k-rechner','🧮 Rechner für den Wintertag','Kälte, Aufstieg, Umkehrzeit, Packliste, Hütten heute, Rodelwetter',['rechner'],False),
  ('k-touren','🎿 Touren, Pisten &amp; Loipen','Skitouren, Schneeschuh, Rodeln, Skigebiet, Langlauf',['skitouren','schneeschuh','rodeln','skigebiet','langlauf'],False),
- ('k-erleben','🦌 Erleben &amp; Natur','Ruhezeiten der Wildtiere, Spuren bestimmen, Fotolicht, Winterabend planen',['ruhezeiten','spuren','fotolicht','abendplan'],False),
- ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte',['alltag'],False),
- ('k-labor','🔬 Winter-Labor','Schneekristall, Rodelbahnen, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Schneemann',['labor'],False),
+ ('k-erleben','🦌 Erleben &amp; Natur','Ruhezeiten der Wildtiere, Winterabend planen – und das Winter-Wissen',['ruhezeiten','abendplan','winter-wissen'],False),
  ('k-sicher','⚠️ Sicherheit &amp; Ausrüstung','Kälte-Notfall, Hangneigung, Schneedecke, Lawine und Notruf, Ausrüstung',['notfallkarte','lawinenwissen','lawine','ausruestung','mehr'],False),
+]
+KAPITEL_W=[
+ ('k-natur','🐾 Spuren &amp; Fotolicht','Spuren im Schnee bestimmen, goldene und blaue Stunde',['spuren','fotolicht'],True),
+ ('k-alltag','🧰 Winter-Alltag','Schneelast, Handy-Akku in der Kälte, Wachs',['alltag'],False),
+ ('k-labor','🔬 Winter-Labor','Schneekristall, Rodelbahnen, Kunstschnee, Carving, Schneeschuh, Rodel-Physik, Schneemann',['labor'],False),
 ]
 NAV=[('#'+k[0],k[1].replace('&amp;','&')) for k in KAPITEL]+[('#quellen','📚 Quellen')]
 
@@ -167,7 +170,7 @@ def regler(id_,lbl,mn,mx,st,wert): return f'<label style="{LBL}" for="{id_}">{lb
 LABOR=('<section id="labor" style="scroll-margin-top:140px;">'
  '<div style="background:linear-gradient(135deg,#312e81,#0f172a);border-radius:16px;padding:18px 20px;color:#fff;margin:34px 0 12px;"><h2 style="margin:0 0 6px;color:#fff;">🔬 Winter-Labor: Schneekristall und Rodelbahnen</h2>'
  '<p style="margin:0;color:#c7d2fe;">Wie Schneekristalle entstehen – und welche Rodelbahn in der Region zu euch passt.</p></div>'
- '<p style="margin:0 0 12px;">📊 Wie schneereich waren die letzten 20 Winter am Spitzingsee? <a href="/wetter-webcams.html#langzeit-schnee">Gemessen über die Jahre →</a></p>'
+ '<p style="margin:0 0 12px;">📊 Wie schneereich waren die letzten 20 Winter am Spitzingsee? <a href="/content/klima/#langzeit-schnee">Gemessen über die Jahre →</a></p>'
  '<style>.x-wachsen{transform-origin:center;animation:xw .9s ease-out}@keyframes xw{from{transform:scale(.2) rotate(-30deg);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.x-wachsen{animation:none}}</style>'
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px;">'
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#312e81;">❄️ Schneekristall-Former</h3>'+regler('x-t','Temperatur in der Wolke',-35,0,1,-15)+regler('x-s','Luftfeuchte (Übersättigung)',0,2,1,2)+
@@ -245,6 +248,7 @@ ABENDPLAN=('<section id="abendplan" style="scroll-margin-top:140px;">'+H2('abend
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div>'
  '<script src="/js/winter-paket4.js?v=20261220c" defer></script></section>')
 
+WISSEN_KACHEL=('<section id="winter-wissen" style="scroll-margin-top:140px;">'+H2('winter-wissen-titel','🔬 Winter-Wissen: Spuren, Fotolicht, Alltag und Labor')+'<a href="/content/winter/wissen.html" style="display:block;background:#fff;border:2px solid #14532d;border-radius:12px;padding:14px 16px;text-decoration:none;color:#1f2933;">''<strong style="color:#14532d;font-size:1.05rem;">Zum Winter-Wissen →</strong><br><span style="font-size:.92rem;">Spuren im Schnee bestimmen, goldene und blaue Stunde, Schneelast aufs Dach, Handy-Akku und Wachs, dazu das Winter-Labor mit Schneekristall, Rodel- und Carving-Physik.</span></a></section>')
 body=[]
 body.append('<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">')
 body.append('<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Winter-Guide</span></nav>')
@@ -271,13 +275,10 @@ body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skig
 body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen an den <strong>Valepper Almen</strong>: die Valepper-Almen-Loipe ist rund 6,5 km lang, startet am Roßkopfweg (ca. 1.100 m), ist klassisch und für Skating gespurt und läuft teils entlang der Roten Valepp. Das Langlaufzentrum liegt an der Albert-Link-Hütte. '
             'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(RUHE)
-body.append(SPUREN)
-body.append(FOTO)
 body.append(ABENDPLAN)
-body.append(ALLTAG)
-body.append(LABOR)
+body.append(WISSEN_KACHEL)
 body.append(NOTFALL)
-body.append(LAWWISSEN)
+body.append(LAWWISSEN+'<script src="/js/winter-paket3.js?v=20261220c" defer></script>')
 body.append(H2('lawine','⚠️ Lawine &amp; Notruf')+LAW)
 body.append(H2('mehr','📖 Weitere Winterthemen')+'<ul style="line-height:1.8;">'
             '<li><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></li>'
@@ -317,7 +318,26 @@ WERB=('<div style="background:linear-gradient(135deg,#0c4a6e,#1e3a8a);border-rad
  '</div><p style="margin:12px 0 0;font-size:.8rem;color:rgba(255,255,255,0.75);">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Für dich ändert sich der Preis nicht.</p></div>\n')
 tail=re.sub(r'<div style="background:linear-gradient\(135deg,#1c2826,#283835\).*?(?=<footer)',lambda m:WERB,tail,count=1,flags=re.S)
 head=re.sub(r'(<meta name="description"\s+content=")[^"]*(")',lambda m:m.group(1)+'Winter am Spitzingsee: Skitouren, Schneeschuh- und Winterwanderungen, Rodeln, Skigebiet und Loipen – Tourdaten mit Quellen, geschrieben von der Oberen Firstalm.'+m.group(2),head,count=1)
-open(F,'w',encoding='utf-8').write(head+'\n'.join(body)+tail)
+_moved=set(re.findall(r'\bid="([^"]+)"',SPUREN+FOTO+ALLTAG+LABOR))|{'k-alltag','k-labor'}
+_umleit='<script>(function(){var h=location.hash.slice(1),m='+json.dumps(sorted(_moved))+';if(h&&m.indexOf(decodeURIComponent(h))>=0)location.replace("/content/winter/wissen.html#"+h);})();</script>'
+open(F,'w',encoding='utf-8').write(head+'\n'.join(body).replace('</article></main>',_umleit+'</article></main>',1)+tail)
+wb=['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
+ '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <a href="/content/winter/index.html">Winter-Guide</a> › <span aria-current="page">Winter-Wissen</span></nav>',
+ '<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🔬 Winter-Wissen am Spitzing</h1><p style="font-size:1.08rem;color:#1f2933;margin:0;">Spuren im Schnee, das beste Fotolicht, Schneelast, Akku und Wachs – und das Winter-Labor zum Ausprobieren. Das Wetter von heute und die Touren stehen im <a href="/content/winter/index.html">Winter-Guide</a>.</p></header>',
+ SPUREN, FOTO.replace('</section>','<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/winter-paket4.js?v=20261220c" defer></script></section>',1), ALLTAG, LABOR,
+ '<p style="margin-top:22px;"><a href="/content/winter/index.html">← Zurück zum Winter-Guide</a></p>', '</article></main>']
+wb=kapitel.gliedern(wb,KAPITEL_W)
+WT='Winter-Wissen am Spitzing: Spuren, Fotolicht, Schneelast, Labor | alpenexperte.de'
+WD='Spuren im Schnee bestimmen, goldene und blaue Stunde an der Oberen Firstalm, Schneelast, Handy-Akku und Wachs – und das Winter-Labor mit Schnee- und Rodelphysik.'
+wh=re.sub(r'<title>.*?</title>','<title>'+WT.replace('&','&amp;')+'</title>',head,count=1,flags=re.S)
+for prop in ('name="description"','property="og:description"','name="twitter:description"'):
+    wh=re.sub(r'(<meta '+prop+r'\s+content=")[^"]*(")',lambda m:m.group(1)+WD+m.group(2),wh)
+for prop in ('property="og:title"','name="twitter:title"'):
+    wh=re.sub(r'(<meta '+prop+r'\s+content=")[^"]*(")',lambda m:m.group(1)+WT.replace('&','&amp;')+m.group(2),wh)
+wh=re.sub(r'(<link rel="canonical" href=")[^"]*(")',r'\1https://alpenexperte.de/content/winter/wissen.html\2',wh)
+wh=re.sub(r'(<meta property="og:url" content=")[^"]*(")',r'\1https://alpenexperte.de/content/winter/wissen.html\2',wh)
+wh=re.sub(r'<script type="application/ld\+json">.*?</script>','',wh,flags=re.S)
+open('content/winter/wissen.html','w',encoding='utf-8').write(wh+'\n'.join(wb)+tail)
 print('ok', len(head+''.join(body)+tail))
 
 import seo_inject; seo_inject.main()

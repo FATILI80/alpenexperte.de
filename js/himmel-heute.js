@@ -151,8 +151,16 @@
       else if (wolken > 60) kopf = '🔴 Eher nicht: zu viele Wolken.';
       else kopf = '🟡 Bedingt' + (wolken >= 30 ? ' (Wolken)' : '') + (mondStoert ? ' (Mond)' : '') + '.';
     }
-    urteil.innerHTML = '<strong>' + kopf + '</strong><br>' + grund.join('<br>');
+    urteil.innerHTML = '<strong>' + kopf + '</strong><br>' + grund.join('<br>') + (MESS_TXT ? '<br><span style="font-size:.92em;">' + MESS_TXT + '</span>' : ''); URTEIL_DA = true;
   }
+  var MESS_TXT = '', URTEIL_DA = false;
+  // Gemessen vor Modell: steckt der Brecherspitz (1.625 m) gerade in Wolken? (LfU-Station, über /api/brecherspitz)
+  if (typeof fetch === 'function' && urteil) fetch('/api/brecherspitz').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+    var F = d && d.feuchte || [], f = F[0]; if (!f || Date.now() - new Date(f.zeit).getTime() > 3 * 3600e3) return;
+    var txt = f.wert >= 97 ? '📡 Gemessen um ' + f.zeit.slice(11) + ' Uhr: Der Brecherspitz steckt gerade in Wolken (Luftfeuchte ' + Math.round(f.wert) + ' %). Ein Blick auf die <a href="/wetter-webcams.html#webcams" style="color:#93c5fd;">Webcam der Firstalm</a> zeigt, ob auch die Alm im Nebel liegt.'
+      : f.wert <= 85 ? '📡 Gemessen um ' + f.zeit.slice(11) + ' Uhr: Am Brecherspitz ist die Luft trocken (' + Math.round(f.wert) + ' %) – kein Nebel am Gipfel.' : '';
+    MESS_TXT = txt; if (txt && URTEIL_DA) urteil.insertAdjacentHTML('beforeend', '<br><span style="font-size:.92em;">' + txt + '</span>');
+  }).catch(function () {});
   var fmt = new Intl.DateTimeFormat('sv-SE', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', hourCycle: 'h23' });
   function schluessel(d) { var s = fmt.format(d); return s.replace(' ', 'T').slice(0, 13) + ':00'; }
   var gesamtDunkel = (dunkelE.getTime() - dunkelA.getTime()) / 3600e3;

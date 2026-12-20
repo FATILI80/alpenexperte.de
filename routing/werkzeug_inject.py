@@ -50,7 +50,7 @@ BERGWETTER = f'''<section id="bergwetter-check" style="{BOX}"><h2 style="color:#
 <small style="display:block;color:#4b5563;margin-top:6px;">„Inversion“ heißt: oben wärmer als im Tal, oft mit Nebel im Tal und Sonne auf der Höhe. Das Modell erkennt das nicht immer; die Webcams zeigen es sicher.</small></section>
 <script src="/js/kategorie-werkzeuge.js?v=4" defer></script>'''
 
-ZIELE = {'wetter-webcams.html': BERGWETTER, 'content/wandern/index.html': GEWITTER.replace('?v=1', '?v=3'), 'content/fauna/index.html': JETZT, 'content/klettern/index.html': GEWITTER, 'content/layering/index.html': KLEIDUNG,
+ZIELE = {'content/wandern/index.html': GEWITTER.replace('?v=1', '?v=3'), 'content/fauna/index.html': JETZT, 'content/klettern/index.html': GEWITTER, 'content/layering/index.html': KLEIDUNG,
          'content/sicherheit/index.html': NOTFALL, 'packlisten.html': PACK}
 
 
