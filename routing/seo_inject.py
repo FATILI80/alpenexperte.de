@@ -217,6 +217,7 @@ def _wz():
 _alt_main = main
 def main():
     _alt_main(); _wz()
+    import amazon_hinweis_inject; amazon_hinweis_inject.main()
     import rtab_inject; rtab_inject.main()
     import css_build; css_build.main()
 

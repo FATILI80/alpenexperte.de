@@ -24,7 +24,7 @@
             else { txt = '✅ Kein Gewitter im Modell (CAPE bis ' + z(g.capeMax) + ' J/kg).'; farbe = '#166534'; }
             var dt = new Date(tag + 'T12:00');
             return '<div style="border-left:5px solid ' + farbe + ';background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0;"><strong>' + (n ? 'Morgen, ' + dt.getDate() + '.' + (dt.getMonth() + 1) + '.' : 'Heute') + ':</strong> ' + txt + '</div>';
-          }).join('');
+          }).join('') + '<div style="font-size:.8rem;color:#6b7280;margin-top:4px;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</div>';
         }).catch(function () { out.innerHTML = 'Konnte nicht geladen werden. <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>'; });
     });
   }
@@ -99,7 +99,7 @@
         txt += inv.length ? '<div>🌡️ Inversion laut Modell: oben wärmer als im Tal um ' + inv.slice(0, 6).map(function (x) { return x + ' Uhr'; }).join(', ') + (inv.length > 6 ? ' …' : '') + '</div>' : '<div>Keine Inversion im Modell: Es wird nach oben kälter.</div>';
         txt += neb.length ? '<div>☁️ Tiefer Nebel im Tal, auf der Alm frei: um ' + neb.slice(0, 6).map(function (x) { return x + ' Uhr'; }).join(', ') + '</div>' : '';
         txt += '<div>💨 Böen an der Rotwand in den nächsten 24 h bis ' + z(g) + ' km/h' + (g >= 60 ? ' – am Grat ungemütlich bis gefährlich' : '') + '.</div>';
-        out.innerHTML = txt;
+        out.innerHTML = txt + '<div style="font-size:.8rem;color:#6b7280;margin-top:4px;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</div>';
       }).catch(function () { out.textContent = 'Konnte nicht geladen werden.'; });
     });
   }
