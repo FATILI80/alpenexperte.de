@@ -1,32 +1,50 @@
 {
- "Wendelstein": {
-  "id": "DE-BY-40",
-  "start_date": null,
-  "end_date": "2021-10-01",
-  "id_alt": "BYBVA"
- },
- "Obere Firstalm": {
-  "id": "DE-BY-40",
-  "start_date": null,
-  "end_date": "2021-10-01",
-  "id_alt": "BYBVA"
- },
- "Rotwand": {
-  "id": "DE-BY-40",
-  "start_date": null,
-  "end_date": "2021-10-01",
-  "id_alt": "BYBVA"
- },
- "Brecherspitz": {
-  "id": "DE-BY-40",
-  "start_date": null,
-  "end_date": "2021-10-01",
-  "id_alt": "BYBVA"
- },
- "Wallberg": {
-  "id": "DE-BY-40",
-  "start_date": null,
-  "end_date": "2021-10-01",
-  "id_alt": "BYBVA"
- }
+ "Wendelstein": [
+  {
+   "id": "DE-BY-43",
+   "start_date": "2021-10-01",
+   "end_date": null,
+   "id_alt": null
+  }
+ ],
+ "Obere Firstalm": [
+  {
+   "id": "DE-BY-42",
+   "start_date": "2021-10-01",
+   "end_date": null,
+   "id_alt": null
+  }
+ ],
+ "Rotwand": [
+  {
+   "id": "DE-BY-42",
+   "start_date": "2021-10-01",
+   "end_date": null,
+   "id_alt": null
+  }
+ ],
+ "Brecherspitz": [
+  {
+   "id": "DE-BY-42",
+   "start_date": "2021-10-01",
+   "end_date": null,
+   "id_alt": null
+  }
+ ],
+ "Wallberg": [
+  {
+   "id": "DE-BY-42",
+   "start_date": "2021-10-01",
+   "end_date": null,
+   "id_alt": null
+  }
+ ],
+ "Benediktenwand": [
+  {
+   "id": "DE-BY-41",
+   "start_date": "2021-10-01",
+   "end_date": null,
+   "id_alt": null
+  }
+ ]
 }
