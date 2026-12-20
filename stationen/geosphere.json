@@ -1,0 +1,95 @@
+{
+ "stationen": [
+  {
+   "id": "11266",
+   "name": "ACHENKIRCH CAMPINGPLATZ",
+   "h": 931.0,
+   "km": 22.0
+  },
+  {
+   "id": "11130",
+   "name": "KUFSTEIN",
+   "h": 490.0,
+   "km": 25.4
+  },
+  {
+   "id": "11125",
+   "name": "ALPBACH",
+   "h": 929.0,
+   "km": 31.1
+  },
+  {
+   "id": "11069",
+   "name": "SOELL",
+   "h": 697.0,
+   "km": 31.9
+  },
+  {
+   "id": "11325",
+   "name": "JENBACH",
+   "h": 529.0,
+   "km": 32.2
+  },
+  {
+   "id": "11131",
+   "name": "KOESSEN",
+   "h": 588.0,
+   "km": 40.4
+  }
+ ],
+ "parameter": [
+  "DD:Windrichtung",
+  "DDX:Windrichtung der Windspitze",
+  "FF:Windgeschwindigkeit",
+  "FFAM:Arithmetisches Mittel der Windgeschwindigkeit",
+  "FFX:Windspitze",
+  "FFN_2:Anzahl der 2 Sekunden-Messwerte des Windes",
+  "GLOW:Globalstrahlung [W/m²]",
+  "P:Luftdruck",
+  "RF:Relative Feuchte",
+  "PGPM:Geopotential",
+  "PMAX:Luftdruck Maximalwert",
+  "PMIN:Luftdruck Minimalwert",
+  "PRED:Reduzierter Luftdruck",
+  "RFAM:Relative Feuchte arithmetisches Mittel",
+  "RFMAX:Relative Feuchte Maximum",
+  "RFMIN:Relative Feuchte Minimum",
+  "RR:Niederschlag der letzten 10 Minuten",
+  "RR1:Niederschlag der 1.Minute",
+  "RR10:Niederschlag der 10.Minute",
+  "RR2:Niederschlag der 2.Minute",
+  "RR3:Niederschlag der 3.Minute",
+  "RR4:Niederschlag der 4.Minute",
+  "RR5:Niederschlag der 5.Minute",
+  "RR6:Niederschlag der 6.Minute",
+  "RR7:Niederschlag der 7.Minute",
+  "RR8:Niederschlag der 8.Minute",
+  "RR9:Niederschlag der 9.Minute",
+  "RRM:Niederschlagsmelder der letzten 10 Minuten",
+  "RRM1:Niederschlagsmelder der 1.Minute",
+  "RRM10:Niederschlagsmelder der 10.Minute",
+  "RRM2:Niederschlagsmelder der 2.Minute",
+  "RRM3:Niederschlagsmelder der 3.Minute",
+  "RRM4:Niederschlagsmelde rder 4.Minute",
+  "RRM5:Niederschlagsmelder der 5.Minute",
+  "RRM6:Niederschlagsmelder der 6.Minute",
+  "RRM7:Niederschlagsmelder der 7.Minute",
+  "RRM8:Niederschlagsmelder der 8.Minute",
+  "RRM9:Niederschlagsmelder der 9.Minute",
+  "SCHNEE:Schneehöhe",
+  "SO:Sonnenscheindauer",
+  "TB1:1.Erdbodentemperatu",
+  "TB2:2.Erdbodentemperatur",
+  "TB3:3.Erdbodentemperatur",
+  "TL:Lufttemperatur",
+  "TLAM:Lufttempertur arithmetisches Mittel",
+  "TLMAX:Lufttemperatur Maximum",
+  "TLMIN:Lufttemperatur Minimum",
+  "TP:Taupunktstemperatur gemessen",
+  "TPAM:Taupunkt arithmetisches Mittel",
+  "TS:5cm Lufttemperatur",
+  "TSMAX:5cm Lufttemperatur Maximum",
+  "TSMIN:5cm Lufttemperatur Minimum",
+  "ZEITX:Zeitpunkt der Windspitze"
+ ]
+}

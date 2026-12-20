@@ -1,0 +1,1714 @@
+[
+ {
+  "id": "04617",
+  "name": "Obere Firstalm/Schlierseer Berge",
+  "h": 1373.0,
+  "lat": 47.6705,
+  "lon": 11.8539,
+  "km": 0.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20061101",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20061004",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "01373",
+  "name": "Fischhausen bei Schliersee",
+  "h": 780.0,
+  "lat": 47.7,
+  "lon": 11.8833,
+  "km": 3.9,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19240101",
+    "19901231"
+   ],
+   "daily/water_equiv/recent": [
+    "19310306",
+    "19580412"
+   ]
+  }
+ },
+ {
+  "id": "04293",
+  "name": "Rottach-Egern",
+  "h": 747.0,
+  "lat": 47.6819,
+  "lon": 11.7714,
+  "km": 6.3,
+  "prod": {
+   "daily/kl/recent": [
+    "19580101",
+    "20051130"
+   ],
+   "daily/more_precip/recent": [
+    "19580101",
+    "20051130"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19580101",
+    "20051130"
+   ],
+   "hourly/sun/recent": [
+    "19610101",
+    "20051130"
+   ],
+   "monthly/kl/recent": [
+    "19560901",
+    "20051130"
+   ],
+   "annual/kl/recent": [
+    "19580101",
+    "20041231"
+   ]
+  }
+ },
+ {
+  "id": "05192",
+  "name": "Valepp",
+  "h": 910.0,
+  "lat": 47.6167,
+  "lon": 11.9,
+  "km": 6.9,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19651230"
+   ]
+  }
+ },
+ {
+  "id": "04471",
+  "name": "Schliersee (A)",
+  "h": 780.0,
+  "lat": 47.7358,
+  "lon": 11.8505,
+  "km": 7.3,
+  "prod": {
+   "daily/kl/recent": [
+    "19790101",
+    "19850731"
+   ],
+   "daily/more_precip/recent": [
+    "19790101",
+    "19850731"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19790101",
+    "19850731"
+   ],
+   "hourly/sun/recent": [
+    "19710101",
+    "19850630"
+   ],
+   "monthly/kl/recent": [
+    "19361101",
+    "19850731"
+   ],
+   "annual/kl/recent": [
+    "19370101",
+    "19841231"
+   ]
+  }
+ },
+ {
+  "id": "04472",
+  "name": "Schliersee",
+  "h": 792.0,
+  "lat": 47.7399,
+  "lon": 11.8578,
+  "km": 7.7,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19500201",
+    "20031231"
+   ],
+   "daily/water_equiv/recent": [
+    "19581225",
+    "20031231"
+   ]
+  }
+ },
+ {
+  "id": "04996",
+  "name": "Tegernsee",
+  "h": 837.0,
+  "lat": 47.7099,
+  "lon": 11.7639,
+  "km": 8.1,
+  "prod": {
+   "daily/kl/recent": [
+    "19360101",
+    "19991031"
+   ],
+   "daily/more_precip/recent": [
+    "19360101",
+    "19991031"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19490101",
+    "19991031"
+   ],
+   "hourly/sun/recent": [
+    "19790101",
+    "19991031"
+   ],
+   "monthly/kl/recent": [
+    "18930601",
+    "19991031"
+   ],
+   "annual/kl/recent": [
+    "18940101",
+    "19981231"
+   ]
+  }
+ },
+ {
+  "id": "02738",
+  "name": "Kreuth",
+  "h": 776.0,
+  "lat": 47.6448,
+  "lon": 11.7438,
+  "km": 8.8,
+  "prod": {
+   "daily/kl/recent": [
+    "19710201",
+    "19980201"
+   ],
+   "daily/more_precip/recent": [
+    "19710201",
+    "20261219"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19710201",
+    "19960430"
+   ],
+   "hourly/air_temperature/recent": [
+    "19980101",
+    "19980201"
+   ],
+   "hourly/precipitation/recent": [
+    "20221024",
+    "20261220"
+   ],
+   "hourly/wind/recent": [
+    "19980101",
+    "19980201"
+   ],
+   "hourly/sun/recent": [
+    "19710101",
+    "19960430"
+   ],
+   "hourly/pressure/recent": [
+    "20221024",
+    "20261219"
+   ],
+   "hourly/moisture/recent": [
+    "20221024",
+    "20261219"
+   ],
+   "10_minutes/air_temperature/recent": [
+    "19980101",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "19980101",
+    "20261220"
+   ],
+   "10_minutes/wind/recent": [
+    "19980101",
+    "20261220"
+   ],
+   "10_minutes/solar/recent": [
+    "19980101",
+    "20261220"
+   ],
+   "monthly/kl/recent": [
+    "18810701",
+    "19960430"
+   ],
+   "annual/kl/recent": [
+    "18820101",
+    "19951231"
+   ]
+  }
+ },
+ {
+  "id": "02739",
+  "name": "Kreuth (A)",
+  "h": 795.0,
+  "lat": 47.6333,
+  "lon": 11.75,
+  "km": 8.8,
+  "prod": {
+   "daily/more_precip/recent": [
+    "18960301",
+    "19850630"
+   ]
+  }
+ },
+ {
+  "id": "19180",
+  "name": "Hausham",
+  "h": 770.0,
+  "lat": 47.7511,
+  "lon": 11.8211,
+  "km": 9.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20211209",
+    "20260129"
+   ],
+   "daily/water_equiv/recent": [
+    "20211209",
+    "20220206"
+   ]
+  }
+ },
+ {
+  "id": "01370",
+  "name": "Fischbachau-Birkenstein",
+  "h": 853.0,
+  "lat": 47.7147,
+  "lon": 11.9644,
+  "km": 9.6,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20051231"
+   ]
+  }
+ },
+ {
+  "id": "04936",
+  "name": "Sudelfeld",
+  "h": 1195.0,
+  "lat": 47.6667,
+  "lon": 12.0,
+  "km": 10.9,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19461001",
+    "19730831"
+   ],
+   "daily/water_equiv/recent": [
+    "19561227",
+    "19730421"
+   ]
+  }
+ },
+ {
+  "id": "05553",
+  "name": "Wiessee, Bad-Bauer in der Au",
+  "h": 905.0,
+  "lat": 47.6852,
+  "lon": 11.7094,
+  "km": 11.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "19940531"
+   ]
+  }
+ },
+ {
+  "id": "00321",
+  "name": "Bayrischzell",
+  "h": 789.0,
+  "lat": 47.6797,
+  "lon": 12.0017,
+  "km": 11.1,
+  "prod": {
+   "daily/kl/recent": [
+    "19790101",
+    "19951031"
+   ],
+   "daily/more_precip/recent": [
+    "19510101",
+    "19951031"
+   ],
+   "daily/water_equiv/recent": [
+    "19710102",
+    "19710329"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19790101",
+    "19951031"
+   ],
+   "hourly/sun/recent": [
+    "19710101",
+    "19951231"
+   ],
+   "monthly/kl/recent": [
+    "19790101",
+    "19951031"
+   ],
+   "annual/kl/recent": [
+    "19790101",
+    "19941231"
+   ]
+  }
+ },
+ {
+  "id": "01371",
+  "name": "Fischbachau-Schreiern",
+  "h": 771.0,
+  "lat": 47.7613,
+  "lon": 11.9169,
+  "km": 11.1,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20051231"
+   ]
+  }
+ },
+ {
+  "id": "02067",
+  "name": "Hausham-Grub",
+  "h": 770.0,
+  "lat": 47.7705,
+  "lon": 11.8083,
+  "km": 11.6,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20051231"
+   ]
+  }
+ },
+ {
+  "id": "05467",
+  "name": "Wendelstein",
+  "h": 1832.0,
+  "lat": 47.7035,
+  "lon": 12.0119,
+  "km": 12.3,
+  "prod": {
+   "daily/kl/recent": [
+    "19510101",
+    "20120921"
+   ],
+   "daily/more_precip/recent": [
+    "19510101",
+    "20120223"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19510101",
+    "20120920"
+   ],
+   "hourly/air_temperature/recent": [
+    "19560701",
+    "20120921"
+   ],
+   "hourly/wind/recent": [
+    "19690101",
+    "20120921"
+   ],
+   "hourly/sun/recent": [
+    "19510101",
+    "20120920"
+   ],
+   "hourly/pressure/recent": [
+    "19871101",
+    "20120921"
+   ],
+   "hourly/visibility/recent": [
+    "19510101",
+    "20120921"
+   ],
+   "hourly/cloudiness/recent": [
+    "19510101",
+    "20120921"
+   ],
+   "hourly/moisture/recent": [
+    "19510101",
+    "20120921"
+   ],
+   "monthly/kl/recent": [
+    "18840101",
+    "20120831"
+   ],
+   "annual/kl/recent": [
+    "18840101",
+    "20111231"
+   ]
+  }
+ },
+ {
+  "id": "03463",
+  "name": "Nesseltal bei Bayrischzell",
+  "h": 899.0,
+  "lat": 47.6333,
+  "lon": 12.0333,
+  "km": 14.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19710101",
+    "19841231"
+   ]
+  }
+ },
+ {
+  "id": "06295",
+  "name": "Miesbach (Kläranlage)",
+  "h": 650.0,
+  "lat": 47.8023,
+  "lon": 11.8251,
+  "km": 14.8,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20011107",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051205",
+    "20261213"
+   ],
+   "hourly/precipitation/recent": [
+    "20031101",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20021216",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "04937",
+  "name": "Sudelfeld (Polizeiheim)",
+  "h": 1070.0,
+  "lat": 47.6763,
+  "lon": 12.0564,
+  "km": 15.1,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19740601",
+    "19981231"
+   ],
+   "daily/water_equiv/recent": [
+    "19741104",
+    "19981230"
+   ]
+  }
+ },
+ {
+  "id": "05262",
+  "name": "Waakirchen-Demmelberg",
+  "h": 814.0,
+  "lat": 47.7564,
+  "lon": 11.6928,
+  "km": 15.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20041124",
+    "20230328"
+   ],
+   "hourly/precipitation/recent": [
+    "20041001",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20030416",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "19629",
+  "name": "Feilnbach,Bad/Oberbayern",
+  "h": 530.0,
+  "lat": 47.7682,
+  "lon": 12.0111,
+  "km": 16.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20050731"
+   ]
+  }
+ },
+ {
+  "id": "02415",
+  "name": "Irschenberg-Kasthub",
+  "h": 713.0,
+  "lat": 47.8177,
+  "lon": 11.8681,
+  "km": 16.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20050201",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20030416",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "04142",
+  "name": "Reisach",
+  "h": 634.0,
+  "lat": 47.8167,
+  "lon": 11.8167,
+  "km": 16.5,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19631230"
+   ]
+  }
+ },
+ {
+  "id": "01712",
+  "name": "Gotzing",
+  "h": 700.0,
+  "lat": 47.8167,
+  "lon": 11.8,
+  "km": 16.8,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19571230"
+   ]
+  }
+ },
+ {
+  "id": "02740",
+  "name": "Kreuth-Glashütte",
+  "h": 897.0,
+  "lat": 47.6105,
+  "lon": 11.6462,
+  "km": 17.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "19560102",
+    "20261218"
+   ],
+   "hourly/precipitation/recent": [
+    "20050501",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20030416",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "04986",
+  "name": "Tatzelwurm",
+  "h": 795.0,
+  "lat": 47.6833,
+  "lon": 12.0833,
+  "km": 17.2,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19601230"
+   ]
+  }
+ },
+ {
+  "id": "05261",
+  "name": "Waakirchen",
+  "h": 750.0,
+  "lat": 47.7702,
+  "lon": 11.6714,
+  "km": 17.6,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19710901",
+    "19870831"
+   ]
+  }
+ },
+ {
+  "id": "04415",
+  "name": "Schaftlach",
+  "h": 775.0,
+  "lat": 47.7897,
+  "lon": 11.6878,
+  "km": 18.2,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19410101",
+    "20011231"
+   ]
+  }
+ },
+ {
+  "id": "05022",
+  "name": "Thalham",
+  "h": 628.0,
+  "lat": 47.8333,
+  "lon": 11.8167,
+  "km": 18.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19761231"
+   ]
+  }
+ },
+ {
+  "id": "05356",
+  "name": "Warngau-Taubenberg",
+  "h": 795.0,
+  "lat": 47.8238,
+  "lon": 11.7658,
+  "km": 18.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19981231"
+   ],
+   "daily/water_equiv/recent": [
+    "19610102",
+    "19940416"
+   ]
+  }
+ },
+ {
+  "id": "01343",
+  "name": "Feilnbach,Bad",
+  "h": 530.0,
+  "lat": 47.7956,
+  "lon": 12.0161,
+  "km": 18.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20050801",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051219",
+    "20261129"
+   ],
+   "hourly/precipitation/recent": [
+    "20051015",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20021031",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "00745",
+  "name": "Brünnsteinhaus",
+  "h": 1345.0,
+  "lat": 47.6446,
+  "lon": 12.0982,
+  "km": 18.5,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19710101",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "01382",
+  "name": "Flintsbach/Inn-Asten",
+  "h": 1099.0,
+  "lat": 47.6997,
+  "lon": 12.1163,
+  "km": 19.9,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20151127",
+    "20261216"
+   ]
+  }
+ },
+ {
+  "id": "00653",
+  "name": "Brannenburg-Degerndorf",
+  "h": 483.0,
+  "lat": 47.7241,
+  "lon": 12.1092,
+  "km": 20.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051123",
+    "20261130"
+   ],
+   "hourly/precipitation/recent": [
+    "20050501",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20021113",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "02943",
+  "name": "Lenggries",
+  "h": 697.0,
+  "lat": 47.68,
+  "lon": 11.5826,
+  "km": 20.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "05194",
+  "name": "Valley-Schmidham",
+  "h": 747.0,
+  "lat": 47.85,
+  "lon": 11.7667,
+  "km": 21.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "19941231"
+   ]
+  }
+ },
+ {
+  "id": "06343",
+  "name": "Achenkirch/Österreich",
+  "h": 902.0,
+  "lat": 47.5075,
+  "lon": 11.7049,
+  "km": 21.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20040903",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20040902",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20031021",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "05063",
+  "name": "Tölz, Bad",
+  "h": 724.0,
+  "lat": 47.7566,
+  "lon": 11.5819,
+  "km": 22.5,
+  "prod": {
+   "daily/kl/recent": [
+    "19360101",
+    "20070531"
+   ],
+   "daily/more_precip/recent": [
+    "19310101",
+    "20070531"
+   ],
+   "daily/water_equiv/recent": [
+    "19390401",
+    "19750410"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19360101",
+    "20070531"
+   ],
+   "hourly/wind/recent": [
+    "19580101",
+    "19751031"
+   ],
+   "hourly/sun/recent": [
+    "19510101",
+    "20070531"
+   ],
+   "hourly/pressure/recent": [
+    "19490101",
+    "19750327"
+   ],
+   "hourly/visibility/recent": [
+    "19490101",
+    "19750327"
+   ],
+   "hourly/cloudiness/recent": [
+    "19490101",
+    "19750327"
+   ],
+   "hourly/moisture/recent": [
+    "19490101",
+    "19750327"
+   ],
+   "monthly/kl/recent": [
+    "19250101",
+    "20070531"
+   ],
+   "annual/kl/recent": [
+    "19250101",
+    "20061231"
+   ]
+  }
+ },
+ {
+  "id": "05193",
+  "name": "Valley-Mühlthal",
+  "h": 617.0,
+  "lat": 47.8669,
+  "lon": 11.7847,
+  "km": 22.5,
+  "prod": {
+   "daily/more_precip/recent": [
+    "18890101",
+    "20051231"
+   ]
+  }
+ },
+ {
+  "id": "01349",
+  "name": "Feldkirchen-Westerham -Vagen",
+  "h": 529.0,
+  "lat": 47.8744,
+  "lon": 11.8705,
+  "km": 22.7,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19991231"
+   ]
+  }
+ },
+ {
+  "id": "19176",
+  "name": "Tölz, Bad/Bayern",
+  "h": 610.0,
+  "lat": 47.7519,
+  "lon": 11.5661,
+  "km": 23.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20211130",
+    "20260216"
+   ],
+   "daily/water_equiv/recent": [
+    "20241209",
+    "20260129"
+   ]
+  }
+ },
+ {
+  "id": "02321",
+  "name": "Holzkirchen/Oberbayern -Leithen",
+  "h": 755.0,
+  "lat": 47.8333,
+  "lon": 11.65,
+  "km": 23.7,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19610101",
+    "19891231"
+   ]
+  }
+ },
+ {
+  "id": "03679",
+  "name": "Kiefersfelden-Gach",
+  "h": 518.0,
+  "lat": 47.6187,
+  "lon": 12.1665,
+  "km": 24.1,
+  "prod": {
+   "daily/kl/recent": [
+    "19470101",
+    "20261219"
+   ],
+   "daily/more_precip/recent": [
+    "19410101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "19410102",
+    "20261212"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19500101",
+    "20111231"
+   ],
+   "hourly/air_temperature/recent": [
+    "20061101",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20061101",
+    "20261220"
+   ],
+   "hourly/sun/recent": [
+    "19510101",
+    "19960531"
+   ],
+   "hourly/visibility/recent": [
+    "20061101",
+    "20120108"
+   ],
+   "hourly/cloudiness/recent": [
+    "20061101",
+    "20120108"
+   ],
+   "hourly/moisture/recent": [
+    "20061101",
+    "20261219"
+   ],
+   "10_minutes/air_temperature/recent": [
+    "20061002",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20061001",
+    "20261220"
+   ],
+   "monthly/kl/recent": [
+    "19370101",
+    "20261130"
+   ],
+   "annual/kl/recent": [
+    "19370101",
+    "20251231"
+   ]
+  }
+ },
+ {
+  "id": "06293",
+  "name": "Lenggries (Sylvenstein)",
+  "h": 737.0,
+  "lat": 47.5899,
+  "lon": 11.5504,
+  "km": 24.5,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20030419",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051118",
+    "20261213"
+   ],
+   "hourly/precipitation/recent": [
+    "20030420",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20021217",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "02563",
+  "name": "Kiefersfelden (Blaik)",
+  "h": 490.0,
+  "lat": 47.6299,
+  "lon": 12.1802,
+  "km": 24.8,
+  "prod": {
+   "hourly/sun/recent": [
+    "19960701",
+    "20021130"
+   ]
+  }
+ },
+ {
+  "id": "02320",
+  "name": "Holzkirchen/Obb",
+  "h": 680.0,
+  "lat": 47.8735,
+  "lon": 11.7092,
+  "km": 25.0,
+  "prod": {
+   "hourly/sun/recent": [
+    "19821201",
+    "20000331"
+   ]
+  }
+ },
+ {
+  "id": "04086",
+  "name": "Raubling-Pfraundorf",
+  "h": 450.0,
+  "lat": 47.8109,
+  "lon": 12.1254,
+  "km": 25.6,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20261217"
+   ]
+  }
+ },
+ {
+  "id": "06257",
+  "name": "Jachenau-Tannern",
+  "h": 724.0,
+  "lat": 47.6278,
+  "lon": 11.5154,
+  "km": 25.8,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20011101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20061103",
+    "20261214"
+   ],
+   "hourly/precipitation/recent": [
+    "20060701",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20060421",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "00055",
+  "name": "Aibling, Bad-Ellmosen",
+  "h": 508.0,
+  "lat": 47.8778,
+  "lon": 12.024,
+  "km": 26.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "02319",
+  "name": "Holzkirchen",
+  "h": 685.0,
+  "lat": 47.8823,
+  "lon": 11.6961,
+  "km": 26.4,
+  "prod": {
+   "daily/kl/recent": [
+    "19821201",
+    "20261219"
+   ],
+   "daily/more_precip/recent": [
+    "19821201",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051118",
+    "20261127"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19821201",
+    "20111231"
+   ],
+   "hourly/air_temperature/recent": [
+    "20050601",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20050601",
+    "20261220"
+   ],
+   "hourly/visibility/recent": [
+    "20050601",
+    "20120105"
+   ],
+   "hourly/cloudiness/recent": [
+    "20050601",
+    "20111231"
+   ],
+   "hourly/moisture/recent": [
+    "20050601",
+    "20261219"
+   ],
+   "10_minutes/air_temperature/recent": [
+    "20050429",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20050428",
+    "20261220"
+   ],
+   "monthly/kl/recent": [
+    "19520901",
+    "20261130"
+   ],
+   "annual/kl/recent": [
+    "19530101",
+    "20251231"
+   ]
+  }
+ },
+ {
+  "id": "02945",
+  "name": "Lenggries-Fall",
+  "h": 773.0,
+  "lat": 47.5685,
+  "lon": 11.5336,
+  "km": 26.6,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19240101",
+    "20170630"
+   ],
+   "daily/water_equiv/recent": [
+    "19361102",
+    "20050406"
+   ]
+  }
+ },
+ {
+  "id": "04374",
+  "name": "Samerberg-Geisenkam",
+  "h": 687.0,
+  "lat": 47.7774,
+  "lon": 12.2102,
+  "km": 29.1,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20040314",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051128",
+    "20261213"
+   ],
+   "hourly/precipitation/recent": [
+    "20040315",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20021017",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "19664",
+  "name": "Samerberg",
+  "h": 687.0,
+  "lat": 47.7774,
+  "lon": 12.2102,
+  "km": 29.1,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20031231"
+   ]
+  }
+ },
+ {
+  "id": "13990",
+  "name": "Rosenheim (Flussbauamt)",
+  "h": 446.0,
+  "lat": 47.856,
+  "lon": 12.1388,
+  "km": 29.6,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "19591231"
+   ]
+  }
+ },
+ {
+  "id": "03846",
+  "name": "Otterfing",
+  "h": 669.0,
+  "lat": 47.9167,
+  "lon": 11.6833,
+  "km": 30.2,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19410101",
+    "19960229"
+   ]
+  }
+ },
+ {
+  "id": "01844",
+  "name": "Feldkirchen-Westerham-Lenzmühle",
+  "h": 517.0,
+  "lat": 47.9411,
+  "lon": 11.9004,
+  "km": 30.3,
+  "prod": {
+   "daily/kl/recent": [
+    "19590101",
+    "19811231"
+   ],
+   "daily/more_precip/recent": [
+    "19590101",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20070124",
+    "20261129"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19590101",
+    "19811231"
+   ],
+   "hourly/precipitation/recent": [
+    "20070101",
+    "20261220"
+   ],
+   "hourly/sun/recent": [
+    "19610101",
+    "19811231"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20061120",
+    "20261220"
+   ],
+   "monthly/kl/recent": [
+    "19580601",
+    "19811231"
+   ],
+   "annual/kl/recent": [
+    "19590101",
+    "19811231"
+   ]
+  }
+ },
+ {
+  "id": "00247",
+  "name": "Aying-Kleinhelfendorf",
+  "h": 641.0,
+  "lat": 47.9422,
+  "lon": 11.8103,
+  "km": 30.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "20001231"
+   ]
+  }
+ },
+ {
+  "id": "04261",
+  "name": "Rosenheim",
+  "h": 442.0,
+  "lat": 47.8753,
+  "lon": 12.128,
+  "km": 30.6,
+  "prod": {
+   "daily/kl/recent": [
+    "19500101",
+    "20240412"
+   ],
+   "daily/more_precip/recent": [
+    "19500101",
+    "20240415"
+   ],
+   "daily/water_equiv/recent": [
+    "20060306",
+    "20240117"
+   ],
+   "daily/weather_phenomena/recent": [
+    "19500101",
+    "20111231"
+   ],
+   "hourly/air_temperature/recent": [
+    "20060301",
+    "20240412"
+   ],
+   "hourly/precipitation/recent": [
+    "20060301",
+    "20240412"
+   ],
+   "hourly/sun/recent": [
+    "19510101",
+    "20240411"
+   ],
+   "hourly/visibility/recent": [
+    "20060301",
+    "20120108"
+   ],
+   "hourly/cloudiness/recent": [
+    "20060301",
+    "20120108"
+   ],
+   "hourly/moisture/recent": [
+    "20060301",
+    "20240412"
+   ],
+   "monthly/kl/recent": [
+    "18810101",
+    "20240331"
+   ],
+   "annual/kl/recent": [
+    "18810101",
+    "20231231"
+   ]
+  }
+ },
+ {
+  "id": "02243",
+  "name": "Hochrieshütte",
+  "h": 1569.0,
+  "lat": 47.75,
+  "lon": 12.25,
+  "km": 30.9,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19510101",
+    "19731231"
+   ]
+  }
+ },
+ {
+  "id": "00204",
+  "name": "Aschau-Sachrang",
+  "h": 731.0,
+  "lat": 47.7002,
+  "lon": 12.2731,
+  "km": 31.5,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20171130"
+   ]
+  }
+ },
+ {
+  "id": "04188",
+  "name": "Riedering",
+  "h": 484.0,
+  "lat": 47.8424,
+  "lon": 12.2024,
+  "km": 32.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19410101",
+    "20020831"
+   ]
+  }
+ },
+ {
+  "id": "02433",
+  "name": "Jachenau",
+  "h": 765.0,
+  "lat": 47.6,
+  "lon": 11.4333,
+  "km": 32.5,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19410101",
+    "20011031"
+   ]
+  }
+ },
+ {
+  "id": "19912",
+  "name": "Bichl",
+  "h": 630.0,
+  "lat": 47.7147,
+  "lon": 11.4166,
+  "km": 33.1,
+  "prod": {
+   "daily/kl/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "daily/more_precip/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/air_temperature/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20260715",
+    "20261220"
+   ],
+   "hourly/wind/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/pressure/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/visibility/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/cloudiness/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/moisture/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "hourly/soil_temperature/recent": [
+    "20260715",
+    "20261219"
+   ],
+   "10_minutes/air_temperature/recent": [
+    "20260625",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20260625",
+    "20261220"
+   ],
+   "10_minutes/wind/recent": [
+    "20260625",
+    "20261220"
+   ],
+   "10_minutes/extreme_wind/recent": [
+    "20260625",
+    "20261220"
+   ],
+   "monthly/kl/recent": [
+    "20260801",
+    "20261130"
+   ],
+   "annual/kl/recent": [
+    "20270101",
+    "20251231"
+   ]
+  }
+ },
+ {
+  "id": "00349",
+  "name": "Benediktbeuern",
+  "h": 635.0,
+  "lat": 47.7064,
+  "lon": 11.4137,
+  "km": 33.2,
+  "prod": {
+   "daily/more_precip/recent": [
+    "18910901",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "19610102",
+    "20071231"
+   ]
+  }
+ },
+ {
+  "id": "19411",
+  "name": "Jachenau/Tölzer Land",
+  "h": 825.0,
+  "lat": 47.6075,
+  "lon": 11.4205,
+  "km": 33.3,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20221023",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20221024",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20220511",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "19274",
+  "name": "Geretsried/Isar",
+  "h": 610.0,
+  "lat": 47.8533,
+  "lon": 11.5007,
+  "km": 33.3,
+  "prod": {
+   "hourly/pressure/recent": [
+    "20211209",
+    "20261219"
+   ],
+   "hourly/moisture/recent": [
+    "20211210",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "14351",
+  "name": "Geretsried (Feuerwehrschule)",
+  "h": 610.0,
+  "lat": 47.8529,
+  "lon": 11.4999,
+  "km": 33.4,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20110801",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20140204",
+    "20261127"
+   ],
+   "hourly/precipitation/recent": [
+    "20110801",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20110722",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "19407",
+  "name": "Lenggries-Vorderriss",
+  "h": 781.0,
+  "lat": 47.559,
+  "lon": 11.4368,
+  "km": 33.7,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20221023",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20221024",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20220511",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "00205",
+  "name": "Aschau-Stein",
+  "h": 681.0,
+  "lat": 47.7275,
+  "lon": 12.2982,
+  "km": 33.8,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20261219"
+   ],
+   "hourly/precipitation/recent": [
+    "20050501",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20021113",
+    "20261219"
+   ]
+  }
+ },
+ {
+  "id": "02946",
+  "name": "Lenggries-Vorderriß",
+  "h": 803.0,
+  "lat": 47.5572,
+  "lon": 11.4353,
+  "km": 33.8,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20051231"
+   ]
+  }
+ },
+ {
+  "id": "06280",
+  "name": "Aying (Brauerei)",
+  "h": 600.0,
+  "lat": 47.971,
+  "lon": 11.7747,
+  "km": 33.9,
+  "prod": {
+   "daily/more_precip/recent": [
+    "20011006",
+    "20261219"
+   ],
+   "daily/water_equiv/recent": [
+    "20051219",
+    "20261128"
+   ],
+   "hourly/precipitation/recent": [
+    "20030427",
+    "20261220"
+   ],
+   "10_minutes/precipitation/recent": [
+    "20020801",
+    "20261220"
+   ]
+  }
+ },
+ {
+  "id": "05125",
+  "name": "Tuntenhausen-Weiching",
+  "h": 483.0,
+  "lat": 47.9555,
+  "lon": 12.0183,
+  "km": 34.0,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19410101",
+    "20051231"
+   ]
+  }
+ },
+ {
+  "id": "02674",
+  "name": "Geretsried",
+  "h": 608.0,
+  "lat": 47.8433,
+  "lon": 11.4776,
+  "km": 34.1,
+  "prod": {
+   "daily/more_precip/recent": [
+    "19310101",
+    "20251003"
+   ]
+  }
+ }
+]
