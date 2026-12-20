@@ -1,0 +1,17 @@
+{
+ "daily/more_precip/recent/": [
+  "tageswerte_RR_04617_akt.zip"
+ ],
+ "daily/more_precip/historical/": [
+  "tageswerte_RR_04617_19510101_20251231_hist.zip"
+ ],
+ "daily/kl/recent/": [],
+ "daily/water_equiv/recent/": [],
+ "daily/water_equiv/historical/": [],
+ "hourly/precipitation/recent/": [
+  "stundenwerte_RR_04617_akt.zip"
+ ],
+ "10_minutes/precipitation/now/": [
+  "10minutenwerte_nieder_04617_now.zip"
+ ]
+}
