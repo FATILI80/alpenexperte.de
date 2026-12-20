@@ -1,0 +1,4 @@
+Stations_id;Stationshoehe;Geogr.Breite;Geogr.Laenge;von_datum;bis_datum;Stationsname
+  2738;  793.00; 47.6405; 11.7485;19680515;19960430;Kreuth
+  2738;  776.00; 47.6447; 11.7436;19960901;19980331;Kreuth
+  2738;  776.00; 47.6448; 11.7438;20200724;        ;Kreuth

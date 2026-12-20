@@ -1,0 +1,8 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+4617;Schwarzenkopfhütte;11.91;47.66;1336;;19610101;19990930;Schneepegel;Schneehöhenmessung, manuell;eor;
+4617;Schwarzenkopfhütte;11.91;47.66;1336;;20000601;20040331;Schneepegel;Schneehöhenmessung, manuell;eor;
+4617;Schwarzenkopfhütte;11.91;47.66;1336;;20040701;20061031;Schneepegel;Schneehöhenmessung, manuell;eor;
+4617;Obere Firstalm/Schlierseer Berge;11.85;47.67;1367.5;;20061101;20190412;Schneepegel;Schneehöhenmessung, manuell;eor;
+4617;Obere Firstalm/Schlierseer Berge;11.85;47.67;1367.5;;20190428;20220721;Schneepegel;Schneehöhenmessung, manuell;eor;
+4617;Obere Firstalm/Schlierseer Berge;11.85;47.67;1373;;20220722;20260419;Schneepegel;Schneehöhenmessung, manuell;eor;
+generiert: 23.07.2026 --  Deutscher Wetterdienst  --

@@ -1,0 +1,4 @@
+Stations_id;Stationshoehe;Geogr.Breite;Geogr.Laenge;von_datum;bis_datum;Stationsname
+   745; 1345.00; 47.6446; 12.0982;19281016;19420630;Brünnsteinhaus
+   745; 1345.00; 47.6446; 12.0982;19430101;20120630;Brünnsteinhaus
+   745; 1345.00; 47.6446; 12.0982;20180615;        ;Brünnsteinhaus

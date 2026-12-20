@@ -1,0 +1,8 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Barometerhoehe ueber NN [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1735;1730;19510101;19630321;Stationsbarometer;Luftdruckmessung, konv.;eor;
+5467;Wendelstein;12.01;47.7;1832;1835;19630322;20061018;Stationsbarometer;Luftdruckmessung, konv.;eor;
+5467;Wendelstein;12.01;47.7;1832;1835;19901029;20061018;Digitalbarometer AIR-DB;Luftdruckmessung, elektr.;eor;
+5467;Wendelstein;12.01;47.7;1832;1835.3;20061019;20101220;Digitalbarometer AIR-DB;Luftdruckmessung, elektr.;eor;
+5467;Wendelstein;12.01;47.7;1832;1835.3;20061019;20120921;Stationsbarometer;Luftdruckmessung, konv.;eor;
+5467;Wendelstein;12.01;47.7;1832;1835.3;20101221;20120921;Digitalbarometer PTB 330 (ohne Anzeige, einfach);Luftdruckmessung, elektr.;eor;
+generiert: 17.06.2026 --  Deutscher Wetterdienst  --

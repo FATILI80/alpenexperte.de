@@ -1,0 +1,14 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1726;1.4;18840101;19211231;Niederschlagsmesser, unbekannt;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1726;2.46;19270601;19370901;Hellmann;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1837;2.46;19370902;19410930;Hellmann;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1726;2.46;19411001;19470531;Hellmann;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1726;2.07;19470601;19500831;Hellmann;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1735;1;19500901;19630321;NG 200, Tröpfchenzähler;Niederschlagsdauer, -menge, elektr.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1735;1.5;19500901;19630321;Niederschlagsmesser, unbekannt;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein (Wendelsteinhaus);12.01;47.7;1735;2.07;19500901;19500930;Hellmann;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein;12.01;47.7;1832;1;19630322;19631021;NG 200, Tröpfchenzähler;Niederschlagsdauer, -menge, elektr.;eor;
+5467;Wendelstein;12.01;47.7;1832;1.2;19630322;20090304;Hellmann;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein;12.01;47.7;1832;1.5;19630322;19650321;Niederschlagsmesser, unbekannt;Niederschlagsmenge, konv.;eor;
+5467;Wendelstein;12.01;47.7;1832;1.5;20090305;20120921;Hellmann;Niederschlagsmenge, konv.;eor;
+generiert: 27.07.2026 --  Deutscher Wetterdienst  --

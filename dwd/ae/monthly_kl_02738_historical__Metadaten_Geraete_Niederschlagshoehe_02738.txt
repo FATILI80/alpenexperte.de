@@ -1,0 +1,5 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+2738;Kreuth;11.75;47.64;793;1.6;19710201;19960430;Hellmann;Niederschlagsmenge, konv.;eor;
+2738;Kreuth;11.74;47.64;776;1.6;19960901;19980331;Hellmann;Niederschlagsmenge, konv.;eor;
+2738;Kreuth;11.74;47.64;776;1.5;20200908;20260419;OTT Pluvio² L;Niederschlagsmenge, elektr.;eor;
+generiert: 27.07.2026 --  Deutscher Wetterdienst  --

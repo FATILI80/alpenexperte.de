@@ -1,0 +1,4 @@
+Stations_ID;Stationsname;Geo. Laenge [Grad];Geo. Breite [Grad];Stationshoehe [m];Geberhoehe ueber Grund [m];Von_Datum;Bis_Datum;Geraetetyp Name;Messverfahren;eor;
+2738;Kreuth;11.74;47.64;776;10;19980101;19980331;Windregistriergerät nach WOELFLE;Windmessung, mechanisch;eor;
+2738;Kreuth;11.74;47.64;776;;20200907;20260419;Ultrasonic Anemometer 2D;Windmessung, elektr.;eor;
+generiert: 17.06.2026 --  Deutscher Wetterdienst  --
