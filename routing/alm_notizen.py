@@ -1,6 +1,11 @@
 """„Heute an der Alm“ – kurze Beobachtungen von der Oberen Firstalm (1.375 m). Neueste zuerst.
 Je Notiz: datum (TT.MM.JJJJ), tag, text, bilder [(name ohne Endung, breite, hoehe, [kleinere Breiten], alt), ...], foto (Credit)."""
 NOTIZEN = [
+    dict(datum='20.12.2026', tag='So.',
+         text='Abends gegen 22:30 Uhr: Bänke und Bäume frisch eingeschneit. Das Licht am Hang ist die Pistenraupe, die die Rodelbahn für den nächsten Tag präpariert.',
+         bilder=[('alm-notiz-2026-12-20-terrasse', 738, 1600, [400], 'Frisch eingeschneite Bierbänke vor der beleuchteten Oberen Firstalm am späten Abend, 20. Dezember 2026'),
+                 ('alm-notiz-2026-12-20-fichten', 738, 1600, [400], 'Verschneite Fichten an der Oberen Firstalm bei Nacht, am Hang das Licht der Pistenraupe auf der Rodelbahn')],
+         foto='Aysel Özhan'),
     dict(datum='16.12.2026', tag='Mi.',
          text='Statt Sternen gab es heute Nacht Besuch: Ein Fuchs suchte an der Alm im Schnee nach Mäusen.',
          bilder=[('alm-notiz-2026-12-16', 738, 640, [400], 'Rotfuchs nachts im Schnee an der Oberen Firstalm, im Lichtkegel einer Lampe')],

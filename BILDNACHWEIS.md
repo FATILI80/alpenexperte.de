@@ -41,6 +41,8 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | sternenhimmel-eigen-2026-12-13-7.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-8.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | tier-fuchs-firstalm.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Rotfuchs an der Oberen Firstalm, Nacht 15./16.12.2026) | Eigenes Werk |
+| alm-notiz-2026-12-20-terrasse.webp | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm am Abend, 20.12.2026) | Eigenes Werk |
+| alm-notiz-2026-12-20-fichten.webp | Eigene Aufnahme – Foto: Aysel Özhan (Fichten bei Nacht, Pistenraupe auf der Rodelbahn, 20.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-16.webp | Eigene Aufnahme – Foto: Aysel Özhan (Rotfuchs an der Oberen Firstalm, 16.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-15.webp | Eigene Aufnahme – Foto: Fatih Özhan (Gleitschneerisse am Hang Richtung Bodenschneid, 15.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-14.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm bei Schneefall, 14.12.2026) | Eigenes Werk |
