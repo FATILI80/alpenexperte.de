@@ -16,7 +16,7 @@ MAGC = ('Schliersee Magazin – Beiträge zur Firstalm, u. a. mit Zitat aus der 
 MAGF = ('Schliersee Magazin – Fasching in Schliersee (mit Verweis auf die Schlierseer Chronik)', 'https://magazin.schliersee.de/tag/kinderfasching/')
 MAG23 = ('Schliersee Magazin – Faschingsgaudi im Skigebiet Spitzingsee am „rußigen Freitag“, 17. Februar 2023', 'https://magazin.schliersee.de/faschingsgaudi-im-skigebiet-spitzingsee-am-russigen-freitag-17-februar-2023/')
 WV = ('Wikivoyage – Wintersport in den Bayerischen Alpen', 'https://de.wikivoyage.org/wiki/Wintersport_in_den_Bayerischen_Alpen')
-SA38 = ('Stadtarchiv München, Fotosammlung Nachlass Hermann Schlott: „Ski-Fasching auf der Firstalm beim Schliersee“, März 1938', 'https://stadtarchiv.muenchen.de/scopequery/detail.aspx?ID=699583')
+SA38 = ('Stadtarchiv München, Fotosammlung Nachlass Hermann Schlott: „Ski-Fasching auf der Firstalm beim Schliersee“, März 1938 (online-Katalog, ID 699583)', '')
 BAV56 = ('bavarikon / Bayerische Staatsbibliothek, Fotoarchiv Felicitas Timpe: „Skirennen Fasching 12. Februar 1956“, Schliersee, Firstalm', 'https://www.bavarikon.de/object/bav:BSB-BAR-0000000000217369?lang=de')
 BR58 = ('Schliersee Magazin – Fasching (Hinweis auf den BR-Film „Damals im Narrentreiben“ mit Aufnahmen vom Firstalm-Fasching 1958)', 'https://magazin.schliersee.de/tag/fasching/')
 AKV = ('ansichtskartenversand.com – Kartentitel „Obere Firstalm, Unterkunftshaus von Joh. u. Theresia Ehrensberger“', 'https://www.ansichtskartenversand.com/ak/91-Ansichtskarten-Deutschland/24367-weitere-Ansichten-Schliersee/?lang=1')
@@ -35,7 +35,7 @@ SUMMIT = ('summitpost.org – Ski ascent from Spitzingsattel (Foto des alten Ski
 BB1 = ('Bergbahnen.org Seilbahndatenbank – 1-SLE Untere Firstalm–Obere Firstalm (SEBA, 1969–1997)', 'https://www.bergbahnen.org/de/datenbank/seilbahn/4514/')
 BB2 = ('Bergbahnen.org Seilbahndatenbank – Schlepplift Brecherspitz (Heuss, 1970–1997)', 'https://www.bergbahnen.org/de/datenbank/seilbahn/4504/')
 WIKIB = ('Wikipedia – Brecherspitz', 'https://de.wikipedia.org/wiki/Brecherspitz')
-HDBG = ('Haus der Bayerischen Geschichte, Medienarchiv gs-020.06.2: Fasching auf dem Berggasthof „Firstalm“, Fotografie Februar 1934', 'https://hdbg.eu/medienarchiv/detail/gs-020062/429')
+HDBG = ('Haus der Bayerischen Geschichte, Medienarchiv gs-020.06.2: Fasching auf dem Berggasthof „Firstalm“, Fotografie Februar 1934 (Foto: E. Groth-Schmachtenberger)', 'https://hdbg.eu/medienarchiv/detail/gs-020062/429')
 AKE = ('Datenbank AgrarKulturerbe – Freudenreichalm (Steig entlang einer Skischneise zur Oberen Firstalm)', 'https://www.agrarkulturerbe.de/organisation1.php?id=5860')
 
 b = []
@@ -71,7 +71,8 @@ b.append(UL([
 ]))
 b.append(P('Auch die Höhe hat sich auf dem Papier verändert: Auf den alten Karten und Stempeln stehen 1.340, 1.345, 1.350 und 1.370 m, eine alte Wanderplakette trägt „1350 Meter“.' + q(*KARTEN) + q(*EBAY)
            + ' Heute gelten 1.375 m.' + q(*HR_O)
-           + ' Ein Foto der Oberen Firstalm von 1941 (Fotograf Rudolf Reinhard) liegt in der Deutschen Fotothek und ist frei einsehbar.' + q(*FOTO41)))
+))
+b.append(FIG('obere-firstalm-1941.jpg', 'Die Obere Firstalm im Jahr 1941, Holzhaus mit Balkon und Schindelfassade', 'Die Obere Firstalm 1941. Foto: Rudolf Reinhard, Deutsche Fotothek (Public Domain Mark 1.0)' + q(*FOTO41)))
 b.append(BOX('<b>Hast du alte Karten oder Fotos von den Firstalmen?</b> Ich sammle die Geschichte des Hauses. '
              'Schreib mir an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>. Veröffentlicht wird nur, was du selbst fotografiert hast oder wofür du die Rechte hast.', '#fff7ed', '#ea580c'))
 

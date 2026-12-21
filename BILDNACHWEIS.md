@@ -41,6 +41,7 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | sternenhimmel-eigen-2026-12-13-7.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | sternenhimmel-eigen-2026-12-13-8.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm, Nacht 12./13.12.2026) | Eigenes Werk |
 | tier-fuchs-firstalm.jpg | Eigene Aufnahme – Foto: Aysel Özhan (Rotfuchs an der Oberen Firstalm, Nacht 15./16.12.2026) | Eigenes Werk |
+| obere-firstalm-1941.jpg | Rudolf Reinhard, 1941, Deutsche Fotothek (via Deutsche Digitale Bibliothek, https://www.deutsche-digitale-bibliothek.de/item/2UJNY4QZNLQQY4FDOT7NJ62FWLLM3JO6) | Public Domain Mark 1.0 |
 | alm-notiz-2026-12-20-terrasse.webp | Eigene Aufnahme – Foto: Aysel Özhan (Obere Firstalm am Abend, 20.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-20-fichten.webp | Eigene Aufnahme – Foto: Aysel Özhan (Fichten bei Nacht, Pistenraupe am Stümpfling, 20.12.2026) | Eigenes Werk |
 | alm-notiz-2026-12-16.webp | Eigene Aufnahme – Foto: Aysel Özhan (Rotfuchs an der Oberen Firstalm, 16.12.2026) | Eigenes Werk |
