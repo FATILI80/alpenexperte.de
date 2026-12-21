@@ -10,7 +10,7 @@ LISTE = [
     ('📡 Jetzt & Wetter', '🌨️ Neuschnee 7 Tage', 'Wie viel Schnee an der Alm erwartet wird', '/wetter-webcams.html#neuschnee'),
     ('📡 Jetzt & Wetter', '🌧️ Fällt gerade was an der Alm?', 'Niederschlag der DWD-Station Obere Firstalm, alle 10 Minuten', WK + '#wz-niederschlag'),
     ('📡 Jetzt & Wetter', '🌨️ Regen oder Schnee an der Alm?', 'Schneefallgrenze der nächsten 48 Stunden', WK + '#wz-regenschnee'),
-    ('📡 Jetzt & Wetter', '📊 Wie gut war die Prognose?', 'Unsere stündliche Mitschrift: Modell gegen Messung', WK + '#wz-prognose'),
+    ('📡 Jetzt & Wetter', '📊 Wie gut war die Prognose?', 'Unsere Mitschrift: Schnee, Temperatur, Niederschlag, Inversion, Lawinenstufen', WK + '#wz-prognose'),
     ('📡 Jetzt & Wetter', '🧭 Höhenmesser einstellen', 'Aktueller Luftdruck vom Wetterdienst', WK + '#wz-hoehenmesser'),
     ('📡 Jetzt & Wetter', '🔭 Fernsicht heute', 'Gemessene Sichtweite und welche Gipfel man sieht', WK + '#wz-fernsicht'),
     ('📡 Jetzt & Wetter', '😎 Sonnenbrand-Gefahr', 'UV-Index der nächsten Tage', WK + '#wz-uv'),

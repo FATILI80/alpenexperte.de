@@ -58,3 +58,15 @@ try:
     anhaengen(datei, ['datum', 'stufe_max', 'stufe_min', 'probleme', 'veroeffentlicht'], neu)
     print('Lawine: neue Tage', len(neu))
 except Exception as e: print('Lawine fehlgeschlagen:', e)
+
+# 3) Eigene Beobachtungen an der Alm (Eingabe über /content/beobachtung/, gespeichert in Redis) – vollständige Sicherung als CSV
+try:
+    d = hole('https://alpenexperte.de/api/beobachtung')
+    L = d.get('beobachtungen')
+    if isinstance(L, list) and L:
+        felder = ['datum', 'nebel', 'neuschnee', 'rodel', 'notiz', 'erfasst']
+        with open(os.path.join(ORDNER, 'beobachtung.csv'), 'w', newline='', encoding='utf-8') as f:
+            w = csv.DictWriter(f, fieldnames=felder, extrasaction='ignore'); w.writeheader()
+            for z in L: w.writerow(z)
+    print('Beobachtungen gesichert:', len(L or []))
+except Exception as e: print('Beobachtungen fehlgeschlagen:', e)
