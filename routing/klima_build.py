@@ -27,7 +27,7 @@ head = re.sub(r'<title>.*?</title>', '<title>Klima am Spitzing – Schnee, Niede
 for prop in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
     head = re.sub(r'(<meta ' + prop + r'\s+content=")[^"]*(")', lambda m: m.group(1) + html.escape(DESC) + m.group(2), head)
 for p in (r'(<link rel="canonical" href=")[^"]*(")', r'(<meta property="og:url" content=")[^"]*(")'):
-    head = re.sub(p, r'\1https://alpenexperte.de/content/klima/\2', head)
+    head = re.sub(p, r'\1https://alpenexperte.de/content/klima/index.html\2', head)
 head = re.sub(r'<script type="application/ld\+json">.*?</script>', '', head, flags=re.S)
 # Vorlage liegt im Wurzelverzeichnis: relative Pfade auf absolute umstellen
 fix = lambda t: re.sub(r'((?:href|src)=")(?![a-z]+:|/|#|data:)', r'\1/', t)

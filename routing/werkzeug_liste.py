@@ -15,7 +15,7 @@ LISTE = [
     ('📡 Jetzt & Wetter', '🔭 Fernsicht heute', 'Gemessene Sichtweite und welche Gipfel man sieht', WK + '#wz-fernsicht'),
     ('📡 Jetzt & Wetter', '😎 Sonnenbrand-Gefahr', 'UV-Index der nächsten Tage', WK + '#wz-uv'),
     ('📡 Jetzt & Wetter', '📹 Webcams', 'Spitzingsee, Firstalm und Umgebung', '/wetter-webcams.html#webcams'),
-    ('📡 Jetzt & Wetter', '📊 Klima am Spitzing', 'Messreihen: Schnee seit 1961, Niederschlag seit 1951 und mehr', '/content/klima/'),
+    ('📡 Jetzt & Wetter', '📊 Klima am Spitzing', 'Messreihen: Schnee seit 1961, Niederschlag seit 1951 und mehr', '/content/klima/index.html'),
     ('❄️ Winter', '🚦 Winter-Ampel für heute', 'Einschätzung aus Messung und Modell, mit Inversions-Check', W + '#winter-heute'),
     ('❄️ Winter', '🏔️ Lawinenlage heute', 'Gefahrenstufe vom Lawinenwarndienst, verständlich erklärt', WK + '#wz-lawine'),
     ('❄️ Winter', '🌬️ Föhn-Check', 'Kommt Föhn – und was das für den Tag heißt', W + '#fo-box'),

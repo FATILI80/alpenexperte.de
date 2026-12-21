@@ -122,7 +122,7 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('20.12.2026', '/content/klima/', 'Klima am Spitzing: alle Messreihen auf einer Seite – neu mit 48 Jahren Wendelstein-Gipfel und Niederschlag im Stationsvergleich'),
+NEU = [('20.12.2026', '/content/klima/index.html', 'Klima am Spitzing: alle Messreihen auf einer Seite – neu mit 48 Jahren Wendelstein-Gipfel und Niederschlag im Stationsvergleich'),
        ('20.12.2026', '/wetter-webcams.html#gemessen', 'Wetter: Inversion jetzt gemessen – Spitzingsee gegen Brecherspitz, stündlich'),
        ('20.12.2026', '/content/winter/wissen.html', 'Winter-Wissen: Spuren, Fotolicht, Schneelast, Akku und Winter-Labor auf eigener Seite'),
        ('19.12.2026', '/content/heute/index.html', 'Neu für unterwegs: Was machen wir heute?, Welcher Berg ist das?, Alm-Postkarte und Entdeckerpass für Kinder'),
@@ -130,7 +130,7 @@ NEU = [('20.12.2026', '/content/klima/', 'Klima am Spitzing: alle Messreihen auf
        ('19.12.2026', '/content/winter/rodeln-familie.html#wildkogel', 'Rodeln: Wildkogel selbst gefahren – Eindruck, Preise 2026/27, Anfahrt von der Firstalm, eigenes Foto'),
        ('17.12.2026', '/content/kultur_geschichte/index.html#vorzeit', 'Geschichte: Von der Steinzeit bis zur ersten Landkarte – Kupfer, Kelten, Römer, Handschriften, Apians Karte von 1568'),
        ('17.12.2026', '/content/natur/index.html#waldkrank', 'Natur: „Der Wald ist krank“ – Waldsterben damals, Borkenkäfer und Verbiss heute, mit amtlichen Zahlen'),
-       ('14.12.2026', '/content/klima/', 'Wetter: 20 Winter Schnee am Spitzingsee, Schliersee-Temperatur und Nebelmeer – ausgewertet aus Messreihen'),
+       ('14.12.2026', '/content/klima/index.html', 'Wetter: 20 Winter Schnee am Spitzingsee, Schliersee-Temperatur und Nebelmeer – ausgewertet aus Messreihen'),
        ('14.12.2026', '/', 'Startseite: Schalter Winter / Sommer / Nacht'),
        ('12.12.2026', '/wetter-webcams.html#gemessen', 'Wetter & Webcams: Messwerte vom Brecherspitz und Spitzingsee vor der Prognose'),
        ('11.12.2026', '/content/winter/index.html#k-erleben', 'Winter: Spuren im Schnee bestimmen, Fotolicht, Wildtier-Ruhezeiten, Winterabend an der Firstalm planen'),
