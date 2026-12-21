@@ -1,0 +1,34 @@
+name: Nachtlicht Black Marble
+# Holt einmal im Jahr (und auf Knopfdruck) die NASA-Jahreswerte der nächtlichen Helligkeit.
+# Braucht das Repository-Secret EARTHDATA_TOKEN. Ergebnis: nachtlicht.json im Branch "nachtlicht".
+on:
+  schedule:
+    - cron: '17 6 20 3 *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nachtlicht
+  cancel-in-progress: false
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: scripts
+      - name: Branch nachtlicht holen oder anlegen
+        run: |
+          git clone --quiet --branch nachtlicht "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
+          || (mkdir daten && cd daten && git init -q -b nachtlicht && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd daten && git config user.name "nachtlicht-bot" && git config user.email "nachtlicht-bot@users.noreply.github.com"
+      - run: pip install --quiet h5py numpy
+      - name: Jahreswerte holen
+        env:
+          EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
+        run: python3 main/scripts/nachtlicht.py daten/nachtlicht.json
+      - name: Speichern
+        run: |
+          cd daten && git add nachtlicht.json && (git diff --cached --quiet || git commit -qm "Nachtlicht $(date -u +%F)") && git push -q origin HEAD:nachtlicht
