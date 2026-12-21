@@ -15,7 +15,7 @@ class Q:
         n = s.l.index((titel, url)) + 1
         return f'<sup><a href="#q{n}" style="color:#1d4ed8;text-decoration:none;">[{n}]</a></sup>'
     def liste(s): return (H2('quellen', '📚 Quellen') + '<ol style="line-height:1.7;font-size:.92rem;">'
-                          + ''.join(f'<li id="q{i}"><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for i, (t, u) in enumerate(s.l, 1)) + '</ol>'
+                          + ''.join(f'<li id="q{i}">' + (f'<a href="{u}" target="_blank" rel="noopener">{E(t)}</a>' if u else E(t)) + '</li>' for i, (t, u) in enumerate(s.l, 1)) + '</ol>'
                           + f'<p style="font-size:.82rem;color:#4b5563;">{s.note}</p>')
 
 def CARD(cid, name, latin, text, rows, img=None, alt='', icon='🐾'):
