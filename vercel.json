@@ -77,6 +77,11 @@
       "permanent": true
     },
     {
+      "source": "/geojson(/|/index\\.html)?",
+      "destination": "/gravel.html#karte-alle",
+      "permanent": true
+    },
+    {
       "source": "/alpenaustausch(/|/index\\.html)?",
       "destination": "/content/gravel/tour-einreichen.html",
       "permanent": true

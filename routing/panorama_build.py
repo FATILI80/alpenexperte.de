@@ -107,7 +107,7 @@ function uhr(t){return t.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-di
 function dauer(m){return Math.floor(m/60)+' Std. '+(m%60)+' Min.'}
 var R=['Norden','Nordosten','Osten','Südosten','Süden','Südwesten','Westen','Nordwesten'];function ri(az){return R[Math.round(az/45)%8]}
 function gipfel(az){var b=null;P.G.forEach(function(g){if(g.weg)return;var d=Math.abs(((g.az-az+540)%360)-180);if(d<4&&(!b||d<b.d))b={d:d,g:g}});return b?b.g:null}
-function tag(){var v=document.getElementById('so-tag').value.split('-');return new Date(+v[0],+v[1]-1,+v[2],0,0,0)}
+function tag(){var v=document.getElementById('so-tag').value.split('-'),u=Date.UTC(+v[0],+v[1]-1,+v[2],12),h=+new Intl.DateTimeFormat('en-GB',{hour:'2-digit',hourCycle:'h23',timeZone:'Europe/Berlin'}).format(new Date(u));return new Date(Date.UTC(+v[0],+v[1]-1,+v[2],0)-(h-12)*3600000)}
 var gr=null;
 function rechne(){var t0=tag(),L={sun:[],moon:[]};
  for(var m=0;m<=1440;m+=4){var t=new Date(t0.getTime()+m*60000);['sun','moon'].forEach(function(k){var p=pos(k==='sun'?Astronomy.Body.Sun:Astronomy.Body.Moon,t);p.t=t;p.m=m;p.frei=p.alt>hor(p.az);L[k].push(p)})}
@@ -130,9 +130,9 @@ function zeichne(L){if(gr)gr.remove();gr=el('g',{'pointer-events':'none'});
   if(z[0]==='sun'&&p.m%60===0){gr.appendChild(el('circle',{cx:x,cy:yy,r:p.frei?6:4,fill:p.frei?'#fbbf24':'#94a3b8',stroke:'#fff','stroke-width':1.5}));var tx=el('text',{x:x,y:yy-11,'font-size':13,'font-family':'system-ui','font-weight':700,fill:'#fff','text-anchor':'middle'});tx.textContent=(p.m/60)+' Uhr';gr.appendChild(tx)}});
   if(pts.length>1)pfad.push(pts);pfad.forEach(function(q){gr.appendChild(el('polyline',{points:q.map(function(a){return a[0].toFixed(1)+','+a[1].toFixed(1)}).join(' '),fill:'none',stroke:z[1],'stroke-width':z[0]==='sun'?3:2,'stroke-dasharray':z[2],'stroke-opacity':.9}))})}});
  P.svg.appendChild(gr)}
-var inp=document.getElementById('so-tag');function setz(d){inp.value=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);rechne()}
+var inp=document.getElementById('so-tag');function setz(d){inp.value=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);rechne()}
 setz(new Date());inp.addEventListener('change',rechne);document.getElementById('so-heute').addEventListener('click',function(){setz(new Date())});
-document.getElementById('so-vor').addEventListener('click',function(){var d=tag();d.setDate(d.getDate()+1);setz(d)});document.getElementById('so-zur').addEventListener('click',function(){var d=tag();d.setDate(d.getDate()-1);setz(d)});
+document.getElementById('so-vor').addEventListener('click',function(){setz(new Date(tag().getTime()+36*3600000))});document.getElementById('so-zur').addEventListener('click',function(){setz(new Date(tag().getTime()-12*3600000))});
 });</script>"""
 
 from kern import TAB
