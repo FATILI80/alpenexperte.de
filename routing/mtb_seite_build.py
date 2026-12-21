@@ -19,7 +19,7 @@ def divend(s, start):
 
 # --- Bausteine aus der bestehenden Seite übernehmen
 head = SRC[:SRC.find("<body")]
-head = re.sub(r"<title>.*?</title>", "<title>MTB-Touren ab der Oberen Firstalm | Mangfallgebirge | Alpen-Experte</title>", head, flags=re.S)
+head = re.sub(r"<title>.*?</title>", "<title>MTB-Touren ab der Oberen Firstalm | Mangfallgebirge | alpenexperte.de</title>", head, flags=re.S)
 head = re.sub(r'<meta name="description" content="[^"]*"', '<meta name="description" content="31 MTB-Touren ab der Oberen Firstalm (1.375 m) – jede mit BRouter berechnet, mit Karte, Länge und Höhenmetern. Ziele aus belegten Tourenbeschreibungen."', head)
 body_open = re.search(r"<body[^>]*>", SRC).group(0)
 kl = (ROOT / "content/klettern/index.html").read_text(encoding="utf-8")
@@ -150,7 +150,7 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>'''
 
-FOOT = '<footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025–2026 Alpen-Experte. Alle Rechte vorbehalten.</p></div></footer>'
+FOOT = '<footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025–2026 alpenexperte.de. Alle Rechte vorbehalten.</p></div></footer>'
 
 import re as _re
 head = _re.sub(r'\s*<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>\s*<style id="mini-karte-fix">.*?</style>', '', head, flags=_re.S)

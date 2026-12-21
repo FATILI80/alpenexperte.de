@@ -46,10 +46,10 @@ def kurz(t):
     s = re.sub(r'\s*\|\s*\w+-Kompendium', '', s)
     s = s.replace(' – mit Quellen', '').replace(' mit Quellen', '')
     if len(s) > 65:
-        s = re.sub(r'\s*\|\s*(alpenexperte\.de|Alpen-Experte)\s*$', '', s)
-    elif not re.search(r'\|\s*(alpenexperte\.de|Alpen-Experte)\s*$', s):
+        s = re.sub(r'\s*\|\s*(alpenexperte\.de|alpenexperte.de)\s*$', '', s)
+    elif not re.search(r'\|\s*(alpenexperte\.de|alpenexperte.de)\s*$', s):
         pass
-    s = re.sub(r'\|\s*Alpen-Experte\s*$', '| alpenexperte.de', s)
+    s = re.sub(r'\|\s*alpenexperte.de\s*$', '| alpenexperte.de', s)
     return html.escape(s, quote=False)
 
 

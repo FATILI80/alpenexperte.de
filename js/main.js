@@ -279,7 +279,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    console.log('🏔️ Alpen-Experte — Initialisiert. DSGVO-konform, keine externen Server.');
+    console.log('🏔️ alpenexperte.de — Initialisiert. DSGVO-konform, keine externen Server.');
 
     /* =========================================================
         5. NEWS-TICKER — Laden aus /_news_ticker.html (absoluter Pfad)

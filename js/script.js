@@ -295,7 +295,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
-    console.log('🏔️ Alpen-Experte — Initialisiert. DSGVO-konform, keine externen Server.');
+    console.log('🏔️ alpenexperte.de — Initialisiert. DSGVO-konform, keine externen Server.');
 });
 
 /* =========================================================================

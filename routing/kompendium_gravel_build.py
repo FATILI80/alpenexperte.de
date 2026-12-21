@@ -34,7 +34,7 @@ CSS = """<style id="kompendium-artikel">
 def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
     ql = "".join(f'<li><a href="{u}" target="_blank" rel="noopener">{t}</a></li>' for t, u in quellen)
     html = f"""<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{nr}. {titel} | Gravel-Kompendium | Alpen-Experte</title>
+<title>{nr}. {titel} | Gravel-Kompendium | alpenexperte.de</title>
 <meta name="description" content="{lead}">
 <link rel="canonical" href="https://www.alpenexperte.de/content/gravel/{slug}.html">
 <link rel="stylesheet" href="/css/style.css?v=20261130a">
@@ -54,7 +54,7 @@ def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
 <a href="{ad_url}" target="_blank" rel="sponsored noopener nofollow" style="background:#ff9900;color:#111;font-weight:700;padding:8px 18px;border-radius:6px;text-decoration:none;display:inline-block;">Bei Amazon ansehen &rarr;</a></div>
 <p style="margin-top:28px;text-align:center;"><a href="/gravel.html" style="font-weight:700;color:#14532d;">← Zurück zur Gravel-Übersicht</a></p>
 </article></main>
-<footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025-2026 Alpen-Experte. Alle Rechte vorbehalten.</p></div></footer>
+<footer class="site-footer" role="contentinfo"><div class="container" style="text-align:center;padding:var(--space-lg);"><p>&copy; 2025-2026 alpenexperte.de. Alle Rechte vorbehalten.</p></div></footer>
 <script src="/js/main.js?v=20261130a" defer></script><script src="/js/lang.js?v=20261130a" defer></script>
 </body></html>
 """

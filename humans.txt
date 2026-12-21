@@ -1,4 +1,4 @@
-# humans.txt – Alpen-Experte
+# humans.txt – alpenexperte.de
 # https://www.alpenexperte.de/humans.txt
 #
 # Wir glauben an Transparenz – auch im Web.
@@ -36,5 +36,5 @@
 
 /* RECHTLICHES */
 
-    © 2026 Alpen-Experte. Alle Rechte vorbehalten.
-    Inhaltliche Verantwortung gemäß §55 RStV: Projektleitung Alpen-Experte
+    © 2026 alpenexperte.de. Alle Rechte vorbehalten.
+    Inhaltliche Verantwortung gemäß §55 RStV: Projektleitung alpenexperte.de

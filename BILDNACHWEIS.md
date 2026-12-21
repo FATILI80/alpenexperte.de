@@ -1,4 +1,4 @@
-# Bildnachweis – Alpen-Experte
+# Bildnachweis – alpenexperte.de
 
 Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-Bilder mit Urheber und Lizenz; eigene Fotos als eigenes Werk.
 
