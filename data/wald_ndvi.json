@@ -1,0 +1,150 @@
+{
+ "jahre": [
+  2018,
+  2019,
+  2020,
+  2021,
+  2022,
+  2023,
+  2024,
+  2025,
+  2026
+ ],
+ "flaechen": [
+  {
+   "id": "brecherspitz",
+   "name": "Brecherspitz",
+   "werte": [
+    0.853,
+    0.877,
+    0.848,
+    0.855,
+    0.872,
+    0.872,
+    0.861,
+    0.859,
+    0.865
+   ],
+   "szenen": [
+    8,
+    6,
+    12,
+    9,
+    12,
+    10,
+    14,
+    7,
+    17
+   ],
+   "box": [
+    47.672,
+    11.855,
+    47.69,
+    11.885
+   ],
+   "waldpixel": 15466
+  },
+  {
+   "id": "bodenschneid",
+   "name": "Bodenschneid",
+   "werte": [
+    0.86,
+    0.865,
+    0.844,
+    0.845,
+    0.868,
+    0.866,
+    0.842,
+    0.859,
+    0.854
+   ],
+   "szenen": [
+    7,
+    7,
+    11,
+    12,
+    15,
+    12,
+    13,
+    10,
+    18
+   ],
+   "box": [
+    47.66,
+    11.82,
+    47.68,
+    11.85
+   ],
+   "waldpixel": 38065
+  },
+  {
+   "id": "josefstal",
+   "name": "Josefstal",
+   "werte": [
+    0.873,
+    0.884,
+    0.866,
+    0.869,
+    0.887,
+    0.885,
+    0.875,
+    0.891,
+    0.873
+   ],
+   "szenen": [
+    7,
+    7,
+    11,
+    11,
+    12,
+    12,
+    13,
+    8,
+    20
+   ],
+   "box": [
+    47.685,
+    11.87,
+    47.715,
+    11.895
+   ],
+   "waldpixel": 29091
+  },
+  {
+   "id": "rottach",
+   "name": "Rottach-Egern/Wallberg",
+   "werte": [
+    0.839,
+    0.871,
+    0.857,
+    0.855,
+    0.876,
+    0.868,
+    0.843,
+    0.879,
+    0.871
+   ],
+   "szenen": [
+    8,
+    8,
+    14,
+    12,
+    12,
+    11,
+    15,
+    11,
+    16
+   ],
+   "box": [
+    47.66,
+    11.765,
+    47.685,
+    11.8
+   ],
+   "waldpixel": 40518
+  }
+ ],
+ "berechnet": "2026-12-21",
+ "methode": "Sentinel-2 L2A (Earth Search, Kachel 32TQT), Aufnahmen 15.6.-15.9. mit unter 40 % Wolken je Kachel; je Gebiet nur Pixel in OSM-Waldflaechen (landuse=forest, natural=wood) und Szenenklassifikation 4 (Vegetation); NDVI=(B08-B04)/(B08+B04), Median je Aufnahme, nur Aufnahmen mit >=80 % gueltigen Waldpixeln, Jahreswert = Median der Aufnahmen (mind. 3). 2017 nur eine Aufnahme im Katalog, daher weggelassen; 2022-08-11 und 2022-08-16 ohne Offset-Korrektur, daher verworfen.",
+ "hinweis": "Daten: Copernicus Sentinel-2 (ESA), abgerufen über Earth Search (Element 84); Waldflächen: OpenStreetMap. Eigene Auswertung, Stand 21.12.2026: je Jahr der Median aller wolkenfreien Aufnahmen vom 15. Juni bis 15. September (6 bis 20 je Gebiet und Jahr). Gebiete jeweils etwa 2 × 2 bis 3 × 3 km, nur Waldpixel."
+}

@@ -156,6 +156,16 @@ b.append(P('Beim <b>Borkenkäfer</b> war 2023 ein Katastrophenjahr mit rund 6,3 
 b.append(P('<b>Bei uns im Landkreis Miesbach</b> kommt ein zweites Problem hinzu: Wild frisst die jungen Bäume. Im Gebiet der Hochwild-Hegegemeinschaft Miesbach sind rund 62 % des Waldes Schutzwald. Damit er seine Aufgabe erfüllt, braucht es einen Bergmischwald aus Fichte, Tanne, Buche und Bergahorn. Das Forstliche Gutachten 2024 stuft den Verbiss als „zu hoch“ ein und empfiehlt, deutlich mehr zu schießen.' + q4(*FGM)
            + ' Auch die Forstministerin nannte den Bergwald bei der Vorstellung der Gutachten ein Sorgenkind.' + q4(*FGP)))
 b.append(wald_daten.VERBISS)
+S2 = ('Copernicus – Sentinel-2 (ESA), Erdbeobachtung mit 10 m Auflösung', 'https://sentiwiki.copernicus.eu/web/sentinel-2')
+ES = ('Element 84 – Earth Search: frei abrufbarer Sentinel-2-Katalog', 'https://element84.com/earth-search/')
+OSMW = ('OpenStreetMap – eingetragene Waldflächen (© OpenStreetMap-Mitwirkende, ODbL)', 'https://www.openstreetmap.org/copyright')
+b.append(P('<b>Und von oben?</b> Für vier Waldgebiete rund um uns – Brecherspitz, Bodenschneid, das Josefstal mit den Wasserfällen bis Neuhaus und die Hänge zwischen Rottach-Egern und Wallberg – habe ich alle wolkenfreien Sommeraufnahmen des Satelliten Sentinel-2 von 2018 bis 2026 auswerten lassen. '
+           'Gemessen wird der Grünwert NDVI: Gesunde, dicht benadelte oder belaubte Kronen werfen viel nahes Infrarot zurück und schlucken rotes Licht, der Wert ist dann hoch. Braune, kahle oder abgestorbene Kronen drücken ihn nach unten.' + q4(*S2) + q4(*ES)
+           + ' Als Wald zählen nur Flächen, die in OpenStreetMap als Wald eingetragen sind; Almwiesen, Felsen und Wege fallen heraus.' + q4(*OSMW)))
+b.append(wald_daten.satlinie())
+b.append(P('<b>Was die Kurven zeigen:</b> In allen vier Gebieten liegt der Sommerwert zwischen 0,84 und 0,89, und das von 2018 bis 2026 ohne klaren Abwärtstrend. Die Schwankungen von Jahr zu Jahr sind klein, ähnlich groß wie das, was schon Aufnahmetag, Sonnenstand und Wetter ausmachen.'))
+b.append(BOX('<b>Heißt das: alles gesund?</b> Nein. Der Satellit sieht ein Gebiet von mehreren Quadratkilometern als Mittelwert. Ein Käfernest mit ein paar Dutzend Fichten geht darin unter, und in dichtem Wald steigt der Grünwert ab einem Punkt kaum noch weiter („Sättigung“). '
+             'Die Kurven sagen also: Großflächig ist unser Bergwald von oben bisher nicht sichtbar braun geworden. Wie es den einzelnen Bäumen geht, zeigen die Erhebungen am Boden weiter oben.', '#f1f5f9', '#64748b'))
 b.append(BOX('<b>Was du tun kannst</b><br>'
              '• Auf den Wegen bleiben und eingezäunte Pflanzflächen nicht betreten – dort wächst der Schutzwald von morgen.<br>'
              '• Wild in Ruhe lassen, vor allem im Winter, und Hunde an die Leine nehmen. Mehr dazu in der <a href="/content/fauna/index.html">Tierwelt</a>.<br>'
