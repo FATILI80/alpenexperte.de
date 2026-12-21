@@ -32,6 +32,10 @@ HR_U = ('hoehenrausch.de – Untere Firstalm', 'https://www.hoehenrausch.de/huet
 HR_O = ('hoehenrausch.de – Obere Firstalm', 'https://www.hoehenrausch.de/huetten/obere-firstalm/')
 ALM = ('Angaben der Oberen Firstalm, Stand 30.11.2026 (Hüttenführer auf dieser Seite)', '/huetten.html#untere-firstalm')
 SUMMIT = ('summitpost.org – Ski ascent from Spitzingsattel (Foto des alten Skilifts an der Oberen Firstalm)', 'https://summitpost.org/ski-ascent-from-spitzingsattel/191386')
+BB1 = ('Bergbahnen.org Seilbahndatenbank – 1-SLE Untere Firstalm–Obere Firstalm (SEBA, 1969–1997)', 'https://www.bergbahnen.org/de/datenbank/seilbahn/4514/')
+BB2 = ('Bergbahnen.org Seilbahndatenbank – Schlepplift Brecherspitz (Heuss, 1970–1997)', 'https://www.bergbahnen.org/de/datenbank/seilbahn/4504/')
+WIKIB = ('Wikipedia – Brecherspitz', 'https://de.wikipedia.org/wiki/Brecherspitz')
+HDBG = ('Haus der Bayerischen Geschichte, Medienarchiv gs-020.06.2: Fasching auf dem Berggasthof „Firstalm“, Fotografie Februar 1934', 'https://hdbg.eu/medienarchiv/detail/gs-020062/429')
 AKE = ('Datenbank AgrarKulturerbe – Freudenreichalm (Steig entlang einer Skischneise zur Oberen Firstalm)', 'https://www.agrarkulturerbe.de/organisation1.php?id=5860')
 
 b = []
@@ -41,7 +45,7 @@ b.append(TAB(['', ''], [
     ('Lage', 'Almgelände am Ende des Tals zwischen Brecherspitz und Stümpfling, rund 2,5 km vom Spitzingsee' + q(*WIKI)),
     ('Talboden', '1.325 m, etwa 240 m über dem Spitzingsee; hier entspringt der Firstgraben' + q(*WIKI)),
     ('Fläche', '32 ha Almlichte und 51 ha Waldweide, Privatalm; bestoßen (mit Vieh beweidet) und bewirtet' + q(*WIKI)),
-    ('Untere Firstalm', '1.318 m, Berggasthof im Talboden' + q(*HR_U) + '; gehört heute zur Oberen Firstalm, übernachten kann man dort in einer Ferienwohnung' + q(*ALM)),
+    ('Untere Firstalm', '1.318 m, Berggasthof im Talboden' + q(*HR_U) + '; wird heute von der Oberen Firstalm mitbewirtschaftet, dort gibt es auch eine Ferienwohnung' + q(*ALM)),
     ('Obere Firstalm', '1.375 m, etwa 400 m nordöstlich und rund 50 m höher, Berggasthof mit Zimmern' + q(*WIKI) + q(*HR_O)),
 ]))
 
@@ -60,7 +64,7 @@ b.append(UL([
     '<b>1941:</b> Eine Winterkarte mit Blick zur Rotwand, gelaufen 1941, nennt ebenfalls „Bes. Joh. Ehrensberger“.' + q(*AKP)
     + ' Auf einer anderen Karte heißt es „Unterkunftshaus von Joh. u. Theresia Ehrensberger“.' + q(*AKV),
     '<b>Ganzjährig:</b> Andere Eitzenberger-Karten werben mit „Ganzjährig bewirtschaftet“, Zentralheizung und „Telefon: Schliersee 405“. Eine davon nennt als Besitzer Johann und Therese Ehrensberger und zählt 38 Betten und 30 Matratzenlager.' + q(*KARTEN),
-    '<b>Pächter:</b> Auf einem Hüttenstempel steht „Unterkunftshütte Fürstalm 1345 m, Pächter Hans Ehrensberger“.' + q(*KARTEN),
+    '<b>Pächter oder Besitzer?</b> Auf einem Hüttenstempel steht „Unterkunftshütte Fürstalm 1345 m, Pächter Hans Ehrensberger“, auf den gedruckten Karten dagegen „Besitzer“. Was wann galt, lässt sich aus den Karten allein nicht klären.' + q(*KARTEN),
     '<b>1950er-Jahre:</b> Die Eitzenberger-Karte „Obere Firstalm geg. Rotwand“ wurde 1956 in Spitzingsee abgestempelt, eine farbige Fassung 1959.' + q(*KARTEN),
     '<b>Weitere Verlage:</b> Auch die Fotomeisterin Lotte Süssmihl aus Neuhaus am Schliersee brachte eine Karte heraus, „Obere Firstalm gegen Sonnwendjoch“ (undatiert).' + q(*KARTEN),
     '<b>Berggasthaus:</b> Auf einer Karte des Alpinen Verlags Werner Nicolai aus Neuhaus heißt es „Berggasthaus“ mit „Sommer-Autozufahrt“, Besitzer J. u. E. Ehrensberger.' + q(*KARTEN),
@@ -82,7 +86,8 @@ b.append(UL([
 ]))
 b.append(P('Lifte gab es damals nicht. Wer mitfeiern wollte, fuhr mit dem Zug aus München an und ging schon verkleidet zu Fuß hinauf.' + q(*MAGC)
            + ' Am Faschingssonntag kamen laut Schlierseer Chronik „Tausende maskierte Skifahrer und oft über zehntausend Zuschauer und Gäste“.' + q(*MAGC)
-           + ' Bilder davon liegen in Archiven: Das Stadtarchiv München verwahrt Aufnahmen vom „Ski-Fasching auf der Firstalm“ aus dem März 1938,' + q(*SA38)
+           + ' Bilder davon liegen in Archiven: Das Haus der Bayerischen Geschichte hat ein Foto vom Februar 1934, verkleidete Skifahrer bei der Abfahrt von der Firstalm ins Tal.' + q(*HDBG)
+           + ' Das Stadtarchiv München verwahrt Aufnahmen vom „Ski-Fasching auf der Firstalm“ aus dem März 1938,' + q(*SA38)
            + ' die Bayerische Staatsbibliothek Fotos vom Faschings-Skirennen am 12. Februar 1956,' + q(*BAV56)
            + ' und der BR zeigte Filmaufnahmen vom Firstalm-Fasching 1958.' + q(*BR58)))
 b.append(P('Später schlief der Fasching am Spitzingsee etwas ein. 2023 holten ihn die Alpenbahnen Spitzingsee als Faschingsgaudi am „rußigen Freitag“ zurück ins Skigebiet; die Idee dazu kam vom Wirt der Oberen Firstalm.' + q(*MAG23)))
@@ -91,6 +96,8 @@ b.append(H2('skigebiet', '⛷️ Skilifte an den Firstalmen'))
 b.append(P('Schon eine Karte von 1939 wirbt mit „Herrliches Skigelände“.' + q(*KARTEN)
            + ' Die Firstalmen liegen am Südrand des Skigebiets Spitzingsee. Der Nordhanglift beginnt etwa 100 m von der Unteren Firstalm.' + q(*WIKI)
            + ' Bis Ende der 1990er-Jahre gab es außerdem einen Tellerlift zur Oberen Firstalm und Schlepplifte auf den Brecherspitz-Vorgipfel sowie von der Freudenreichalm hinauf zum Plateau über der Oberen Firstalm.' + q(*WIKI)
+           + ' Laut Seilbahndatenbank lief der Einer-Schlepplift von der Unteren zur Oberen Firstalm von 1969 bis 1997. Er stammte von der Münchner Firma SEBA, überwand 68 Höhenmeter und hatte vorher am Hirschgrohrkopf bei Schliersee gestanden.' + q(*BB1)
+           + ' Der Schlepplift auf den Brecherspitz-Vorgipfel lief von 1970 bis 1997' + q(*BB2) + ' und wurde 2010 endgültig abgetragen.' + q(*WIKIB)
            + ' Die alten Trassen sieht man im Gelände noch.' + q(*SUMMIT) + q(*AKE)
            + ' Heute führt hier im Winter die <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a> zum Spitzingsattel hinunter.'))
 
@@ -102,7 +109,7 @@ b.append(P('2018 war die Obere Firstalm wegen Renovierung bis September geschlos
 b.append(H2('heute', '📍 Heute'))
 b.append(UL([
     'Die <b>Obere Firstalm</b> ist ganzjährig geöffnet, mit Zimmern und Platz für Feiern. Aktuelle Infos: <a href="https://www.firstalm.de" target="_blank" rel="noopener">firstalm.de</a>.',
-    'Die <b>Untere Firstalm</b> gehört heute ebenfalls zur Oberen Firstalm: ein Berggasthof im Talboden, im Winter mitten im Skibetrieb.' + q(*HR_U) + q(*ALM),
+    'Die <b>Untere Firstalm</b> wird heute von der Oberen Firstalm mitbewirtschaftet: ein Berggasthof im Talboden, im Winter mitten im Skibetrieb.' + q(*HR_U) + q(*ALM),
     'Wie ich die Alm im Alltag erlebe, steht im <a href="/huetten.html#obere-firstalm">Hüttenführer</a> und auf der Seite zur <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>.',
 ]))
 b.append(H2('weiter', '🔗 Weiterlesen'))
