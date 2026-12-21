@@ -53,7 +53,7 @@ VERBISS = paare('🦌 Verbiss an jungen Bäumen im Landkreis Miesbach',
 
 # ---- Satellit: Sommer-Grünwert (NDVI) der Waldflächen, Sentinel-2 (21.12.2026) ----
 import json as _json, os as _os
-SAT_FARBEN = {'brecherspitz': '#14532d', 'bodenschneid': '#2e7d32', 'josefstal': '#65a30d', 'rottach': '#0f766e'}
+SAT_FARBEN = {'brecherspitz': '#14532d', 'bodenschneid': '#2563eb', 'josefstal': '#c2410c', 'rottach': '#7c3aed'}
 
 
 def satlinie(pfad='data/wald_ndvi.json'):
@@ -63,19 +63,17 @@ def satlinie(pfad='data/wald_ndvi.json'):
     jahre = d['jahre']
     reihen = d['flaechen']
     werte = [v for r in reihen for v in r['werte'] if v is not None]
-    lo = min(werte) - 0.01
-    hi = max(werte) + 0.01
-    lo, hi = round(lo - 0.005, 2), round(hi + 0.005, 2)
-    B, H, L, R, O, U = 380, 230, 40, 12, 14, 26
+    lo, hi = 0.70, 0.95  # feste Achse: kleine Schwankungen nicht künstlich aufblasen
+    B, H, L, R, O, U = 380, 230, 40, 20, 14, 26
     sx = lambda i: L + i * (B - L - R) / (len(jahre) - 1)
     sy = lambda v: O + (hi - v) * (H - O - U) / (hi - lo)
     s = [f'<svg viewBox="0 0 {B} {H}" style="width:100%;height:auto;display:block;font-family:system-ui,sans-serif" role="img" aria-label="Sommer-Grünwert (NDVI) der Waldflächen um Spitzingsee, Schliersee und Tegernsee je Jahr, Sentinel-2">']
-    stufen = 4
+    stufen = 5
     for k in range(stufen + 1):
         v = lo + k * (hi - lo) / stufen
         y = sy(v)
         s.append(f'<line x1="{L}" x2="{B-R}" y1="{y:.1f}" y2="{y:.1f}" stroke="{GRID}" stroke-width="1"/>'
-                 f'<text x="{L-5}" y="{y+4:.1f}" text-anchor="end" font-size="11" fill="#4b5563">{v:.2f}'.replace('.', ',') + '</text>')
+                 f'<text x="{L-5}" y="{y+4:.1f}" text-anchor="end" font-size="11" fill="#4b5563">' + f'{v:.2f}'.replace('.', ',') + '</text>')
     for i, j in enumerate(jahre):
         if i % 2 == 0 or i == len(jahre) - 1:
             s.append(f'<text x="{sx(i):.1f}" y="{H-8}" text-anchor="middle" font-size="11" fill="#4b5563">{j}</text>')
@@ -84,12 +82,12 @@ def satlinie(pfad='data/wald_ndvi.json'):
         pts = [(sx(i), sy(v), jahre[i], v, r['szenen'][i]) for i, v in enumerate(r['werte']) if v is not None]
         s.append('<polyline fill="none" stroke="' + f + '" stroke-width="2" points="' + ' '.join(f'{x:.1f},{y:.1f}' for x, y, *_ in pts) + '"/>')
         for x, y, j, v, n in pts:
-            s.append(f'<g><title>{r["name"]} {j}: {v:.3f}'.replace('.', ',') + f' (aus {n} wolkenfreien Aufnahmen)</title>'
+            s.append(f'<g><title>{r["name"]} {j}: ' + f'{v:.3f}'.replace('.', ',') + f' (aus {n} wolkenfreien Aufnahmen)</title>'
                      f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{f}" stroke="#fff" stroke-width="2"/></g>')
     s.append('</svg>')
     leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px;"><span style="width:14px;height:4px;border-radius:2px;background:{SAT_FARBEN.get(r["id"])};display:inline-block;"></span>{r["name"]}</span>' for r in reihen)
     return ('<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:14px 0;">'
             '<h3 style="margin:0 0 4px;color:#14532d;font-size:1.05rem;">🛰️ Wie grün ist unser Wald im Sommer? Blick vom Satelliten</h3>'
-            '<p style="margin:0 0 8px;font-size:.9rem;color:#374151;">Grünwert (NDVI) der Waldflächen im Hochsommer, je Jahr. Höher = dichter und grüner belaubt. Tippe auf einen Punkt für den Wert.</p>'
+            '<p style="margin:0 0 8px;font-size:.9rem;color:#374151;">Grünwert (NDVI) der Waldflächen im Hochsommer, je Jahr. Höher = dichter und grüner belaubt. Die Achse beginnt bei 0,70, damit kleine Schwankungen nicht größer wirken, als sie sind. Tippe auf einen Punkt für den Wert.</p>'
             f'<div style="font-size:.85rem;color:#1f2933;margin:0 0 6px;">{leg}</div>' + ''.join(s)
             + f'<p style="margin:6px 0 0;font-size:.8rem;color:#4b5563;">{d["hinweis"]}</p></div>')
