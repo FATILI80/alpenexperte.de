@@ -2,9 +2,9 @@
 Je Notiz: datum (TT.MM.JJJJ), tag, text, bilder [(name ohne Endung, breite, hoehe, [kleinere Breiten], alt), ...], foto (Credit)."""
 NOTIZEN = [
     dict(datum='20.12.2026', tag='So.',
-         text='Abends gegen 22:30 Uhr: Bänke und Bäume frisch eingeschneit. Das Licht am Hang ist die Pistenraupe, die die Rodelbahn für den nächsten Tag präpariert.',
+         text='Abends gegen 22:30 Uhr: Bänke und Bäume frisch eingeschneit. Das Licht am Hang gegenüber ist eine Pistenraupe, die drüben am Stümpfling die Skipiste präpariert.',
          bilder=[('alm-notiz-2026-12-20-terrasse', 738, 1600, [400], 'Frisch eingeschneite Bierbänke vor der beleuchteten Oberen Firstalm am späten Abend, 20. Dezember 2026'),
-                 ('alm-notiz-2026-12-20-fichten', 738, 1600, [400], 'Verschneite Fichten an der Oberen Firstalm bei Nacht, am Hang das Licht der Pistenraupe auf der Rodelbahn')],
+                 ('alm-notiz-2026-12-20-fichten', 738, 1600, [400], 'Verschneite Fichten an der Oberen Firstalm bei Nacht, gegenüber das Licht einer Pistenraupe auf der Skipiste am Stümpfling')],
          foto='Aysel Özhan'),
     dict(datum='16.12.2026', tag='Mi.',
          text='Statt Sternen gab es heute Nacht Besuch: Ein Fuchs suchte an der Alm im Schnee nach Mäusen.',
