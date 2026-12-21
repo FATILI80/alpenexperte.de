@@ -2,7 +2,7 @@
 """Jahreswerte der nächtlichen Helligkeit (NASA Black Marble VNP46A4, jährliches Komposit) für feste Orte.
 Braucht EARTHDATA_TOKEN (Umgebungsvariable). Kachel h19v04 deckt 10-20° Ost, 40-50° Nord ab.
 Aufruf: python3 nachtlicht.py <ausgabe.json>"""
-import json, os, sys, urllib.request, datetime as dt, tempfile
+import json, os, sys, urllib.request, urllib.error, urllib.parse, datetime as dt, tempfile
 
 TOKEN = os.environ.get('EARTHDATA_TOKEN', '').strip()
 AUS = sys.argv[1] if len(sys.argv) > 1 else 'nachtlicht.json'
@@ -13,9 +13,34 @@ ORTE = [('firstalm', 'Obere Firstalm', 47.6701, 11.8540), ('spitzingsee', 'Spitz
 BASIS = 'https://ladsweb.modaps.eosdis.nasa.gov'
 
 
+import http.cookiejar
+_JAR = http.cookiejar.CookieJar()
+
+
+class _KeinRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *a, **k):
+        return None
+
+
+_OPENER = urllib.request.build_opener(_KeinRedirect, urllib.request.HTTPCookieProcessor(_JAR))
+
+
+def _oeffne(url):
+    # Weiterleitungen selbst folgen und den Token bei jedem Schritt mitschicken (urllib lässt ihn sonst fallen)
+    for _ in range(10):
+        rq = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + TOKEN, 'User-Agent': 'alpenexperte-nachtlicht'})
+        try:
+            return _OPENER.open(rq, timeout=300)
+        except urllib.error.HTTPError as e:
+            if e.code in (301, 302, 303, 307, 308) and e.headers.get('Location'):
+                url = urllib.parse.urljoin(url, e.headers['Location'])
+                continue
+            raise
+    raise RuntimeError('zu viele Weiterleitungen')
+
+
 def hole(url, ziel=None):
-    rq = urllib.request.Request(url, headers={'Authorization': 'Bearer ' + TOKEN, 'User-Agent': 'alpenexperte-nachtlicht'})
-    with urllib.request.urlopen(rq, timeout=300) as r:
+    with _oeffne(url) as r:
         if ziel is None:
             return r.read()
         with open(ziel, 'wb') as f:
