@@ -34,7 +34,9 @@ def _oeffne(url):
         except urllib.error.HTTPError as e:
             if e.code in (301, 302, 303, 307, 308) and e.headers.get('Location'):
                 url = urllib.parse.urljoin(url, e.headers['Location'])
+                print('  weiter zu', url.split('?')[0])
                 continue
+            print('  Fehler', e.code, 'bei', url.split('?')[0], (e.read()[:300] if e.fp else b'').decode('utf-8', 'replace'))
             raise
     raise RuntimeError('zu viele Weiterleitungen')
 
