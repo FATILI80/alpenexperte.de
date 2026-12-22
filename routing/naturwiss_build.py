@@ -91,7 +91,7 @@ b.append(H2('eis', '❄️ Wann der Spitzingsee zufriert – vom Satelliten', 'N
 b.append(P('Für jede wolkenfreie Aufnahme des Satelliten Sentinel-2 seit 2017 haben wir auswerten lassen, welcher Anteil der Seefläche als Eis oder Schnee erkannt wird und welcher als offenes Wasser. Die Seefläche selbst stammt aus den klaren Sommerbildern.' + q2(*S2E) + q2(*ESE)))
 b.append('<div id="eis-jetzt" style="background:#f0f9ff;border:1px solid #7dd3fc;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem;">Aktueller Winter: lade die letzte klare Aufnahme …</div>'
          '<script>fetch("https://raw.githubusercontent.com/FATILI80/alpenexperte.de/seeeis/seeeis.csv").then(function(r){return r.text()}).then(function(t){'
-         'var z=t.trim().split("\\n").slice(1).map(function(l){return l.split(",")}).filter(function(c){return c[6]==="1"});var l=z[z.length-1];if(!l)throw 0;'
+         'var z=t.trim().split("\\n").slice(1).map(function(l){return l.split(",")}).filter(function(c){return (c[6]||"").trim()==="1"});var l=z[z.length-1];if(!l)throw 0;'
          'var d=l[0].split("-"),e=+l[5],txt=e>=90?"als weiß (Eis mit Schnee) erkannt":(e<=10?"als offenes Wasser erkannt":"teils weiß, teils offen ("+e+" % weiß)");'
          'document.getElementById("eis-jetzt").innerHTML="<b>Letzte klare Satellitenaufnahme: "+(+d[2])+"."+(+d[1])+"."+d[0]+"</b> – der See wurde "+txt+". Das sagt nichts darüber, ob das Eis trägt."'
          '}).catch(function(){document.getElementById("eis-jetzt").textContent="Die aktuelle Aufnahme konnte gerade nicht geladen werden.";});</script>')
