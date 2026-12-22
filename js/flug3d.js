@@ -202,7 +202,7 @@
           var km = S.L / 1000;
           var dauer = Math.min(km > 150 ? 120 : 80, Math.max(30, km * 3)) * 1000;
           // Kamera: von schräg hinten über der Strecke, Blick 1–2 km voraus; lange Touren etwas höher
-          var zoomF = Math.max(9.5, Math.min(13.2, 13.2 - Math.log(Math.max(1, km / 15)) / Math.LN2 * 0.7));
+          var zoomF = Math.max(10, Math.min(13.8, 13.8 - Math.log(Math.max(1, km / 15)) / Math.LN2 * 0.7));
           var ab = (play.textContent.indexOf('Weiter') >= 0 && play._m) ? play._m : 0;
           var t0 = performance.now() - dauer * ab / S.L, peilung = null;
           play.textContent = '⏸ Pause';
@@ -216,8 +216,8 @@
             if (peilung === null) peilung = ziel;
             var diff = ((ziel - peilung + 540) % 360) - 180;
             peilung += diff * 0.03;
-            var mitte = [P.p[0] + (V1.p[0] - P.p[0]) * 0.5, P.p[1] + (V1.p[1] - P.p[1]) * 0.5];
-            map.jumpTo({ center: mitte, bearing: peilung, pitch: 58, zoom: zoomF });
+            var mitte = [P.p[0] + (V1.p[0] - P.p[0]) * 0.3, P.p[1] + (V1.p[1] - P.p[1]) * 0.3];
+            map.jumpTo({ center: mitte, bearing: peilung, pitch: 48, zoom: zoomF });
             posM.setLngLat(P.p); if (!posM._map) posM.addTo(map);
             map.setPaintProperty('spur', 'line-gradient', spurFarbe(m / S.L));
             zeige(m, P.h); play._m = m;
