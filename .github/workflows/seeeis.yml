@@ -1,0 +1,32 @@
+name: Seeeis Spitzingsee
+# Einmal am Tag: Sentinel-2-Aufnahmen des Spitzingsees auswerten (Eis oder Wasser). Ergebnis im Branch "seeeis".
+on:
+  schedule:
+    - cron: '41 14 * * 1,4'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: seeeis
+  cancel-in-progress: false
+jobs:
+  auswerten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: scripts
+      - name: Branch seeeis holen oder anlegen
+        run: |
+          git clone --quiet --branch seeeis "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
+          || (mkdir daten && cd daten && git init -q -b seeeis && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd daten && git config user.name "seeeis-bot" && git config user.email "seeeis-bot@users.noreply.github.com"
+      - run: pip install --quiet rasterio numpy matplotlib
+      - name: Auswerten
+        run: python3 -u main/scripts/seeeis.py daten
+      - name: Speichern
+        if: always()
+        run: |
+          cd daten && git add -A && (git diff --cached --quiet || git commit -qm "Seeeis $(date -u +%F)") && git push -q origin HEAD:seeeis
