@@ -214,5 +214,5 @@ document.getElementById('ns-sum').innerHTML=sum>=0.5?'<strong style="font-size:1
 function lade(n){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(zeig).catch(function(){if(!n){setTimeout(function(){lade(1)},2500);return;}document.getElementById('ns-sum').innerHTML='Die Vorhersage konnte gerade nicht geladen werden. Alternativ: <a href="https://www.bergfex.de/spitzingsee-tegernsee/wetter/prognose/" target="_blank" rel="noopener">Bergfex-Prognose Spitzingsee</a> · <a href="#webcams">Webcams</a>';});}
 lade(0);})();
 </script>
-</body>
+<script src="/js/navi.js?v=20261222a" defer></script></body>
 </html>

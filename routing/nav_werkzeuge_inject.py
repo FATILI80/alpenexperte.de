@@ -15,4 +15,6 @@ def main():
         s = s[:i] + LI + s[i:]
         open(f, 'w', encoding='utf-8').write(s); n += 1
     print('Menüeintrag Werkzeuge ergänzt:', n)
-if __name__ == '__main__': main()
+if __name__ == "__main__":
+    main()
+    import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import navi_inject; navi_inject.main()
