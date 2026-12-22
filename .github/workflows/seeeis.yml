@@ -23,7 +23,7 @@ jobs:
           git clone --quiet --branch seeeis "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
           || (mkdir daten && cd daten && git init -q -b seeeis && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
           cd daten && git config user.name "seeeis-bot" && git config user.email "seeeis-bot@users.noreply.github.com"
-      - run: pip install --quiet rasterio numpy matplotlib
+      - run: pip install --quiet rasterio numpy scipy
       - name: Auswerten
         run: python3 -u main/scripts/seeeis.py daten
       - name: Speichern

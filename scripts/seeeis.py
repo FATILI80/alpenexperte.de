@@ -2,13 +2,12 @@
 """Eis auf dem Spitzingsee aus Sentinel-2 (Szenenklassifikation SCL, 20 m).
 Je wolkenfreier Aufnahme: Anteil der Seepixel mit Klasse 11 (Schnee/Eis) und Klasse 6 (Wasser).
 Gültig nur, wenn mindestens 70 % der Seepixel klar als Eis/Schnee oder Wasser erkannt sind (keine Wolke, kein Schatten).
-Daten: Copernicus Sentinel-2 L2A über Earth Search (Element 84), ohne Konto. See-Umriss: OpenStreetMap.
+Daten: Copernicus Sentinel-2 L2A über Earth Search (Element 84), ohne Konto. See-Umriss: aus klaren Sommerbildern (Wasser in mind. 80 % der Bilder).
 Aufruf: python3 seeeis.py <ordner>  -> seeeis.csv (alle Aufnahmen), see.json (Umriss)"""
 import csv, datetime as dt, json, os, sys, urllib.parse, urllib.request
 import numpy as np
 import rasterio
 from rasterio.warp import transform as wtrans
-from matplotlib.path import Path
 
 ORD = sys.argv[1] if len(sys.argv) > 1 else '.'
 ES = 'https://earth-search.aws.element84.com/v1/search'
@@ -20,32 +19,40 @@ def holj(u, data=None, ct='application/json'):
     return json.load(urllib.request.urlopen(rq, timeout=120))
 
 
+KASTEN = (47.655, 11.874, 47.673, 11.897)   # S, W, N, O um den Spitzingsee
+
+
 def see():
+    """Seemaske aus Sommeraufnahmen: Pixel, die in mindestens 80 % der klaren Sommerbilder als Wasser (SCL 6) gelten.
+    Ohne externe Kartendienste; gespeichert als Fenster der Kachel 32TQT."""
     p = os.path.join(ORD, 'see.json')
     if os.path.exists(p):
         return json.load(open(p))
-    q = '[out:json][timeout:60];(way["natural"="water"]["name"="Spitzingsee"](47.65,11.87,47.68,11.90);relation["natural"="water"]["name"="Spitzingsee"](47.65,11.87,47.68,11.90););out geom;'
-    import time
-    d = None
-    for versuch, srv in enumerate(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter']):
-        try:
-            d = holj(srv, ('data=' + urllib.parse.quote(q)).encode(), 'application/x-www-form-urlencoded'); break
-        except Exception as e:
-            print('Overpass', srv, e, flush=True); time.sleep(20)
-    if d is None:
-        sys.exit('Overpass nicht erreichbar')
-    ringe = []
-    for e in d['elements']:
-        if e['type'] == 'way':
-            ringe.append([(g['lon'], g['lat']) for g in e['geometry']])
-        else:
-            for m in e.get('members', []):
-                if m.get('role') == 'outer' and m.get('geometry'):
-                    ringe.append([(g['lon'], g['lat']) for g in m['geometry']])
-    if not ringe:
-        sys.exit('See-Umriss nicht gefunden')
-    json.dump({'ringe': ringe}, open(p, 'w'))
-    return {'ringe': ringe}
+    sz = [f for f in szenen('2025-06-15', '2025-09-15') if '32TQT' in f['id'] and f['properties'].get('eo:cloud_cover', 100) < 15]
+    stapel, fenster = [], None
+    for f in sz:
+        with rasterio.open(f['assets']['scl']['href']) as ds:
+            if fenster is None:
+                xs, ys = wtrans('EPSG:4326', ds.crs, [KASTEN[1], KASTEN[3]], [KASTEN[0], KASTEN[2]])
+                inv = ~ds.transform
+                c0, r1 = inv * (xs[0], ys[0]); c1, r0 = inv * (xs[1], ys[1])
+                fenster = [int(r0), int(r1) + 1, int(c0), int(c1) + 1, str(ds.crs), list(ds.transform)[:6]]
+            stapel.append(ds.read(1, window=((fenster[0], fenster[1]), (fenster[2], fenster[3]))))
+    if len(stapel) < 4:
+        sys.exit('zu wenig Sommerbilder für die Seemaske')
+    S = np.stack(stapel)
+    wasser = (S == 6).mean(axis=0) >= 0.8
+    # nur die größte zusammenhängende Wasserfläche (der See)
+    from scipy import ndimage
+    lab, n = ndimage.label(wasser)
+    if n == 0:
+        sys.exit('kein Wasser gefunden')
+    groesste = np.argmax(ndimage.sum(wasser, lab, range(1, n + 1))) + 1
+    maske = (lab == groesste)
+    g = {'fenster': fenster, 'maske': maske.astype(int).tolist(), 'pixel': int(maske.sum()), 'sommerbilder': len(stapel)}
+    json.dump(g, open(p, 'w'))
+    print('Seemaske:', g['pixel'], 'Pixel (20 m) aus', len(stapel), 'Sommerbildern', flush=True)
+    return g
 
 
 def szenen(von, bis):
@@ -62,41 +69,24 @@ def szenen(von, bis):
     return out
 
 
-def auswerten(href, ringe, cache):
+def auswerten(href, g):
+    r0, r1, c0, c1 = g['fenster'][:4]
     with rasterio.open(href) as ds:
-        key = (str(ds.crs), ds.transform.a, ds.transform.c, ds.transform.f)
-        if key not in cache:
-            lon = np.concatenate([np.array(r)[:, 0] for r in ringe]); lat = np.concatenate([np.array(r)[:, 1] for r in ringe])
-            xs, ys = wtrans('EPSG:4326', ds.crs, lon, lat)
-            inv = ~ds.transform
-            c, r = inv * (np.array(xs), np.array(ys))
-            c0, c1, r0, r1 = int(c.min()) - 2, int(c.max()) + 3, int(r.min()) - 2, int(r.max()) + 3
-            # Pixelmittelpunkte im See
-            cc, rr = np.meshgrid(np.arange(c0, c1) + .5, np.arange(r0, r1) + .5)
-            X, Y = ds.transform * (cc.ravel(), rr.ravel())
-            lo, la = wtrans(ds.crs, 'EPSG:4326', list(X), list(Y))
-            P = np.c_[lo, la]
-            m = np.zeros(len(P), bool)
-            for ring in ringe:
-                m |= Path(ring).contains_points(P)
-            cache[key] = (c0, c1, r0, r1, m.reshape(cc.shape))
-        c0, c1, r0, r1, m = cache[key]
         a = ds.read(1, window=((r0, r1), (c0, c1)))
-    v = a[m]
+    v = a[np.array(g['maske'], bool)]
     n = v.size
-    eis = int((v == 11).sum()); wasser = int((v == 6).sum())
-    return n, eis, wasser
+    return n, int((v == 11).sum()), int((v == 6).sum())
 
 
 def main():
     os.makedirs(ORD, exist_ok=True)
-    ringe = see()['ringe']
+    g = see()
     datei = os.path.join(ORD, 'seeeis.csv')
     da = set()
     if os.path.exists(datei):
         da = {r['datum'] for r in csv.DictReader(open(datei, encoding='utf-8'))}
     heute = dt.date.today()
-    neu, cache = [], {}
+    neu = []
     for jahr in range(2017, heute.year + 1):
         von = f'{jahr - 1}-11-01' if jahr > 2017 else '2016-11-01'
         bis = min(f'{jahr}-04-30', heute.isoformat())
@@ -105,12 +95,12 @@ def main():
         tage = {}
         for f in szenen(von, bis):
             d = f['properties']['datetime'][:10]
-            if d in da or d in tage:
+            if '32TQT' not in f['id'] or d in da or d in tage:
                 continue
             tage[d] = f
         for d, f in sorted(tage.items()):
             try:
-                n, eis, wasser = auswerten(f['assets']['scl']['href'], ringe, cache)
+                n, eis, wasser = auswerten(f['assets']['scl']['href'], g)
             except Exception as e:
                 print('übersprungen', d, e, flush=True)
                 continue
