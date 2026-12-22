@@ -124,8 +124,8 @@
               { id: 'grund', type: 'background', paint: { 'background-color': '#eef1f5' } },
               { id: 'luftbild', type: 'raster', source: 'bild', layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.1 } },
               { id: 'relief', type: 'hillshade', source: 'schatten', paint: { 'hillshade-exaggeration': 0.75, 'hillshade-shadow-color': '#4b5563', 'hillshade-highlight-color': '#ffffff', 'hillshade-accent-color': '#94a3b8' } },
-              { id: 'rand', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 9, 'line-opacity': 0.9 } },
-              { id: 'linie', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['case', ['get', 'rauf'], BLAU, ORANGE], 'line-width': 5 } },
+              { id: 'rand', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': '#fff', 'line-width': 10, 'line-opacity': 0.95 } },
+              { id: 'linie', type: 'line', source: 'route', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-color': ['case', ['get', 'rauf'], BLAU, ORANGE], 'line-width': 6 } },
               { id: 'spur', type: 'line', source: 'erledigt', layout: { 'line-join': 'round', 'line-cap': 'round' }, paint: { 'line-width': 3.5, 'line-gradient': spurFarbe(0) } },
               { id: 'pkt', type: 'circle', source: 'punkte', paint: { 'circle-radius': 7, 'circle-color': '#fff', 'circle-stroke-color': '#0f172a', 'circle-stroke-width': 3 } }
             ]
@@ -167,18 +167,25 @@
         }
         play.onclick = function () {
           if (lauf) { stopp(false); return; }
-          var dauer = Math.min(60, Math.max(22, S.L / 1000 * 2.2)) * 1000;
+          var km = S.L / 1000;
+          var dauer = Math.min(km > 150 ? 120 : 80, Math.max(30, km * 3)) * 1000;
+          // Kamera: von schräg hinten über der Strecke, Blick 1–2 km voraus; lange Touren etwas höher
+          var zoomF = Math.max(9.5, Math.min(13.2, 13.2 - Math.log(Math.max(1, km / 15)) / Math.LN2 * 0.7));
           var ab = (play.textContent.indexOf('Weiter') >= 0 && play._m) ? play._m : 0;
-          var t0 = performance.now() - dauer * ab / S.L, peilung = map.getBearing();
+          var t0 = performance.now() - dauer * ab / S.L, peilung = null;
           play.textContent = '⏸ Pause';
           lauf = {};
           (function schritt(jetzt) {
             var q = Math.min(1, (jetzt - t0) / dauer);
             var e = q < .5 ? 2 * q * q : 1 - Math.pow(-2 * q + 2, 2) / 2; // weich anfahren/abbremsen
-            var m = e * S.L, P = punktBei(S, m), V2 = punktBei(S, Math.min(S.L, m + 700));
-            var ziel = peil(P.p, V2.p), diff = ((ziel - peilung + 540) % 360) - 180;
-            peilung += diff * 0.04;
-            map.jumpTo({ center: P.p, bearing: peilung, pitch: 64, zoom: 13.7 });
+            var m = e * S.L, P = punktBei(S, m);
+            var vor = Math.max(400, km * 40), V1 = punktBei(S, Math.min(S.L, m + vor)), V2 = punktBei(S, Math.min(S.L, m + vor * 3));
+            var ziel = peil(P.p, V2.p);
+            if (peilung === null) peilung = ziel;
+            var diff = ((ziel - peilung + 540) % 360) - 180;
+            peilung += diff * 0.03;
+            var mitte = [P.p[0] + (V1.p[0] - P.p[0]) * 0.5, P.p[1] + (V1.p[1] - P.p[1]) * 0.5];
+            map.jumpTo({ center: mitte, bearing: peilung, pitch: 58, zoom: zoomF });
             posM.setLngLat(P.p); if (!posM._map) posM.addTo(map);
             map.setPaintProperty('spur', 'line-gradient', spurFarbe(m / S.L));
             zeige(m, P.h); play._m = m;
