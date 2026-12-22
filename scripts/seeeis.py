@@ -87,7 +87,7 @@ def main():
         da = {r['datum'] for r in csv.DictReader(open(datei, encoding='utf-8'))}
     heute = dt.date.today()
     neu = []
-    for jahr in range(2017, heute.year + 1):
+    for jahr in range(2017, heute.year + (2 if heute.month >= 11 else 1)):
         von = f'{jahr - 1}-11-01' if jahr > 2017 else '2016-11-01'
         bis = min(f'{jahr}-04-30', heute.isoformat())
         if von > heute.isoformat():

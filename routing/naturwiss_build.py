@@ -56,6 +56,50 @@ b.append(GRID([
        ('Entstehung', 'Vor rund 18.000 Jahren füllte sich ein Gletscherbecken mit Wasser; heute ist der See 6,5 km lang und 1,5 km breit' + q2(*MUC))], icon='🌊'),
 ]))
 b.append(BOX('<strong>Eis ist kein Weg:</strong> Dass der Spitzingsee früh zufriert, heißt nicht, dass das Eis trägt. Zuflüsse und Abfluss halten Stellen offen oder dünn – Eis nur betreten, wenn die Gemeinde es ausdrücklich freigibt.', '#fef2f2', '#b91c1c'))
+# --- Eis vom Satelliten (data/seeeis.csv aus scripts/seeeis.py, Branch seeeis) ---
+import csv as _csv, collections as _col
+S2E = ('Copernicus – Sentinel-2 (ESA), Szenenklassifikation L2A', 'https://sentiwiki.copernicus.eu/web/s2-processing')
+ESE = ('Element 84 – Earth Search: frei abrufbarer Sentinel-2-Katalog', 'https://element84.com/earth-search/')
+def _eis_tabelle():
+    try:
+        R = [r for r in _csv.DictReader(open('data/seeeis.csv', encoding='utf-8')) if r['gueltig'] == '1']
+    except FileNotFoundError:
+        return ''
+    W = _col.defaultdict(list)
+    for r in R:
+        y, m = int(r['datum'][:4]), int(r['datum'][5:7])
+        W[y + 1 if m >= 11 else y].append((r['datum'], int(r['eis_prozent'])))
+    fmt = lambda d: f'{int(d[8:10])}.{int(d[5:7])}.'
+    zeilen = ''
+    for w in sorted(W):
+        L = W[w]
+        if w < 2018 or not L:
+            continue
+        eis = [d for d, e in L if e >= 90]
+        if not eis:
+            continue
+        nach = [d for d, e in L if d > eis[-1] and e <= 10]
+        zeilen += (f'<tr><td style="padding:6px 8px;">{w-1}/{str(w)[2:]}</td><td style="padding:6px 8px;text-align:right;">{fmt(eis[0])}</td>'
+                   f'<td style="padding:6px 8px;text-align:right;">{fmt(eis[-1])}</td><td style="padding:6px 8px;text-align:right;">{fmt(nach[0]) if nach else "–"}</td>'
+                   f'<td style="padding:6px 8px;text-align:right;">{len(L)}{" *" if len(L) < 12 else ""}</td></tr>')
+    return ('<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.92rem;background:#fff;border:1px solid #cbd5e1;border-radius:10px;">'
+            '<thead><tr style="background:#e0f2fe;"><th style="padding:6px 8px;text-align:left;">Winter</th><th style="padding:6px 8px;text-align:right;">erstmals weiß</th>'
+            '<th style="padding:6px 8px;text-align:right;">zuletzt weiß</th><th style="padding:6px 8px;text-align:right;">wieder offen</th><th style="padding:6px 8px;text-align:right;">klare Aufnahmen</th></tr></thead>'
+            f'<tbody>{zeilen}</tbody></table></div>'
+            '<p style="font-size:.8rem;color:#4b5563;margin:4px 0 0;">„Weiß“ = mindestens 90 % der Seefläche als Eis oder Schnee erkannt; „wieder offen“ = höchstens 10 %. * wenige klare Aufnahmen in diesem Winter (2017/18 flog erst ein Teil der Satelliten).</p>')
+b.append(H2('eis', '❄️ Wann der Spitzingsee zufriert – vom Satelliten', 'Neun Winter, ausgewertet aus allen klaren Satellitenbildern.'))
+b.append(P('Für jede wolkenfreie Aufnahme des Satelliten Sentinel-2 seit 2017 haben wir auswerten lassen, welcher Anteil der Seefläche als Eis oder Schnee erkannt wird und welcher als offenes Wasser. Die Seefläche selbst stammt aus den klaren Sommerbildern.' + q2(*S2E) + q2(*ESE)))
+b.append('<div id="eis-jetzt" style="background:#f0f9ff;border:1px solid #7dd3fc;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem;">Aktueller Winter: lade die letzte klare Aufnahme …</div>'
+         '<script>fetch("https://raw.githubusercontent.com/FATILI80/alpenexperte.de/seeeis/seeeis.csv").then(function(r){return r.text()}).then(function(t){'
+         'var z=t.trim().split("\\n").slice(1).map(function(l){return l.split(",")}).filter(function(c){return c[6]==="1"});var l=z[z.length-1];if(!l)throw 0;'
+         'var d=l[0].split("-"),e=+l[5],txt=e>=90?"als weiß (Eis mit Schnee) erkannt":(e<=10?"als offenes Wasser erkannt":"teils weiß, teils offen ("+e+" % weiß)");'
+         'document.getElementById("eis-jetzt").innerHTML="<b>Letzte klare Satellitenaufnahme: "+(+d[2])+"."+(+d[1])+"."+d[0]+"</b> – der See wurde "+txt+". Das sagt nichts darüber, ob das Eis trägt."'
+         '}).catch(function(){document.getElementById("eis-jetzt").textContent="Die aktuelle Aufnahme konnte gerade nicht geladen werden.";});</script>')
+b.append(_eis_tabelle())
+b.append(P('<b>Was man daraus ablesen kann:</b> In den letzten neun Wintern war der See vom Satelliten aus zwischen Anfang Dezember und Ende Januar erstmals ganz weiß, und wieder offen zwischen Anfang März und Ende April. Mittendrin gab es mehrmals offene oder halb offene Tage, etwa im Februar 2020 oder im Januar 2024.'))
+b.append(UL(['<b>Die Daten sind Momentaufnahmen:</b> Der Satellit kommt alle paar Tage und sieht nur bei klarem Himmel. Der See kann also einige Tage früher zugefroren oder offen gewesen sein.',
+             '<b>Weiß heißt Schnee auf dem Eis.</b> Dünnes, dunkles Eis ohne Schnee erkennt der Satellit oft als Wasser.',
+             '<b>Nichts davon sagt, ob das Eis trägt.</b> Siehe oben: Eis nur betreten, wenn die Gemeinde es freigibt.']))
 TP_SP = ('tourispo – Badesee Spitzingsee', 'https://tourispo.de/badesee/spitzingsee.html')
 MUC_SP = ('muenchen.de – Spitzingsee', 'https://www.muenchen.de/freizeit/seen/spitzingsee')
 TP_W = ('tourispo – wärmste Seen der Alpenregion Tegernsee Schliersee', 'https://tourispo.de/waermste_seen/alpenregion-tegernsee-schliersee')
@@ -175,7 +219,7 @@ forst = (b, q4)
 for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
     ('content/limnologie/index.html', 'Seen & Baden: Spitzingsee, Schliersee, Tegernsee', '💧 Seen &amp; Baden', 'Wo man baden kann, wie warm und wie sauber das Wasser ist – und wie die Seen funktionieren: warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde.',
      FIG('spitzingsee-perfekt.jpg', 'Spitzingsee', 'Der Spitzingsee auf 1.084 m.'),
-     [('seen', '💧 Seen'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
+     [('seen', '💧 Seen'), ('eis', '❄️ Eis'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
      'Baden am Spitzingsee, Schliersee und Tegernsee: Strandbäder, Wassertemperatur, Wasserqualität (LGL), Hunde, Schutzzonen – und wie die Seen funktionieren. Mit Quellen.', 'Seen & Baden'),
 ]:
     body.append(qq.liste())
