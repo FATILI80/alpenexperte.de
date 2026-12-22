@@ -154,6 +154,10 @@ for idx, (rid, card, gp, g) in enumerate(touren):
              f'<div id="tourkarte" data-geo="/{gp}" style="height:360px;border-radius:12px;background:#e5e7eb;"></div>'
              f'<p style="font-size:.85rem;color:#4b5563;margin:6px 0 0;">Linie: BRouter-Auswertung der Strecke, Karte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>. '
              f'<a href="/content/wandern/gpx/{rid}.gpx" download style="font-weight:700;color:#0369a1;">⬇ GPX herunterladen</a></p>')
+    kurz = lambda t: re.split(r'\s*[(&/]|\s+und\s+', t.split('→')[-1].strip())[0].strip()
+    body += (H2('flug3d', '🏔️ 3D-Ansicht &amp; Tourenflug') +
+             f'<div class="flug3d" data-geojson="/{gp}" data-titel="{E(re.sub(r'\s*\(.*?\)', '', name).strip())}" data-start="{E(kurz(start))}" data-ziel="{E(re.sub(r'\s*\(.*?\)', '', re.sub(r'^Firstalm-Runde:\s*', '', ziel)).strip())}"></div>'
+             '<p style="font-size:.85rem;color:#4b5563;margin:6px 0 0;">Die Strecke über dem echten Gelände (amtliches Höhenmodell, leicht überhöht) – blau bergauf, orange bergab. „Tour abfliegen“ fliegt die ganze Strecke ab.</p>')
     if svg:
         body += H2('profil', '📈 Höhenprofil') + svg + f'<p style="font-size:.85rem;color:#4b5563;">Höhenwerte aus der Spur (Geländemodell), {tsd(hm)} Hm Aufstieg laut BRouter.</p>'
     body += H2('untergrund', '🥾 Wegeart') + '<div style="display:grid;gap:6px;max-width:560px;">' + ''.join(
@@ -173,7 +177,7 @@ for idx, (rid, card, gp, g) in enumerate(touren):
     ergebnis.append((rid, slug, name, laenge, hm))
     intro = (f'{fakten[0][1]}, {fakten[1][1]}' + (f', {fakten[2][1]}' if fakten[2][1] != '–' else '') + (f', Schwierigkeit {grad}' if grad else '') + f' – Start: {E(start)}. Mit Karte, Höhenprofil, Wegeart und GPX-Download.')
     seite(pfad, f'{name}: {fakten[0][1]}, {fakten[1][1]}, GPX', '🥾 ' + E(name), intro, '',
-          [('beschreibung', 'Verlauf'), ('karte', 'Karte & GPX'), ('profil', 'Höhenprofil'), ('untergrund', 'Wegeart'), ('abschnitte', 'Abschnitte'), ('anstiege', 'Anstiege'), ('hinweise', 'Gut zu wissen')],
+          [('beschreibung', 'Verlauf'), ('karte', 'Karte & GPX'), ('flug3d', '3D-Flug'), ('profil', 'Höhenprofil'), ('untergrund', 'Wegeart'), ('abschnitte', 'Abschnitte'), ('anstiege', 'Anstiege'), ('hinweise', 'Gut zu wissen')],
           body,
           f'{name}: {fakten[0][1]}, {fakten[1][1]}, {fakten[2][1]} ab {start}. Höhenprofil, Wegeart, Karte und GPX-Download.',
           f'<a href="/content/wandern/index.html">Wandern</a> › {E(name)}',
@@ -182,6 +186,8 @@ for idx, (rid, card, gp, g) in enumerate(touren):
     s = open(pfad, encoding='utf-8').read()
     if 'leaflet.css' not in s:
         s = s.replace('</head>', '<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css">\n</head>', 1)
+    if '/js/flug3d.js' not in s:
+        s = s.replace('</body>', '<script src="/js/flug3d.js" defer></script>\n</body>', 1)
     s = s.replace('</body>', '<script src="/vendor/leaflet-1.9.4/leaflet.js"></script><script>(function(){var el=document.getElementById("tourkarte");if(!el||typeof L==="undefined")return;'
                   'var m=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(m);'
                   'fetch(el.dataset.geo).then(function(r){return r.json()}).then(function(g){var l=L.geoJSON(g,{style:{color:"#dc2626",weight:4}}).addTo(m);m.fitBounds(l.getBounds(),{padding:[12,12]});})'

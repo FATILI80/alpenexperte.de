@@ -115,8 +115,8 @@
               route: { type: 'geojson', data: { type: 'FeatureCollection', features: feats } },
               erledigt: { type: 'geojson', lineMetrics: true, data: { type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: S.c.map(function (c) { return [c[0], c[1]]; }) } } },
               punkte: { type: 'geojson', data: { type: 'FeatureCollection', features: [
-                { type: 'Feature', properties: { n: '🏠 ' + start }, geometry: { type: 'Point', coordinates: S.c[0] } },
-                { type: 'Feature', properties: { n: '🏁 ' + ziel }, geometry: { type: 'Point', coordinates: S.c[S.c.length - 1] } }] } }
+                { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: S.c[0] } },
+                { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: S.c[S.c.length - 1] } }] } }
             },
             terrain: { source: 'dem', exaggeration: 1.35 },
             sky: { 'sky-color': '#cfe3f5', 'horizon-color': '#eef3f8', 'fog-color': '#eef3f8', 'sky-horizon-blend': 0.6, 'horizon-fog-blend': 0.6, 'fog-ground-blend': 0.4 },
@@ -134,7 +134,11 @@
         map.addControl(new ML.NavigationControl({ visualizePitch: true }), 'top-right');
         map.addControl(new ML.FullscreenControl(), 'top-right');
         // Beschriftungen als HTML-Marker (kein Schrift-Server nötig)
-        [[S.c[0], start, '🏠'], [S.c[S.c.length - 1], ziel, '🏁']].forEach(function (m) {
+        var ende = S.c[S.c.length - 1], runde = hav(S.c[0], ende) < 300, gipfel = 0;
+        for (var gi = 1; gi < S.h.length; gi++) if (S.h[gi] > S.h[gipfel]) gipfel = gi;
+        var schilder = [[S.c[0], start, '🏠']];
+        if (runde) schilder.push([S.c[gipfel], tausend(S.h[gipfel]) + ' m', '⛰️']); else schilder.push([ende, ziel, '🏁']);
+        schilder.forEach(function (m) {
           var el = document.createElement('div');
           el.style.cssText = 'font:800 .82rem system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translateY(-16px);white-space:nowrap';
           el.textContent = m[2] + ' ' + m[1];
@@ -212,5 +216,35 @@
       box.querySelector('button').onclick = function () { baue(box); };
     });
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+  /* Seiten mit kleinen Tourenkarten (MTB, Nordic Walking, Klettern): Knopf „3D-Flug“ öffnet die Ansicht im Vollbild */
+  function knoepfe() {
+    var std = location.pathname.indexOf('/content/mtb/') === 0 ? 'mtb' : 'wandern';
+    document.querySelectorAll('.mini-karte[data-route]').forEach(function (mk) {
+      if (mk._f3 || location.pathname === '/gravel.html') return; mk._f3 = true;
+      var pf = mk.getAttribute('data-pfad') || std, rid = mk.getAttribute('data-route');
+      var karte = null, h = null, el = mk.parentElement;
+      for (var stufe = 0; el && stufe < 8 && !h; stufe++, el = el.parentElement) {
+        var hs = el.querySelectorAll('h2,h3,h4');
+        for (var k = 0; k < hs.length; k++) if (hs[k].compareDocumentPosition(mk) & Node.DOCUMENT_POSITION_FOLLOWING) { h = hs[k]; karte = el; }
+      }
+      var titel = h ? h.textContent.replace(/\s*\(.*?\)/g, '').replace(/^[^A-Za-zÄÖÜäöü0-9]+/, '').trim() : rid;
+      var txt = karte ? karte.textContent : '', sm = /Start:\s*([^·✅(]+)/.exec(txt);
+      var startN = sm ? sm[1].trim() : (/ab Oberer Firstalm/.test(txt) ? 'Obere Firstalm' : 'Start');
+      var b = document.createElement('button'); b.type = 'button';
+      b.textContent = '🏔️ 3D-Flug'; b.style.cssText = 'margin:8px 0 0;background:#fde047;color:#0f172a;border:0;border-radius:8px;padding:6px 12px;font:800 .85rem system-ui,sans-serif;cursor:pointer';
+      b.onclick = function () {
+        var o = document.createElement('div');
+        o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0f172a;overflow:auto;padding:12px';
+        o.innerHTML = '<div style="max-width:900px;margin:0 auto"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" style="background:#fff;border:0;border-radius:8px;padding:8px 14px;font:800 .95rem system-ui,sans-serif;cursor:pointer">✕ Schließen</button></div><div class="flug3d"></div></div>';
+        var box = o.querySelector('.flug3d');
+        box.setAttribute('data-geojson', '/content/' + pf + '/geojson/' + rid + '_' + pf + '.geojson');
+        box.setAttribute('data-titel', titel); box.setAttribute('data-start', startN); box.setAttribute('data-ziel', titel);
+        o.querySelector('button').onclick = function () { o.remove(); document.body.style.overflow = ''; };
+        document.body.appendChild(o); document.body.style.overflow = 'hidden'; init();
+      };
+      mk.insertAdjacentElement('afterend', b);
+    });
+  }
+  function start() { init(); knoepfe(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

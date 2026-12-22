@@ -17,6 +17,9 @@ def main():
         t = open(p, encoding='utf-8').read()
         neu = re.sub(r'<script src="/js/(?:kapitel|navi)\.js[^"]*" defer></script>', '', t)
         neu = neu.replace('</body>', TAG + '</body>', 1)
+        # 3D-Flug-Knopf für Seiten mit kleinen Tourenkarten (MTB, Nordic Walking, Klettern)
+        if 'class="mini-karte" data-route=' in neu and '/js/flug3d.js' not in neu and s != 'gravel.html':
+            neu = neu.replace('</body>', '<script src="/js/flug3d.js" defer></script></body>', 1)
         if neu != t:
             open(p, 'w', encoding='utf-8').write(neu); n += 1
     print('Kompass-Navigation eingebunden:', n)
