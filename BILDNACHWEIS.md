@@ -106,6 +106,7 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | sonnenuntergang-obere.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sonnwendjoch-firstalm-2026-12.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Blick zum Hinteren Sonnwendjoch, 22.12.2026 abends) | Eigenes Werk |
 | nebelmeer-mondnacht-firstalm-2026-12.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Nebel über dem Spitzingsee, 22.12.2026 abends) | Eigenes Werk |
+| nebelmeer-mondnacht-firstalm-2026-12-900.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Nebel über dem Spitzingsee, 22.12.2026 abends) | Eigenes Werk |
 | spitzingsee-perfekt.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sternenhimmel-aushang-motiv.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | tegernsee-see.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
