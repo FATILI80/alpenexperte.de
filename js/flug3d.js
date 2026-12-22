@@ -78,7 +78,8 @@
 
   function baue(box) {
     var url = box.getAttribute('data-geojson'), titel = box.getAttribute('data-titel') || '',
-      start = box.getAttribute('data-start') || 'Start', ziel = box.getAttribute('data-ziel') || 'Ziel';
+      start = box.getAttribute('data-start') || 'Start', ziel = box.getAttribute('data-ziel') || 'Ziel',
+      quelle = box.getAttribute('data-quelle') || 'BRouter, Daten', richtung = box.getAttribute('data-richtung');
     box.innerHTML = '<div class="f3-wrap" style="position:relative;height:min(78vh,620px);min-height:420px;border-radius:14px;overflow:hidden;background:#dfe4ea">' +
       '<div class="f3-map" style="position:absolute;inset:0"></div>' +
       '<div class="f3-kopf" style="position:absolute;left:12px;right:60px;top:10px;pointer-events:none;color:#0f172a;text-shadow:0 1px 3px rgba(255,255,255,.9)">' +
@@ -89,17 +90,20 @@
       '<button type="button" class="f3-bild" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 10px;font:600 .85rem system-ui,sans-serif;cursor:pointer">🛰️ Luftbild</button>' +
       '<span class="f3-wert" style="margin-left:auto"></span></div><div class="f3-prof"></div>' +
       '<div style="display:flex;gap:12px;font-size:.78rem;margin-top:4px;opacity:.9"><span><b style="color:#93c5fd">━</b> bergauf</span><span><b style="color:#fdba74">━</b> bergab</span></div></div></div>' +
-      '<p style="font-size:.72rem;color:#64748b;margin:5px 2px 0;line-height:1.4">Gelände: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a> (Bayerische Vermessungsverwaltung, CC BY 4.0; Copernicus GLO-30) · Luftbild: Copernicus Sentinel data · Strecke: BRouter, Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> · Karte: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a> · Höhen überhöht (×1,35)</p>';
+      '<p style="font-size:.72rem;color:#64748b;margin:5px 2px 0;line-height:1.4">Gelände: <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">Mapterhorn</a> (Bayerische Vermessungsverwaltung, CC BY 4.0; Copernicus GLO-30) · Luftbild: Copernicus Sentinel data · Strecke: ' + quelle + ' © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a> · Karte: <a href="https://maplibre.org" target="_blank" rel="noopener">MapLibre</a> · Höhen überhöht (×1,35)</p>';
     var mapEl = box.querySelector('.f3-map');
 
     Promise.all([lade(V + 'maplibre-gl.css', true), lade(V + 'maplibre-gl.js'), fetch(url).then(function (r) { return r.json(); })])
       .then(function (res) {
-        var gj = res[2], f = gj.features ? gj.features[0] : gj, S = spur(f.geometry.coordinates);
-        box.querySelector('.f3-eck').textContent = fmt(S.L / 1000, 1) + ' km · ' + tausend(S.auf) + ' Hm ↑ · ' + tausend(S.ab) + ' Hm ↓';
-        box.querySelector('.f3-prof').innerHTML = profilSVG(S);
-        var cur = box.querySelector('.f3-cur'), wert = box.querySelector('.f3-wert');
-        function zeige(m, h) { var x = 300 * m / S.L; cur.setAttribute('x1', x); cur.setAttribute('x2', x); wert.textContent = 'km ' + fmt(m / 1000, 1) + ' · ' + tausend(h) + ' m'; }
-        zeige(0, S.h[0]);
+        var gj = res[2], f = gj.features ? gj.features[0] : gj, roh = f.geometry.coordinates;
+        var ohneHoehe = roh[0].length < 3, S = spur(roh), cur, wert = box.querySelector('.f3-wert');
+        function kopf() {
+          box.querySelector('.f3-eck').textContent = fmt(S.L / 1000, 1) + ' km' + (ohneHoehe ? ' · Höhen werden berechnet …' : ' · ' + tausend(S.auf) + ' Hm ↑ · ' + tausend(S.ab) + ' Hm ↓');
+          box.querySelector('.f3-prof').innerHTML = ohneHoehe ? '' : profilSVG(S);
+          cur = box.querySelector('.f3-cur');
+        }
+        function zeige(m, h) { var x = 300 * m / S.L; if (cur) { cur.setAttribute('x1', x); cur.setAttribute('x2', x); } wert.textContent = 'km ' + fmt(m / 1000, 1) + (ohneHoehe ? '' : ' · ' + tausend(h) + ' m'); }
+        kopf(); zeige(0, S.h[0]);
 
         var ML = window.maplibregl;
         var feats = S.teile.map(function (t) { return { type: 'Feature', properties: { rauf: t.rauf }, geometry: { type: 'LineString', coordinates: t.c } }; });
@@ -134,16 +138,40 @@
         map.addControl(new ML.NavigationControl({ visualizePitch: true }), 'top-right');
         map.addControl(new ML.FullscreenControl(), 'top-right');
         // Beschriftungen als HTML-Marker (kein Schrift-Server nötig)
-        var ende = S.c[S.c.length - 1], runde = hav(S.c[0], ende) < 300, gipfel = 0;
-        for (var gi = 1; gi < S.h.length; gi++) if (S.h[gi] > S.h[gipfel]) gipfel = gi;
-        var schilder = [[S.c[0], start, '🏠']];
-        if (runde) schilder.push([S.c[gipfel], tausend(S.h[gipfel]) + ' m', '⛰️']); else schilder.push([ende, ziel, '🏁']);
-        schilder.forEach(function (m) {
-          var el = document.createElement('div');
-          el.style.cssText = 'font:800 .82rem system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translateY(-16px);white-space:nowrap';
-          el.textContent = m[2] + ' ' + m[1];
-          new ML.Marker({ element: el, anchor: 'bottom' }).setLngLat(m[0]).addTo(map);
-        });
+        var schildM = [];
+        function schilder() {
+          schildM.forEach(function (x) { x.remove(); }); schildM = [];
+          var ende = S.c[S.c.length - 1], runde = hav(S.c[0], ende) < 300, gipfel = 0;
+          for (var gi = 1; gi < S.h.length; gi++) if (S.h[gi] > S.h[gipfel]) gipfel = gi;
+          var liste = [[S.c[0], start, '🏠']];
+          if (runde) { if (!ohneHoehe) liste.push([S.c[gipfel], tausend(S.h[gipfel]) + ' m', '⛰️']); } else liste.push([ende, ziel, '🏁']);
+          liste.forEach(function (m) {
+            var el = document.createElement('div');
+            el.style.cssText = 'font:800 .82rem system-ui,sans-serif;color:#0f172a;background:rgba(255,255,255,.92);border-radius:7px;padding:2px 7px;box-shadow:0 1px 4px rgba(0,0,0,.3);transform:translateY(-16px);white-space:nowrap';
+            el.textContent = m[2] + ' ' + m[1];
+            schildM.push(new ML.Marker({ element: el, anchor: 'bottom' }).setLngLat(m[0]).addTo(map));
+          });
+          map.getSource('punkte').setData({ type: 'FeatureCollection', features: [S.c[0], ende].map(function (c) { return { type: 'Feature', properties: {}, geometry: { type: 'Point', coordinates: [c[0], c[1]] } }; }) });
+        }
+        if (!ohneHoehe) map.on('load', schilder);
+        // Spuren ohne Höhen (z. B. Rodelbahnen aus OpenStreetMap): Höhen aus dem Geländemodell holen, Richtung festlegen
+        if (ohneHoehe) {
+          var versuche = 0;
+          map.on('idle', function hol() {
+            if (!ohneHoehe) return;
+            var ex = map.getTerrain() ? map.getTerrain().exaggeration : 1, neu = [], fehlt = 0;
+            roh.forEach(function (c) { var e = map.queryTerrainElevation([c[0], c[1]]); if (e === null || isNaN(e)) fehlt++; neu.push([c[0], c[1], (e || 0) / ex]); });
+            if (fehlt && ++versuche < 6) { map.triggerRepaint(); return; }
+            if (fehlt) { map.off('idle', hol); schilder(); return; }
+            map.off('idle', hol);
+            if (richtung === 'runter' && neu[0][2] < neu[neu.length - 1][2]) neu.reverse();
+            if (richtung === 'rauf' && neu[0][2] > neu[neu.length - 1][2]) neu.reverse();
+            ohneHoehe = false; S = spur(neu);
+            map.getSource('route').setData({ type: 'FeatureCollection', features: S.teile.map(function (t) { return { type: 'Feature', properties: { rauf: t.rauf }, geometry: { type: 'LineString', coordinates: t.c } }; }) });
+            map.getSource('erledigt').setData({ type: 'Feature', properties: {}, geometry: { type: 'LineString', coordinates: S.c.map(function (c) { return [c[0], c[1]]; }) } });
+            kopf(); zeige(0, S.h[0]); schilder();
+          });
+        }
 
         var pos = document.createElement('div');
         pos.style.cssText = 'width:16px;height:16px;border-radius:50%;background:#fde047;border:3px solid #0f172a;box-shadow:0 0 0 4px rgba(253,224,71,.35)';
@@ -216,6 +244,15 @@
       box.querySelector('button').onclick = function () { baue(box); };
     });
   }
+  function overlay(attr) {
+    var o = document.createElement('div');
+    o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0f172a;overflow:auto;padding:12px';
+    o.innerHTML = '<div style="max-width:900px;margin:0 auto"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" style="background:#fff;border:0;border-radius:8px;padding:8px 14px;font:800 .95rem system-ui,sans-serif;cursor:pointer">✕ Schließen</button></div><div class="flug3d"></div></div>';
+    var box = o.querySelector('.flug3d');
+    Object.keys(attr).forEach(function (k) { if (attr[k]) box.setAttribute('data-' + k, attr[k]); });
+    o.querySelector('button').onclick = function () { o.remove(); document.body.style.overflow = ''; };
+    document.body.appendChild(o); document.body.style.overflow = 'hidden'; init();
+  }
   /* Seiten mit kleinen Tourenkarten (MTB, Nordic Walking, Klettern): Knopf „3D-Flug“ öffnet die Ansicht im Vollbild */
   function knoepfe() {
     var std = location.pathname.indexOf('/content/mtb/') === 0 ? 'mtb' : 'wandern';
@@ -232,19 +269,16 @@
       var startN = sm ? sm[1].trim() : (/ab Oberer Firstalm/.test(txt) ? 'Obere Firstalm' : 'Start');
       var b = document.createElement('button'); b.type = 'button';
       b.textContent = '🏔️ 3D-Flug'; b.style.cssText = 'margin:8px 0 0;background:#fde047;color:#0f172a;border:0;border-radius:8px;padding:6px 12px;font:800 .85rem system-ui,sans-serif;cursor:pointer';
-      b.onclick = function () {
-        var o = document.createElement('div');
-        o.style.cssText = 'position:fixed;inset:0;z-index:2147483000;background:#0f172a;overflow:auto;padding:12px';
-        o.innerHTML = '<div style="max-width:900px;margin:0 auto"><div style="display:flex;justify-content:flex-end;margin-bottom:8px"><button type="button" style="background:#fff;border:0;border-radius:8px;padding:8px 14px;font:800 .95rem system-ui,sans-serif;cursor:pointer">✕ Schließen</button></div><div class="flug3d"></div></div>';
-        var box = o.querySelector('.flug3d');
-        box.setAttribute('data-geojson', '/content/' + pf + '/geojson/' + rid + '_' + pf + '.geojson');
-        box.setAttribute('data-titel', titel); box.setAttribute('data-start', startN); box.setAttribute('data-ziel', titel);
-        o.querySelector('button').onclick = function () { o.remove(); document.body.style.overflow = ''; };
-        document.body.appendChild(o); document.body.style.overflow = 'hidden'; init();
-      };
+      b.onclick = function () { overlay({ geojson: '/content/' + pf + '/geojson/' + rid + '_' + pf + '.geojson', titel: titel, start: startN, ziel: titel }); };
       mk.insertAdjacentElement('afterend', b);
     });
   }
-  function start() { init(); knoepfe(); }
+  function fertigeKnoepfe() {
+    document.querySelectorAll('.flug3d-knopf').forEach(function (b) {
+      if (b._f3) return; b._f3 = true;
+      b.onclick = function () { overlay({ geojson: b.dataset.geojson, titel: b.dataset.titel, start: b.dataset.start, ziel: b.dataset.ziel, quelle: b.dataset.quelle, richtung: b.dataset.richtung }); };
+    });
+  }
+  function start() { init(); knoepfe(); fertigeKnoepfe(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();

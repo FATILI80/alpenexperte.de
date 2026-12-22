@@ -31,6 +31,12 @@ EXTRA={
  'Wallberg (Rottach-Egern)':{'f':[('🔝','Start 1.620 m (Bergstation)'),('⛰️','ca. 825–840 Hm'),('🚡','Auffahrt mit der Wallbergbahn'),('🛷','Leihschlitten an der Bergstation')],'map':'wallberg'},
  'Blomberg (Bad Tölz-Wackersberg)':{'f':[('📏','Familienabfahrt ca. 5,5 km'),('💡','Nachtrodeln meist samstags 19–22 Uhr')],'map':'blomberg'},
 }
+RODEL_ENDE = {'obere-firstalm': ('Obere Firstalm', 'Spitzingsattel')}
+def KNOPF3D(m, name):
+    oben, unten = RODEL_ENDE.get(m, (re.sub(r'\s*\(.*?\)', '', name), 'Tal'))
+    return (f'<button type="button" class="flug3d-knopf" data-geojson="/content/winter/geojson/rodel-{m}.geojson" data-titel="Rodelbahn {E(re.sub(r"\s*\(.*?\)", "", name))}" '
+            f'data-start="{E(oben)}" data-ziel="{E(unten)}" data-quelle="OpenStreetMap-Linie, Daten" data-richtung="runter" '
+            'style="margin:8px 0 0;background:#fde047;color:#0f172a;border:0;border-radius:8px;padding:6px 12px;font:800 .85rem system-ui,sans-serif;cursor:pointer">🏔️ 3D-Flug</button>')
 def _details(name):
     x=dict(EXTRA.get(name,{'f':[]}))
     if name in RF and name in EXTRA: x['f']=list(x['f'])+[rf_fakt(name)]
@@ -43,7 +49,8 @@ def _details(name):
     if m:
         h+=(f'<div class="mini-karte" data-rodel="{m}" style="height:210px;border-radius:8px;background:#e5e7eb;"></div>'
             f'<p style="margin:6px 0 0;font-size:.78rem;color:#4b5563;">Linie laut OpenStreetMap (ca. {OSM_KM[m]} km) – kann vom präparierten Verlauf abweichen. Karte &amp; Daten © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap-Mitwirkende</a>. '
-            f'<a href="/content/winter/gpx/rodel-{m}.gpx" download style="font-weight:700;color:#0369a1;">⬇ GPX</a></p>')
+            f'<a href="/content/winter/gpx/rodel-{m}.gpx" download style="font-weight:700;color:#0369a1;">⬇ GPX</a></p>'
+            + KNOPF3D(m, name))
     if x.get('link'): h+=f'<p style="margin:8px 0 0;"><a href="{x["link"][0]}" style="font-weight:700;color:#c2410c;">{x["link"][1]}</a></p>'
     return h+'</details>'
 MINIJS=('<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>'
@@ -171,6 +178,8 @@ RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
    ('Rodelverleih','an der Oberen Firstalm, 7 € pro Schlitten; Rückgabe am Ende der Rodelstrecke'),
    ('Alternative','vom Parkplatz Kurvenlift über die Untere Firstalm (1.318 m) hinauf'),
    ('Anreise','Bus 362 bis Haltestelle Spitzingsattel; Parkplatz am Sattel 8 € pro Tag')])+
+ H2('🏔️ Die Bahn in 3D')+'<div class="flug3d" data-geojson="/content/winter/geojson/rodel-obere-firstalm.geojson" data-titel="Rodelbahn Obere Firstalm" data-start="Obere Firstalm" data-ziel="Spitzingsattel" data-quelle="OpenStreetMap-Linie, Daten" data-richtung="runter"></div>'
+ '<p style="font-size:.85rem;color:#4b5563;margin:6px 0 0;">Die Linie der Bahn aus OpenStreetMap über dem echten Gelände (amtliches Höhenmodell, leicht überhöht). Hinauf geht es zu Fuß auf derselben Strecke – „Tour abfliegen“ zeigt die Abfahrt.</p>'+
  H2('🕒 Öffnungszeiten (Winter 2026/27)')+'<div style="background:#f0fdf4;border-left:5px solid #2d8a56;padding:12px 16px;border-radius:10px;color:#1f2933;"><strong>Aus erster Hand – Obere Firstalm, Stand 1.12.2026 (mondscheinrodeln.de und Angaben der Alm):</strong>''<ul style="margin:8px 0 0 18px;line-height:1.7;"><li>Obere Firstalm täglich 8–22 Uhr, ab 22 Uhr Hüttenruhe</li><li>Küche bis 21 Uhr</li><li>Untere Firstalm täglich bis 17 Uhr</li>''<li>Frühstück 8–10 Uhr, 17,50 € pro Person</li><li>Mondscheinrodeln ab 27.11.2026, Bahn bis 22:30 Uhr beleuchtet</li><li>Schlitten-Verleih 7 € – rund tausend Schlitten, sie gehen auch an vollen Wochenenden nicht aus</li><li><strong>Neu:</strong> Rodeltickets beim Kellner an der Kasse oder selbst an einem der zwei neuen QR-Automaten (oben bei der Schlittenausgabe und draußen auf der Liegeterrasse)</li><li><strong>Neu:</strong> Toiletten erneuert, bei den Damen eine zusätzliche Toilette gegen Wartezeiten</li><li>Hunde ausdrücklich willkommen – Wasser und Leckerlis sind immer da</li><li>An Wochenenden ist viel los und die Stimmung super; ruhiger wird es unter der Woche</li><li>Ab Januar jeden Montagabend Livemusik auf der Oberen Firstalm</li><li>Gruppen (Weihnachtsfeier, Rodelabend) über firstalm.de reservieren</li></ul>''<p style="margin:8px 0 0;">Telefon <strong>08026 7302</strong> · <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a> (aktueller Bahnzustand) · <a href="/content/uebernachten/index.html#feiern">Feiern &amp; Tagen</a></p></div>'+
  H2('🌙 Rodelwetter heute Abend')+'<div id="rodelwetter" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin:6px 0 18px;color:#1f2933;line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div><small style="display:block;color:#4b5563;margin-top:6px;">Die Bahn ist abends beleuchtet; der Mond ist nur fürs Gefühl. Wetter: Modellwerte von Open-Meteo für 1.375 m, erst nach Klick geladen (<a href="/datenschutz.html#wetter">Datenschutz</a>). Ob die Bahn offen ist, steht auf <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a>. <a href="/downloads/rodeln-aushang.pdf">🖨️ Aushang mit QR-Code</a></small></div>'+'<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=1" defer></script>'+
  __import__('abend_box').ABEND('rodel')+

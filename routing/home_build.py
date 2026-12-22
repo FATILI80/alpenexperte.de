@@ -122,7 +122,7 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('22.12.2026', '/content/gravel/touren/f09.html#flug3d', 'Touren in 3D (Gravel, Wandern, MTB, Nordic Walking, Klettern): Strecke über dem echten Gelände, blau bergauf, orange bergab – mit Tourenflug'),
+NEU = [('22.12.2026', '/content/gravel/touren/f09.html#flug3d', 'Touren in 3D (Gravel, Wandern, MTB, Nordic Walking, Klettern, Rodeln): Strecke über dem echten Gelände, blau bergauf, orange bergab – mit Tourenflug'),
        ('22.12.2026', '/content/limnologie/index.html#eis', 'Eis auf dem Spitzingsee vom Satelliten: wann der See in den letzten neun Wintern zugefroren war – mit aktuellem Stand'),
        ('22.12.2026', '/content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über den Alpen alle 10 Minuten – plus Übersicht aller Satelliten, die wir nutzen'),
        ('22.12.2026', '/content/sternenhimmel/index.html#ueberfluege', 'Sternenhimmel: ISS-Überflüge über der Oberen Firstalm für die nächsten 5 Tage'),
