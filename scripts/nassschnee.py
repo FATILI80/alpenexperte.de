@@ -134,9 +134,10 @@ def main():
     pts = np.array(g['punkte'])
     datei = os.path.join(ORD, 'nassschnee.csv')
     felder = ['zeit_utc', 'satellit', 'bahn', 'richtung', 'punkte_gueltig', 'anteil_nass_vv_prozent', 'median_vv_db', 'median_vh_db', 'szene']
-    da = set()
+    da, zeiten = set(), set()
     if os.path.exists(datei):
-        da = {r['szene'] for r in csv.DictReader(open(datei, encoding='utf-8'))}
+        for r in csv.DictReader(open(datei, encoding='utf-8')):
+            da.add(r['szene']); zeiten.add((r['zeit_utc'], str(r['bahn'])))
     heute = dt.date.today()
     jahr_ref = heute.year if heute.month >= 11 else heute.year - 1
     neu = []
@@ -144,6 +145,9 @@ def main():
         if f['id'] in da:
             continue
         pr = f['properties']; bahn = pr.get('sat:relative_orbit')
+        if (pr['datetime'][:16], str(bahn)) in zeiten:  # dieselbe Aufnahme in zwei Kacheln
+            continue
+        zeiten.add((pr['datetime'][:16], str(bahn)))
         try:
             rv = referenz(bahn, 'vv', pts, jahr_ref); rh = referenz(bahn, 'vh', pts, jahr_ref)
             if rv is None or rh is None:
