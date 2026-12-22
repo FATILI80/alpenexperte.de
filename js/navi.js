@@ -63,12 +63,12 @@
       ['🔭', 'Was heute Nacht am Himmel steht', S + '#heute'],
       ['🛷', 'Rodelbahn Obere Firstalm', '/content/winter/firstalm-rodelbahn.html'],
       ['🌙', 'Winterabend an der Alm planen', W + '#abendplan-titel'],
-      ['🌦️', 'Wetter & Webcams', '/wetter-webcams.html']];
+      ['☁️', 'Wolken jetzt vom Satelliten', '/content/satellit/index.html']];
     else if (dunkel) L = [
       ['🔭', 'Was heute Nacht am Himmel steht', S + '#heute'],
       ['✨', 'Die Milchstraße über den Bergen', S + '#ah-die-milchstrasse-ueber-den-bergen'],
       ['🔦', 'Nachts unterwegs', S + '#ah-nachts-unterwegs'],
-      ['🌦️', 'Wetter & Webcams', '/wetter-webcams.html']];
+      ['☁️', 'Wolken jetzt vom Satelliten', '/content/satellit/index.html']];
     else if (winter) L = [
       ['❄️', 'Winter: heute & live', W + '#k-live'],
       ['🛰️', 'Schneekarte vom Satelliten', '/content/winter/schneekarte.html'],
@@ -78,7 +78,7 @@
       ['🧭', 'Was machen wir heute?', '/content/heute/index.html'],
       ['🥾', 'Wanderrouten', '/content/wandern/index.html'],
       ['🚴', 'Gravel-Touren', '/gravel.html'],
-      ['🌦️', 'Wetter & Webcams', '/wetter-webcams.html']];
+      ['⚡', 'Gewitter? Satellit live', '/content/satellit/index.html']];
     else L = [
       ['🌦️', 'Wetter & Webcams', '/wetter-webcams.html'],
       ['🧭', 'Was machen wir heute?', '/content/heute/index.html'],

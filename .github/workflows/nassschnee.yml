@@ -1,0 +1,32 @@
+name: Nassschnee Sentinel-1
+# Einmal am Tag: Radaraufnahmen der offenen Hänge um die Obere Firstalm auswerten. Ergebnis im Branch "nassschnee".
+on:
+  schedule:
+    - cron: '23 13 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: nassschnee
+  cancel-in-progress: false
+jobs:
+  auswerten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: scripts
+      - name: Branch nassschnee holen oder anlegen
+        run: |
+          git clone --quiet --branch nassschnee "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
+          || (mkdir daten && cd daten && git init -q -b nassschnee && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd daten && git config user.name "nassschnee-bot" && git config user.email "nassschnee-bot@users.noreply.github.com"
+      - run: pip install --quiet rasterio numpy matplotlib
+      - name: Auswerten
+        run: python3 -u main/scripts/nassschnee.py daten
+      - name: Speichern
+        if: always()
+        run: |
+          cd daten && git add -A && (git diff --cached --quiet || git commit -qm "Nassschnee $(date -u +%F)") && git push -q origin HEAD:nassschnee
