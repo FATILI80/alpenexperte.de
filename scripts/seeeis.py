@@ -25,7 +25,15 @@ def see():
     if os.path.exists(p):
         return json.load(open(p))
     q = '[out:json][timeout:60];(way["natural"="water"]["name"="Spitzingsee"](47.65,11.87,47.68,11.90);relation["natural"="water"]["name"="Spitzingsee"](47.65,11.87,47.68,11.90););out geom;'
-    d = holj('https://overpass-api.de/api/interpreter', ('data=' + urllib.parse.quote(q)).encode(), 'application/x-www-form-urlencoded')
+    import time
+    d = None
+    for versuch, srv in enumerate(['https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter', 'https://overpass-api.de/api/interpreter']):
+        try:
+            d = holj(srv, ('data=' + urllib.parse.quote(q)).encode(), 'application/x-www-form-urlencoded'); break
+        except Exception as e:
+            print('Overpass', srv, e, flush=True); time.sleep(20)
+    if d is None:
+        sys.exit('Overpass nicht erreichbar')
     ringe = []
     for e in d['elements']:
         if e['type'] == 'way':
