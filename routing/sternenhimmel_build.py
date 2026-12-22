@@ -396,6 +396,18 @@ b.append(UL([
 ]))
 b.append(P('<strong>Wofür die Karten trotzdem gut sind:</strong> Sie zeigen, aus welcher Richtung die Lichtglocken kommen – bei uns vor allem aus Norden (Miesbach, München) –, und sie liefern einen Vergleichswert. '
            'Sobald unsere eigenen Messreihen vorliegen, stellen wir sie hier neben den Modellwert. Liegt die Messung deutlich darüber oder darunter, ist das selbst ein Ergebnis.'))
+BM = ('NASA Black Marble – Nachtlicht-Produkte aus VIIRS (Goddard Space Flight Center)', 'https://blackmarble.gsfc.nasa.gov/')
+BM2 = ('Román u. a. (2018), Remote Sensing of Environment: NASA’s Black Marble nighttime lights product suite', 'https://doi.org/10.1016/j.rse.2018.03.017')
+import nachtlicht_grafik
+b.append(P('<strong>Unsere eigene Auswertung:</strong> Für die Alm und die Orte ringsum habe ich die Jahreswerte des NASA-Produkts „Black Marble“ von 2012 bis heute auswerten lassen. '
+           'Es fasst alle wolkenfreien Nachtaufnahmen eines Jahres zusammen und rechnet Mondlicht, Schnee und Streulicht heraus.' + q(*BM) + q(*BM2)))
+b.append(nachtlicht_grafik.grafik())
+b.append(UL([
+    '<strong>Obere Firstalm: in allen Jahren 0,0.</strong> Über der Alm misst der Satellit kein Licht, das nach oben abstrahlt – es liegt unter dem, was er erfassen kann. Das ist ein guter Ausgangswert, aber noch keine Aussage über den Himmel: Den hellen die Lichtglocken der Orte im Norden auf, und die sieht man nur von unten.',
+    '<strong>Miesbach und Holzkirchen werden „dunkler“ – Vorsicht:</strong> Von oben sind beide Orte seit 2012 um rund ein Drittel schwächer geworden. Sehr wahrscheinlich liegt das zum großen Teil am Umstieg auf weiße LED-Straßenlampen: Ihr blaues Licht sieht der Satellit nicht.' + q(*SAT_IGB)
+    + ' Der Himmel über den Orten muss deshalb nicht dunkler geworden sein; die Bürgerforschung (siehe oben) findet eher das Gegenteil.',
+    '<strong>München</strong> strahlt rund hundertmal so hell ins All wie der Ort Spitzingsee – daher die Lichtglocke am Nordhorizont.',
+]))
 b.append(P('<strong>Ein Beispiel aus Bayern:</strong> Für die Winklmoosalm im Chiemgau sagte die Satellitenkarte rund 21,8 mag/arcsec² voraus. Gemessen wurden dort zwischen 2016 und 2018 Werte von 21,2 bis 21,8 – je nach Nacht, Jahreszeit, Luftfeuchte und Wolken. Das Modell lag also am oberen Ende; die Spanne zeigt erst eine Messreihe.' + q(*WIN)))
 b.append(P('Selbst nachsehen: <a href="https://www.lightpollutionmap.info/#zoom=12.00&lat=47.6701&lon=11.8540" target="_blank" rel="noopener">Lichtverschmutzungskarte an der Oberen Firstalm</a> (Modell, Punkt anklicken für den Schätzwert) · '
            '<a href="https://lighttrends.lightpollutionmap.info/" target="_blank" rel="noopener">Radiance Light Trends</a> (Satellitenhelligkeit eines Orts seit 2012 als Kurve). Beim Öffnen dieser Links gelten die Datenschutzregeln der jeweiligen Anbieter.'))

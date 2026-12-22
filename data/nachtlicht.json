@@ -1,0 +1,233 @@
+{
+ "orte": [
+  {
+   "id": "firstalm",
+   "name": "Obere Firstalm",
+   "lat": 47.6701,
+   "lon": 11.854
+  },
+  {
+   "id": "spitzingsee",
+   "name": "Spitzingsee (Ort)",
+   "lat": 47.665,
+   "lon": 11.887
+  },
+  {
+   "id": "schliersee",
+   "name": "Schliersee (Ort)",
+   "lat": 47.736,
+   "lon": 11.86
+  },
+  {
+   "id": "tegernsee",
+   "name": "Tegernsee (Ort)",
+   "lat": 47.712,
+   "lon": 11.758
+  },
+  {
+   "id": "miesbach",
+   "name": "Miesbach",
+   "lat": 47.789,
+   "lon": 11.833
+  },
+  {
+   "id": "holzkirchen",
+   "name": "Holzkirchen",
+   "lat": 47.885,
+   "lon": 11.699
+  },
+  {
+   "id": "muenchen",
+   "name": "München (Marienplatz)",
+   "lat": 48.1374,
+   "lon": 11.5755
+  }
+ ],
+ "einheit": "nW/cm²/sr",
+ "quelle": "NASA Black Marble VNP46A4 (jährlich, AllAngle_Composite_Snow_Free), Mittel aus 3×3 Bildpunkten (~1,4 km)",
+ "jahre": {
+  "2012": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.63,
+    "schliersee": 4.09,
+    "tegernsee": 6.64,
+    "miesbach": 11.85,
+    "holzkirchen": 15.09,
+    "muenchen": 71.31
+   },
+   "datei": "VNP46A4.A2012001.h19v04.002.2025086172036.h5",
+   "collection": "5200"
+  },
+  "2013": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.44,
+    "schliersee": 3.97,
+    "tegernsee": 7.12,
+    "miesbach": 12.11,
+    "holzkirchen": 15.52,
+    "muenchen": 67.69
+   },
+   "datei": "VNP46A4.A2013001.h19v04.002.2025087045013.h5",
+   "collection": "5200"
+  },
+  "2014": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.68,
+    "schliersee": 4.63,
+    "tegernsee": 6.31,
+    "miesbach": 11.25,
+    "holzkirchen": 15.8,
+    "muenchen": 66.11
+   },
+   "datei": "VNP46A4.A2014001.h19v04.002.2025090174551.h5",
+   "collection": "5200"
+  },
+  "2015": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.43,
+    "schliersee": 4.42,
+    "tegernsee": 6.25,
+    "miesbach": 11.76,
+    "holzkirchen": 17.46,
+    "muenchen": 69.35
+   },
+   "datei": "VNP46A4.A2015001.h19v04.002.2025093111843.h5",
+   "collection": "5200"
+  },
+  "2016": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.5,
+    "schliersee": 5.16,
+    "tegernsee": 5.65,
+    "miesbach": 10.72,
+    "holzkirchen": 16.68,
+    "muenchen": 67.36
+   },
+   "datei": "VNP46A4.A2016001.h19v04.002.2025101113502.h5",
+   "collection": "5200"
+  },
+  "2017": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.4,
+    "schliersee": 4.5,
+    "tegernsee": 6.32,
+    "miesbach": 11.66,
+    "holzkirchen": 17.42,
+    "muenchen": 65.62
+   },
+   "datei": "VNP46A4.A2017001.h19v04.002.2025104183858.h5",
+   "collection": "5200"
+  },
+  "2018": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.34,
+    "schliersee": 4.34,
+    "tegernsee": 7.47,
+    "miesbach": 12.05,
+    "holzkirchen": 16.96,
+    "muenchen": 68.44
+   },
+   "datei": "VNP46A4.A2018001.h19v04.002.2025113134108.h5",
+   "collection": "5200"
+  },
+  "2019": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.28,
+    "schliersee": 4.59,
+    "tegernsee": 6.64,
+    "miesbach": 10.52,
+    "holzkirchen": 16.48,
+    "muenchen": 71.81
+   },
+   "datei": "VNP46A4.A2019001.h19v04.002.2025133143259.h5",
+   "collection": "5200"
+  },
+  "2020": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.26,
+    "schliersee": 4.69,
+    "tegernsee": 6.61,
+    "miesbach": 11.17,
+    "holzkirchen": 16.36,
+    "muenchen": 67.5
+   },
+   "datei": "VNP46A4.A2020001.h19v04.002.2025134020438.h5",
+   "collection": "5200"
+  },
+  "2021": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.3,
+    "schliersee": 4.57,
+    "tegernsee": 6.53,
+    "miesbach": 10.31,
+    "holzkirchen": 15.76,
+    "muenchen": 67.61
+   },
+   "datei": "VNP46A4.A2021001.h19v04.002.2025149104228.h5",
+   "collection": "5200"
+  },
+  "2022": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.47,
+    "schliersee": 4.39,
+    "tegernsee": 6.26,
+    "miesbach": 9.65,
+    "holzkirchen": 15.03,
+    "muenchen": 65.24
+   },
+   "datei": "VNP46A4.A2022001.h19v04.002.2025156103421.h5",
+   "collection": "5200"
+  },
+  "2023": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.61,
+    "schliersee": 3.84,
+    "tegernsee": 6.1,
+    "miesbach": 9.31,
+    "holzkirchen": 13.61,
+    "muenchen": 60.0
+   },
+   "datei": "VNP46A4.A2023001.h19v04.002.2025161112948.h5",
+   "collection": "5200"
+  },
+  "2024": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.52,
+    "schliersee": 3.88,
+    "tegernsee": 6.95,
+    "miesbach": 8.78,
+    "holzkirchen": 10.99,
+    "muenchen": 67.51
+   },
+   "datei": "VNP46A4.A2024001.h19v04.002.2025162032851.h5",
+   "collection": "5200"
+  },
+  "2025": {
+   "werte": {
+    "firstalm": 0.0,
+    "spitzingsee": 0.67,
+    "schliersee": 3.59,
+    "tegernsee": 6.87,
+    "miesbach": 7.9,
+    "holzkirchen": 10.55,
+    "muenchen": 67.96
+   },
+   "datei": "VNP46A4.A2025001.h19v04.002.2026076174004.h5",
+   "collection": "5200"
+  }
+ },
+ "stand": "2026-12-22"
+}
