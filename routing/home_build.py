@@ -122,7 +122,15 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('20.12.2026', '/content/klima/index.html', 'Klima am Spitzing: alle Messreihen auf einer Seite – neu mit 48 Jahren Wendelstein-Gipfel und Niederschlag im Stationsvergleich'),
+NEU = [('22.12.2026', '/content/limnologie/index.html#eis', 'Eis auf dem Spitzingsee vom Satelliten: wann der See in den letzten neun Wintern zugefroren war – mit aktuellem Stand'),
+       ('22.12.2026', '/content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über den Alpen alle 10 Minuten – plus Übersicht aller Satelliten, die wir nutzen'),
+       ('22.12.2026', '/content/sternenhimmel/index.html#ueberfluege', 'Sternenhimmel: ISS-Überflüge über der Oberen Firstalm für die nächsten 5 Tage'),
+       ('22.12.2026', '/content/sternenhimmel/index.html#satellit', 'Lichtverschmutzung vom Satelliten: NASA-Nachtlicht 2012 bis 2025 für Alm, Schliersee, Miesbach und München'),
+       ('22.12.2026', '/suche.html', 'Neue Navigation „🧭 Wohin?“ auf jeder Seite: Suche über alle Abschnitte, Vorschläge passend zu Tageszeit und Jahreszeit'),
+       ('21.12.2026', '/content/natur/index.html#waldkrank', 'Wald von oben: Sommer-Grünwert von vier Waldgebieten 2018 bis 2026 aus Sentinel-2'),
+       ('21.12.2026', '/content/winter/schneekarte.html', 'Schneekarte vom Satelliten: Schnee rund um den Spitzingsee, Tag für Tag und im Vergleich bis 2003'),
+       ('21.12.2026', '/content/kultur_geschichte/firstalm-geschichte.html', 'Geschichte der Oberen Firstalm überarbeitet: Postkarten, Fasching, Lifte – und ein Foto von 1941'),
+       ('20.12.2026', '/content/klima/index.html', 'Klima am Spitzing: alle Messreihen auf einer Seite – neu mit 48 Jahren Wendelstein-Gipfel und Niederschlag im Stationsvergleich'),
        ('20.12.2026', '/wetter-webcams.html#gemessen', 'Wetter: Inversion jetzt gemessen – Spitzingsee gegen Brecherspitz, stündlich'),
        ('20.12.2026', '/content/winter/wissen.html', 'Winter-Wissen: Spuren, Fotolicht, Schneelast, Akku und Winter-Labor auf eigener Seite'),
        ('19.12.2026', '/content/heute/index.html', 'Neu für unterwegs: Was machen wir heute?, Welcher Berg ist das?, Alm-Postkarte und Entdeckerpass für Kinder'),
