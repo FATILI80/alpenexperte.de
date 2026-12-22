@@ -70,6 +70,30 @@ b.append(BOX('<b>Kurz gesagt:</b> Der europäische Wettersatellit Meteosat steht
              'Hier siehst du, wo gerade Wolken, Nebel oder Gewitter sind, und wie sie sich in den letzten drei Stunden bewegt haben.', '#e0f2fe', '#0369a1'))
 b.append(H2('karte', '🛰️ Das Satellitenbild'))
 b.append(KARTE)
+TD = 'padding:7px 8px;border-top:1px solid #e2e8f0;vertical-align:top;'
+def _zeile(*z):
+    return '<tr>' + ''.join(f'<td style="{TD}">{x}</td>' for x in z) + '</tr>'
+SAT = [
+    ('<b>Meteosat MTG-I1</b><br><small>EUMETSAT</small>', 'Wolken, Nebel und Blitze über Europa, alle 10 Minuten', '<a href="#karte">Satellit live</a> (diese Seite)', 'nur Anzeige, wir speichern nichts'),
+    ('<b>NOAA-20</b> und <b>Aqua</b><br><small>NOAA / NASA</small>', 'Schneebedeckung, einmal am Tag (Aqua bis 2017, NOAA-20 ab 2018)', '<a href="/content/winter/schneekarte.html">Schneekarte</a>, Vergleich bis 2003', 'nur Anzeige'),
+    ('<b>Suomi NPP</b><br><small>NASA / NOAA</small>', 'nächtliche Helligkeit der Erde („Black Marble“)', '<a href="/content/sternenhimmel/index.html#satellit">Lichtverschmutzung</a> 2012 bis heute', 'Jahreswerte gespeichert, jedes Jahr im März ergänzt'),
+    ('<b>Sentinel-2</b> (2A, 2B, 2C)<br><small>ESA / Copernicus</small>', 'Farb- und Infrarotbilder mit 10 bis 20 m Auflösung', '<a href="/content/natur/index.html#waldkrank">Wald von oben</a> (Grünwert seit 2018) und <a href="/content/limnologie/index.html#eis">Eis auf dem Spitzingsee</a> (seit 2016)', 'Wald: einmal im Jahr; Seeeis: zweimal pro Woche automatisch'),
+    ('<b>Sentinel-1</b> (1C, 1D)<br><small>ESA / Copernicus</small>', 'Radar, sieht durch Wolken und bei Nacht', 'nasser Schnee an den Hängen um die Alm', 'täglich automatisch, <b>noch nicht veröffentlicht</b> (Prüfphase bis zur Schneeschmelze)'),
+]
+b.append(H2('unsere-satelliten', '📡 Welche Satelliten wir nutzen', 'Daten von neun Satelliten aus fünf Missionen – alle frei zugänglich.'))
+b.append(P('Alles, was auf alpenexperte.de vom Satelliten kommt, auf einen Blick: woher die Daten stammen, was wir damit machen und was wir dauerhaft aufzeichnen. '
+           'Die Rohdaten gehören den Betreibern; wir werten sie für die Gegend um die Obere Firstalm aus und nennen bei jeder Grafik die Quelle.'))
+b.append('<div style="overflow-x:auto;margin:8px 0 12px;"><table style="width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #cbd5e1;">'
+         '<thead><tr style="background:#e0f2fe;text-align:left;"><th style="padding:7px 8px;">Satellit</th><th style="padding:7px 8px;">misst</th><th style="padding:7px 8px;">wofür bei uns</th><th style="padding:7px 8px;">aufgezeichnet?</th></tr></thead><tbody>'
+         + ''.join(_zeile(*z) for z in SAT) + '</tbody></table></div>')
+b.append(P('<b>Dazu die Raumstation ISS:</b> Von ihr nutzen wir keine Messdaten. Aus ihren öffentlichen Bahndaten berechnen wir, wann sie über der Alm zu sehen ist (<a href="/content/sternenhimmel/index.html#ueberfluege">ISS-Überflüge</a>).'))
+b.append(H2('aufzeichnungen', '🗂️ Was wir sonst noch aufzeichnen', 'Messwerte vom Boden – die Grundlage, um Modelle und Satelliten zu prüfen.'))
+b.append(UL([
+    '<b>Stündlich:</b> Schnee, Temperatur und Wind der Messstationen Brecherspitz und Spitzingsee (Bayerisches Landesamt für Umwelt) neben der Wettermodell-Vorhersage; Niederschlag der DWD-Station an der Oberen Firstalm neben der DWD-Vorhersage; Temperatur unten am See und oben am Gipfel, um Inversionen zu erkennen.',
+    '<b>Täglich:</b> Lawinengefahrenstufe unserer Region und die Sonnenscheindauer laut Wettermodell.',
+    '<b>Von Hand:</b> eigene Beobachtungen an der Alm – Nebel, Neuschnee, Zustand der Rodelbahn.',
+    'Wozu das alles? Nach einem ganzen Winter lässt sich schwarz auf weiß sagen, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erst dann kommen Auswertungen davon auf die Seite – vorher ziehen wir keine Schlüsse.',
+]))
 b.append(H2('lesen', '🔎 So nutzt du die Bilder'))
 b.append(UL([
     '<b>Sonne über dem Nebel?</b> Liegt im Tal von Schliersee und Miesbach eine graue Fläche, aber über den Bergen um den gelben Punkt ist es klar, dann hängt der Nebel unten – oben an der Alm scheint oft die Sonne. Ob es dazu oben wärmer ist, zeigt die <a href="/content/winter/index.html">Inversions-Messung im Winter-Guide</a>.',
@@ -97,7 +121,7 @@ b.append(q.liste())
 seite('content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über Spitzingsee und Alpen',
       '🛰️ Satellit live: Wolken, Nebel, Blitze',
       'Das aktuelle Meteosat-Bild der Alpen alle 10 Minuten: Liegt Nebel im Tal und oben scheint die Sonne? Ziehen Gewitter heran? Mit Rückblick auf die letzten drei Stunden.',
-      '', [('karte', 'Karte'), ('lesen', 'Nutzen'), ('wie', 'Woher'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
+      '', [('karte', 'Karte'), ('unsere-satelliten', 'Unsere Satelliten'), ('aufzeichnungen', 'Aufzeichnungen'), ('lesen', 'Nutzen'), ('wie', 'Woher'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
       ''.join(b),
       'Live-Satellitenbild (Meteosat, alle 10 Minuten) für Spitzingsee, Schliersee und Tegernsee: Wolken, Nebel und Blitze, mit Rückblick auf drei Stunden. Daten: EUMETSAT.',
       '<a href="/wetter-webcams.html">Wetter</a> › Satellit live',
