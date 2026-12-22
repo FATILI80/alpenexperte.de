@@ -105,6 +105,11 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | schotterweg-ache-tirol.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sonnenuntergang-obere.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sonnwendjoch-firstalm-2026-12.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Blick zum Hinteren Sonnwendjoch, 22.12.2026 abends) | Eigenes Werk |
+| sonnwendjoch-firstalm-2026-12-900.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Blick zum Hinteren Sonnwendjoch, 22.12.2026 abends) | Eigenes Werk |
+| hero-winter-sonnwendjoch.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Blick zum Hinteren Sonnwendjoch, 22.12.2026 abends) | Eigenes Werk |
+| hero-winter-sonnwendjoch-800.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Blick zum Hinteren Sonnwendjoch, 22.12.2026 abends) | Eigenes Werk |
+| hero-winter-sonnwendjoch-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Blick zum Hinteren Sonnwendjoch, 22.12.2026 abends) | Eigenes Werk |
+| sternennacht-firstalm-2026-12-22-900.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, verschneite Fichten unter dem Sternenhimmel, 22.12.2026 abends) | Eigenes Werk |
 | nebelmeer-mondnacht-firstalm-2026-12.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Nebel über dem Spitzingsee, 22.12.2026 abends) | Eigenes Werk |
 | nebelmeer-mondnacht-firstalm-2026-12-900.webp | Eigene Aufnahme – Foto: Fatih Özhan (Obere Firstalm, Nebel über dem Spitzingsee, 22.12.2026 abends) | Eigenes Werk |
 | spitzingsee-perfekt.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |

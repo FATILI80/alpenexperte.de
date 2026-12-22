@@ -122,7 +122,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('22.12.2026', '/content/gravel/touren/f09.html#flug3d', 'Touren in 3D (Gravel, Wandern, MTB, Nordic Walking, Klettern, Rodeln): Strecke über dem echten Gelände, blau bergauf, orange bergab – mit Tourenflug'),
+NEU = [('22.12.2026', '/#highlights', 'Startseite: „Handy hochhalten“ – Sternkarte und Rundumblick ganz oben, mit eigenen Fotos von der Alm'),
+       ('22.12.2026', '/content/gravel/touren/f09.html#flug3d', 'Touren in 3D (Gravel, Wandern, MTB, Nordic Walking, Klettern, Rodeln): Strecke über dem echten Gelände, blau bergauf, orange bergab – mit Tourenflug'),
        ('22.12.2026', '/content/limnologie/index.html#eis', 'Eis auf dem Spitzingsee vom Satelliten: wann der See in den letzten neun Wintern zugefroren war – mit aktuellem Stand'),
        ('22.12.2026', '/content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über den Alpen alle 10 Minuten – plus Übersicht aller Satelliten, die wir nutzen'),
        ('22.12.2026', '/content/sternenhimmel/index.html#ueberfluege', 'Sternenhimmel: ISS-Überflüge über der Oberen Firstalm für die nächsten 5 Tage'),
@@ -181,7 +182,7 @@ def _neuigkeiten_seite():
 
 # HERO mit Schalter Winter/Sommer/Nacht (14.12.2026, von Fatih freigegeben)
 MODI = [
-    ('winter', 'Winter', '<img class="modus-bild" data-m="winter" src="/images/AusblickWinterunterfirst.webp" srcset="/images/AusblickWinterunterfirst-400.webp 400w, /images/AusblickWinterunterfirst-800.webp 800w, /images/AusblickWinterunterfirst.webp 1600w" sizes="(max-width: 820px) 100vw, 1000px" alt="Winterlandschaft unter der Firstalm">',
+    ('winter', 'Winter', '<img class="modus-bild" data-m="winter" src="/images/hero-winter-sonnwendjoch.webp" srcset="/images/hero-winter-sonnwendjoch-400.webp 400w, /images/hero-winter-sonnwendjoch-800.webp 800w, /images/hero-winter-sonnwendjoch.webp 1600w" sizes="(max-width: 820px) 100vw, 1000px" style="object-position:38% 40%" alt="Blick von der Oberen Firstalm zum verschneiten Hinteren Sonnwendjoch, darunter Nebel über dem Spitzingsee (Foto: Fatih Özhan, 22.12.2026)">',
      '❄️ Winter am Spitzing', 'Rodeln, Schneeschuh und Skitouren ab der Oberen Firstalm – mit Messwerten vom Berg.', [('/content/winter/index.html', 'Winter-Guide', 'primary'), ('/wetter-webcams.html', 'Schnee &amp; Wetter', 'secondary')]),
     ('sommer', 'Sommer', '<img class="modus-bild" data-m="sommer" loading="lazy" src="/images/spitzingsee-luft-cc.webp" srcset="/images/spitzingsee-luft-cc-400.webp 400w, /images/spitzingsee-luft-cc-800.webp 800w, /images/spitzingsee-luft-cc.webp 1400w" sizes="(max-width: 820px) 100vw, 1000px" alt="Der Spitzingsee aus der Luft">',
      '🥾 Sommer am Spitzing', 'Wandern, Gravel und Hütten – alle Touren ab der Oberen Firstalm, mit Karte.', [('/content/wandern/index.html', 'Wanderrouten', 'primary'), ('/gravel.html', 'Gravel-Touren', 'secondary')]),
@@ -208,6 +209,41 @@ HERO = ('<section class="hero" aria-label="Alpen-Panorama">' + HERO_CSS + '<div 
                   + ''.join(f'<a href="{u}" class="btn btn--{c}">{x}</a>' for u, x, c in ctas) + '</div></div>' for k, n, img, b, t, ctas in MODI)
         + '</div></div>' + HERO_JS + '</section>')
 
+# Highlights ganz oben (22.12.2026, Fatihs Wunsch): die beiden Handy-Werkzeuge mit eigenen Fotos; QR-Code nur am Computer
+def _qr_svg(url):
+    import qrcode
+    q = qrcode.QRCode(border=2, box_size=1); q.add_data(url); q.make(fit=True)
+    m = q.get_matrix(); n = len(m)
+    d = ''.join(f'M{x},{y}h1v1h-1z' for y, r in enumerate(m) for x, v in enumerate(r) if v)
+    return f'<svg viewBox="0 0 {n} {n}" width="96" height="96" shape-rendering="crispEdges" aria-hidden="true"><rect width="{n}" height="{n}" fill="#fff"/><path d="{d}" fill="#0f172a"/></svg>'
+
+def _highlight(href, img, w, h, alt, marke, titel, text, knopf, foto):
+    return (f'<a href="{href}" class="hl-karte">'
+            f'<div style="position:relative;"><img src="/images/{img}" alt="{alt}" width="{w}" height="{h}" loading="eager" style="display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;">'
+            f'<span style="position:absolute;left:10px;top:10px;background:#fde047;color:#0f172a;font-size:.78rem;font-weight:800;padding:4px 10px;border-radius:999px;">{marke}</span>'
+            f'<span class="hl-qr" style="position:absolute;right:10px;bottom:10px;background:#fff;border-radius:8px;padding:4px;">{_qr_svg("https://alpenexperte.de" + href)}</span></div>'
+            f'<div style="padding:12px 14px 14px;"><strong style="display:block;font-size:1.2rem;color:#0f172a;line-height:1.25;">{titel}</strong>'
+            f'<p style="margin:6px 0 10px;font-size:.95rem;line-height:1.45;color:#334155;">{text}</p>'
+            f'<span style="display:inline-block;background:#14532d;color:#fff;font-weight:800;border-radius:10px;padding:10px 16px;">{knopf}</span>'
+            f'<p style="margin:8px 0 0;font-size:.75rem;color:#64748b;">{foto}</p></div></a>')
+
+HIGHLIGHTS = ('<section id="highlights" aria-labelledby="hl-titel" style="max-width:1100px;margin:22px auto 8px;padding:0 16px;">'
+    '<style>.hl-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.hl-grid{grid-template-columns:1fr 1fr}}'
+    '.hl-karte{display:block;background:#fff;border:1px solid #cbd5e1;border-radius:16px;overflow:hidden;text-decoration:none;box-shadow:0 4px 14px rgba(15,23,42,.08)}'
+    '.hl-qr{display:none}@media(min-width:900px) and (hover:hover){.hl-qr{display:block}}</style>'
+    '<h2 id="hl-titel" style="margin:0 0 4px;color:#14532d;font-size:1.5rem;">📱 Handy hochhalten</h2>'
+    '<p style="margin:0 0 12px;color:#334155;">Zwei Werkzeuge, gerechnet für genau diesen Standort an der Oberen Firstalm – ohne App, ohne Anmeldung.</p>'
+    '<div class="hl-grid">'
+    + _highlight('/content/sternenhimmel/index.html#ausblick', 'sternennacht-firstalm-2026-12-22-900.webp', 900, 675,
+                 'Verschneite Fichten an der Oberen Firstalm unter dem Sternenhimmel in einer Mondnacht', 'Sterne',
+                 '🔭 Welcher Stern ist das?', 'Halte das Handy zum Himmel: Die Karte zeigt, wohin du zeigst, und nennt Stern, Planet oder Mond im Fadenkreuz.',
+                 'Sternkarte öffnen →', 'Foto: Fatih Özhan, Obere Firstalm, 22.12.2026')
+    + _highlight('/content/panorama/index.html#blick', 'sonnwendjoch-firstalm-2026-12-900.webp', 900, 507,
+                 'Blick von der Oberen Firstalm zum verschneiten Hinteren Sonnwendjoch, darunter Nebel', 'Berge',
+                 '🏔️ Welcher Berg ist das?', 'Halte das Handy auf einen Gipfel: Der Rundumblick von der Alm nennt seinen Namen, die Höhe und wie weit er weg ist.',
+                 'Rundumblick öffnen →', 'Foto: Fatih Özhan, Blick zum Hinteren Sonnwendjoch, 22.12.2026')
+    + '</div><p class="hl-qr" style="margin:10px 2px 0;font-size:.85rem;color:#475569;">Am Computer? Code mit dem Handy scannen – Kompass und Lagesensor hat nur das Handy.</p></section>')
+
 BLOCK = '<!--HOME-START-->\n' + '\n'.join(teile) + '\n<!--HOME-END-->'
 
 s = open(P, encoding='utf-8').read()
@@ -216,7 +252,7 @@ i = s.index('<section id="heute"')
 j = s.index('</section>', i) + len('</section>')
 s = s[:j] + '\n' + BLOCK + s[j:]
 a = s.index('<section class="hero"'); b = s.index('<!-- ===== TOUREN-FINDER', a)
-s = s[:a] + HERO + '\n\n    ' + s[b:]
+s = s[:a] + HERO + '\n' + HIGHLIGHTS + '\n\n    ' + s[b:]
 # Newsletter-Platzhalter entfernen (leeres Versprechen)
 s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-title">.*?</section>\s*', '', s, flags=re.S)
 open(P, 'w', encoding='utf-8').write(s)
