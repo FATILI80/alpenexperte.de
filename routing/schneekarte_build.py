@@ -27,7 +27,7 @@ KARTE = (
     f'<button type="button" id="sk-zur" style="{KN2}" aria-label="Einen Tag zurück">◀ Tag</button>'
     '<strong id="sk-datum" style="min-width:150px;text-align:center;font-size:1.05rem;color:#0c4a6e;"></strong>'
     f'<button type="button" id="sk-vor" style="{KN2}" aria-label="Einen Tag vor">Tag ▶</button>'
-    f'<button type="button" id="sk-heute" style="{KN}">Heute</button></div>'
+    f'<button type="button" id="sk-heute" style="{KN}">Neuestes Bild</button></div>'
     '<div id="sk-a" style="height:340px;border-radius:10px;" role="region" aria-label="Schneekarte für den gewählten Tag"></div>'
     '<p id="sk-a-info" style="font-size:.8rem;color:#475569;margin:4px 0 12px;"></p>'
     '<div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">'
@@ -62,7 +62,10 @@ function setz(k,t,info){
  k.f.bringToBack();
  document.getElementById(info).textContent=hell(t)+' · Satellit: '+a.n+' · ein Bildpunkt Schnee ≈ 500 m';
 }
-var A=karte('sk-a'),B=karte('sk-b'),heute=berlin(new Date()),tag=heute,sperr=false;
+var A=karte('sk-a'),B=karte('sk-b'),jetzt=new Date(),heute=berlin(jetzt),sperr=false;
+var stunde=+new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',hour:'2-digit',hour12:false}).format(jetzt);
+// Das Bild von heute liegt meist erst am Nachmittag vor: vorher mit gestern starten
+var start=stunde<15?plus(heute,-1):heute, tag=start;
 function sync(x,y){x.m.on('moveend',function(){if(sperr)return;sperr=true;y.m.setView(x.m.getCenter(),x.m.getZoom(),{animate:false});sperr=false;});}
 sync(A,B);sync(B,A);
 var J=document.getElementById('sk-jahr'),j0=+heute.slice(0,4);
@@ -71,12 +74,13 @@ function zeig(){
  document.getElementById('sk-datum').textContent=hell(tag);
  document.getElementById('sk-vor').disabled=(tag>=heute);
  setz(A,tag,'sk-a-info');
+ if(tag===heute&&stunde<15)document.getElementById('sk-a-info').textContent+=' · Das Bild von heute kommt meist erst am Nachmittag – bis dahin bleibt die Karte dunkel.';
  var t2=J.value+tag.slice(4); if(t2.slice(5)=='02-29')t2=J.value+'-02-28';
  setz(B,t2,'sk-b-info');
 }
 document.getElementById('sk-zur').onclick=function(){tag=plus(tag,-1);zeig();};
 document.getElementById('sk-vor').onclick=function(){if(tag<heute){tag=plus(tag,1);zeig();}};
-document.getElementById('sk-heute').onclick=function(){tag=heute;zeig();};
+document.getElementById('sk-heute').onclick=function(){tag=start;zeig();};
 J.onchange=zeig;
 zeig();
 })();
@@ -92,7 +96,7 @@ b.append(UL([
     '<b>Gelb bis Rot</b> ist Schnee. Je röter, desto geschlossener die Schneedecke im Bildpunkt.' + q(*GIBS),
     '<b>Kein Farbfleck</b> heißt: dort hat der Satellit keinen Schnee erkannt <b>oder</b> er konnte wegen Wolken nicht hinsehen. Deshalb liegt darunter das echte Satellitenfoto vom selben Tag: Weiße, flauschige Flächen ohne Farbe sind Wolken.',
     '<b>Ein Bildpunkt ist etwa 500 m groß.</b> Die Rodelbahn oder ein einzelner Hang sind darauf nicht zu sehen, wohl aber, ob der Spitzingkessel, das Tal von Schliersee oder die Hänge über dem Tegernsee weiß sind.',
-    '<b>Das Bild entsteht gegen Mittag</b>, wenn der Satellit über Bayern fliegt. Das Bild von heute erscheint oft erst am Nachmittag; vorher bleibt die Karte leer.',
+    '<b>Das Bild entsteht gegen Mittag</b>, wenn der Satellit über Bayern fliegt. Das Bild von heute erscheint meist erst am Nachmittag. Deshalb zeigt die Karte vor 15 Uhr zuerst das Bild von gestern.',
 ]))
 b.append(H2('wie', '🔬 Wie der Satellit Schnee erkennt'))
 b.append(P('Schnee ist im sichtbaren Licht sehr hell, schluckt aber kurzwelliges Infrarot fast vollständig. Wolken sind in beiden Bereichen hell. '
