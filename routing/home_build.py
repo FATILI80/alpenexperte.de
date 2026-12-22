@@ -244,6 +244,35 @@ HIGHLIGHTS = ('<section id="highlights" aria-labelledby="hl-titel" style="max-wi
                  'Rundumblick öffnen →', 'Foto: Fatih Özhan, Blick zum Hinteren Sonnwendjoch, 22.12.2026')
     + '</div><p class="hl-qr" style="margin:10px 2px 0;font-size:.85rem;color:#475569;">Am Computer? Code mit dem Handy scannen – Kompass und Lagesensor hat nur das Handy.</p></section>')
 
+# „Du bist hier …“ nach Besuchergruppen (22.12.2026, Fatihs Wunsch; Hund folgt später)
+GRUPPEN = [
+    ('👨‍👩‍👧', 'Mit Kindern', 'rodelpiste.webp', 'Rodelbahn im Schnee', '', [
+        ('🛷 Rodeln mit Familie', '/content/winter/rodeln-familie.html'), ('🔍 Entdeckerpass', '/content/entdecker/index.html'),
+        ('🐾 Spuren im Schnee', '/content/winter/wissen.html#spuren'), ('⭐ Sternenjagd', '/content/sternenhimmel/sternenjagd.html'),
+        ('💌 Alm-Postkarte', '/content/postkarte/index.html'), ('👨‍👩‍👧 Familien-Seite', '/content/familie/index.html')]),
+    ('🥾', 'Wandern &amp; Rad', 'wandern-brecherspitz.webp', 'Blick von oben auf den Spitzingsee im Sommer', '', [
+        ('📍 Wohin heute?', '/content/heute/index.html'), ('🥾 Wanderrouten', '/content/wandern/index.html'),
+        ('🚴 Gravel', '/gravel.html'), ('🚵 MTB', '/content/mtb/index.html'),
+        ('🏔️ Touren in 3D', '/content/gravel/touren/f09.html#flug3d'), ('⛈️ Gewitter-Check', '/content/wandern/index.html#gewitter-check')]),
+    ('🌌', 'Über Nacht an der Alm', 'mondnacht-baenke-2026-12-22-900.webp', 'Verschneite Bänke und Fichten in einer Mondnacht, dahinter Berge', 'Foto: Fatih Özhan, Mondnacht 22.12.2026', [
+        ('🔭 Heute am Himmel', '/content/sternenhimmel/index.html#heute'), ('🧭 Welcher Stern ist das?', '/content/sternenhimmel/index.html#ausblick'),
+        ('🏔️ Welcher Berg ist das?', '/content/panorama/index.html#blick'), ('🌅 Sonne &amp; Licht', '/content/sternenhimmel/sonne-licht.html'),
+        ('🛰️ ISS über der Alm', '/content/werkzeuge/index.html#wz-iss'), ('🛏 Übernachten', '/content/uebernachten/index.html')]),
+]
+def _gruppe(sym, titel, img, alt, foto, links):
+    chips = ''.join(f'<a href="{u}" class="gr-chip">{t}</a>' for t, u in links)
+    return (f'<div class="gr-karte"><img src="/images/{img}" alt="{alt}" loading="lazy" style="display:block;width:100%;aspect-ratio:16/9;object-fit:cover;">'
+            f'<div style="padding:12px 14px 14px;"><strong style="display:block;font-size:1.15rem;color:#0f172a;">{sym} {titel}</strong>'
+            f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;">{chips}</div>'
+            + (f'<p style="margin:8px 0 0;font-size:.72rem;color:#64748b;">{foto}</p>' if foto else '') + '</div></div>')
+GRUPPEN_HTML = ('<section id="du-bist" aria-labelledby="gr-titel" style="max-width:1100px;margin:22px auto 8px;padding:0 16px;">'
+    '<style>.gr-grid{display:grid;grid-template-columns:1fr;gap:14px}@media(min-width:760px){.gr-grid{grid-template-columns:repeat(3,1fr)}}'
+    '.gr-karte{background:#fff;border:1px solid #cbd5e1;border-radius:16px;overflow:hidden;box-shadow:0 4px 14px rgba(15,23,42,.06)}'
+    '.gr-chip{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;background:#e8f5e9;color:#14532d;border:1px solid #a5d6a7;border-radius:999px;padding:7px 12px;text-decoration:none;font-weight:700;font-size:.88rem}</style>'
+    '<h2 id="gr-titel" style="margin:0 0 4px;color:#14532d;font-size:1.5rem;">🧭 Du bist hier …</h2>'
+    '<p style="margin:0 0 12px;color:#334155;">Such dir aus, wer du heute bist – darunter das Passende.</p>'
+    '<div class="gr-grid">' + ''.join(_gruppe(*g) for g in GRUPPEN) + '</div></section>')
+
 BLOCK = '<!--HOME-START-->\n' + '\n'.join(teile) + '\n<!--HOME-END-->'
 
 s = open(P, encoding='utf-8').read()
@@ -252,7 +281,7 @@ i = s.index('<section id="heute"')
 j = s.index('</section>', i) + len('</section>')
 s = s[:j] + '\n' + BLOCK + s[j:]
 a = s.index('<section class="hero"'); b = s.index('<!-- ===== TOUREN-FINDER', a)
-s = s[:a] + HERO + '\n' + HIGHLIGHTS + '\n\n    ' + s[b:]
+s = s[:a] + HERO + '\n' + HIGHLIGHTS + '\n' + GRUPPEN_HTML + '\n\n    ' + s[b:]
 # Newsletter-Platzhalter entfernen (leeres Versprechen)
 s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-title">.*?</section>\s*', '', s, flags=re.S)
 open(P, 'w', encoding='utf-8').write(s)
