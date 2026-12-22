@@ -28,7 +28,8 @@ jobs:
       - name: Jahreswerte holen
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
-        run: python3 main/scripts/nachtlicht.py daten/nachtlicht.json
+        run: python3 -u main/scripts/nachtlicht.py daten/nachtlicht.json
       - name: Speichern
+        if: always()
         run: |
-          cd daten && git add nachtlicht.json && (git diff --cached --quiet || git commit -qm "Nachtlicht $(date -u +%F)") && git push -q origin HEAD:nachtlicht
+          cd daten && [ -f nachtlicht.json ] && git add nachtlicht.json && (git diff --cached --quiet || git commit -qm "Nachtlicht $(date -u +%F)") && git push -q origin HEAD:nachtlicht

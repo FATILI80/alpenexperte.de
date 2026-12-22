@@ -45,12 +45,18 @@ def hole(url, ziel=None):
     with _oeffne(url) as r:
         if ziel is None:
             return r.read()
+        import time
+        t0, n = time.time(), 0
+        print('  lade', r.headers.get('Content-Length'), 'Bytes', flush=True)
         with open(ziel, 'wb') as f:
             while True:
                 b = r.read(1 << 20)
                 if not b:
                     break
                 f.write(b)
+                n += len(b)
+                if n % (20 << 20) < (1 << 20):
+                    print(f'  {n >> 20} MB nach {time.time() - t0:.0f} s', flush=True)
 
 
 def datei(jahr):
@@ -98,6 +104,7 @@ def main():
         alt = {}
     jahre = alt.get('jahre', {})
     letzt = dt.date.today().year - 1
+    print('Jahre bis', letzt, flush=True)
     for j in range(2012, letzt + 1):
         if str(j) in jahre:
             continue
@@ -109,7 +116,12 @@ def main():
             hole(url, t.name)
             w, ds, sk = werte(t.name)
         jahre[str(j)] = {'werte': w, 'datei': url.rsplit('/', 1)[1], 'collection': coll}
-        print(j, w)
+        print(j, w, flush=True)
+        speichern(jahre)
+    speichern(jahre)
+
+
+def speichern(jahre):
     out = {'orte': [{'id': k, 'name': n, 'lat': la, 'lon': lo} for k, n, la, lo in ORTE],
            'einheit': 'nW/cm²/sr', 'quelle': 'NASA Black Marble VNP46A4 (jährlich, AllAngle_Composite_Snow_Free), Mittel aus 3×3 Bildpunkten (~1,4 km)',
            'jahre': dict(sorted(jahre.items())), 'stand': dt.date.today().isoformat()}
