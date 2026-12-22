@@ -55,6 +55,7 @@ def seite(pfad, titel, h1, intro, hero, nav, body, desc, crumb, weiter):
 HERO = lambda img, alt: f'<img src="/images/{img}" alt="{E(alt)}" loading="lazy" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px;">'
 
 FIG = lambda img, alt, cap: f'<figure style="margin:10px 0 14px;"><img src="/images/{img}" alt="{E(alt)}" loading="lazy" style="width:100%;max-height:320px;object-fit:cover;border-radius:12px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">{cap}</figcaption></figure>'
+FIGV = lambda img, alt, cap: f'<figure style="margin:10px 0 14px;"><img src="/images/{img}" alt="{E(alt)}" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">{cap}</figcaption></figure>'  # ganzes Bild, ohne Beschnitt
 
 def AFF(links): return ('<aside style="border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;font-size:.95rem;color:#1f2933;margin-top:18px;"><span style="font-size:.75rem;text-transform:uppercase;color:#6b7280;">Anzeige</span><br>'
                         + ' · '.join(f'<a href="https://www.amazon.de/s?k={q}&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener">{t}</a>' for t, q in links) + ' bei Amazon</aside>')

@@ -7,7 +7,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 import ephem
 sys.path.insert(0, 'routing')
-from kern import Q, seite, H2, P, BOX, UL, TAB, FIG
+from kern import Q, seite, H2, P, BOX, UL, TAB, FIG, FIGV
 
 LAT, LON, HOEHE = '47.6701', '11.8540', 1375
 TZ = ZoneInfo('Europe/Berlin')
@@ -77,6 +77,7 @@ b.append(P(f'Es verschwindet nach einer kurzen bläulichen Phase, sobald der Erd
 
 b.append(H2('nebelmeer', '☁️ Über dem Nebelmeer', 'Unten grau, oben Sonne: die Inversionswetterlage.'))
 b.append(P(f'Normalerweise wird es mit der Höhe kälter. Bei einer <strong>Inversion</strong> liegt warme, trockene Luft über kalter, feuchter Luft. Wo die beiden Schichten aufeinandertreffen, staut sich häufig eine Nebeldecke – von der Firstalm aus ragen dann nur noch die Gipfel aus dem grauen Meer.{INV} Das passiert vor allem im Winterhalbjahr bei windarmem Hochdruck; im Winter reicht die Sonne tagsüber oft nicht, um die kalte Schicht aufzulösen.{INV}{HN2} Solcher Hochnebel kann sich tage- und wochenlang halten.{HN}'))
+b.append(FIGV('nebelmeer-mondnacht-firstalm-2026-12.jpg', 'Nachtaufnahme im Mondlicht: Nebeldecke über dem Spitzingsee, darüber verschneite Berge und einzelne Sterne', 'Nebel über dem Spitzingsee, die Alm darüber im Klaren: Blick von der Oberen Firstalm nach Südosten am 22.12.2026 gegen 19:45 Uhr im Licht des fast vollen Mondes (97 % beleuchtet, berechnet). Die Sterne oben links zeigen, dass es kein Tagfoto ist. Die Messstationen des Landesamts für Umwelt zeigten an diesem Tag die Inversion: Um 14 Uhr war es am Brecherspitz (ca. 1.625 m) 2,0 °C wärmer als am Spitzingsee (1.100 m); am Abend war der Unterschied fast verschwunden (19 Uhr: +0,3 °C) – der Nebel lag trotzdem noch im Kessel. Foto: Fatih Özhan.'))
 b.append(BOX('<strong>Woran man es erkennt:</strong> Hochdruck, kaum Wind, im Tal tagelang grau und kalt – und die Webcams in der Höhe zeigen Sonne. Ob die Firstalm (1.375 m) über oder im Nebel liegt, hängt davon ab, wie hoch die Inversion reicht. Das lässt sich nicht pauschal berechnen; die Webcams zeigen es am zuverlässigsten. <a href="/wetter-webcams.html">Zu Wetter &amp; Webcams →</a>'))
 b.append(q.liste())
 

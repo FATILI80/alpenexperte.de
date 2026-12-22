@@ -4,7 +4,7 @@ Horizont aus Copernicus GLO-30 DEM mit Erdkrümmung und Refraktion (k=0,13), Gip
 Baut content/panorama/index.html."""
 import json, sys
 sys.path.insert(0, 'routing')
-from kern import seite, H2, P
+from kern import FIG, FIGV, seite, H2, P
 
 d = json.load(open('routing/panorama_firstalm.json', encoding='utf-8'))
 hz = d['horizont']; st = d['schritt']; k = int(round(0.25 / st))
@@ -144,6 +144,7 @@ HUETTEN = (P('Tippe im Bild auf ein Häuschen, oder halte das Handy in eine Rich
            + ''.join(f'<li style="padding:6px 0;border-bottom:1px solid #e5e7eb;">🏠 <a href="/huetten.html#{h["id"]}">{h["n"]}</a><br><small style="color:#4b5563;">{RI[round(h["az"]/45) % 8]} ({round(h["az"])}°) · {h["d"]:.1f} km Luftlinie · {h["hg"]:,} m</small></li>'.replace(',', '§').replace('.', ',').replace('§', '.').replace('/huetten,html', '/huetten.html') for h in sorted(HU, key=lambda h: h['d']))
            + '</ul>')
 body = (H2('blick', '🏔️ Rundumblick') + CSS + UI + JS
+        + FIGV('sonnwendjoch-firstalm-2026-12.jpg', 'Verschneites Bergmassiv hinter Fichten, darunter Nebel im Tal, rechts ein verschneites Hüttendach', 'Das Hintere Sonnwendjoch (Tirol) von der Oberen Firstalm aus – im Rundumblick oben in Richtung Südost (138°, 10,7 km Luftlinie). Unten links liegt Nebel über dem Spitzingsee. Aufgenommen am 22.12.2026 gegen 19:45 Uhr im Licht des fast vollen Mondes (97 % beleuchtet, berechnet). Foto: Fatih Özhan.')
         + H2('sonne', '☀️ Sonne und Mond an der Alm', 'Wann die Sonne wirklich hinter den Bergen hervorkommt und verschwindet – die gelbe Linie im Panorama ist ihre Bahn.') + SONNE_UI + SONNE_JS
         + P('<small>Wische nach links und rechts, um dich einmal im Kreis zu drehen. Mit „Handy auf den Berg halten“ zeigt das Bild, wohin die Rückseite deines Handys zeigt, und nennt den Gipfel im Fadenkreuz – wie bei den Sternen.</small>')
         + H2('huetten', '🏠 Wo liegt welche Hütte?', 'Die gelben Häuschen im Rundumblick zeigen die Richtung zu den Hütten aus unserem Hüttenführer.') + HUETTEN
