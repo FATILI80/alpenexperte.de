@@ -70,23 +70,29 @@ function mitte(){var a=((sc.scrollLeft+sc.clientWidth/2)/PX)%360;document.getEle
 function geh(a,glatt){sc.style.scrollBehavior=glatt?'smooth':'auto';var x=((a%360)+360)%360*PX-sc.clientWidth/2;if(x<0)x+=W;sc.scrollLeft=x}
 sc.addEventListener('scroll',function(){if(sc.scrollLeft>W+W/2)sc.scrollLeft-=W;else if(sc.scrollLeft<W/4&&sc.scrollLeft<1)sc.scrollLeft+=W;mitte()});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){geh(+b.getAttribute('data-go'),true)})});
-var RAD=Math.PI/180,an=false,v=null,off=0,gesehen=false,geeicht=false,letzt=0;
+var RAD=Math.PI/180,an=false,v=null,off=0,gesehen=false,geeicht=false,letzt=0,verlauf=[],manuell=false,tippZeit=0,bar=null;
 function zeiger(a,b,g){a*=RAD;b*=RAD;g*=RAD;var sA=Math.sin(a),cA=Math.cos(a),sB=Math.sin(b),cB=Math.cos(b),sG=Math.sin(g),cG=Math.cos(g);return[-(cG*sA*sB+cA*sG),-(sA*sG-cA*cG*sB),-cB*cG]}
 function roh(){return Math.atan2(v[0],v[1])/RAD}
 function ziel(az){var best=null;G.forEach(function(g){var d=Math.abs(((g.az-az+540)%360)-180)+(g.weg?1.5:0);if(d<3.5&&(!best||d<best.d||(Math.abs(d-best.d)<.6&&g.e>best.g.e)))best={d:d,g:g}});return best}
 function ereignis(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;gesehen=true;var z=zeiger(e.alpha,e.beta,e.gamma);
- v=v?[v[0]*.8+z[0]*.2,v[1]*.8+z[1]*.2,v[2]*.8+z[2]*.2]:z;var t=Date.now();if(t-letzt<80)return;letzt=t;
+ v=v?[v[0]*.8+z[0]*.2,v[1]*.8+z[1]*.2,v[2]*.8+z[2]*.2]:z;var t=Date.now();verlauf.push([t,roh()]);while(verlauf.length&&verlauf[0][0]<t-2000)verlauf.shift();if(t-letzt<80)return;letzt=t;
  var az=((roh()+off)%360+360)%360;geh(az,false);var b=ziel(az),info=document.getElementById('pa-ziel'),hb=null;HU.forEach(function(h){var dd=Math.abs(((h.az-az+540)%360)-180);if(dd<4&&(!hb||dd<hb.dd||(Math.abs(dd-hb.dd)<1&&h.d<hb.h.d)))hb={dd:dd,h:h}});
  info.innerHTML=b?'🎯 <strong>'+b.g.n+'</strong> · '+b.g.e.toLocaleString('de-DE')+' m · '+b.g.d.toString().replace('.',',')+' km'+(b.g.weg?' · eher verdeckt':''):'🎯 Kein Gipfel im Fadenkreuz – langsam weiterdrehen';
  if(hb)info.innerHTML+='<br><span style="font-size:.95rem">In dieser Richtung: '+hinfo(hb.h)+'</span>';
- if(!geeicht)info.innerHTML+='<br><small>Noch nicht geeicht: auf einen Gipfel zielen, den du sicher kennst, und „Eichen“ tippen.</small>'}
+ if(!geeicht)info.innerHTML+='<br><small>Noch nicht geeicht: einen Gipfel, den du sicher kennst, ruhig ins Fadenkreuz halten, oben in der Leiste wählen und „Eichen“ tippen.</small>';
+ if(b&&!manuell&&document.activeElement!==sel){var ix=String(G.indexOf(b.g));for(var k=0;k<sel.options.length;k++)if(sel.options[k].value===ix){sel.value=ix;break}}}
 var sel=document.getElementById('pa-sel');G.filter(function(g){return !g.weg}).slice().sort(function(a,b){return b.e-a.e}).forEach(function(g){var o=document.createElement('option');o.value=G.indexOf(g);o.textContent=g.n+' ('+g.e+' m)';sel.appendChild(o)});
-document.getElementById('pa-eich').addEventListener('click',function(){if(!v)return;var g=G[+sel.value];off=g.az-roh();geeicht=true;document.getElementById('pa-ziel').innerHTML='✅ Geeicht auf <strong>'+g.n+'</strong>.'});
-function ein(){an=true;gesehen=false;var ev=('ondeviceorientationabsolute' in window)?'deviceorientationabsolute':'deviceorientation';window.addEventListener(ev,ereignis,true);
- if(ev==='deviceorientationabsolute')window.addEventListener('deviceorientation',function f(e){if(!gesehen){window.removeEventListener('deviceorientation',f,true);window.addEventListener('deviceorientation',ereignis,true)}},true);
+function kreismittel(w){var x=0,y=0;w.forEach(function(a){x+=Math.cos(a*RAD);y+=Math.sin(a*RAD)});return Math.atan2(y,x)/RAD}
+document.getElementById('pa-eich').addEventListener('pointerdown',function(){tippZeit=Date.now()});
+sel.addEventListener('change',function(){manuell=true});
+document.getElementById('pa-eich').addEventListener('click',function(){if(!v||!verlauf.length)return;var g=G[+sel.value],t=tippZeit||Date.now();var w=verlauf.filter(function(x){return x[0]>=t-800&&x[0]<=t-120}).map(function(x){return x[1]});if(!w.length)w=[verlauf[verlauf.length-1][1]];off=((g.az-kreismittel(w))%360+540)%360-180;tippZeit=0;geeicht=true;manuell=false;document.getElementById('pa-ziel').innerHTML='✅ Geeicht auf <strong>'+g.n+'</strong> (Korrektur '+(off>=0?'+':'')+Math.round(off)+'°).'+(Math.abs(off)>45?' Das ist viel – stimmt der gewählte Gipfel?':'')});
+function leiste(){if(bar)return bar;bar=document.createElement('div');bar.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;flex-wrap:nowrap;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(15,41,66,.9);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 8px;color:#e2e8f0;font:600 .82rem system-ui,sans-serif;z-index:3';var l=document.createElement('span');l.textContent='Ziel:';sel.style.maxWidth='none';sel.style.flex='1';sel.style.minWidth='0';sel.style.padding='6px';var e=document.getElementById('pa-eich');e.textContent='✔ Eichen';bar.appendChild(l);bar.appendChild(sel);bar.appendChild(e);document.querySelector('.pa-w').appendChild(bar);return bar}
+function ein(){an=true;gesehen=false;verlauf=[];manuell=false;
+ if('ondeviceorientationabsolute' in window){window.addEventListener('deviceorientationabsolute',ereignis,true);setTimeout(function(){if(an&&!gesehen)window.addEventListener('deviceorientation',ereignis,true)},1000)}else window.addEventListener('deviceorientation',ereignis,true);
+ leiste().style.display='flex';document.getElementById('pa-r').style.bottom='62px';setTimeout(function(){document.querySelector('.pa-w').scrollIntoView({behavior:'smooth',block:'center'})},100);
  document.getElementById('pa-handy').style.display='block';document.getElementById('pa-c').style.display='block';document.getElementById('pa-komp').style.display='none';
  setTimeout(function(){if(!gesehen)document.getElementById('pa-ziel').textContent='Dein Gerät liefert keine Sensordaten. Das geht nur mit einem Handy mit Kompass – und der Erlaubnis im Browser.'},2500)}
-function aus(){an=false;v=null;off=0;geeicht=false;window.removeEventListener('deviceorientationabsolute',ereignis,true);window.removeEventListener('deviceorientation',ereignis,true);
+function aus(){an=false;v=null;off=0;geeicht=false;if(bar)bar.style.display='none';document.getElementById('pa-r').style.bottom='';window.removeEventListener('deviceorientationabsolute',ereignis,true);window.removeEventListener('deviceorientation',ereignis,true);
  document.getElementById('pa-handy').style.display='none';document.getElementById('pa-c').style.display='none';document.getElementById('pa-komp').style.display=''}
 document.getElementById('pa-komp').addEventListener('click',function(){var Dv=window.DeviceOrientationEvent;
  if(Dv&&typeof Dv.requestPermission==='function'){Dv.requestPermission().then(function(r){if(r==='granted')ein();else document.getElementById('pa-info').textContent='Ohne Erlaubnis für Bewegungssensoren geht das nicht.'}).catch(function(){})}else ein()});
