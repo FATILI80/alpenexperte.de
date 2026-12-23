@@ -1,0 +1,19 @@
+  
+ 
+ 
+   
+ 
+• Codeliste für Parameter pt: 
+pt (Niederschlagsart) 
+Wert Bedeutung 
+1 rain 
+3 freezing_rain 
+5 snow 
+7 rain_and_snow 
+255 no_precipitation 
+ 
+ 
+ 
+ 
+ 
+ 

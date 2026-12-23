@@ -1,0 +1,89 @@
+  
+ 
+ 
+   
+ 
+Bei der Umstellung auf den neuen Endpunkt (nwp-v1-1h-2500m → nwp-v2-1h-1km oder 
+ensemble-v1-1h-2500m → ensemble-v2-1h-1km) gibt es folgende Dinge zu beachten: 
+• Es gibt nun ausschließlich dekumulierte Niederschlags- und Strahlungsparameter 
+o dekumulierte Größen beziehen sich immer auf das Intervall vor dem 
+gegebenem Zeitschritt: Also ein Wert mit dem Zeitstempel 14 UTC bezieht sich 
+bei einer zeitlichen Auflösung von einer Stunde auf 13-14 UTC. 
+• Die Parameteranzahl als auch deren Auswahl haben sich minimal geändert 
+• Parameter-Kurznamen haben sich teils verändert, nähere Infos bitte über die 
+jeweilige Metadaten-Abfrage abfragen 
+• Bei wenigen Parametern haben sich auch die Einheiten geändert. Bitte auch dies 
+explizit aus den Metadaten entnehmen 
+• Die Rohdaten (über HTTP-Dateiliste) haben nun eine Nord-Süd-Ausrichtung (anstatt 
+von Süd-Nord), die Metadaten spiegeln das natürlich korrekt wider 
+• Codelisten für Parameter pt und sy können aktuell nur aus den netCDF's eruiert 
+werden: 
+pt (Niederschlagsart) 
+Wert Bedeutung 
+0 no_precipitation 
+1 rain 
+3 freezing_rain 
+5 dry_snow 
+6 wet_snow 
+7 rain_and_snow 
+8 ice_pellets 
+9 graupel 
+10 hail 
+11 drizzle 
+12 freezing_drizzle 
+193 moist_snow 
+201 intermittent_rain 
+205 intermittent_snow 
+206 intermittent_dry_snow 
+207 intermittent_rain_snow_mixture 
+213 intermittent_wet_snow 
+ 
+  
+ 
+ 
+   
+ 
+ 
+ 
+ 
+ 
+sy (Symbol) 
+Wert Bedeutung 
+1 clear 
+2 mostly_clear 
+3 partly_cloudy 
+4 mostly_cloudy 
+5 cloudy 
+6 ground_fog 
+7 low_stratus 
+8 light_rain 
+9 moderate_rain 
+10 heavy_rain 
+11 sleet 
+12 sleet 
+13 sleet 
+14 light_snow 
+15 moderate_snow 
+16 heavy_snow 
+17 rain_shower 
+18 rain_shower 
+19 heavy_rain_shower 
+20 sleet_shower 
+21 sleet_shower 
+22 sleet_shower 
+23 snow_shower 
+24 snow_shower 
+25 heavy_snow_shower 
+26 thunderstorm 
+27 thunderstorm 
+  
+ 
+ 
+   
+ 
+28 severe_thunderstorm 
+29 thunderstorm_with_sleet 
+30 severe_thunderstorm_with_sleet 
+31 thunderstorm_with_snow 
+32 severe_thunderstorm_with_snow 
+ 

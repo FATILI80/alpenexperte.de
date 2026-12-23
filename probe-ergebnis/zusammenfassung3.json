@@ -1,0 +1,550 @@
+{
+ "pdf_Hilfestellung_DE_nwp-ensemble-v2-1h-1km.pdf": 1994,
+ "pdf_Hilfestellung_DE_nowcast-v1-15min-1km.pdf": 166,
+ "oro_claef": {
+  "kb": 4825,
+  "vars": {
+   "latitude": [
+    [
+     "latitude"
+    ],
+    [
+     945
+    ],
+    "",
+    ""
+   ],
+   "longitude": [
+    [
+     "longitude"
+    ],
+    [
+     1300
+    ],
+    "",
+    ""
+   ],
+   "orog": [
+    [
+     "latitude",
+     "longitude"
+    ],
+    [
+     945,
+     1300
+    ],
+    "m",
+    "Orography"
+   ]
+  },
+  "attrs": {
+   "Conventions": "CF-1.7",
+   "institution": "GeoSphere Austria",
+   "history": "Original data produced by GeoSphere Austria",
+   "name": "/",
+   "grid_mapping": "latitude_longitude",
+   "title": "numerical weather prediction - orography",
+   "source": "NWP model data",
+   "crs": "EPSG:4326"
+  },
+  "latlon": [
+   "latitude",
+   "longitude",
+   "orog",
+   [
+    945
+   ],
+   [
+    1300
+   ],
+   [
+    945,
+    1300
+   ]
+  ],
+  "lat_bereich": [
+   43.002,
+   51.498,
+   0.009000000000000341
+  ],
+  "lon_bereich": [
+   5.0317,
+   22.5682,
+   0.013499999999999623
+  ],
+  "punkte": {
+   "firstalm": {
+    "gitter": [
+     47.673,
+     11.8492
+    ],
+    "hoehe": 1462.8,
+    "umgebung": [
+     [
+      1191.0,
+      1372.0,
+      1357.0
+     ],
+     [
+      1277.0,
+      1463.0,
+      1406.0
+     ],
+     [
+      1221.0,
+      1377.0,
+      1344.0
+     ]
+    ]
+   },
+   "spitzingsee": {
+    "gitter": [
+     47.664,
+     11.8897
+    ],
+    "hoehe": 1172.8,
+    "umgebung": [
+     [
+      1254.0,
+      1147.0,
+      1281.0
+     ],
+     [
+      1183.0,
+      1173.0,
+      1395.0
+     ],
+     [
+      1230.0,
+      1242.0,
+      1439.0
+     ]
+    ]
+   },
+   "brecherspitz": {
+    "gitter": [
+     47.682,
+     11.8762
+    ],
+    "hoehe": 1205.2,
+    "umgebung": [
+     [
+      1406.0,
+      1230.0,
+      1242.0
+     ],
+     [
+      1344.0,
+      1205.0,
+      1181.0
+     ],
+     [
+      1131.0,
+      992.0,
+      924.0
+     ]
+    ]
+   },
+   "rotwand": {
+    "gitter": [
+     47.646,
+     11.9302
+    ],
+    "hoehe": 1594.3,
+    "umgebung": [
+     [
+      1253.0,
+      1427.0,
+      1507.0
+     ],
+     [
+      1366.0,
+      1594.0,
+      1668.0
+     ],
+     [
+      1520.0,
+      1675.0,
+      1648.0
+     ]
+    ]
+   },
+   "schliersee": {
+    "gitter": [
+     47.736,
+     11.8627
+    ],
+    "hoehe": 812.3,
+    "umgebung": [
+     [
+      868.0,
+      772.0,
+      844.0
+     ],
+     [
+      817.0,
+      812.0,
+      967.0
+     ],
+     [
+      777.0,
+      845.0,
+      1000.0
+     ]
+    ]
+   },
+   "wendelstein": {
+    "gitter": [
+     47.7,
+     12.0112
+    ],
+    "hoehe": 1497.4,
+    "umgebung": [
+     [
+      1042.0,
+      1252.0,
+      1362.0
+     ],
+     [
+      1280.0,
+      1497.0,
+      1563.0
+     ],
+     [
+      1339.0,
+      1409.0,
+      1468.0
+     ]
+    ]
+   },
+   "bozen": {
+    "gitter": [
+     46.494,
+     11.3497
+    ],
+    "hoehe": 258.3,
+    "umgebung": [
+     [
+      255.0,
+      381.0,
+      588.0
+     ],
+     [
+      239.0,
+      258.0,
+      298.0
+     ],
+     [
+      283.0,
+      274.0,
+      357.0
+     ]
+    ]
+   },
+   "innsbruck": {
+    "gitter": [
+     47.268,
+     11.4037
+    ],
+    "hoehe": 545.2,
+    "umgebung": [
+     [
+      608.0,
+      577.0,
+      619.0
+     ],
+     [
+      614.0,
+      545.0,
+      548.0
+     ],
+     [
+      694.0,
+      601.0,
+      569.0
+     ]
+    ]
+   }
+  },
+  "ausschnitt": {
+   "lat0": 46.30500000000013,
+   "dlat": 0.009000000000000341,
+   "nlat": 194,
+   "lon0": 10.70170000000002,
+   "dlon": 0.013499999999999623,
+   "nlon": 167,
+   "aufsteigend": true,
+   "quelle": "https://public.hub.geosphere.at/public/resources/misc/nwp_oro-v2-1km.nc",
+   "variable": "orog",
+   "kb": 65
+  }
+ },
+ "oro_inca": {
+  "kb": 2384,
+  "vars": {
+   "ZH": [
+    [
+     "y",
+     "x"
+    ],
+    [
+     431,
+     701
+    ],
+    "m",
+    "model elevation"
+   ],
+   "y": [
+    [
+     "y"
+    ],
+    [
+     431
+    ],
+    "m",
+    "y coordinate of projection"
+   ],
+   "x": [
+    [
+     "x"
+    ],
+    [
+     701
+    ],
+    "m",
+    "x coordinate of projection"
+   ],
+   "lambert_conformal_conic": [
+    [],
+    [],
+    "",
+    ""
+   ],
+   "lat": [
+    [
+     "y",
+     "x"
+    ],
+    [
+     431,
+     701
+    ],
+    "degrees_north",
+    "latitude"
+   ],
+   "lon": [
+    [
+     "y",
+     "x"
+    ],
+    [
+     431,
+     701
+    ],
+    "degrees_east",
+    "longitude"
+   ]
+  },
+  "attrs": {
+   "grid_mapping": "lambert_conformal_conic",
+   "Conventions": "CF-1.7",
+   "title": "analysis",
+   "institution": "GeoSphere Austria",
+   "source": "modeled data",
+   "references": "https://www.geosphere.at",
+   "history": "Original data produced by GeoSphere Austria\nUpdate on 2026-11-12",
+   "comment": "No additional comments",
+   "spatial_resolution": "1000.0",
+   "crs": "EPSG:31287"
+  },
+  "latlon": [
+   "y",
+   "x",
+   "ZH",
+   [
+    431
+   ],
+   [
+    701
+   ],
+   [
+    431,
+    701
+   ]
+  ],
+  "lat_bereich": [
+   190000.0,
+   620000.0,
+   1000.0
+  ],
+  "lon_bereich": [
+   20000.0,
+   720000.0,
+   1000.0
+  ],
+  "punkte": {
+   "firstalm": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "spitzingsee": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "brecherspitz": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "rotwand": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "schliersee": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "wendelstein": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "bozen": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   },
+   "innsbruck": {
+    "gitter": [
+     190000.0,
+     20000.0
+    ],
+    "hoehe": 178.2,
+    "umgebung": [
+     [
+      178.0,
+      177.0
+     ],
+     [
+      183.0,
+      182.0
+     ]
+    ]
+   }
+  }
+ },
+ "vergangene_stunden": {
+  "[('forecast_offset', '3')]": {
+   "ref": "2026-12-22T21:00+00:00",
+   "ts": [
+    "2026-12-23T11:00+00:00",
+    "2026-12-25T09:00+00:00"
+   ],
+   "n": 47
+  },
+  "[('forecast_offset', '3'), ('start', '2026-12-22T23:00')]": {
+   "ref": "2026-12-22T21:00+00:00",
+   "ts": [
+    "2026-12-22T23:00+00:00",
+    "2026-12-25T09:00+00:00"
+   ],
+   "n": 59
+  },
+  "[('start', '2026-12-22T23:00')]": {
+   "ref": "2026-12-23T06:00+00:00",
+   "ts": [
+    "2026-12-23T06:00+00:00",
+    "2026-12-25T18:00+00:00"
+   ],
+   "n": 61
+  }
+ }
+}
