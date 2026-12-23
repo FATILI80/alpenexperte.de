@@ -4,9 +4,9 @@ permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 14
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-      - run: "pip -q install eccodes numpy && python3 -u sonde.py"
+      - run: "pip -q install eccodes numpy && mkdir -p daten && (git clone -q --depth 1 -b vorhersage https://github.com/FATILI80/alpenexperte.de v && cp v/*.json daten/) && python3 -u vorhersage.py daten"
       - if: always()
         run: "git config user.name sonde; git config user.email sonde@users.noreply.github.com; git checkout -q --orphan sonde-daten && git rm -rq --cached . && git add -f daten && git commit -qm Testdaten && git push -qf origin sonde-daten"
