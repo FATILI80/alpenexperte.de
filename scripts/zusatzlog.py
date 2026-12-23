@@ -5,8 +5,7 @@ lawine.csv    – Gefahrenstufe des Lawinenwarndienstes Bayern für die Region D
                aus den EAWS-Lageberichten (static.avalanche.report); nur abgeschlossene Tage, fehlende seit 1. November werden nachgetragen.
 sonne.csv     – Sonnenscheindauer pro Tag aus dem Wettermodell (Open-Meteo, sunshine_duration) für Obere Firstalm und Spitzingsee.
                Modellwert, keine Messung; Bergschatten ist nicht berücksichtigt. Nur abgeschlossene Tage, die letzten 7 Tage werden nachgetragen (seit 21.12.2026).
-staub.csv     – Saharastaub (µg/m³ am Boden) und Aerosol-Dicke (AOD 550 nm) pro Stunde an der Oberen Firstalm aus dem CAMS-Modell
-               (Copernicus, mit Satellitendaten angeglichen) über Open-Meteo. Modellwert, keine Messung (seit 23.12.2026).
+staub.csv     – (23.12.2026 kurz aufgezeichnet, sofort wieder angehalten: Open-Meteo gilt für diese Seite als kommerzielle Nutzung.)
 Aufruf: python3 zusatzlog.py <ordner>"""
 import csv, json, os, sys, urllib.request, datetime as dt
 ORDNER = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -93,19 +92,3 @@ try:
     print('Sonne: neue Tage', len(neu))
 except Exception as e: print('Sonne fehlgeschlagen:', e)
 
-# 5) Saharastaub und Aerosol pro Stunde (CAMS-Modell mit Satellitendaten, über Open-Meteo Air Quality; keine Messung an der Alm)
-try:
-    datei = os.path.join(ORDNER, 'staub.csv'); da = vorhanden(datei, 'zeit')
-    url = ('https://air-quality-api.open-meteo.com/v1/air-quality?latitude=47.6701&longitude=11.8540'
-           '&hourly=dust,aerosol_optical_depth&past_days=3&forecast_days=1&timezone=Europe%2FBerlin')
-    h = hole(url)['hourly']
-    jetzt = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).strftime('%Y-%m-%dT%H:%M')
-    neu = []
-    for i, t in enumerate(h['time']):
-        if t >= jetzt or t in da: continue
-        s, a = h['dust'][i], h['aerosol_optical_depth'][i]
-        if s is None and a is None: continue
-        neu.append({'zeit': t, 'staub_ugm3': '' if s is None else s, 'aod_550': '' if a is None else a, 'quelle': 'CAMS über Open-Meteo'})
-    anhaengen(datei, ['zeit', 'staub_ugm3', 'aod_550', 'quelle'], neu)
-    print('Staub: neue Stunden', len(neu))
-except Exception as e: print('Staub fehlgeschlagen:', e)
