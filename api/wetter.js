@@ -21,7 +21,7 @@ const ORTE = {
   innsbruck: ['Innsbruck', 47.2692, 11.4041, 578, '11120', 545],
   bozen: ['Bozen', 46.4983, 11.3548, 254, '16020', 258]
 };
-const PAR = '2t,2r,10u,10v,10fg,tp,rain,sf,snowlmt,sund,sy,tcc,cape,msl';
+const PAR = '2t,2r,10u,10v,10fg,tp,rain,snowlmt,sund,sy,tcc,cape,msl';
 const LA0 = 43.002, DLA = 0.009, LO0 = 5.0317, DLO = 0.0135, STD = 3600e3, TAGE = 7;
 
 async function hole(url, art) {
@@ -85,7 +85,8 @@ function baue(o, start, jetzt, g1, g0, dwd, ens, uv) {
     const tg = G('2t'), td = d.TTT != null ? d.TTT - 273.15 : null, T = tg != null ? tg + kg : td != null ? td + kd : null;
     const rh = erst(G('2r'), td != null && d.Td != null ? 100 * Math.exp((17.625 * (d.Td - 273.15)) / (243.04 + d.Td - 273.15) - (17.625 * td) / (243.04 + td)) : null);
     const u = G('10u'), v = G('10v'), ff = u != null && v != null ? Math.hypot(u, v) : erst(d.FF), dd = u != null && v != null ? (270 - (Math.atan2(v, u) * 180) / Math.PI + 360) % 360 : erst(d.DD);
-    const nied = erst(G('tp'), d.RR1c), sfw = erst(G('sf'), d.RRS1c), rn = erst(G('rain'), d.RR1c != null && d.RRS1c != null ? Math.max(0, d.RR1c - d.RRS1c) : null);
+    // Fester Niederschlag = Gesamtniederschlag minus Regen (das Modell führt Schnee und Graupel getrennt). Über +2 °C bleibt nichts liegen (Graupel und Hagel im Sommer).
+    const nied = erst(G('tp'), d.RR1c), rg = G('rain'), fest = G('tp') != null && rg != null ? Math.max(0, G('tp') - rg) : d.RRS1c, sfw = T != null && T > 2 && nied != null ? 0 : fest, rn = erst(rg, d.RR1c != null && d.RRS1c != null ? Math.max(0, d.RR1c - d.RRS1c) : null);
     ms.push(t); H.time.push(zeit); H.temperature_2m.push(rund(T, 1)); H.relative_humidity_2m.push(rund(rh != null ? Math.min(100, rh) : null, 0)); H.apparent_temperature.push(rund(gefuehlt(T, rh, ff), 1));
     H.precipitation.push(rund(nied, 2)); H.precipitation_probability.push(rund(d.R101, 0)); H.rain.push(rund(rn, 2)); H.snowfall.push(rund(sfw != null ? sfw * 0.7 : null, 2)); // 1 mm Schneewasser ~ 0,7 cm Neuschnee
     H.snowfall_height.push(rund(G('snowlmt'), 0)); H.weather_code.push(erst(SY[G('sy')], wmoDwd(d.ww, d.N))); H.cloud_cover.push(rund(erst(G('tcc'), d.N), 0));
@@ -98,23 +99,37 @@ function baue(o, start, jetzt, g1, g0, dwd, ens, uv) {
   const je = (feld, art, d) => tage.map((tag) => { const w = []; H.time.forEach((t, i) => { if (t.slice(0, 10) === tag && H[feld][i] != null) w.push(H[feld][i]); }); return w.length ? rund(art === 'max' ? Math.max(...w) : art === 'min' ? Math.min(...w) : w.reduce((x, y) => x + y, 0), d) : null; });
   D.temperature_2m_max = je('temperature_2m', 'max', 1); D.temperature_2m_min = je('temperature_2m', 'min', 1);
   D.precipitation_sum = je('precipitation', 'sum', 1); D.rain_sum = je('rain', 'sum', 1); D.snowfall_sum = je('snowfall', 'sum', 1);
-  D.precipitation_probability_max = je('precipitation_probability', 'max', 0); D.weather_code = je('weather_code', 'max', 0);
+  D.precipitation_probability_max = je('precipitation_probability', 'max', 0);
+  // Tagessymbol: Gewitter zuerst; ab 1 mm die Niederschlagsart mit der größten Menge; sonst die mittlere Bewölkung von 8 bis 18 Uhr
+  D.weather_code = tage.map((tag, k) => {
+    const I = H.time.map((t, i) => i).filter((i) => H.time[i].slice(0, 10) === tag && H.weather_code[i] != null); if (!I.length) return null;
+    const gew = Math.max(...I.map((i) => H.weather_code[i])); if (gew >= 95) return gew;
+    const art = (c) => (c < 51 ? null : c <= 67 || (c >= 80 && c <= 82) ? 'regen' : c === 68 || c === 69 || c === 83 || c === 84 ? 'schneeregen' : 'schnee'), M = {};
+    I.forEach((i) => { const a = art(H.weather_code[i]); if (a) M[a] = (M[a] || 0) + (H.precipitation[i] || 0); });
+    if ((D.precipitation_sum[k] || 0) >= 1 && Object.keys(M).length) { const a = Object.keys(M).sort((x, y) => M[y] - M[x])[0]; return Math.max(...I.filter((i) => art(H.weather_code[i]) === a).map((i) => H.weather_code[i])); }
+    const w = I.filter((i) => +H.time[i].slice(11, 13) >= 8 && +H.time[i].slice(11, 13) <= 18).map((i) => H.cloud_cover[i]).filter((v) => v != null), m = w.length ? w.reduce((x, y) => x + y, 0) / w.length : null;
+    return m == null ? gew : m < 15 ? 0 : m < 40 ? 1 : m < 80 ? 2 : 3;
+  });
   D.wind_speed_10m_max = je('wind_speed_10m', 'max', 1); D.wind_gusts_10m_max = je('wind_gusts_10m', 'max', 1); D.sunshine_duration = je('sunshine_duration', 'sum', 0);
   D.quelle = tage.map((tag) => { const q = H.quelle.filter((_, i) => H.time[i].slice(0, 10) === tag); return q.length && q.every((x) => x === 'g') ? 'g' : q.some((x) => x === 'g') ? 'gd' : q.some((x) => x === 'd') ? 'd' : null; });
-  if (uv) D.uv_index_clear_sky_max = tage.map((tag) => { const w = uv.filter((x) => x[0].slice(0, 10) === tag).map((x) => x[1]); return w.length ? rund(Math.max(...w), 1) : null; });
+  if (uv) D.uv_index_clear_sky_max = tage.map((tag) => { const w = uv.filter((x) => x[0].slice(0, 10) === tag); return w.some((x) => +x[0].slice(11, 13) >= 11 && +x[0].slice(11, 13) <= 14 && x[1] > 0) ? rund(Math.max(...w.map((x) => x[1])), 1) : null; });
   // jetzt = nächstgelegene volle Stunde
   let n = 0; ms.forEach((t, i) => { if (Math.abs(t - jetzt) < Math.abs(ms[n] - jetzt)) n = i; });
   const C = { time: H.time[n] }; ['temperature_2m', 'relative_humidity_2m', 'apparent_temperature', 'precipitation', 'weather_code', 'cloud_cover', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'pressure_msl'].forEach((k) => { C[k] = H[k][n]; });
   const aus = { ort: name, latitude: la, longitude: lo, elevation: h, current: C, hourly: H, daily: D };
-  // Spannen aus 17 Modellläufen. Stundenwerte aufaddiert: die Spanne ist dadurch eher zu weit als zu eng.
+  // Spannen aus 17 Modellläufen. Schnee = Niederschlag mal Anteil nach der Schneefallgrenze (100 m unter dem Ort alles Schnee, 100 m darüber alles Regen).
+  // Stundenwerte aufaddiert: die Spanne ist dadurch eher zu weit als zu eng.
   if (ens) {
-    const su = (von, bis) => { const s = { schnee: [0, 0, 0], nied: [0, 0, 0], tmin: null, tmax: null, boe: null, n: 0 };
-      for (let t = von; t < bis; t += STD) { const e = ens.get(t); if (!e || e.sf_p50 == null) continue; s.n++;
-        ['p10', 'p50', 'p90'].forEach((q, i) => { s.schnee[i] += (e['sf_' + q] || 0) * 0.7; s.nied[i] += e['tp_' + q] || 0; });
-        s.tmin = s.tmin == null ? e['2t_p10'] : Math.min(s.tmin, e['2t_p10']); s.tmax = s.tmax == null ? e['2t_p90'] : Math.max(s.tmax, e['2t_p90']); s.boe = Math.max(s.boe || 0, e['10fg_p90'] || 0); }
-      return s.n < (bis - von) / STD - 1 ? null : { schnee_cm: s.schnee.map((x) => rund(x, 1)), niederschlag_mm: s.nied.map((x) => rund(x, 1)), temperatur: [rund(s.tmin + kg, 1), rund(s.tmax + kg, 1)], boeen_bis: rund(s.boe * 3.6, 0) }; };
+    const teil = (g) => (g == null ? 0 : Math.max(0, Math.min(1, (h + 100 - g) / 200))), idx = new Map(ms.map((t, i) => [t, i]));
+    const su = (von, bis) => { const s = { s: [0, 0, 0], n: [0, 0, 0], m: 0, tmin: null, tmax: null, boe: 0, k: 0 };
+      for (let t = von; t < bis; t += STD) { const e = ens.get(t); if (!e || e.tp_p50 == null) continue; s.k++;
+        [['p10', 'p90'], ['p50', 'p50'], ['p90', 'p10']].forEach((q, i) => { const n = e['tp_' + q[0]] || 0; s.n[i] += n; s.s[i] += n * teil(e['snowlmt_' + q[1]]) * 0.7; });
+        if (idx.has(t)) s.m += H.snowfall[idx.get(t)] || 0;
+        s.tmin = s.tmin == null ? e['2t_p10'] : Math.min(s.tmin, e['2t_p10']); s.tmax = s.tmax == null ? e['2t_p90'] : Math.max(s.tmax, e['2t_p90']); s.boe = Math.max(s.boe, e['10fg_p90'] || 0); }
+      if (s.k < (bis - von) / STD - 1) return null;
+      return { schnee_cm: [rund(Math.min(s.s[0], s.m), 1), rund(s.m, 1), rund(Math.max(s.s[2], s.m), 1)], niederschlag_mm: s.n.map((x) => rund(x, 1)), temperatur: [rund(s.tmin + kg, 1), rund(s.tmax + kg, 1)], boeen_bis: rund(s.boe * 3.6, 0) }; };
     const st = Math.floor(jetzt / STD) * STD + STD;
-    aus.spannen = { hinweis: '10. bis 90. Perzentil aus 17 Modellläufen, Stundenwerte aufaddiert (Spanne eher zu weit als zu eng); Reihenfolge: unten, Mitte, oben', naechste_24h: su(st, st + 24 * STD),
+    aus.spannen = { hinweis: '10. bis 90. Perzentil aus 17 Modellläufen, Stundenwerte aufaddiert (Spanne eher zu weit als zu eng). schnee_cm: unten, Hauptlauf, oben', naechste_24h: su(st, st + 24 * STD),
       tage: tage.slice(0, 3).map((tag, k) => { const i = H.time.findIndex((t) => t.slice(0, 10) === tag), e = H.time.map((t) => t.slice(0, 10)).lastIndexOf(tag); return Object.assign({ tag }, su(k ? ms[i] + STD : Math.max(ms[i] + STD, st), ms[e] + 2 * STD) || {}); }) };
   }
   return aus;
@@ -128,7 +143,7 @@ async function wetter(liste, jetzt) {
     ok(geosphere('nwp-v2-1h-1km', PAR, zellen, ab)),
     ok(geosphere('nwp-v2-1h-1km', PAR, zellen, ab + '&forecast_offset=5')),
     Promise.all(st.map((id) => ok(mosmix(id).then((m) => [id, m])))),
-    alm ? ok(geosphere('ensemble-v2-1h-1km', ['sf', 'tp', '2t'].map((p) => p + '_p10,' + p + '_p50,' + p + '_p90').join(',') + ',10fg_p90', zellen)) : null,
+    alm ? ok(geosphere('ensemble-v2-1h-1km', ['snowlmt', 'tp', '2t'].map((p) => p + '_p10,' + p + '_p50,' + p + '_p90').join(',') + ',10fg_p90', zellen)) : null,
     alm ? ok(hole('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=47.6701&lon=11.854&altitude=1375').then((j) => j.properties.timeseries.map((x) => [lokal(Date.parse(x.time)), x.data.instant.details.ultraviolet_index_clear_sky]).filter((x) => x[1] != null))) : null
   ]);
   const M = Object.fromEntries(mos.filter(Boolean));
