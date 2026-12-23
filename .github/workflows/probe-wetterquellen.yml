@@ -1,0 +1,18 @@
+name: probe-wetterquellen
+on:
+  push:
+    branches: [probe-wetterquellen]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/probe_wetter.py probe-ergebnis
+      - run: |
+          git config user.name "alpenexperte-bot"
+          git config user.email "alpenexperte-bot@users.noreply.github.com"
+          git add -f probe-ergebnis
+          git commit -q -m "Quellentest: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
