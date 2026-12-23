@@ -68,7 +68,7 @@
   if (typeof Astronomy === 'undefined') window.addEventListener('load', rechne);
   rechne();
 
-  // Ampel „Heute fahrbar?“ – Open-Meteo am höchsten Punkt der Tour, erst nach Klick
+  // Ampel „Heute fahrbar?“ – DWD ICON am höchsten Punkt der Tour, erst nach Klick
   var am = $('am-tour');
   if (am) {
     T.slice().sort(function (a, b) { return a.id.localeCompare(b.id, 'de', { numeric: true }); }).forEach(function (t) {
@@ -79,7 +79,7 @@
     $('am-pruefen').addEventListener('click', function () {
       var t = T.filter(function (x) { return x.id === am.value; })[0]; if (!t) return;
       var box = $('am-ergebnis'); box.innerHTML = '<p>lädt …</p>';
-      var u = 'https://api.open-meteo.com/v1/forecast?latitude=' + t.hp[0] + '&longitude=' + t.hp[1] + '&elevation=' + t.max
+      var u = '/api/wetter?latitude=' + t.hp[0] + '&longitude=' + t.hp[1] + '&elevation=' + t.max
         + '&hourly=temperature_2m,precipitation,snowfall,snow_depth,freezing_level_height&forecast_days=3&timezone=Europe%2FBerlin';
       var mess = fetch('/api/brecherspitz').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (m) {
         var S = m && m.schnee || []; if (!S.length) return null; var v = S.map(function (x) { return x.wert; }).slice(0, 4);
@@ -108,7 +108,7 @@
           var dt = new Date(tag + 'T12:00');
           html += '<div style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;"><div style="font-weight:700;color:#14532d;">' + (n === 0 ? 'Heute' : TAGN[dt.getDay()] + ' ' + dt.getDate() + '.' + (dt.getMonth() + 1) + '.') + ' ' + farbe + '</div><div style="font-size:.88rem;color:#1f2933;">' + grund.join(' · ') + '</div></div>';
         });
-        box.innerHTML = html + '</div><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Höchster Punkt ' + z(t.max) + ' m. <a href="' + t.url + '">Zur Tour →</a></p><p style="font-size:.78rem;color:#64748b;margin:4px 0 0;">' + (sm ? 'Schneehöhe mit Messabgleich: LfU-Messstelle Spitzingsee (1.100 m) zeigt ' + Math.round(sm.wert) + ' cm; Neuschnee und Verlauf vom Modell.' : 'Schneehöhe nur vom Modell, ohne Messabgleich – das Modell liegt oft zu niedrig.') + ' Wetterdaten: Open-Meteo.com (CC BY 4.0).</p>';
+        box.innerHTML = html + '</div><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Höchster Punkt ' + z(t.max) + ' m. <a href="' + t.url + '">Zur Tour →</a></p><p style="font-size:.78rem;color:#64748b;margin:4px 0 0;">' + (sm ? 'Schneehöhe mit Messabgleich: LfU-Messstelle Spitzingsee (1.100 m) zeigt ' + Math.round(sm.wert) + ' cm; Neuschnee und Verlauf vom Modell.' : 'Schneehöhe nur vom Modell, ohne Messabgleich – das Modell liegt oft zu niedrig.') + ' Datenbasis: Deutscher Wetterdienst (ICON, CC BY 4.0), eigene Auswertung.</p>';
       }).catch(function () { box.innerHTML = '<p>Die Wetterdaten konnten gerade nicht geladen werden. Alternativ: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.</p>'; });
     });
   }

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Baut wetter-webcams.html: Live-Wetter (Open-Meteo, CC BY 4.0) für Obere Firstalm, Rotwand und Schliersee,
+"""Baut wetter-webcams.html: Live-Wetter (DWD ICON über /api/wetter, CC BY 4.0) für Obere Firstalm, Rotwand und Schliersee,
 verifizierte Webcams, Lawinenlage und offizielle Wetterdienste. Kopf/Fuß von restaurants.html."""
 import re, html
 SRC, F = 'restaurants.html', 'wetter-webcams.html'
@@ -73,13 +73,13 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      + ''.join(f'<div class="wxk" data-lat="{la}" data-lon="{lo}" data-ele="{el}" style="background:#fff;border:{"2px solid #c2410c" if i == "firstalm" else "1px solid #2e7d32"};border-radius:12px;padding:12px 14px;">'
                f'<div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{el:,} m'.replace(',', '.') + f'</div><h3 style="margin:3px 0 6px;color:#14532d;font-size:1rem;">{E(n)}</h3><div class="wxb" style="font-size:.9rem;color:#1f2933;">lädt …</div></div>'
                for i, n, la, lo, el in PUNKTE)
-     + '</div><p style="font-size:.78rem;color:#4b5563;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0), Modellwerte für die angegebene Höhe – keine Messung vor Ort. Für Touren immer zusätzlich Bergwetter und Lawinenlagebericht prüfen.</p>',
+     + '</div><p style="font-size:.78rem;color:#4b5563;">Wetterdaten: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (ICON, CC BY 4.0), eigene Auswertung, Modellwerte für die angegebene Höhe – keine Messung vor Ort. Wir holen die Rohdaten selbst beim DWD: für die ersten zwei Tage das Modell ICON-D2 mit rund 2 km Maschenweite (sein Rechenpunkt für die Alm liegt rund 100 m neben dem Haus auf 1.362 m), danach ICON-EU und die Stationsvorhersage MOSMIX. Beim Niederschlag nehmen wir das Mittel im Umkreis von 5 km. Für Touren immer zusätzlich Bergwetter und Lawinenlagebericht prüfen.</p>',
      H2('neuschnee', '🌨️ Neuschnee an der Oberen Firstalm – nächste 7 Tage')
      + '<div id="ns-box" style="background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:14px 16px;">'
      '<div id="ns-sum" style="font-size:1.05rem;color:#1f2933;margin-bottom:8px;">lädt …</div>'
      '<div id="ns-bars" style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;align-items:end;min-height:150px;"></div>'
      '</div>'
-     '<p style="font-size:.78rem;color:#4b5563;">Modellrechnung von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0) für 1.375 m, keine Messung vor Ort. Neuschnee-Prognosen schwanken stark. Bei Nordstau fällt an der Alm oft deutlich mehr als vorhergesagt. Ob es schneit oder regnet, entscheidet oft die Nullgradgrenze um wenige hundert Meter. Den echten Stand zeigt die <a href="#webcams">Webcam an der Alm</a>.</p>',
+     '<p style="font-size:.78rem;color:#4b5563;">Modellrechnung, Datenbasis: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (ICON, CC BY 4.0), eigene Auswertung für 1.375 m, keine Messung vor Ort. Neuschnee-Prognosen schwanken stark. Bei Nordstau fällt an der Alm oft deutlich mehr als vorhergesagt. Ob es schneit oder regnet, entscheidet oft die Nullgradgrenze um wenige hundert Meter. Den echten Stand zeigt die <a href="#webcams">Webcam an der Alm</a>.</p>',
      H2('schnee', '❄️ Schneelage aktuell') + P('Wir messen den Schnee nicht selbst – hier sind die Stellen, die ihn täglich messen oder melden. Den schnellsten Eindruck gibt die <a href="#webcams">Webcam an der Oberen Firstalm</a>.') + GRID + ''.join(SCHNEE) + '</div>',
      '<a href="/content/satellit/index.html" style="display:block;background:#fff;border:2px solid #0c4a6e;border-radius:12px;padding:14px 16px;margin:18px 0 0;text-decoration:none;color:#1f2933;"><strong style="color:#0c4a6e;font-size:1.08rem;">🛰️ Satellit live: Wolken, Nebel, Blitze →</strong><br><span style="font-size:.92rem;">Das Meteosat-Bild der Alpen alle 10 Minuten. Liegt Nebel im Tal und oben scheint die Sonne? Ziehen Gewitter heran?</span></a>',
      H2('webcams', '📹 Webcams') + P('Die Bilder liegen bei den Betreibern bzw. Portalen – ein Klick öffnet die aktuelle Aufnahme samt Archiv.') + GRID + ''.join(CAMS) + '</div>',
@@ -139,10 +139,10 @@ tg.innerHTML='<div style="font-size:.85rem;font-weight:700;color:#334155;margin-
 JS2 = r'''<script>
 (function(){var T=['So','Mo','Di','Mi','Do','Fr','Sa'],box=document.getElementById('ns-box');if(!box)return;
 function ST(v){return v<0.5?'–':v<2?'wenig':v<5?'2–5 cm':v<10?'5–10 cm':v<20?'10–20 cm':'über 20 cm';}
-var u='https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&daily=snowfall_sum,precipitation_sum,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=Europe%2FBerlin';
+var u='/api/wetter?latitude=47.6701&longitude=11.854&elevation=1375&daily=snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=Europe%2FBerlin';
 function zeig(d){var dd=d.daily,n=dd.time.length,max=1,sum=0,i;for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0;sum+=v;if(v>max)max=v;}
-var h='';for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0,r=(dd.precipitation_sum[i]||0),dt=new Date(dd.time[i]+'T12:00'),hh=Math.max(3,Math.round(v/max*110));
-var regen=(v<0.5&&r>=1)?'<div style="font-size:.72rem;color:#0369a1;">💧 ca. '+Math.max(1,Math.round(r))+' mm</div>':'';
+var h='';for(i=0;i<n;i++){var v=dd.snowfall_sum[i]||0,r=(dd.rain_sum[i]||0),dt=new Date(dd.time[i]+'T12:00'),hh=Math.max(3,Math.round(v/max*110));
+var regen=(r>=(v<0.5?1:3))?'<div style="font-size:.72rem;color:#0369a1;">💧 ca. '+Math.max(1,Math.round(r))+' mm</div>':'';
 h+='<div style="text-align:center;font-size:.8rem;color:#1f2933;"><div style="font-weight:700;color:#1d4ed8;">'+ST(v)+'</div>'+regen
 +'<div style="height:'+(v>=0.5?hh:3)+'px;background:'+(v>=0.5?'linear-gradient(#bfdbfe,#1d4ed8)':'#e5e7eb')+';border-radius:6px 6px 2px 2px;margin:4px 2px;"></div>'
 +'<div>'+(i==0?'Heute':T[dt.getDay()])+'</div><div style="color:#4b5563;font-size:.72rem;">'+Math.round(dd.temperature_2m_min[i])+'/'+Math.round(dd.temperature_2m_max[i])+'°</div></div>';}
@@ -160,7 +160,7 @@ JS = r'''<script>
 (function(){var W={0:'☀️ klar',1:'🌤️ überwiegend klar',2:'⛅ teils bewölkt',3:'☁️ bedeckt',45:'🌫️ Nebel',48:'🌫️ Reifnebel',51:'🌦️ leichter Niesel',53:'🌦️ Niesel',55:'🌧️ starker Niesel',61:'🌧️ leichter Regen',63:'🌧️ Regen',65:'🌧️ starker Regen',66:'🧊 gefrierender Regen',67:'🧊 gefrierender Regen',71:'🌨️ leichter Schneefall',73:'🌨️ Schneefall',75:'❄️ starker Schneefall',77:'🌨️ Schneegriesel',80:'🌦️ Schauer',81:'🌧️ Schauer',82:'⛈️ heftige Schauer',85:'🌨️ Schneeschauer',86:'❄️ starke Schneeschauer',95:'⛈️ Gewitter',96:'⛈️ Gewitter mit Hagel',99:'⛈️ Gewitter mit Hagel'};
 var T=['So','Mo','Di','Mi','Do','Fr','Sa'];
 function ST(v){return v<0.5?'–':v<2?'wenig':v<5?'2–5 cm':v<10?'5–10 cm':v<20?'10–20 cm':'über 20 cm';}
-function lade(k){var u='https://api.open-meteo.com/v1/forecast?latitude='+k.dataset.lat+'&longitude='+k.dataset.lon+'&elevation='+k.dataset.ele+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum&forecast_days=3&timezone=Europe%2FBerlin';
+function lade(k){var u='/api/wetter?latitude='+k.dataset.lat+'&longitude='+k.dataset.lon+'&elevation='+k.dataset.ele+'&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_gusts_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,snowfall_sum,precipitation_sum&forecast_days=3&timezone=Europe%2FBerlin';
 fetch(u).then(function(r){return r.json()}).then(function(d){var c=d.current,h='<div style="font-size:1.6rem;font-weight:700;color:#14532d;">'+Math.round(c.temperature_2m)+' °C</div><div>'+(W[c.weather_code]||'')+' · gefühlt '+Math.round(c.apparent_temperature)+' °C</div><div>Wind '+Math.round(c.wind_speed_10m)+' km/h, Böen '+Math.round(c.wind_gusts_10m)+' km/h</div>';
 h+='<table style="width:100%;margin-top:6px;font-size:.84rem;border-collapse:collapse;">';d.daily.time.forEach(function(t,i){var dt=new Date(t);h+='<tr><td style="padding:3px 0;">'+(i==0?'Heute':T[dt.getDay()])+'</td><td>'+(W[d.daily.weather_code[i]]||'').split(' ')[0]+'</td><td>'+Math.round(d.daily.temperature_2m_min[i])+' / '+Math.round(d.daily.temperature_2m_max[i])+' °C</td><td>'+(d.daily.snowfall_sum[i]>=0.5?'❄ '+ST(d.daily.snowfall_sum[i]):d.daily.precipitation_sum[i]>=0.5?'ca. '+Math.max(1,Math.round(d.daily.precipitation_sum[i]))+' mm':'–')+'</td></tr>'});
 k.querySelector('.wxb').innerHTML=h+'</table>';}).catch(function(){if(!k.dataset.retry){k.dataset.retry=1;setTimeout(function(){lade(k);},2500);return;}k.querySelector('.wxb').innerHTML='Aktuelle Werte direkt bei: <a href="https://www.alpenverein.de/bergwetter" target="_blank" rel="noopener">DAV-Bergwetter</a> · <a href="https://www.dwd.de/" target="_blank" rel="noopener">DWD</a> · <a href="#webcams">Webcams</a>';});}document.querySelectorAll('.wxk').forEach(lade);})();

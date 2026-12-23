@@ -68,7 +68,7 @@
   h += k('🪐 Planeten mit bloßem Auge', pz.length ? '<ul style="margin:0;padding-left:18px;">' + pz.join('') + '</ul>' : 'Heute Nacht steht kein heller Planet hoch genug.');
   h += k('🌠 Sternschnuppen', (aktiv.length ? 'Gerade aktiv: ' + aktiv.join(', ') : 'Gerade kein großer Strom aktiv – einzelne Sternschnuppen gibt es trotzdem jede Nacht.') + (naechster ? '<br>Nächster Höhepunkt: ' + naechster.n + ', um den ' + datum(naechster.p) : ''));
   h += k('✨ Zentrum der Milchstraße', ms ? 'Über 10° von ' + zeit(ms.von) + ' bis ' + zeit(ms.bis) + ', höchstens ' + Math.round(ms.best.alt) + '° im ' + richtung(ms.best.az) + ' – Berge im Süden können es verdecken.' : 'Heute Nacht nicht sichtbar (steht nur im Sommerhalbjahr nachts über dem Horizont). Das schwächere Band der Milchstraße siehst du trotzdem.');
-  // Lohnt es sich heute Nacht? Mond (berechnet) + Wolken (Open-Meteo, vom Browser geladen)
+  // Lohnt es sich heute Nacht? Mond (berechnet) + Wolken (DWD ICON über /api/wetter)
   var mondUeber = 0, nProben = 0;
   for (var tt = dunkelA.getTime(); tt <= dunkelE.getTime(); tt += 10 * 60000) {
     var dd = new Date(tt), me = A.Equator('Moon', dd, O, true, true), mh = A.Horizon(dd, O, me.ra, me.dec, 'normal');
@@ -82,7 +82,7 @@
   h += '</div><p style="font-size:.8rem;color:#64748b;margin-top:8px;">Für die Nacht vom ' + datum(basis, true) + ' – live in deinem Browser berechnet für die Obere Firstalm (47,670° N, 11,854° O, 1.375 m) mit der Bibliothek astronomy-engine. Freier Horizont angenommen; Berge verdecken tief stehende Objekte. Meteorstrom-Daten: typische Werte nach IMO, Höhepunkte schwanken um ±1 Tag.</p>';
   h += '<div style="margin-top:12px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:12px 14px;">'
     + '<div style="color:#93c5fd;font-weight:700;margin-bottom:6px;">⏱️ Die Nacht Stunde für Stunde</div><div id="hn-timeline" style="display:flex;gap:3px;overflow-x:auto;padding-bottom:4px;"></div>'
-    + '<div style="font-size:.76rem;color:#94a3b8;margin-top:6px;">Je dunkler das Feld, desto tiefer steht die Sonne (schwarz = astronomische Nacht). 🌙 = Mond über dem Horizont. Zahl = Wolken in % (Modell, Open-Meteo).</div></div>'
+    + '<div style="font-size:.76rem;color:#94a3b8;margin-top:6px;">Je dunkler das Feld, desto tiefer steht die Sonne (schwarz = astronomische Nacht). 🌙 = Mond über dem Horizont. Zahl = Wolken in % (Modell, Deutscher Wetterdienst).</div></div>'
     + '<div style="margin-top:12px;background:#0f172a;color:#e2e8f0;border:1px solid #334155;border-radius:12px;padding:12px 14px;">'
     + '<div style="color:#93c5fd;font-weight:700;margin-bottom:6px;">📅 Heute, morgen oder übermorgen?</div><div id="hn-drei">Wird berechnet …</div></div>'
     + '<p style="margin:10px 0 0;"><button type="button" id="hn-teilen" style="padding:8px 14px;border-radius:8px;border:0;background:#1d4ed8;color:#fff;font-weight:700;cursor:pointer;">📤 Nachtprognose teilen</button> <span id="hn-teilen-info" style="font-size:.8rem;color:#64748b;"></span></p>';
@@ -146,7 +146,7 @@
     var farbe, kopf, grund = [mondText];
     if (wolken === null) { kopf = '🟡 Wolken unbekannt'; grund.push('Die Wolkenprognose konnte nicht geladen werden: bitte die <a href="/wetter-webcams.html" style="color:#93c5fd;">Wetterseite</a> prüfen.'); }
     else {
-      grund.push('Wolken im Schnitt ' + Math.round(wolken) + ' % während der Dunkelheit (Modellprognose, <a href="https://open-meteo.com/" target="_blank" rel="noopener" style="color:#93c5fd;">Open-Meteo</a>).');
+      grund.push('Wolken im Schnitt ' + Math.round(wolken) + ' % während der Dunkelheit (Modellprognose, <a href="https://www.dwd.de/" target="_blank" rel="noopener" style="color:#93c5fd;">Deutscher Wetterdienst</a>).');
       if (wolken < 30 && !mondStoert) kopf = '🟢 Ja, es lohnt sich.';
       else if (wolken > 60) kopf = '🔴 Eher nicht: zu viele Wolken.';
       else kopf = '🟡 Bedingt' + (wolken >= 30 ? ' (Wolken)' : '') + (mondStoert ? ' (Mond)' : '') + '.';
@@ -166,7 +166,7 @@
   var gesamtDunkel = (dunkelE.getTime() - dunkelA.getTime()) / 3600e3;
   if (!(gesamtDunkel > 0)) { urteil.textContent = 'Heute Nacht wird es nicht richtig dunkel.'; }
   else if (typeof fetch === 'function') {
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&past_days=1&forecast_days=4')
+    fetch('/api/wetter?latitude=47.6701&longitude=11.854&elevation=1375&hourly=cloud_cover&timezone=Europe%2FBerlin&past_days=1&forecast_days=4')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .then(function (j) {
         var idx = {}; (j.hourly.time || []).forEach(function (t, i) { idx[t] = j.hourly.cloud_cover[i]; });

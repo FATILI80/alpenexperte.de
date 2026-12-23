@@ -326,16 +326,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     /* =========================================================
-        9. LIVE-WETTER-WIDGET — Open-Meteo API (kostenlos, kein API-Key)
+        9. LIVE-WETTER-WIDGET — eigene Schnittstelle /api/wetter (DWD-Modelldaten)
            Schliersee / Spitzingsee (47.71°N, 11.87°E)
        ========================================================= */
     const weatherWidget = document.getElementById('weather-widget');
     if (weatherWidget) {
-        const lat = 47.710;
-        const lon = 11.870;
-        const apiUrl = 'https://api.open-meteo.com/v1/forecast'
+        const lat = 47.7363;
+        const lon = 11.8597;
+        const apiUrl = '/api/wetter'
             + '?latitude=' + lat
-            + '&longitude=' + lon
+            + '&longitude=' + lon + '&elevation=784'
             + '&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m'
             + '&daily=temperature_2m_max,temperature_2m_min,weather_code,wind_speed_10m_max'
             + '&timezone=Europe/Berlin'
@@ -405,6 +405,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 html += '</div>';
 
                 html += '</div>'; // close weather-grid
+                html += '<p style="font-size:.75rem;color:#4b5563;margin:8px 0 0;">Vorhersage für Schliersee (784 m). Datenbasis: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (CC BY 4.0), eigene Auswertung.</p>';
 
                 weatherWidget.innerHTML = html;
             })

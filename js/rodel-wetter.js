@@ -1,4 +1,4 @@
-/* Rodelwetter heute Abend an der Oberen Firstalm: Mond (berechnet), Wetter (Open-Meteo, erst nach Klick). */
+/* Rodelwetter heute Abend an der Oberen Firstalm: Mond (berechnet), Wetter (DWD ICON über /api/wetter, erst nach Klick). */
 (function () {
   function $(i) { return document.getElementById(i); }
   function z(n, d) { return n.toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
@@ -21,7 +21,7 @@
   var b = $('rw-laden'); if (!b) return;
   b.addEventListener('click', function () {
     var box = $('rw-wetter'); box.textContent = 'lädt …';
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,wind_gusts_10m,weather_code&forecast_days=1&timezone=Europe%2FBerlin')
+    fetch('/api/wetter?latitude=47.6701&longitude=11.854&elevation=1375&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,wind_gusts_10m,weather_code&forecast_days=1&timezone=Europe%2FBerlin')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
         var h = d.hourly, t = [], g = 0, n = 0, rg = 0, tmin = 99, tmax = -99, gf = 99;
         h.time.forEach(function (zt, i) { var s = +zt.slice(11, 13); if (s < 17 || s > 22) return; tmin = Math.min(tmin, h.temperature_2m[i]); tmax = Math.max(tmax, h.temperature_2m[i]); gf = Math.min(gf, h.apparent_temperature[i]); g = Math.max(g, h.wind_gusts_10m[i]); n += h.snowfall[i] || 0; rg += h.precipitation[i] || 0; });

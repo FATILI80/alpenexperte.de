@@ -9,22 +9,19 @@ WZ.prognose = function (el) {
       var hi = Math.max.apply(null, L.map(function (z) { return Math.max(z.ms, z.mod_s); })) + 5;
       var x = function (i) { return P + i / (L.length - 1) * (W - P - 8); }, y = function (v) { return H - 20 - v / hi * (H - 30); };
       var pf = function (k) { return L.map(function (z, i) { return (i ? 'L' : 'M') + x(i).toFixed(1) + ',' + y(z[k]).toFixed(1); }).join(''); };
-      html += '<p style="margin:0 0 4px;"><strong>❄️ Schneehöhe am Spitzingsee</strong> &nbsp;<span style="display:inline-block;width:16px;border-top:3px solid #0f172a;vertical-align:middle;"></span> gemessen <span style="display:inline-block;width:16px;border-top:3px dashed #f97316;vertical-align:middle;"></span> Modell</p>' +
+      html += '<p style="margin:0 0 4px;"><strong>❄️ Schneehöhe am Spitzingsee</strong> &nbsp;<span style="display:inline-block;width:16px;border-top:3px solid #0f172a;vertical-align:middle;"></span> gemessen <span style="display:inline-block;width:16px;border-top:3px dashed #f97316;vertical-align:middle;"></span> Modell (seit 23.12.2026 DWD ICON-D2)</p>' +
         '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;background:#fff;border-radius:10px;" role="img" aria-label="Schneehöhe: Messung gegen Modell"><path d="' + pf('ms') + '" fill="none" stroke="#0f172a" stroke-width="2.2"/><path d="' + pf('mod_s') + '" fill="none" stroke="#f97316" stroke-width="2" stroke-dasharray="5 3"/>' +
         '<text x="2" y="' + (y(0) + 4) + '" font-size="10" fill="#64748b">0 cm</text><text x="2" y="' + (y(hi - 5) + 4) + '" font-size="10" fill="#64748b">' + WZ.z(hi - 5) + ' cm</text></svg>' +
         '<p style="margin:6px 0 10px;">Das Modell lag im Schnitt <strong>' + WZ.z(Math.abs(mit(ds))) + ' cm ' + (mit(ds) < 0 ? 'zu niedrig' : 'zu hoch') + '</strong> (' + S.length + ' Stunden seit ' + S[0].t.slice(0, 10).split('-').reverse().join('.') + '). Deshalb zeigen wir Schneehöhen mit Messabgleich.</p>';
     }
-    var p = function (k) { return T.filter(function (z) { return z[k] != null; }).map(function (z) { return z[k] - z.mt; }); }, dO = p('om'), dD = p('dwd');
-    if (dO.length >= 24 && dD.length >= 24) {
-      var M = {}; T.forEach(function (z) { M[z.t] = z; });
-      var vor = function (k) { return T.map(function (z) { var t0 = new Date(z.t.replace(' ', 'T') + ':00Z'), a = M[new Date(t0 - 864e5).toISOString().slice(0, 16).replace('T', ' ')]; return a && a[k] != null ? a[k] - z.mt : null; }).filter(function (x) { return x != null; }); }, vO = vor('om24'), vD = vor('dwd24');
-      var zeile = function (n, a) { return '<li><strong>' + n + ':</strong> im Mittel ' + WZ.z(mit(a.map(Math.abs)), 1) + ' °C daneben (Tendenz ' + WZ.z(Math.abs(mit(a)), 1) + ' °C ' + (mit(a) > 0 ? 'zu warm' : 'zu kalt') + ')</li>'; };
-      html += '<p style="margin:0 0 4px;"><strong>🌡️ Temperatur an der Brecherspitz (ca. 1.625 m)</strong>, ' + T.length + ' Stunden:</p><ul style="margin:0;padding-left:20px;line-height:1.6;">' + zeile('Open-Meteo', dO) + zeile('Deutscher Wetterdienst', dD) + '</ul>' +
-        (vO.length >= 12 && vD.length >= 12 ? '<p style="margin:6px 0 0;">24 Stunden im Voraus: Open-Meteo ' + WZ.z(mit(vO.map(Math.abs)), 1) + ' °C, DWD ' + WZ.z(mit(vD.map(Math.abs)), 1) + ' °C mittlere Abweichung.</p>' : '');
-    } else {
-      html += '<p style="margin:0;"><strong>🌡️ Temperatur:</strong> Seit dem 20.12.2026 schreiben wir die Vorhersagen von Open-Meteo und Deutschem Wetterdienst genau für die Messhöhe an der Brecherspitz mit. Die Auswertung erscheint hier, sobald genug Stunden zusammen sind (ab ' + (24 - Math.min(dO.length, dD.length)) + ' weiteren Stunden).</p>';
-    }
-    // Niederschlag an der Oberen Firstalm: Modell (Open-Meteo, 1.375 m) gegen DWD-Station 04617, Stunde für Stunde
+    var M = {}; T.forEach(function (z) { M[z.t] = z; });
+    var p = function (k) { return T.filter(function (z) { return z[k] != null; }).map(function (z) { return z[k] - z.mt; }); };
+    var vor = function (k) { return T.map(function (z) { var t0 = new Date(z.t.replace(' ', 'T') + ':00Z'), a = M[new Date(t0 - 864e5).toISOString().slice(0, 16).replace('T', ' ')]; return a && a[k] != null ? a[k] - z.mt : null; }).filter(function (x) { return x != null; }); };
+    var MOD = [['ICON-D2 (DWD), unser jetziges Modell', 'd2', 'd224'], ['MOSMIX (DWD-Stationsvorhersage)', 'dwd', 'dwd24'], ['Open-Meteo (bis 23.12.2026)', 'om', 'om24']];
+    var zeilen = MOD.map(function (m) { var a = p(m[1]), v = vor(m[2]); if (a.length < 24) return '<li><strong>' + m[0] + ':</strong> Auswertung ab 24 Stunden (bisher ' + a.length + ')</li>';
+      return '<li><strong>' + m[0] + ':</strong> im Mittel ' + WZ.z(mit(a.map(Math.abs)), 1) + ' °C daneben, Tendenz ' + WZ.z(Math.abs(mit(a)), 1) + ' °C ' + (mit(a) > 0 ? 'zu warm' : 'zu kalt') + (v.length >= 12 ? '; 24 Stunden im Voraus ' + WZ.z(mit(v.map(Math.abs)), 1) + ' °C' : '') + ' (' + a.length + ' Stunden)</li>'; }).join('');
+    html += '<p style="margin:0 0 4px;"><strong>🌡️ Temperatur an der Brecherspitz (ca. 1.625 m)</strong>, Modell gegen Messung:</p><ul style="margin:0;padding-left:20px;line-height:1.6;">' + zeilen + '</ul><p style="margin:4px 0 0;color:#475569;font-size:.9rem;">Die Zeiträume sind verschieden lang – ein direkter Vergleich trägt erst nach einigen Wochen.</p>';
+    // Niederschlag an der Oberen Firstalm: Modell (seit 23.12.2026 ICON-D2, davor Open-Meteo) gegen DWD-Station 04617, Stunde für Stunde
     var N = d.nied || [];
     if (N.length >= 48) {
       var sm = N.reduce(function (a, z) { return a + z.mod; }, 0), sg = N.reduce(function (a, z) { return a + z.mess; }, 0);
@@ -60,6 +57,6 @@ WZ.prognose = function (el) {
       html += '<p style="margin:14px 0 4px;"><strong>⚠️ Lawinengefahr in unserer Region</strong> seit ' + LW[0].d.split('-').reverse().join('.') + ' (' + LW.length + ' Tage mit Lagebericht, höchste Stufe des Tages):</p><p style="margin:0;">' +
         [1, 2, 3, 4, 5].filter(function (k) { return zl[k]; }).map(function (k) { return '<span style="display:inline-block;margin:2px 8px 2px 0;"><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:' + FB[k] + ';border:1px solid #64748b;vertical-align:-1px;"></span> Stufe ' + k + ': <strong>' + zl[k] + '</strong> Tage</span>'; }).join('') + '</p>';
     }
-    el.innerHTML = html + WZ.quelle('Messung: Lawinenwarndienst / Bayerisches Landesamt für Umwelt (CC BY 4.0) – Schneehöhe und Temperatur Spitzingsee Freiland (1.100 m), Temperatur Brecherspitz; Niederschlag: Deutscher Wetterdienst, Station 04617 Obere Firstalm (CC BY 4.0); Lawinengefahr: Lawinenwarndienst Bayern, Region Bayerische Voralpen Mitte. Modelle: Open-Meteo und Deutscher Wetterdienst (MOSMIX, über brightsky.dev). Eigene stündliche Mitschrift.');
+    el.innerHTML = html + WZ.quelle('Messung: Lawinenwarndienst / Bayerisches Landesamt für Umwelt (CC BY 4.0) – Schneehöhe und Temperatur Spitzingsee Freiland (1.100 m), Temperatur Brecherspitz; Niederschlag: Deutscher Wetterdienst, Station 04617 Obere Firstalm (CC BY 4.0); Lawinengefahr: Lawinenwarndienst Bayern, Region Bayerische Voralpen Mitte. Modelle: Deutscher Wetterdienst (ICON-D2; MOSMIX über brightsky.dev), bis 23.12.2026 Open-Meteo. Eigene stündliche Mitschrift.');
   }).catch(function () { WZ.fehler(el); });
 };

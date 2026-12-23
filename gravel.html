@@ -125,13 +125,13 @@
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Länge, Höhenmeter und Fahrzeit: BRouter-Auswertung der Strecke (Rechenmodell, ohne Pausen). „Unbefestigt“: Anteil der Strecke mit Schotter-, Naturboden- oder Forstweg-Angabe in OpenStreetMap; vor Ort kann es abweichen.</p>
 
 <h2 id="ampel" style="color:#14532d;margin:26px 0 6px;background:#1d4ed8;color:#fff;padding:10px 14px;border-radius:12px;line-height:1.3" data-rf="#1d4ed8">🚦 Heute fahrbar? Wetter am höchsten Punkt</h2>
-<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen und auf „Prüfen“ tippen. Dein Browser fragt dann bei Open-Meteo die Modellwerte für den höchsten Punkt der Tour ab (siehe <a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand, Sperrungen und Eis im Schatten kennt das Modell nicht.</p>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen und auf „Prüfen“ tippen. Die Seite holt dann Modellwerte des Deutschen Wetterdienstes für den höchsten Punkt der Tour (siehe <a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand, Sperrungen und Eis im Schatten kennt das Modell nicht.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
 <label style="font-size:.82rem;color:#334155;flex:1 1 260px;">Tour<br><select id="am-tour" style="padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;color:#1f2933;font-size:.9rem;width:100%;"></select></label>
 <button type="button" id="am-pruefen" style="padding:9px 16px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Prüfen</button>
 </div>
 <div id="am-ergebnis" style="margin-top:10px;"></div>
-<p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">So entsteht die Ampel, je Tag von 8 bis 18 Uhr: 🔴 wenn das Modell am höchsten Punkt Schnee am Boden (ab 2 cm) oder Neuschnee (ab 1 cm) erwartet. 🟡 bei Regen ab 2 mm, Temperaturen unter 2 °C (Glätte möglich) oder einer Nullgradgrenze unter dem höchsten Punkt. Sonst 🟢. Werte: Open-Meteo (CC BY 4.0), Modellwerte, keine Messung.</p>
+<p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">So entsteht die Ampel, je Tag von 8 bis 18 Uhr: 🔴 wenn das Modell am höchsten Punkt Schnee am Boden (ab 2 cm) oder Neuschnee (ab 1 cm) erwartet. 🟡 bei Regen ab 2 mm, Temperaturen unter 2 °C (Glätte möglich) oder einer Nullgradgrenze unter dem höchsten Punkt. Sonst 🟢. Werte: Deutscher Wetterdienst (ICON, CC BY 4.0), eigene Auswertung; Modellwerte, keine Messung.</p>
 
 <h2 id="karte-alle" style="color:#14532d;margin:26px 0 6px;background:#15803d;color:#fff;padding:10px 14px;border-radius:12px;line-height:1.3" data-rf="#15803d">🗺️ Alle Touren auf einer Karte</h2>
 <p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Die Karte lädt Kartenkacheln von OpenStreetMap und erst, wenn du auf den Knopf tippst (siehe <a href="/datenschutz.html#karten">Datenschutz</a>). Die Linien sind vereinfacht. Genaue Spuren gibt es als GPX bei jeder Tour.</p>
@@ -153,7 +153,7 @@
 </section>
 <script src="/js/gravel-touren-daten.js?v=70b" defer></script>
 <script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
-<script src="/js/gravel-werkzeuge.js?v=6" defer></script>
+<script src="/js/gravel-werkzeuge.js?v=7" defer></script>
 <!--GRAVEL-WERKZEUGE-ENDE-->
 
 <section id="touren" aria-labelledby="touren-title" style="margin-bottom: var(--space-3xl);">
@@ -354,10 +354,10 @@ document.addEventListener("DOMContentLoaded", function () {
         </div>
     
 <p class="amz-hinweis" style="margin:6px 0 0;font-size:.8rem;opacity:.85;">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen. <a href="/rechtliches/affiliate-transparenz.html">Mehr zu Partnerlinks</a></p></footer>
-<script src="js/main.js?v=20261211" defer></script>
+<script src="js/main.js?v=20261223" defer></script>
 <style>.aff40{max-width:1100px;margin:56px auto;padding:32px 20px;background:linear-gradient(135deg,#1f2a20,#2e3d2f);border-radius:20px;color:#e8e2d6}.aff40-badge{display:inline-block;font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.14);padding:4px 10px;border-radius:6px;margin-bottom:14px}.aff40-head{color:#fff;font-family:var(--font-display);font-size:clamp(1.3rem,3vw,1.9rem);margin:0 0 8px}.aff40-sub{color:rgba(255,255,255,.8);margin:0 0 24px;max-width:720px;line-height:1.5}.aff-group{margin-bottom:22px}.aff-group-title{color:#c9d4c9;font-size:.95rem;text-transform:uppercase;letter-spacing:.05em;margin:0 0 12px}.aff-tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}.aff-tile{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:18px;text-decoration:none;color:#f0ece2;transition:transform .2s,background .2s}.aff-tile:hover{transform:translateY(-3px);background:rgba(255,255,255,.13)}.aff-tile-emoji{font-size:1.7rem;margin-bottom:8px}.aff-tile-title{font-weight:700;margin-bottom:4px}.aff-tile-desc{font-size:.82rem;color:rgba(255,255,255,.7);flex:1;line-height:1.4}.aff-tile-cta{margin-top:12px;color:#e8b86d;font-weight:600;font-size:.85rem}.aff40-all{display:inline-block;background:#c2722d;color:#fff;padding:12px 26px;border-radius:30px;text-decoration:none;font-weight:600}.aff40-all:hover{background:#a85f22}</style>
 
-<script src="/js/main.js?v=20261211" defer></script>
+<script src="/js/main.js?v=20261223" defer></script>
 <script src="/js/lang.js?v=20261130a" defer></script>
 <script src="/js/navi.js?v=20261222b" defer></script></body>
 </html>

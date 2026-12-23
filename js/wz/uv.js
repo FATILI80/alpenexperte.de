@@ -1,7 +1,7 @@
 /* Sonnenbrand-Gefahr: UV-Index vom Modell, eingeordnet nach den WHO-Stufen. */
 WZ.uv = function (el) {
   el.innerHTML = '<p>Lade den UV-Index …</p>';
-  var u = 'https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&daily=uv_index_max&forecast_days=3&timezone=Europe%2FBerlin';
+  var u = '/api/wetter?latitude=47.6701&longitude=11.854&elevation=1375&daily=uv_index_max&forecast_days=3&timezone=Europe%2FBerlin';
   Promise.all([WZ.json(u), WZ.json('/api/brecherspitz').catch(function () { return null; })]).then(function (a) {
     var d = a[0].daily, sch = a[1] && a[1].schnee && a[1].schnee[0] ? a[1].schnee[0].wert : null;
     var stufe = function (x) { return x < 3 ? ['niedrig', '#16a34a', 'Kein Schutz nötig – außer auf Schnee länger draußen.'] : x < 6 ? ['mäßig', '#eab308', 'Mittags Schatten, Sonnenbrille, Sonnencreme.'] : x < 8 ? ['hoch', '#ea580c', 'Sonnencreme mit hohem Schutz, Kopfbedeckung, Sonnenbrille.'] : x < 11 ? ['sehr hoch', '#dc2626', 'Mittags Sonne meiden, voller Schutz.'] : ['extrem', '#7c3aed', 'Möglichst nicht in die Mittagssonne.']; };

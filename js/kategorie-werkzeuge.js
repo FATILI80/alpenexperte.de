@@ -8,7 +8,7 @@
     gc.dataset.ok = 1;
     gc.addEventListener('click', function () {
       var p = $('gc-ort').value.split('|'), out = $('gc-out'); out.textContent = 'lädt …';
-      fetch('https://api.open-meteo.com/v1/forecast?latitude=' + p[0] + '&longitude=' + p[1] + '&elevation=' + p[2] + '&hourly=weather_code,cape,precipitation&forecast_days=2&timezone=Europe%2FBerlin')
+      fetch('/api/wetter?latitude=' + p[0] + '&longitude=' + p[1] + '&elevation=' + p[2] + '&hourly=weather_code,cape,precipitation&forecast_days=2&timezone=Europe%2FBerlin')
         .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
           var h = d.hourly, tage = {};
           h.time.forEach(function (t, i) {
@@ -24,7 +24,7 @@
             else { txt = '✅ Kein Gewitter im Modell (CAPE bis ' + z(g.capeMax) + ' J/kg).'; farbe = '#166534'; }
             var dt = new Date(tag + 'T12:00');
             return '<div style="border-left:5px solid ' + farbe + ';background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0;"><strong>' + (n ? 'Morgen, ' + dt.getDate() + '.' + (dt.getMonth() + 1) + '.' : 'Heute') + ':</strong> ' + txt + '</div>';
-          }).join('') + '<div style="font-size:.8rem;color:#6b7280;margin-top:4px;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</div>';
+          }).join('') + '<div style="font-size:.8rem;color:#6b7280;margin-top:4px;">Wetterdaten: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (ICON, CC BY 4.0), eigene Auswertung</div>';
         }).catch(function () { out.innerHTML = 'Konnte nicht geladen werden. <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>'; });
     });
   }
@@ -85,7 +85,7 @@
       var O = [['Schliersee', 47.736, 11.86, 784], ['Obere Firstalm', 47.6701, 11.854, 1375], ['Rotwand', 47.6497, 11.9283, 1884]], out = $('bw-out');
       out.textContent = 'lädt …';
       Promise.all(O.map(function (o) {
-        return fetch('https://api.open-meteo.com/v1/forecast?latitude=' + o[1] + '&longitude=' + o[2] + '&elevation=' + o[3] + '&hourly=temperature_2m,cloud_cover_low,wind_gusts_10m&forecast_hours=24&timezone=Europe%2FBerlin').then(function (r) { if (!r.ok) throw 0; return r.json(); });
+        return fetch('/api/wetter?latitude=' + o[1] + '&longitude=' + o[2] + '&elevation=' + o[3] + '&hourly=temperature_2m,cloud_cover_low,wind_gusts_10m&forecast_hours=24&timezone=Europe%2FBerlin').then(function (r) { if (!r.ok) throw 0; return r.json(); });
       })).then(function (R) {
         var h = R[0].hourly, inv = [], neb = [];
         h.time.forEach(function (t, i) {
@@ -99,7 +99,7 @@
         txt += inv.length ? '<div>🌡️ Inversion laut Modell: oben wärmer als im Tal um ' + inv.slice(0, 6).map(function (x) { return x + ' Uhr'; }).join(', ') + (inv.length > 6 ? ' …' : '') + '</div>' : '<div>Keine Inversion im Modell: Es wird nach oben kälter.</div>';
         txt += neb.length ? '<div>☁️ Tiefer Nebel im Tal, auf der Alm frei: um ' + neb.slice(0, 6).map(function (x) { return x + ' Uhr'; }).join(', ') + '</div>' : '';
         txt += '<div>💨 Böen an der Rotwand in den nächsten 24 h bis ' + z(g) + ' km/h' + (g >= 60 ? ' – am Grat ungemütlich bis gefährlich' : '') + '.</div>';
-        out.innerHTML = txt + '<div style="font-size:.8rem;color:#6b7280;margin-top:4px;">Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0)</div>';
+        out.innerHTML = txt + '<div style="font-size:.8rem;color:#6b7280;margin-top:4px;">Wetterdaten: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (ICON, CC BY 4.0), eigene Auswertung</div>';
       }).catch(function () { out.textContent = 'Konnte nicht geladen werden.'; });
     });
   }

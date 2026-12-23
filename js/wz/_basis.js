@@ -7,4 +7,4 @@ WZ.json = function (u) { return fetch(u).then(function (r) { if (!r.ok) throw ne
 WZ.quelle = function (t) { return '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">' + t + '</p>'; };
 WZ.fehler = function (el, t) { el.innerHTML = '<p style="color:#b91c1c;">' + (t || 'Die Daten konnten gerade nicht geladen werden. Bitte später noch einmal versuchen.') + '</p>'; };
 WZ.skript = function (src) { return new Promise(function (ok, nein) { if (document.querySelector('script[data-wz="' + src + '"]')) return ok(); var s = document.createElement('script'); s.src = src; s.setAttribute('data-wz', src); s.onload = ok; s.onerror = nein; document.head.appendChild(s); }); };
-WZ.OM = 'Wetterdaten: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo.com</a> (CC BY 4.0).';
+WZ.OM = 'Wetterdaten: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (ICON, CC BY 4.0), eigene Auswertung.';

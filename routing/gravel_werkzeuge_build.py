@@ -112,13 +112,13 @@ BLOCK = f'''<!--GRAVEL-WERKZEUGE-START-->
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Länge, Höhenmeter und Fahrzeit: BRouter-Auswertung der Strecke (Rechenmodell, ohne Pausen). „Unbefestigt“: Anteil der Strecke mit Schotter-, Naturboden- oder Forstweg-Angabe in OpenStreetMap; vor Ort kann es abweichen.</p>
 
 <h2 id="ampel" style="color:#14532d;margin:26px 0 6px;">🚦 Heute fahrbar? Wetter am höchsten Punkt</h2>
-<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen und auf „Prüfen“ tippen. Dein Browser fragt dann bei Open-Meteo die Modellwerte für den höchsten Punkt der Tour ab (siehe <a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand, Sperrungen und Eis im Schatten kennt das Modell nicht.</p>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Tour wählen und auf „Prüfen“ tippen. Die Seite holt dann Modellwerte des Deutschen Wetterdienstes für den höchsten Punkt der Tour (siehe <a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand, Sperrungen und Eis im Schatten kennt das Modell nicht.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
 <label style="font-size:.82rem;color:#334155;flex:1 1 260px;">Tour<br><select id="am-tour" style="{SEL}width:100%;"></select></label>
 <button type="button" id="am-pruefen" style="padding:9px 16px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Prüfen</button>
 </div>
 <div id="am-ergebnis" style="margin-top:10px;"></div>
-<p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">So entsteht die Ampel, je Tag von 8 bis 18 Uhr: 🔴 wenn das Modell am höchsten Punkt Schnee am Boden (ab 2 cm) oder Neuschnee (ab 1 cm) erwartet. 🟡 bei Regen ab 2 mm, Temperaturen unter 2 °C (Glätte möglich) oder einer Nullgradgrenze unter dem höchsten Punkt. Sonst 🟢. Werte: Open-Meteo (CC BY 4.0), Modellwerte, keine Messung.</p>
+<p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">So entsteht die Ampel, je Tag von 8 bis 18 Uhr: 🔴 wenn das Modell am höchsten Punkt Schnee am Boden (ab 2 cm) oder Neuschnee (ab 1 cm) erwartet. 🟡 bei Regen ab 2 mm, Temperaturen unter 2 °C (Glätte möglich) oder einer Nullgradgrenze unter dem höchsten Punkt. Sonst 🟢. Werte: Deutscher Wetterdienst (ICON, CC BY 4.0), eigene Auswertung; Modellwerte, keine Messung.</p>
 
 <h2 id="karte-alle" style="color:#14532d;margin:26px 0 6px;">🗺️ Alle Touren auf einer Karte</h2>
 <p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Die Karte lädt Kartenkacheln von OpenStreetMap und erst, wenn du auf den Knopf tippst (siehe <a href="/datenschutz.html#karten">Datenschutz</a>). Die Linien sind vereinfacht. Genaue Spuren gibt es als GPX bei jeder Tour.</p>
@@ -140,7 +140,7 @@ BLOCK = f'''<!--GRAVEL-WERKZEUGE-START-->
 </section>
 <script src="/js/gravel-touren-daten.js?v={len(touren)}b" defer></script>
 <script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
-<script src="/js/gravel-werkzeuge.js?v=6" defer></script>
+<script src="/js/gravel-werkzeuge.js?v=7" defer></script>
 <!--GRAVEL-WERKZEUGE-ENDE-->'''
 
 G = re.sub(r'<!--GRAVEL-WERKZEUGE-START-->.*?<!--GRAVEL-WERKZEUGE-ENDE-->\s*', '', G, flags=re.S)

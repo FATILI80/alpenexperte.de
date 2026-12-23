@@ -30,7 +30,7 @@
   ['k-temp', 'k-wind'].forEach(function (i) { var e = $(i); if (e) e.addEventListener('input', kaelte); });
   if ($('k-jetzt')) $('k-jetzt').addEventListener('click', function () {
     var b = this; b.textContent = 'lädt …';
-    fetch('https://api.open-meteo.com/v1/forecast?latitude=47.6701&longitude=11.854&elevation=1375&current=temperature_2m,wind_speed_10m&timezone=Europe%2FBerlin')
+    fetch('/api/wetter?latitude=47.6701&longitude=11.854&elevation=1375&current=temperature_2m,wind_speed_10m&timezone=Europe%2FBerlin')
       .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
         $('k-temp').value = Math.round(d.current.temperature_2m); $('k-wind').value = Math.round(d.current.wind_speed_10m);
         b.textContent = '✓ Werte von der Firstalm übernommen'; kaelte();

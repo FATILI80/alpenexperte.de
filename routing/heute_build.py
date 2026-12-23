@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """„Was machen wir heute?“ – Entscheidungshelfer ab der Oberen Firstalm.
 Nur Daten, die schon auf der Seite stehen: Wandertouren (BRouter/DAV-Formel), Winter-Seiten (Rodeln, Schneeschuh, Skitour, Langlauf).
-Wetter nur nach Klick von Open-Meteo (Modellwerte). Baut content/heute/index.html."""
+Wetter nur nach Klick über /api/wetter (DWD-Modellwerte). Baut content/heute/index.html."""
 import json, os, sys
 sys.path.insert(0, 'routing')
 from kern import seite, H2, P, BOX
@@ -44,7 +44,7 @@ UI = ('<div id="hw">'
       '<div class="hw-f"><h3>⏱️ Wie viel Zeit?</h3><div class="hw-c" data-q="zeit"><button data-v="kurz">bis 2 Std.</button><button data-v="halb">halber Tag</button><button data-v="ganz">ganzer Tag</button></div></div>'
       '<div class="hw-f"><h3>🐕 Hund dabei?</h3><div class="hw-c" data-q="hund"><button data-v="nein">Nein</button><button data-v="ja">Ja</button></div></div>'
       '<div class="hw-f"><label style="font-size:.95rem;"><input type="checkbox" id="hw-wetter" checked> Wetter für heute an der Oberen Firstalm einbeziehen '
-      '<span style="color:#4b5563;">(lädt beim Klick Modellwerte von Open-Meteo, <a href="/datenschutz.html">Datenschutz</a>)</span></label></div>'
+      '<span style="color:#4b5563;">(lädt beim Klick Modellwerte des Deutschen Wetterdienstes, <a href="/datenschutz.html">Datenschutz</a>)</span></label></div>'
       '<button class="hw-go" id="hw-go">Zeig mir Vorschläge</button>'
       '<div id="hw-out" aria-live="polite"></div></div>')
 
@@ -85,7 +85,7 @@ function zeig(wx){var r=wahl(wx),o='';
  var el=document.getElementById('hw-out');el.innerHTML=o;el.scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('hw-go').addEventListener('click',function(){
  if(!document.getElementById('hw-wetter').checked){zeig(null);return}
- var u='https://api.open-meteo.com/v1/forecast?latitude=47.6705&longitude=11.8544&elevation=1375&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max&timezone=Europe%2FBerlin&forecast_days=1';
+ var u='/api/wetter?latitude=47.6705&longitude=11.8544&elevation=1375&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max&timezone=Europe%2FBerlin&forecast_days=1';
  fetch(u).then(function(r){return r.json()}).then(function(j){var d=j.daily;zeig({code:d.weather_code[0],tmax:d.temperature_2m_max[0],tmin:d.temperature_2m_min[0],reg:d.precipitation_sum[0]||0,p:d.precipitation_probability_max[0]||0,boe:d.wind_gusts_10m_max[0]||0})}).catch(function(){zeig(null)})});
 })();</script>'''
 
@@ -94,7 +94,7 @@ body = (H2('fragen', '🤔 Vier kurze Fragen') + CSS + UI + JS
         + P('Die Vorschläge kommen aus unseren eigenen Seiten: 35 Wanderungen ab der Oberen Firstalm mit Länge, Höhenmetern und Gehzeit nach DAV-Formel, '
             'dazu im Winter Rodelbahn, Winterwanderungen, Langlauf, Skitouren und das Skigebiet. Mit Kindern zeigen wir nur Touren bis 450 Hm ohne anspruchsvolle Abschnitte. '
             'Bei Sturm oder Gewitter im Modell lassen wir ausgesetzte Grate und Gipfel ab 1.700 m weg.')
-        + P('Das Wetter holt die Seite erst, wenn du auf „Zeig mir Vorschläge“ tippst – von Open-Meteo, für die Höhe der Alm. Ohne Häkchen wird nichts geladen.'))
+        + P('Das Wetter holt die Seite erst, wenn du auf „Zeig mir Vorschläge“ tippst – aus dem Modell des Deutschen Wetterdienstes, für die Höhe der Alm. Ohne Häkchen wird nichts geladen.'))
 
 seite('content/heute/index.html', 'Was machen wir heute? Tour-Vorschläge ab der Oberen Firstalm', '🤔 Was machen wir heute?',
       'Vier Fragen – und du bekommst passende Touren ab der Oberen Firstalm, mit dem Wetter von heute.', '',

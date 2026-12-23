@@ -1,5 +1,5 @@
 /* Winter heute am Spitzing: Ampel, 3 Tage, Schneefallgrenze, Neuschnee 7 Tage, Inversions-Check.
-   Daten: Open-Meteo (Modellprognose) für Schliersee 784 m, Obere Firstalm 1.375 m, Rotwand 1.884 m.
+   Daten: DWD ICON über /api/wetter (Modellprognose) für Schliersee 784 m, Obere Firstalm 1.375 m, Rotwand 1.884 m.
    Schwellenwerte sind Faustregeln von alpenexperte.de, keine amtliche Einstufung. */
 (function () {
   var box = document.getElementById('winter-heute'); if (!box) return;
@@ -16,7 +16,7 @@
   function tagName(iso, i) { var d = new Date(iso + 'T12:00:00'); var t = TAGE[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; return i === 0 ? 'Heute (' + t + ')' : i === 1 ? 'Morgen (' + t + ')' : i === 2 ? 'Übermorgen (' + t + ')' : t; }
   var FARBE = { g: ['#dcfce7', '#15803d', '🟢'], y: ['#fef9c3', '#a16207', '🟡'], r: ['#fee2e2', '#b91c1c', '🔴'] };
 
-  var url = 'https://api.open-meteo.com/v1/forecast?latitude=' + ORTE.map(function (o) { return o.lat; }).join(',') +
+  var url = '/api/wetter?latitude=' + ORTE.map(function (o) { return o.lat; }).join(',') +
     '&longitude=' + ORTE.map(function (o) { return o.lon; }).join(',') + '&elevation=' + ORTE.map(function (o) { return o.h; }).join(',') +
     '&hourly=temperature_2m,apparent_temperature,precipitation,snowfall,snow_depth,wind_gusts_10m,freezing_level_height,snowfall_height,cloud_cover_low,weather_code' +
     '&daily=snowfall_sum&forecast_days=7&timezone=Europe%2FBerlin';
@@ -30,7 +30,7 @@
     Promise.all([fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }), MESS, BAHN]).then(function (a) {
       var j = a[0], d = a[1]; BAHNST = a[2];
       if (!Array.isArray(j)) j = [j];
-      $('wh-status').innerHTML = 'Modellprognose von <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.';
+      $('wh-status').innerHTML = 'Modellprognose, Datenbasis: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (eigene Auswertung), abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.';
       zeige(j, d);
     }).catch(function () {
       messung(null); $('wh-status').innerHTML = 'Die Wetterdaten konnten gerade nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.';

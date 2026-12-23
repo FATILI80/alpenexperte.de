@@ -51,7 +51,7 @@ BLOCK = f'''<!--MTB-WERKZEUGE-START-->
 <div id="gf-liste" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;max-height:500px;overflow:auto;padding:2px;"></div>
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Länge, Höhenmeter und Fahrzeit: BRouter-Auswertung mit MTB-Profil (Rechenmodell, ohne Pausen, ohne Schiebestücke).</p>
 <h2 id="ampel" style="color:#14532d;margin:26px 0 6px;">🚦 Heute fahrbar? Wetter am höchsten Punkt</h2>
-<p style="color:#1f2933;margin:0 0 10px;">Nach Klick auf „Prüfen“ fragt dein Browser Modellwerte bei Open-Meteo ab (<a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand und Sperrungen kennt das Modell nicht.</p>
+<p style="color:#1f2933;margin:0 0 10px;">Nach Klick auf „Prüfen“ lädt die Seite Modellwerte des Deutschen Wetterdienstes (<a href="/datenschutz.html#wetter">Datenschutz</a>). Wegzustand und Sperrungen kennt das Modell nicht.</p>
 <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;"><label style="{L}flex:1 1 260px;">Tour<br><select id="am-tour" style="{S}"></select></label><button type="button" id="am-pruefen" style="padding:9px 16px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;">Prüfen</button></div>
 <div id="am-ergebnis" style="margin-top:10px;"></div>
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">🔴 Schnee am Boden ab 2 cm oder Neuschnee ab 1 cm · 🟡 Regen ab 2 mm, unter 2 °C oder Nullgradgrenze unter dem höchsten Punkt · sonst 🟢. Je Tag 8–18 Uhr.</p>
@@ -67,7 +67,7 @@ BLOCK = f'''<!--MTB-WERKZEUGE-START-->
 <div id="fz-ergebnis" style="margin-top:10px;border-radius:12px;padding:12px 14px;background:#fff;border:2px solid #14532d;color:#1f2933;line-height:1.6;">…</div>
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Fahrzeit aus dem BRouter-Modell, Tempo-Regler in 15-%-Schritten. Sonnenuntergang für die Obere Firstalm (astronomy-engine).</p>
 </section>
-<script src="/js/mtb-touren-daten.js?v={len(touren)}" defer></script><script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/gravel-werkzeuge.js?v=6" defer></script>
+<script src="/js/mtb-touren-daten.js?v={len(touren)}" defer></script><script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/gravel-werkzeuge.js?v=7" defer></script>
 <!--MTB-WERKZEUGE-ENDE-->'''
 a = G.find('<h1', G.find('<main'))
 a = G.find('</p>', a) + 4 if G.find('</p>', a) - a < 3000 else G.find('>', a) + 1

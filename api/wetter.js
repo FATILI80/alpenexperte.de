@@ -75,7 +75,7 @@ module.exports = async (req, res) => {
       for (const v of dv) o.daily[v] = T.map((tag) => {
         if (v === 'uv_index_max') return D.uv && D.uv[tag] != null ? D.uv[tag] : null;
         const [f, art, st] = TAGWERT[v], a = std.filter((s) => s.z.startsWith(tag)).map((s) => W[f](s.i)).filter((x) => x != null);
-        return a.length >= 18 ? rund(TAG[art](a), st) : null; // angebrochene Tage nicht als ganzen Tag ausgeben
+        return a.length >= (v === 'precipitation_probability_max' ? 3 : 18) ? rund(TAG[art](a), st) : null; // angebrochene Tage nicht als ganzen Tag ausgeben
       });
     }
     if (cv.length) { const s = std.find((x) => x.t === jetzt); o.current = { time: s ? s.z : null }; for (const v of cv) o.current[v] = s ? W[v](s.i) : null; }

@@ -1,7 +1,7 @@
 /* Regen oder Schnee an der Alm? Schneefallgrenze vom Modell, Temperatur-Abgleich mit der Messung an der Brecherspitz (LWD-Station, ca. 1.625 m). */
 WZ.regenschnee = function (el) {
   el.innerHTML = '<p>Lade Modell und Messung …</p>';
-  var u = 'https://api.open-meteo.com/v1/forecast?latitude=47.6701,47.6701&longitude=11.854,11.854&elevation=1375,1625&hourly=temperature_2m,precipitation,snowfall_height&forecast_hours=48&timezone=Europe%2FBerlin';
+  var u = '/api/wetter?latitude=47.6701,47.6701&longitude=11.854,11.854&elevation=1375,1625&hourly=temperature_2m,precipitation,snowfall_height&forecast_hours=48&timezone=Europe%2FBerlin';
   Promise.all([WZ.json(u), WZ.json('/api/brecherspitz').catch(function () { return null; })]).then(function (a) {
     var alm = a[0][0].hourly, gipfel = a[0][1].hourly, m = a[1], mess = m && m.temperatur && m.temperatur[0];
     var diff = null;
