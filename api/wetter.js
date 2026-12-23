@@ -113,10 +113,13 @@ function baue(o, start, jetzt, g1, g0, dwd, ens, uv) {
   D.wind_speed_10m_max = je('wind_speed_10m', 'max', 1); D.wind_gusts_10m_max = je('wind_gusts_10m', 'max', 1); D.sunshine_duration = je('sunshine_duration', 'sum', 0);
   D.quelle = tage.map((tag) => { const q = H.quelle.filter((_, i) => H.time[i].slice(0, 10) === tag); return q.length && q.every((x) => x === 'g') ? 'g' : q.some((x) => x === 'g') ? 'gd' : q.some((x) => x === 'd') ? 'd' : null; });
   if (uv) D.uv_index_clear_sky_max = tage.map((tag) => { const w = uv.filter((x) => x[0].slice(0, 10) === tag); return w.some((x) => +x[0].slice(11, 13) >= 11 && +x[0].slice(11, 13) <= 14 && x[1] > 0) ? rund(Math.max(...w.map((x) => x[1])), 1) : null; });
+  // Wolken des Vorabends ab 17 Uhr, damit die Nachtanzeige auch nach Mitternacht vollständig ist
+  const VA = { time: [], cloud_cover: [] }; for (let k = 7; k > 0; k--) { const t = start - k * STD, c = g0 && g0.get(t) ? g0.get(t).tcc : null; if (c != null) { VA.time.push(lokal(t)); VA.cloud_cover.push(rund(c, 0)); } }
   // jetzt = nächstgelegene volle Stunde
   let n = 0; ms.forEach((t, i) => { if (Math.abs(t - jetzt) < Math.abs(ms[n] - jetzt)) n = i; });
   const C = { time: H.time[n] }; ['temperature_2m', 'relative_humidity_2m', 'apparent_temperature', 'precipitation', 'weather_code', 'cloud_cover', 'wind_speed_10m', 'wind_direction_10m', 'wind_gusts_10m', 'pressure_msl'].forEach((k) => { C[k] = H[k][n]; });
   const aus = { ort: name, latitude: la, longitude: lo, elevation: h, current: C, hourly: H, daily: D };
+  if (VA.time.length) aus.vorabend = VA;
   // Spannen aus 17 Modellläufen. Schnee = Niederschlag mal Anteil nach der Schneefallgrenze (100 m unter dem Ort alles Schnee, 100 m darüber alles Regen).
   // Stundenwerte aufaddiert: die Spanne ist dadurch eher zu weit als zu eng.
   if (ens) {
@@ -141,7 +144,7 @@ async function wetter(liste, jetzt) {
   const st = [...new Set(liste.map((o) => o[4]).filter(Boolean))], ok = (p) => p.then((v) => v, (e) => { fehler.push(String(e.message || e)); return null; }), fehler = [];
   const [g1, g0, mos, ens, uv] = await Promise.all([
     ok(geosphere('nwp-v2-1h-1km', PAR, zellen, ab)),
-    ok(geosphere('nwp-v2-1h-1km', PAR, zellen, ab + '&forecast_offset=5')),
+    ok(geosphere('nwp-v2-1h-1km', PAR, zellen, '&start=' + new Date(start - 7 * STD).toISOString().slice(0, 16) + '&forecast_offset=5')),
     Promise.all(st.map((id) => ok(mosmix(id).then((m) => [id, m])))),
     alm ? ok(geosphere('ensemble-v2-1h-1km', ['snowlmt', 'tp', '2t'].map((p) => p + '_p10,' + p + '_p50,' + p + '_p90').join(',') + ',10fg_p90', zellen)) : null,
     alm ? ok(hole('https://api.met.no/weatherapi/locationforecast/2.0/complete?lat=47.6701&lon=11.854&altitude=1375').then((j) => j.properties.timeseries.map((x) => [lokal(Date.parse(x.time)), x.data.instant.details.ultraviolet_index_clear_sky]).filter((x) => x[1] != null))) : null
