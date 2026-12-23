@@ -53,6 +53,7 @@ module.exports = async (req, res) => {
   const q = req.query || Object.fromEntries(new URL(req.url, 'http://x').searchParams);
   const liste = (k) => String(q[k] || '').split(',').map((s) => s.trim()).filter(Boolean), zahl = (k, v) => (q[k] == null || !isFinite(+q[k]) ? v : +q[k]);
   let D; try { D = await daten(); } catch (e) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'Vorhersage gerade nicht verfügbar' }); }
+  if (Date.now() - new Date(D.erzeugt) > 30 * 3600e3) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'Vorhersage veraltet', erzeugt: D.erzeugt }); } // lieber keine als eine alte Vorhersage
   const la = liste('latitude').map(Number), lo = liste('longitude').map(Number), el = liste('elevation').map(Number);
   if (!la.length || la.length !== lo.length || la.length > 10) return res.status(400).json({ fehler: 'latitude und longitude angeben (höchstens 10 Orte)' });
   const zone = /^(gmt|utc)$/i.test(q.timezone || '') ? 'UTC' : 'Europe/Berlin', jetzt = Math.floor(Date.now() / 3600e3);
