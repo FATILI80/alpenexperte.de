@@ -13,14 +13,15 @@ async function csv(name) {
 }
 const n = (x) => (x == null || x === '' || isNaN(+x) ? null : +x);
 const sicher = async (f) => { try { return await f(); } catch (e) { return []; } };
-// ?reihe=schneegrenze|seeeis|seetemp: unsere Satelliten-Messreihen als CSV (über unseren Server, damit Besucher GitHub nicht direkt aufrufen).
+// ?reihe=<name>: unsere Messreihen als CSV, auch zum Herunterladen auf der Methodenseite (über unseren Server, damit Besucher GitHub nicht direkt aufrufen).
 // Bewusst hier und nicht als eigene Datei: Vercel erlaubt im Hobby-Tarif höchstens 12 Funktionen im Ordner api.
-const REIHEN = { schneegrenze: 'schneegrenze/schneegrenze.csv', seeeis: 'seeeis/seeeis.csv', seetemp: 'seetemp/seetemp.csv' };
+const REIHEN = { schneegrenze: 'schneegrenze/schneegrenze.csv', seeeis: 'seeeis/seeeis.csv', seetemp: 'seetemp/seetemp.csv',
+  messlog: 'messlog/messlog.csv', modelllog: 'messlog/modelllog.csv', dwdlog: 'messlog/dwdlog.csv', inversion: 'messlog/inversion.csv', sonne: 'messlog/sonne.csv', staub: 'messlog/staub.csv', spanne: 'messlog/spanne.csv', schneewasser: 'messlog/schneewasser.csv' };
 async function reihe(name, res) {
   if (!REIHEN[name]) return res.status(404).json({ fehler: 'unbekannte Reihe' });
   try {
     const r = await fetch('https://raw.githubusercontent.com/FATILI80/alpenexperte.de/' + REIHEN[name]); if (!r.ok) throw new Error(r.status);
-    const t = await r.text(); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400'); return res.status(200).send(t);
+    const t = await r.text(); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); res.setHeader('Content-Disposition', `inline; filename="alpenexperte-${name}.csv"`); res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400'); return res.status(200).send(t);
   } catch (e) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'gerade nicht erreichbar' }); }
 }
 module.exports = async (req, res) => {

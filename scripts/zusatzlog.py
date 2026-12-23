@@ -99,4 +99,16 @@ try:
         if tag not in da:
             anhaengen(datei, ['datum', 'boden_max_ug_m3', 'aod_max', 'nass_24h_mg_m2', 'quelle'], [{'datum': tag, 'boden_max_ug_m3': max(x or 0 for x in st['boden_ug'][:9]), 'aod_max': max(x or 0 for x in st['aod'][:9]), 'nass_24h_mg_m2': st['nass_mg_summe'][8], 'quelle': 'DWD ICON-ART-EU'}])
             print('Staub: neuer Tag', tag)
+    # Spanne aus 20 Vorhersagen (ICON-D2-EPS): je Lauf und Vorhersagetag eine Zeile, damit sich später prüfen lässt, wie oft die Spanne stimmt
+    e = v.get('eps')
+    if e:
+        datei = os.path.join(ORDNER, 'spanne.csv'); da = vorhanden(datei, 'schluessel'); neu = []
+        for t in e['tage']:
+            k = e['lauf'] + '|' + t['tag']
+            if k not in da: neu.append({'schluessel': k, 'lauf_utc': e['lauf'], 'tag': t['tag'], **{f'{n}_{p}': t[n][i] for n in ('schnee_cm', 'nied_mm', 'tmin', 'tmax') for i, p in enumerate(('p10', 'p50', 'p90'))}, 'n': e['n']})
+        anhaengen(datei, ['schluessel', 'lauf_utc', 'tag'] + [f'{n}_{p}' for n in ('schnee_cm', 'nied_mm', 'tmin', 'tmax') for p in ('p10', 'p50', 'p90')] + ['n'], neu); print('Spanne: neue Zeilen', len(neu))
+    w = v.get('snow4')
+    if w and w.get('wasser_mm') is not None:
+        datei = os.path.join(ORDNER, 'schneewasser.csv')
+        if w['datum'] not in vorhanden(datei, 'datum'): anhaengen(datei, ['datum', 'hoehe_cm', 'wasser_mm', 'quelle'], [{**w, 'quelle': 'DWD SNOW4, Rasterfeld 0,6 km neben der Alm (1.360 m)'}])
 except Exception as e: print('Sonne/Staub fehlgeschlagen:', e)

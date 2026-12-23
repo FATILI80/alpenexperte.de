@@ -1,0 +1,75 @@
+#!/usr/bin/env python3
+"""Methodenseite -> content/methodik/index.html: Messreihen, Fehler, feste Fragen, Korrekturen, Daten zum Herunterladen."""
+import sys, os
+sys.path.insert(0, 'routing')
+from kern import Q, seite, H2, P, BOX, UL, TAB
+q = Q('Stand: 23. Dezember 2026.')
+DWD = ('Deutscher Wetterdienst – Open Data (Modelle, Messwerte, CC BY 4.0)', 'https://opendata.dwd.de/')
+LFU = ('Bayerisches Landesamt für Umwelt – Gewässerkundlicher Dienst (CC BY 4.0)', 'https://www.gkd.bayern.de/')
+SPICE = ('Kochendorfer u. a. (2018): Transfer functions for weighing precipitation gauges in WMO-SPICE, Hydrology and Earth System Sciences 22, 1437–1452', 'https://hess.copernicus.org/articles/22/1437/2018/')
+SNOW = ('Deutscher Wetterdienst – das Schneedeckenmodell SNOW4', 'https://www.dwd.de/DE/leistungen/snow/snow.html')
+HP = ('Hedstrom & Pomeroy (1998): Measurements and modelling of snow interception in the boreal forest, Hydrological Processes 12, 1611–1625 (Dichte von Neuschnee)', None)
+DL = lambda n: f'<a href="/api/messlog?reihe={n}" download="alpenexperte-{n}.csv">CSV laden</a>'
+b = []
+b.append(BOX('<b>Kurz gesagt:</b> Wir zeichnen auf, was Messstationen, Wettermodelle und Satelliten rund um die Obere Firstalm liefern, und prüfen sie gegeneinander. Hier steht, woher die Zahlen kommen, wie genau sie sind, was wir damit herausfinden wollen und wo wir uns geirrt haben. '
+             'Das ist ein privates Projekt, keine begutachtete Forschung.', '#e0f2fe', '#0369a1'))
+b.append(H2('regeln', '📏 Unsere Regeln'))
+b.append(UL(['<b>Gemessen geht vor gerechnet.</b> Gibt es eine Messung, zeigen wir sie zuerst. Modellwerte heißen bei uns immer „Modell“.',
+             '<b>Erst die Frage, dann die Daten.</b> Was wir prüfen wollen, steht unten fest, bevor die Ergebnisse da sind.',
+             '<b>Spannen statt Scheingenauigkeit.</b> Bei Vorhersagen nennen wir einen Bereich, bei Auswertungen die Zahl der Messungen.',
+             '<b>Auch schlechte Ergebnisse kommen auf die Seite.</b> Und Fehler stehen im <a href="#fehler">Fehlerbuch</a>.']))
+b.append(H2('fragen', '❓ Fünf feste Fragen für diesen Winter', 'Festgelegt am 23. Dezember 2026. Auswertung im Mai 2027 mit den Daten vom 1. Januar bis 30. April 2027.'))
+b.append(TAB(['Frage', 'So prüfen wir', 'Wann gilt sie als beantwortet?'], [
+    ['<b>1. Wie weit liegt die Temperatur-Vorhersage daneben?</b>', 'Vorhersage 24 Stunden vorher gegen die Messung an der Brecherspitz (1.625 m), zwei Modelle des DWD: ICON-D2 und MOSMIX. Mittlerer Fehler und Richtung (zu warm, zu kalt).', 'ab 1.500 Stundenpaaren'],
+    ['<b>2. Stimmt die vorhergesagte Niederschlags-Spanne?</b>', 'Die Spanne aus 20 Vorhersagen soll 80 % der Tage enthalten. Wir zählen, wie oft der gemessene Niederschlag an der Alm wirklich darin lag.', 'ab 60 Tagen, davon 20 mit Niederschlag'],
+    ['<b>3. Wie viel Schnee übersieht das Modell am Stau?</b>', 'Summe des vorhergesagten gegen den gemessenen Niederschlag der DWD-Station an der Alm, nur Stunden mit Frost am Berg.', 'ab 100 mm gemessenem Niederschlag'],
+    ['<b>4. Wie oft ist es oben wärmer als am See?</b>', 'Anteil der Stunden, in denen die Brecherspitz (1.625 m) wärmer misst als der Spitzingsee (1.100 m).', 'ab 2.000 Stunden'],
+    ['<b>5. Ab welcher Schneefallgrenze schneit es an der Alm wirklich?</b>', 'Eigene Beobachtung (Schnee, Schneeregen, Regen) gegen die Schneefallgrenze im Modell.', 'ab 30 Tagen mit Beobachtung; sonst sagen wir, dass es nicht gereicht hat'],
+]))
+b.append(P('Zu jedem Ergebnis geben wir einen Unsicherheitsbereich an. Weil aufeinanderfolgende Stunden sich ähneln, rechnen wir ihn aus ganzen Tagen (Blöcken) und nicht aus einzelnen Stunden; sonst sähe das Ergebnis genauer aus, als es ist.'))
+b.append(H2('reihen', '🗂️ Unsere Messreihen – mit Fehlern und Download'))
+b.append(TAB(['Reihe', 'Woher', 'Seit', 'Wie genau?', 'Daten'], [
+    ['<b>Schnee, Temperatur, Wind, Feuchte</b>', 'Stationen Brecherspitz und Spitzingsee' + q(*LFU), '12.12.2026, stündlich', 'Ungeprüfte Rohdaten. Der Windmesser kann vereisen und zeigt dann 0.', DL('messlog')],
+    ['<b>Vorhersage ICON-D2</b>', 'Wettermodell des DWD, Rechenpunkt rund 100 m neben der Alm' + q(*DWD), '23.12.2026, stündlich', 'Genau das wollen wir herausfinden (Fragen 1 bis 3).', DL('modelllog')],
+    ['<b>Spanne aus 20 Vorhersagen</b>', 'ICON-D2-EPS des DWD', '23.12.2026, zweimal am Tag', 'Solche Spannen fallen erfahrungsgemäß eher zu schmal aus. Wir zählen nach (Frage 2).', DL('spanne')],
+    ['<b>Vorhersage MOSMIX, Niederschlag an der Alm</b>', 'DWD; Niederschlag von der Station Obere Firstalm (1.373 m)', '20.12.2026, stündlich', 'Bei Schnee und Wind weht ein Teil am Messgefäß vorbei; der wahre Wert liegt höher.' + q(*SPICE), DL('dwdlog')],
+    ['<b>Inversion</b>', 'Temperatur See gegen Gipfel, gleiche Stunde', '20.12.2026, stündlich', 'Zwei Stationen, 525 m Höhenunterschied; Sonne auf den Fühler kann einzelne Werte verfälschen.', DL('inversion')],
+    ['<b>Wasser im Schnee</b>', 'SNOW4 des DWD: Messungen, auf ein 1-km-Raster übertragen' + q(*SNOW), '23.12.2026, täglich', 'Mittelwert für einen Quadratkilometer, kein Wert für einen einzelnen Hang.', DL('schneewasser')],
+    ['<b>Sonnenstunden und Saharastaub</b>', 'Modelle des DWD', '21.12. und 23.12.2026, täglich', 'Reine Modellwerte. Der Schatten der Berge fehlt.', DL('sonne') + '<br>' + DL('staub')],
+    ['<b>Schneegrenze</b>', 'Sentinel-2, 20 m Auflösung', '2017, bei klarem Himmel', 'In 50-m-Stufen. Im Wald sieht der Satellit nur die Baumkronen.', DL('schneegrenze')],
+    ['<b>Seetemperatur</b>', 'Landsat 8 und 9', '2013, bei klarem Himmel', 'Oberste Haut des Wassers. Der Spitzingsee ist für die Kamera klein, der Wert ist gröber.', DL('seetemp')],
+    ['<b>Eis auf dem Spitzingsee</b>', 'Sentinel-2', '2016, bei klarem Himmel', 'Tage mit Wolken fehlen; der Zeitpunkt des Zufrierens ist nur eingegrenzt.', DL('seeeis')],
+]))
+b.append(P('<b>Verwenden erlaubt:</b> Unsere Auswertungen stehen unter der Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>. Bitte nenne „alpenexperte.de“ und die ursprüngliche Quelle aus der Tabelle. In den Reihen bis 23.12.2026 stehen auch Modellwerte von Open-Meteo (CC BY 4.0). '
+           'Leere Felder heißen: kein Wert, nicht null. Zeiten mit „utc“ im Namen sind Weltzeit, die übrigen Messzeiten Winterzeit.'))
+b.append(H2('rechnen', '🧮 So rechnen wir'))
+b.append(UL(['<b>Temperatur auf andere Höhe:</b> 0,65 °C je 100 m. Bei Inversion stimmt das nicht.',
+             '<b>Neuschnee:</b> Das Modell liefert Wasser in Millimetern. Die Dichte von frischem Schnee schätzen wir aus der Temperatur, bei 0 °C etwa 119 kg/m³, bei −10 °C etwa 69 kg/m³.' + q(*HP) + ' Am Boden setzt sich Schnee sofort, gemessen wird deshalb weniger.',
+             '<b>Niederschlag:</b> Mittel aller Rechenpunkte im Umkreis von 5 km. Ein einzelner Punkt kann im Windschatten liegen.',
+             '<b>Schneehöhe:</b> Modellwerte gleichen wir an die Messung am Spitzingsee an.',
+             '<b>Schneefallgrenze:</b> direkt aus dem Modell; 100 m darüber und darunter rechnen wir mit Schneeregen.']))
+b.append(H2('schnee', '📉 Beispiel: Wird der Schnee weniger?', 'An dieser Frage sieht man, warum die Methode zählt.'))
+b.append(P('An der <b>Schwarzenkopfhütte</b> (1.336 m) hat der DWD von 1961 bis 2006 jeden Tag die Schneehöhe abgelesen. Im Mittel der Monate Dezember bis März nahm sie um <b>rund 14 cm je Jahrzehnt</b> ab; der Unsicherheitsbereich reicht von 5 bis 24 cm (44 Winter, Theil-Sen-Schätzer, 95 %; Mann-Kendall-Test p = 0,004).' + q(*DWD)))
+b.append(UL(['<b>Dafür spricht:</b> eine lange Reihe am selben Ort, und der Rückgang ist größer als das Rauschen.',
+             '<b>Vorsicht:</b> Es ist eine einzige Station. Die Reihe beginnt in den schneereichen 1960er-Jahren, das macht den Rückgang steiler. Für heute sagt sie nichts, sie endet 2006.',
+             '<b>Warum nicht einfach mit der Firstalm weiterrechnen?</b> Anderer Ort, anderes Gelände. Außerdem passen die Werte dort seit einigen Jahren nicht mehr: Bis 2018/19 lag die größte Schneehöhe im Winter im Mittel beim 1,3-Fachen des Spitzingsees, seit 2019/20 nur noch beim 0,6-Fachen – obwohl die Alm 270 m höher liegt. Dass das Zufall ist, ist sehr unwahrscheinlich (p < 0,001). Diese Jahre verwenden wir deshalb nicht.']))
+b.append(P('Alle langen Reihen mit Grafiken: <a href="/content/klima/index.html">Klima am Spitzing</a>.'))
+b.append(H2('fehler', '🔧 Fehlerbuch', 'Was wir falsch gemacht oder übersehen und dann korrigiert haben.'))
+b.append(TAB(['Datum', 'Was war falsch', 'Was wir geändert haben'], [
+    ['23.12.2026', 'Der Rechenpunkt an der Alm zeigte für den 24.12. nur 17 mm Niederschlag, die Umgebung rund das Doppelte.', 'Niederschlag ist jetzt das Mittel im Umkreis von 5 km.'],
+    ['23.12.2026', 'Das Regenradar meldete „trocken“, während die Station an der Alm 0,6 mm in einer Stunde maß.', 'Der Kasten zeigt jetzt zusätzlich die Messung und weist auf den Unterschied hin.'],
+    ['14.12.2026', 'Die Schneehöhen der Firstalm passen seit 2018/19 nicht mehr zu den Nachbarstationen.', 'Diese Jahre zeigen wir in der Klima-Grafik nicht.'],
+    ['12.12.2026', 'Das frühere Wettermodell sagte etwa 1 cm Neuschnee, gefallen sind 5 bis 8 cm.', 'Seitdem schreiben wir Modell und Messung stündlich mit.'],
+]))
+b.append(P('Du hast einen Fehler gefunden? Schreib mir: <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.'))
+b.append(H2('grenzen', '⚠️ Was wir nicht können'))
+b.append(UL(['Ein Winter sagt nichts über das Klima. Dafür braucht es Jahrzehnte.', 'Unsere Werte gelten für die Gegend um die Alm, nicht für ganz Oberbayern.', 'Niemand Unabhängiges hat unsere Auswertung geprüft. Wer nachrechnen will: Die Daten stehen oben.', 'Für die Sicherheit am Berg zählen der <a href="https://lawinenwarndienst.bayern.de/" target="_blank" rel="noopener">Lawinenlagebericht</a> und die amtlichen Warnungen, nicht diese Seite.']))
+b.append(BOX('<b>Winterbericht 2026/27:</b> Die Antworten auf die fünf Fragen erscheinen hier im Mai 2027.', '#fef9c3', '#a16207'))
+b.append(q.liste())
+os.makedirs('content/methodik', exist_ok=True)
+seite('content/methodik/index.html', 'So messen und rechnen wir: Methoden, Daten und Fehler', '🔬 So messen und rechnen wir',
+      'Woher unsere Zahlen kommen, wie genau sie sind, was wir diesen Winter prüfen – und alle Messreihen zum Herunterladen.', '',
+      [('regeln', 'Regeln'), ('fragen', 'Fünf Fragen'), ('reihen', 'Daten'), ('rechnen', 'Rechnen'), ('schnee', 'Beispiel Schnee'), ('fehler', 'Fehlerbuch'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
+      ''.join(b), 'Methodenseite von alpenexperte.de: Messreihen rund um die Obere Firstalm mit Quellen und Fehlern, fünf vorab festgelegte Fragen für den Winter 2026/27, Fehlerbuch und Daten als CSV (CC BY 4.0).',
+      'Methoden und Daten', '← <a href="/content/klima/index.html">Klima am Spitzing</a> · <a href="/content/satellit/index.html">Satelliten</a> · <a href="/wetter-webcams.html">Wetter</a>')
+import seo_inject; seo_inject.main()

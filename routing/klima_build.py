@@ -17,7 +17,7 @@ b = ['<main id="main"><article class="container" style="max-width:1100px;margin:
      + ''.join(f'<li><a href="#{i}">{html.escape(t, quote=False)}</a></li>' for i, t in TOC) + '</ul></nav>',
      KARTEN,
      '<a href="/content/werkzeuge/index.html#wz-prognose" style="display:block;background:#fff;border:2px solid #14532d;border-radius:12px;padding:14px 16px;margin:18px 0;text-decoration:none;color:#1f2933;"><strong style="color:#14532d;font-size:1.05rem;">📒 Unsere laufende Mitschrift →</strong><br><span style="font-size:.92rem;">Seit Dezember 2026 schreiben wir jede Stunde mit, was die Wettermodelle vorhersagen und was gemessen wird: Schnee, Temperatur, Niederschlag an der Alm, Inversion und Lawinenstufen. So sieht man, wie gut die Prognose für die Alm wirklich ist.</span></a>',
-     '<p style="margin-top:22px;">Das Wetter von heute – gemessen und vorhergesagt – steht auf <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.</p>',
+     '<p style="margin-top:22px;">Das Wetter von heute – gemessen und vorhergesagt – steht auf <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>. Wie wir messen und rechnen und wo du die Daten laden kannst: <a href="/content/methodik/index.html">Methodenseite</a>.</p>',
      '</article></main>']
 s = open(SRC, encoding='utf-8').read()
 a = s.find('<main'); z = s.find('</main>') + 7

@@ -1,6 +1,7 @@
 // Eigene Wetter-Schnittstelle (seit 23.12.2026, ersetzt Open-Meteo): Vorhersage aus den offenen Modelldaten des Deutschen Wetterdienstes.
 // scripts/vorhersage.py rechnet alle paar Stunden ICON-D2, ICON-EU, MOSMIX und UV-Index für unsere Punkte aus (Branch "vorhersage").
 // Parameter und Antwortform wie bisher: latitude, longitude, elevation (mehrere mit Komma), hourly, daily, current, forecast_days, past_days, forecast_hours, past_hours.
+// ?spanne=1: Spanne aus 20 Vorhersagen (ICON-D2-EPS) und Schneewasser (SNOW4) für die Obere Firstalm.
 // Antworten nur für unsere Punkte (nächster Punkt höchstens 3 km entfernt). Zeiten in Ortszeit (Europe/Berlin), mit timezone=GMT in UTC.
 const RAW = 'https://raw.githubusercontent.com/FATILI80/alpenexperte.de/vorhersage/vorhersage.json';
 let SPEICHER = null, STAND = 0;
@@ -54,6 +55,7 @@ module.exports = async (req, res) => {
   const liste = (k) => String(q[k] || '').split(',').map((s) => s.trim()).filter(Boolean), zahl = (k, v) => (q[k] == null || !isFinite(+q[k]) ? v : +q[k]);
   let D; try { D = await daten(); } catch (e) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'Vorhersage gerade nicht verfügbar' }); }
   if (Date.now() - new Date(D.erzeugt) > 30 * 3600e3) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'Vorhersage veraltet', erzeugt: D.erzeugt }); } // lieber keine als eine alte Vorhersage
+  if (q.spanne) { res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=1800'); return res.status(200).json({ erzeugt: D.erzeugt, eps: D.eps || null, snow4: D.snow4 || null }); }
   const la = liste('latitude').map(Number), lo = liste('longitude').map(Number), el = liste('elevation').map(Number);
   if (!la.length || la.length !== lo.length || la.length > 10) return res.status(400).json({ fehler: 'latitude und longitude angeben (höchstens 10 Orte)' });
   const zone = /^(gmt|utc)$/i.test(q.timezone || '') ? 'UTC' : 'Europe/Berlin', jetzt = Math.floor(Date.now() / 3600e3);

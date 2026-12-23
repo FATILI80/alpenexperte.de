@@ -3,7 +3,7 @@ Ersetzt seit 23.12.2026 Open-Meteo. Quellen, in dieser Reihenfolge:
   Stunde 0–48   ICON-D2  (Maschenweite rund 2 km, alle 3 Stunden neu)
   bis Stunde 120 ICON-EU (rund 6,5 km, Läufe 00 und 12 UTC)
   danach        MOSMIX_L (Stationsvorhersage, rund 10 Tage) – nur für Punkte mit Station
-Dazu Saharastaub (ICON-ART-EU, einmal am Tag) und UV-Index (DWD, mit Wolken).
+Dazu Saharastaub (ICON-ART-EU, einmal am Tag), UV-Index (DWD, mit Wolken), die Spanne aus 20 Vorhersagen (ICON-D2-EPS, 00 und 12 UTC) und Schneehöhe/Schneewasser (SNOW4, täglich).
 Aufruf: python3 vorhersage.py <ordner>   schreibt vorhersage.json (Ergebnis) und roh.json (Zwischenstand).
 Alle Zeiten UTC, Stundenwerte. Stundensummen und Böen gelten für die Stunde VOR dem Zeitpunkt."""
 import bz2, concurrent.futures as cf, datetime as dt, io, json, math, os, re, sys, time, urllib.request, zipfile
@@ -74,6 +74,7 @@ def lade(modell, lauf, felder, stunden, pfad='{p}/r/{l}/s/'):
             v = werte(b)
             for q, (i, _, _, nb) in g.items():
                 w = float(v[i]); aus[p][q][k] = None if math.isnan(w) else w
+                if p.startswith('RR5#'): aus[p][q][k] = float(np.nanmean(v[nb])); continue   # Ensemble: gleich das Mittel im 5-km-Umkreis
                 # Niederschlag: Mittel im 5-km-Umkreis. Ein einzelner 2-km-Punkt liegt leicht im Windschatten (Alm am 23.12.2026: 20 statt 35 mm).
                 if p == 'TOT_PREC': aus.setdefault('RR5', {r: [None] * len(stunden) for r in g})[q][k] = float(np.nanmean(v[nb]))
                 # Gewitter zählt, wenn es an irgendeinem Punkt im Umkreis blitzt
@@ -170,6 +171,44 @@ def staub(lauf):
             'boden_ug': [None if v is None else round(v * 1e9, 1) for v in R['DUST_TOTAL_MC'][q]],  # kg/m³ -> µg/m³
             'aod': [None if v is None else round(v, 3) for v in R['TAOD_DUST'][q]], 'nass_mg_summe': [round(v, 1) for v in ab]}
 
+def schnee_cm(mm, t): return mm * 100 / (67.92 + 51.25 * math.exp(min(0, t) / 2.59))   # Hedstrom & Pomeroy (1998), wie in api/wetter.js
+
+def ensemble(lauf):
+    """ICON-D2-EPS: 20 leicht verschieden gestartete Vorhersagen. Je vollem Kalendertag und für 48 Stunden: 10-/50-/90-%-Werte an der Oberen Firstalm."""
+    from zoneinfo import ZoneInfo
+    m = 'icon-d2-eps'; GITTER[m] = gitter('icon-d2', laeufe('icon-d2')[-1]); t0 = zeit(lauf); B = ZoneInfo('Europe/Berlin')
+    mitternacht = [h for h in range(49) if (t0 + dt.timedelta(hours=h)).astimezone(B).hour == 0]
+    st = sorted(set(range(0, 49, 3)) | set(mitternacht)); F = {}
+    for e in range(1, 21):
+        for n, p in (('RR5', 'TOT_PREC'), ('TP', 'TOT_PREC'), ('SN', 'SNOW_GSP'), ('GR', 'GRAU_GSP'), ('T', 'T_2M')): F[f'{n}#{e}'] = p + '/r/{l}/e/' + f'{e:02d}/s/'
+    R = lade(m, lauf, F, st); q = 'firstalm'; H = GITTER[m][q][1]; Z = []
+    for e in range(1, 21):
+        z = []
+        for k in range(1, len(st)):
+            d = lambda n: max(0.0, (R[f'{n}#{e}'][q][k] or 0) - (R[f'{n}#{e}'][q][k - 1] or 0))
+            t = (R[f'T#{e}'][q][k] + R[f'T#{e}'][q][k - 1]) / 2 - 273.15 + (H - 1375) * 0.0065; tp, rr = d('TP'), d('RR5')
+            sn = rr * (min(1, (d('SN') + d('GR')) / tp) if tp >= 0.05 else (1 if t < 1 else 0))
+            z.append((st[k - 1], st[k], rr, schnee_cm(sn, t), R[f'T#{e}'][q][k] - 273.15 + (H - 1375) * 0.0065))
+        Z.append(z)
+    def zus(a, b):
+        W = [[x for x in z if x[0] >= a and x[1] <= b] for z in Z]; Q = lambda v: [round(float(x), 1) for x in np.percentile(v, (10, 50, 90))]
+        sn = [sum(x[3] for x in w) for w in W]
+        return {'nied_mm': Q([sum(x[2] for x in w) for w in W]), 'schnee_cm': Q(sn), 'tmin': Q([min(x[4] for x in w) for w in W]), 'tmax': Q([max(x[4] for x in w) for w in W]),
+                'schnee_ab10': int(sum(x >= 10 for x in sn)), 'schnee_ab20': int(sum(x >= 20 for x in sn)), 'schnee_alle': sorted(round(x, 1) for x in sn)}
+    G = [0] * (t0.astimezone(B).hour == 1 and 0 not in mitternacht) + mitternacht; tage = []
+    for a, b in zip(G, G[1:]): tage.append({'tag': (t0 + dt.timedelta(hours=a + 2)).astimezone(B).date().isoformat(), **zus(a, b)})
+    return {'lauf': lauf.replace('%3A', ':'), 'n': 20, 'tage': tage, 'gesamt48': zus(0, 48)}
+
+def snow4():
+    """SNOW4 (DWD): Schneehöhe und Wasser im Schnee, aus Messungen auf ein 1-km-Raster übertragen (täglich 12 UTC). Rasterfeld 34002: 0,6 km neben der Alm, 1.360 m."""
+    aus = {}
+    for a, n in (('gdn', 'hoehe_cm'), ('gwn', 'wasser_mm')):
+        u = f'https://opendata.dwd.de/weather/nwp/snow4/{a}/'; f = sorted(x for x in liste(u) if x.endswith('.zip'))[-1]
+        z = zipfile.ZipFile(io.BytesIO(hole(u + f))); v = z.read(z.namelist()[0]).split()
+        if len(v) != 610610: raise RuntimeError('SNOW4: Raster geändert')
+        w = float(v[34002]); aus[n] = None if w < -90 else round(w, 1); aus['datum'] = re.search(r'vzp(\d{4})(\d\d)(\d\d)', f).expand(r'\1-\2-\3')
+    return aus
+
 def uv():
     f = sorted(x for x in liste(UVD) if 'icreu_uvi_icreu' in x)[-1]; b = hole(UVD + f); aus = {}; pos = 0
     while (q := b.find(b'GRIB', pos)) >= 0:
@@ -221,6 +260,14 @@ def main():
         if (roh.get('staub') or {}).get('lauf') != l.replace('%3A', ':'):
             t = time.time(); roh['staub'] = staub(l); print('ICON-ART', l, round(time.time() - t), 's')
     except Exception as e: print('Staub fehlgeschlagen:', e)
+    try: roh['snow4'] = snow4()
+    except Exception as e: print('SNOW4 fehlgeschlagen:', e)
+    try:
+        def fertig(l): return schritt(48) in liste(f'{NWP}icon-d2-eps/p/T_2M/r/{l}/e/20/s/') and schritt(48) in liste(f'{NWP}icon-d2-eps/p/TOT_PREC/r/{l}/e/20/s/')
+        l = next(l for l in reversed(laeufe('icon-d2-eps')) if zeit(l).hour in (0, 12) and fertig(l))
+        if (roh.get('eps') or {}).get('lauf') != l.replace('%3A', ':'):
+            t = time.time(); roh['eps'] = ensemble(l); print('ICON-D2-EPS', l, round(time.time() - t), 's')
+    except Exception as e: print('Ensemble fehlgeschlagen:', repr(e))
     # Zusammensetzen
     FELD = ['t', 'td', 'rr', 'sn', 'sh', 'sg', 'ng', 'bo', 'ws', 'cc', 'cl', 'ca', 'ww', 'p', 'so', 'rp']
     t1 = int(jetzt.timestamp() // 3600) - 50; pk = {}
@@ -243,7 +290,7 @@ def main():
         pk[q] = {'name': p['name'], 'lat': p['lat'], 'lon': p['lon'], 'hoehe': p['h'], 'modellhoehe': roh['hoehe'][q], 'abstand_km': roh['abstand'][q], 'modell': quelle, **reihe}
     sauber = lambda l: (l or '').replace('%3A', ':')
     json.dump({'quelle': 'Datenbasis: Deutscher Wetterdienst (ICON-D2, ICON-EU, MOSMIX, ICON-ART, UV-Index), CC BY 4.0, eigene Auswertung alpenexperte.de', 'erzeugt': jetzt.strftime('%Y-%m-%dT%H:%MZ'),
-               'laeufe': {'icon_d2': sauber(roh.get('d2_lauf')), 'icon_eu': sauber(roh.get('eu_lauf')), 'mosmix': roh.get('mos_lauf')}, 't0': t1, 'punkte': pk, 'uv': roh.get('uv'), 'staub': roh.get('staub')},
+               'laeufe': {'icon_d2': sauber(roh.get('d2_lauf')), 'icon_eu': sauber(roh.get('eu_lauf')), 'mosmix': roh.get('mos_lauf')}, 't0': t1, 'punkte': pk, 'uv': roh.get('uv'), 'staub': roh.get('staub'), 'eps': roh.get('eps'), 'snow4': roh.get('snow4')},
               open(P_V, 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
     json.dump(roh, open(P_R, 'w'), separators=(',', ':'))
     f = pk['firstalm']; i = 50

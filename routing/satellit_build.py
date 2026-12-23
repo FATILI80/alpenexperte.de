@@ -93,7 +93,7 @@ b.append(UL([
     '<b>Stündlich:</b> Schnee, Temperatur und Wind der Messstationen Brecherspitz und Spitzingsee (Bayerisches Landesamt für Umwelt) neben der Wettermodell-Vorhersage; Niederschlag der DWD-Station an der Oberen Firstalm neben der DWD-Vorhersage; Temperatur unten am See und oben am Gipfel, um Inversionen zu erkennen.',
     '<b>Täglich:</b> Lawinengefahrenstufe unserer Region und die Sonnenscheindauer laut Wettermodell, dazu Saharastaub laut Staubmodell des Deutschen Wetterdienstes.',
     '<b>Von Hand:</b> eigene Beobachtungen an der Alm – Nebel, Neuschnee, Zustand der Rodelbahn.',
-    'Wozu das alles? Nach einem ganzen Winter lässt sich schwarz auf weiß sagen, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erst dann kommen Auswertungen davon auf die Seite – vorher ziehen wir keine Schlüsse.',
+    'Wozu das alles? Nach einem ganzen Winter lässt sich schwarz auf weiß sagen, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erst dann kommen Auswertungen davon auf die Seite – vorher ziehen wir keine Schlüsse. Welche Fragen wir prüfen und wo du die Daten laden kannst, steht auf der <a href="/content/methodik/index.html">Methodenseite</a>.',
 ]))
 b.append(H2('lesen', '🔎 So nutzt du die Bilder'))
 b.append(UL([
