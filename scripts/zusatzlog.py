@@ -3,8 +3,8 @@ inversion.csv – stündlich gemessene Temperatur Spitzingsee Freiland (1.100 m)
                Zeiten wie auf gkd.bayern.de (MEZ). Fehlende Stunden der letzten Tage werden nachgetragen.
 lawine.csv    – Gefahrenstufe des Lawinenwarndienstes Bayern für die Region DE-BY-42 (Bayerische Voralpen Mitte), ein Eintrag pro Tag,
                aus den EAWS-Lageberichten (static.avalanche.report); nur abgeschlossene Tage, fehlende seit 1. November werden nachgetragen.
-sonne.csv     – Sonnenscheindauer pro Tag aus dem Wettermodell (Open-Meteo, sunshine_duration) für Obere Firstalm und Spitzingsee.
-               Modellwert, keine Messung; Bergschatten ist nicht berücksichtigt. Nur abgeschlossene Tage, die letzten 7 Tage werden nachgetragen (seit 21.12.2026).
+sonne.csv     – Sonnenscheindauer pro Tag aus dem Wettermodell für Obere Firstalm und Spitzingsee, bis 22.12.2026 Open-Meteo, danach GeoSphere C-LAEF (Spalte quelle).
+               Modellwert, keine Messung; Bergschatten ist nicht berücksichtigt. Nur abgeschlossene Tage.
 staub.csv     – (23.12.2026 kurz aufgezeichnet, sofort wieder angehalten: Open-Meteo gilt für diese Seite als kommerzielle Nutzung.)
 Aufruf: python3 zusatzlog.py <ordner>"""
 import csv, json, os, sys, urllib.request, datetime as dt
@@ -74,20 +74,19 @@ try:
     print('Beobachtungen gesichert:', len(L or []))
 except Exception as e: print('Beobachtungen fehlgeschlagen:', e)
 
-# 4) Sonnenscheindauer pro Tag (Modell, keine Messung)
+# 4) Sonnenscheindauer pro Tag (Modell, keine Messung): Summe der stündlichen Modellwerte aus dwdlog.csv (GeoSphere C-LAEF), nur Tage mit mindestens 20 Stunden
 try:
-    datei = os.path.join(ORDNER, 'sonne.csv'); da = vorhanden(datei, 'datum')
-    url = ('https://api.open-meteo.com/v1/forecast?latitude=47.6701,47.6620&longitude=11.8540,11.8906&elevation=1375,1100'
-           '&daily=sunshine_duration,daylight_duration&past_days=7&forecast_days=1&timezone=Europe%2FBerlin')
-    d = hole(url); fa, see = d[0]['daily'], d[1]['daily']
-    heute = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date().isoformat()
-    neu = []
-    for i, tag in enumerate(fa['time']):
-        if tag >= heute or tag in da: continue
-        sf, ss, tl = fa['sunshine_duration'][i], see['sunshine_duration'][i], fa['daylight_duration'][i]
-        if sf is None or ss is None: continue
-        neu.append({'datum': tag, 'firstalm_sonne_h': round(sf / 3600, 1), 'spitzingsee_sonne_h': round(ss / 3600, 1),
-                    'tageslaenge_h': round(tl / 3600, 1) if tl is not None else '', 'quelle': 'Open-Meteo Modell'})
+    import quellen as q
+    datei = os.path.join(ORDNER, 'sonne.csv'); da = vorhanden(datei, 'datum'); T = {}
+    from zoneinfo import ZoneInfo
+    with open(os.path.join(ORDNER, 'dwdlog.csv'), encoding='utf-8') as f:
+        for z in csv.DictReader(f):
+            if not z.get('gs_firstalm_sonne_min') or not z.get('gs_spitzingsee_sonne_min'): continue
+            t = dt.datetime.strptime(z['abruf_utc'], '%Y-%m-%d %H:%M').replace(tzinfo=dt.timezone.utc) - dt.timedelta(minutes=30)
+            T.setdefault(t.astimezone(ZoneInfo('Europe/Berlin')).date(), []).append((float(z['gs_firstalm_sonne_min']), float(z['gs_spitzingsee_sonne_min'])))
+    heute = dt.datetime.now(ZoneInfo('Europe/Berlin')).date()
+    neu = [{'datum': d.isoformat(), 'firstalm_sonne_h': round(sum(x[0] for x in v) / 60, 1), 'spitzingsee_sonne_h': round(sum(x[1] for x in v) / 60, 1),
+            'tageslaenge_h': q.tageslaenge(d), 'quelle': 'GeoSphere C-LAEF Modell'} for d, v in sorted(T.items()) if d < heute and d.isoformat() not in da and len(v) >= 20]
     anhaengen(datei, ['datum', 'firstalm_sonne_h', 'spitzingsee_sonne_h', 'tageslaenge_h', 'quelle'], neu)
     print('Sonne: neue Tage', len(neu))
 except Exception as e: print('Sonne fehlgeschlagen:', e)

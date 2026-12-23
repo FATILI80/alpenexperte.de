@@ -7,12 +7,17 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
-      - run: node scripts/lauf_wetter.js probe-ergebnis/api
+      - run: |
+          mkdir -p probe-ergebnis/log && git fetch -q origin messlog && for f in messlog dwdlog inversion lawine sonne beobachtung; do git show origin/messlog:$f.csv > probe-ergebnis/log/$f.csv; done
+          # Testlauf auf einer Kopie der Mitschriften, der echte Zweig bleibt unberührt
+          sed -i '$ d' probe-ergebnis/log/messlog.csv
+          (python3 scripts/messlog.py probe-ergebnis/log/messlog.csv; python3 scripts/dwdlog.py probe-ergebnis/log/dwdlog.csv; python3 scripts/zusatzlog.py probe-ergebnis/log) > probe-ergebnis/log/ausgabe.txt 2>&1 || true
+          cat probe-ergebnis/log/ausgabe.txt
       - run: |
           git config user.name "alpenexperte-bot"
           git config user.email "alpenexperte-bot@users.noreply.github.com"
           git add -f probe-ergebnis
-          git commit -q -m "Testlauf Wetter-Baustein: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
+          git commit -q -m "Testlauf Mitschriften: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
