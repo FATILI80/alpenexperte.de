@@ -1,6 +1,6 @@
 // Regenradar für die Obere Firstalm (letzte Stunde und 2 Stunden Vorhersage, 5-Minuten-Schritte, 1 km²) und amtliche Warnungen des Deutschen Wetterdienstes,
 // beides über Bright Sky (brightsky.dev, frei nutzbar). Dazu Saharastaub aus unserer DWD-Auswertung (Branch "vorhersage"). 5 Minuten Cache.
-const wetter = require('./wetter.js');
+const wetter = require('./wetter.js'), alm = require('./firstalm.js');
 const LAT = 47.6701, LON = 11.854, UA = { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } };
 const hole = async (p) => { const r = await fetch('https://api.brightsky.dev/' + p, UA); if (!r.ok) throw new Error(r.status); return r.json(); };
 module.exports = async (req, res) => {
@@ -15,6 +15,8 @@ module.exports = async (req, res) => {
     }).catch((e) => { o.radar_fehler = String(e.message || e); }),
     hole(`alerts?lat=${LAT}&lon=${LON}`).then((j) => { o.warnungen = (j.alerts || []).filter((a) => a.status !== 'test' && new Date(a.expires || a.ends || 8e15) > Date.now()).map((a) => ({ art: a.event_de, titel: a.headline_de, text: a.description_de, rat: a.instruction_de, von: a.onset, bis: a.expires, stufe: a.severity })); })
       .catch((e) => { o.warnungen_fehler = String(e.message || e); }),
+    // Das Radar übersieht flachen Schneefall hinter den Bergen; die DWD-Station an der Alm misst, was wirklich ankommt (letzte Stunde)
+    alm.zehn().then((z) => { if (z.length) o.station = { bis: z[z.length - 1].t, mm: Math.round(z.reduce((s, x) => s + x.mm, 0) * 10) / 10, letzte20: Math.round((z.slice(-2).reduce((s, x) => s + x.mm, 0)) * 100) / 100 }; }).catch(() => {}),
     wetter.daten().then((d) => { o.staub = d.staub; const p = d.punkte.firstalm, i = Math.floor(Date.now() / 3600e3) - d.t0; o.grenze = p.sg[i]; }).catch(() => {}),
   ]);
   res.setHeader('Cache-Control', o.radar && o.warnungen ? 'public, s-maxage=240, stale-while-revalidate=300' : 'no-store');
