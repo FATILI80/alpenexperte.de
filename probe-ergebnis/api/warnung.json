@@ -1,0 +1,37 @@
+{
+ "quelle": "Deutscher Wetterdienst (DWD)",
+ "abgerufen": "2026-12-23T11:38:53.827Z",
+ "gemeinde": "Schliersee",
+ "warnungen": [
+  {
+   "stufe": 2,
+   "ereignis": "SCHWERE STURMBÖEN",
+   "titel": "Amtliche WARNUNG vor SCHWEREN STURMBÖEN",
+   "text": "Es treten oberhalb 1000 m schwere Sturmböen mit Geschwindigkeiten zwischen 75 km/h (21 m/s, 41 kn, Bft 9) und 90 km/h (25 m/s, 48 kn, Bft 10) anfangs aus westlicher, später aus nordwestlicher Richtung auf. In exponierten Lagen muss mit orkanartigen Böen bis 105 km/h (29 m/s, 56 kn, Bft 11) gerechnet werden.",
+   "hinweis": "Gefahr durch: vereinzelt umstürzende Bäume; herabstürzende Gegenstände. \nHandlungsempfehlungen: \nGerüste und frei stehende Objekte (z.B. Leinwände und Bühnen) sichern; z.B. Zelte und Abdeckungen befestigen, wenn möglich, rechtzeitig abbauen; im Freien auf herabfallende Gegenstände (z.B. große Äste, Dachziegel) achten und ggf. Schutz suchen",
+   "von": "2026-12-24T00:00:00+01:00",
+   "bis": "2026-12-25T00:00:00+01:00",
+   "stand": "2026-12-23T11:17:00+01:00"
+  },
+  {
+   "stufe": 1,
+   "ereignis": "LEICHTER SCHNEEFALL",
+   "titel": "Amtliche WARNUNG vor LEICHTEM SCHNEEFALL",
+   "text": "Es tritt im Warnzeitraum oberhalb 1000 m leichter Schneefall mit Mengen bis 5 cm auf. In Staulagen werden Mengen bis 10 cm erreicht. Verbreitet wird es glatt.",
+   "hinweis": "Hinweis auf: Rutschgefahr. \nHandlungsempfehlungen: \nVerhalten im Straßenverkehr anpassen (Schnee/Glätte und mögliche Sichtbehinderungen)",
+   "von": "2026-12-23T06:00:00+01:00",
+   "bis": "2026-12-23T18:00:00+01:00",
+   "stand": "2026-12-22T15:46:00+01:00"
+  },
+  {
+   "stufe": 1,
+   "ereignis": "WINDBÖEN",
+   "titel": "Amtliche WARNUNG vor WINDBÖEN",
+   "text": "Es treten Windböen mit Geschwindigkeiten bis 60 km/h (17 m/s, 33 kn, Bft 7) aus westlicher Richtung auf. In exponierten Lagen muss mit Sturmböen bis 70 km/h (20 m/s, 38 kn, Bft 8) gerechnet werden.",
+   "hinweis": "Hinweis auf: umherfliegende leichte Gegenstände. \nHandlungsempfehlungen: \nlose Gegenstände sichern; z.B. Zelte und Abdeckungen befestigen",
+   "von": "2026-12-24T00:00:00+01:00",
+   "bis": "2026-12-24T18:00:00+01:00",
+   "stand": "2026-12-23T11:17:00+01:00"
+  }
+ ]
+}

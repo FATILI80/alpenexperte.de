@@ -1,0 +1,9 @@
+firstalm 200 1678 ms 16073 Zeichen {"Cache-Control":"public, s-maxage=1200, stale-while-revalidate=7200"} 
+drei 200 2084 ms 46441 Zeichen {"Cache-Control":"public, s-maxage=1200, stale-while-revalidate=7200"} 
+foehn 200 1358 ms 29873 Zeichen {"Cache-Control":"public, s-maxage=1200, stale-while-revalidate=7200"} 
+regen 200 1052 ms 31060 Zeichen {"Cache-Control":"public, s-maxage=1200, stale-while-revalidate=7200"} 
+r23 200 5808 ms 15498 Zeichen {"Cache-Control":"public, s-maxage=1200, stale-while-revalidate=7200"} 
+m22 200 1406 ms 15635 Zeichen {"Cache-Control":"public, s-maxage=1200, stale-while-revalidate=7200"} 
+falsch 400 0 ms 113 Zeichen {"Cache-Control":"public, s-maxage=86400"} Unbekannter Ort. Möglich: firstalm, spitzingsee, brecherspitz, schliersee, rotwand, innsbruck, bozen
+weit 400 1 ms 113 Zeichen {"Cache-Control":"public, s-maxage=86400"} Unbekannter Ort. Möglich: firstalm, spitzingsee, brecherspitz, schliersee, rotwand, innsbruck, bozen
+warnung 200 3
