@@ -1,0 +1,32 @@
+name: Schneegrenze Sentinel-2
+# Täglich (neue Sentinel-2-Aufnahmen gibt es alle 2–5 Tage): Schneegrenze rund um die Firstalm aus Sentinel-2 + Copernicus-Höhenmodell. Ergebnis im Branch "schneegrenze".
+on:
+  schedule:
+    - cron: '53 14 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: schneegrenze
+  cancel-in-progress: false
+jobs:
+  auswerten:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: scripts
+      - name: Branch seeeis holen oder anlegen
+        run: |
+          git clone --quiet --branch schneegrenze "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
+          || (mkdir daten && cd daten && git init -q -b schneegrenze && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
+          cd daten && git config user.name "schneegrenze-bot" && git config user.email "schneegrenze-bot@users.noreply.github.com"
+      - run: pip install --quiet rasterio numpy scipy
+      - name: Auswerten
+        run: python3 -u main/scripts/schneegrenze.py daten
+      - name: Speichern
+        if: always()
+        run: |
+          cd daten && git add -A && (git diff --cached --quiet || git commit -qm "Schneegrenze $(date -u +%F)") && git push -q origin HEAD:schneegrenze
