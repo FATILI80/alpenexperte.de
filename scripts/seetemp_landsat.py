@@ -19,7 +19,7 @@ from rasterio.warp import transform as wtrans
 
 ORD = sys.argv[1] if len(sys.argv) > 1 else '.'
 PC = 'https://planetarycomputer.microsoft.com/api/stac/v1/search'
-SAS = 'https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2'
+SAS = 'https://planetarycomputer.microsoft.com/api/sas/v1/token/landsat-c2-l2'
 SEEN = {'schliersee': (47.712, 11.848, 47.748, 11.878), 'spitzingsee': (47.655, 11.874, 47.673, 11.897)}  # S, W, N, O
 _tok = {'t': None, 'bis': 0}
 
