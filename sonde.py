@@ -1,5 +1,6 @@
 import urllib.request,re,io,zipfile,bz2,time,json
 import eccodes as ec,numpy as np
+import os; os.makedirs('daten',exist_ok=True)
 def g(u):
     try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=90).read()
     except Exception as e: print('LIVE FEHLT',u[-80:],e); return b''
@@ -13,9 +14,10 @@ for p in ['daily/more_precip/historical/','daily/more_precip/recent/','daily/kl/
             for n in z.namelist():
                 t=z.read(n).decode('latin1')
                 if n.startswith('produkt'):
-                    L=t.strip().split('\n'); print('LIVE  ',n,len(L),L[0][:120],L[1][:90],L[-1][:90])
-                    if 'daily' in p: print('DATEI '+n+'|'+json.dumps(t))
-                elif n.startswith('Metadaten_Geographie') or 'Geraete' in n or 'Fehl' in n: print('LIVE   META',n,t[:900].replace('\r\n',' / '))
+                    L=t.replace('\r','').strip().split('\n'); print('LIVE  ',n,len(L),L[0][:120],L[1][:90],L[-1][:90])
+                    open('daten/'+n,'w').write(t)
+                elif n.startswith('Metadaten_Geographie') or 'Geraete' in n or 'Fehl' in n: open('daten/'+n,'w').write(t)
+open('daten/snow4.txt','w').write('x')
 W='https://opendata.dwd.de/weather/nwp/'
 t=bz2.decompress(g(W+'snow4/grid/snow4_grid_germany.dat.bz2')).decode('latin1').split('\n'); k=next(i for i,l in enumerate(t) if l.startswith('====') and i>5); print('LIVE SNOW4 Kopf',t[k-6:k+3])
 G=[l.split() for l in t[k+1:] if l.strip()]; G=np.array([[float(x) for x in r[:3]] for r in G if len(r)>=3]); print('LIVE SNOW4',G.shape,G[0])
