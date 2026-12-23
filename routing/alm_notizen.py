@@ -1,6 +1,11 @@
 """„Heute an der Alm“ – kurze Beobachtungen von der Oberen Firstalm (1.375 m). Neueste zuerst.
 Je Notiz: datum (TT.MM.JJJJ), tag, text, bilder [(name ohne Endung, breite, hoehe, [kleinere Breiten], alt), ...], foto (Credit)."""
 NOTIZEN = [
+    dict(datum='22.12.2026', tag='Di.',
+         text='Abends gegen 19:45 Uhr im Licht des fast vollen Mondes: Nebel über dem Spitzingsee, die Alm darüber im Klaren. Weit hinten im Süden das verschneite Hintere Sonnwendjoch in Tirol, über den Fichten die Sterne.',
+         bilder=[('alm-notiz-2026-12-22-sonnwendjoch', 1200, 675, [400], 'Mondnacht an der Oberen Firstalm: verschneites Hüttendach, Spielplatz, Nebel über dem Spitzingsee und dahinter das Hintere Sonnwendjoch, 22. Dezember 2026'),
+                 ('alm-notiz-2026-12-22-sterne', 901, 1600, [400], 'Verschneite Fichten unter dem Sternenhimmel an der Oberen Firstalm in der Mondnacht vom 22. Dezember 2026')],
+         foto='Fatih Özhan'),
     dict(datum='20.12.2026', tag='So.',
          text='Abends gegen 22:30 Uhr: Bänke und Bäume frisch eingeschneit. Das Licht am Hang gegenüber ist eine Pistenraupe, die drüben am Stümpfling die Skipiste präpariert.',
          bilder=[('alm-notiz-2026-12-20-terrasse', 738, 1600, [400], 'Frisch eingeschneite Bierbänke vor der beleuchteten Oberen Firstalm am späten Abend, 20. Dezember 2026'),
@@ -50,7 +55,7 @@ def kasten(anker_id='alm-notiz'):
     aelter = ''.join(f'<li style="margin:4px 0;"><strong>{a["tag"]} {a["datum"]}:</strong> {a["text"]}</li>' for a in NOTIZEN[1:4])
     return (f'<div id="{anker_id}" role="region" aria-label="Heute an der Alm" style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;margin:0 0 18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));">'
             f'{bilder}'
-            f'<div style="padding:14px 16px;"><div style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;">Heute an der Alm · beobachtet</div>'
+            f'<div style="padding:14px 16px;"><div style="font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;">An der Alm beobachtet</div>'
             f'<h2 style="margin:4px 0 6px;font-size:1.15rem;color:#14532d;">{n["tag"]}, {n["datum"]} – Obere Firstalm (1.375 m)</h2>'
             f'<p style="margin:0 0 8px;line-height:1.55;">{n["text"]}</p>'
             f'<p style="margin:0;font-size:.78rem;color:#64748b;">Foto: {n["foto"]} · Beobachtung vor Ort, keine Messung.</p>'
@@ -65,6 +70,6 @@ def kachel():
     n = NOTIZEN[0]
     return (f'<a href="/content/winter/index.html#alm-notiz" style="display:grid;grid-template-columns:120px 1fr;gap:0;background:#fff;border:1px solid #cbd5e1;border-radius:14px;overflow:hidden;text-decoration:none;color:#0f2942;">'
             f'<div style="height:100%;min-height:110px;">{_img(n["bilder"][0], "120px", "width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block;")}</div>'
-            f'<div style="padding:10px 14px;"><div style="font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;">Heute an der Alm · {n["tag"]} {n["datum"]}</div>'
+            f'<div style="padding:10px 14px;"><div style="font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#64748b;">An der Alm · {n["tag"]} {n["datum"]}</div>'
             f'<p style="margin:4px 0 0;font-size:.93rem;line-height:1.45;">{n["text"]}</p>'
             f'<p style="margin:4px 0 0;font-size:.76rem;color:#64748b;">Foto: {n["foto"]}</p></div></a>')
