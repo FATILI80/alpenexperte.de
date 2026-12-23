@@ -18,3 +18,4 @@ def main():
 if __name__ == "__main__":
     main()
     import sys as _s, os as _o; _s.path.insert(0, _o.path.dirname(_o.path.abspath(__file__))); import navi_inject; navi_inject.main()
+    import farben_inject; farben_inject.main()
