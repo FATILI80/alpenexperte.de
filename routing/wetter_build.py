@@ -4,7 +4,28 @@ verifizierte Webcams, Lawinenlage und offizielle Wetterdienste. Kopf/Fuß von re
 import re, html
 SRC, F = 'restaurants.html', 'wetter-webcams.html'
 E = lambda t: html.escape(t, quote=False)
-H2 = lambda i, t: f'<h2 id="{i}" style="color:#14532d;margin:34px 0 8px;scroll-margin-top:140px;">{t}</h2>'
+# Jede Rubrik hat eine eigene Farbe (23.12.2026), damit man die Bereiche auseinanderhält
+FARBE = {'gemessen': '#0f766e', 'live': '#1d4ed8', 'neuschnee': '#0369a1', 'schnee': '#0369a1', 'webcams': '#7c3aed',
+         'langzeit': '#475569', 'dienste': '#c2410c', 'tipps': '#15803d', 'foehn': '#b45309'}
+H2 = lambda i, t: (f'<h2 id="{i}" style="color:#fff;background:{FARBE.get(i, "#14532d")};margin:38px 0 10px;padding:10px 14px;border-radius:12px;'
+                   f'font-size:1.25rem;line-height:1.3;scroll-margin-top:140px;">{t}</h2>')
+MINI = {'Obere Firstalm – Blick zur Brecherspitz': 'obere-firstalm-schnee-nov-2026.webp', 'Obere Firstalm – Terrasse': 'obere-firstalm-terrasse-400.webp',
+        'Untere Firstalm – Nordhanglift': 'untere-firstalm.webp', 'Schliersee – Café Milchhäusl': 'cafe-milchhaeusl-schliersee-400.webp',
+        'Mondscheinrodeln Obere Firstalm': 'obere-firstalm-400.webp'}
+def faerben(karten, c, sym):
+    aus = []
+    for k in karten:
+        k = (k.replace('background:#fff;border:1px solid #2e7d32;border-radius:12px', f'background:{c}0f;border:1px solid {c}66;border-left:7px solid {c};border-radius:12px')
+              .replace('background:#fff;border:2px solid #c2410c;border-radius:12px', f'background:{c}0f;border:2px solid {c};border-left:7px solid {c};border-radius:12px')
+              .replace('color:#1d4ed8;font-weight:700;">', f'color:{c};font-weight:800;text-transform:uppercase;letter-spacing:.03em;">', 1))
+        titel = html.unescape(re.search(r'<h3[^>]*>(.*?)</h3>', k).group(1))
+        bild = MINI.get(titel)
+        mini = (f'<img src="/images/{bild}" alt="" loading="lazy" style="width:64px;height:64px;object-fit:cover;border-radius:10px;flex:none;">' if bild else
+                f'<div aria-hidden="true" style="width:64px;height:64px;border-radius:10px;flex:none;background:{c};display:flex;align-items:center;justify-content:center;font-size:1.9rem;">{sym}</div>')
+        i = k.index('>') + 1
+        k = k[:i] + '<div style="display:flex;gap:12px;align-items:flex-start;">' + mini + '<div style="min-width:0;">' + k[i:-len('</div>')] + '</div></div></div>'
+        aus.append(k)
+    return aus
 P = lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 GRID = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;">'
 def box(titel, kopf, text, url, link='Webcam öffnen →', top=False):
@@ -39,6 +60,7 @@ DIENSTE = [
  box('Messstationen & Schneehöhen', 'bergfex', 'Aktuelle Temperaturen der Stationen Spitzingsee und Brecherspitze direkt neben der Firstalm-Webcam.', 'https://www.bergfex.com/sommer/schliersee-neuhaus-spitzingsee/webcams/c17608/', 'Stationen öffnen →'),
 ]
 
+CAMS = faerben(CAMS, FARBE['webcams'], '📹'); SCHNEE = faerben(SCHNEE, FARBE['schnee'], '❄️'); DIENSTE = faerben(DIENSTE, FARBE['dienste'], '⚠️')
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Wetter &amp; Webcams</span></nav>',
      '<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">⛅ Wetter, Webcams &amp; Lawinenlage am Spitzingsee</h1>'
