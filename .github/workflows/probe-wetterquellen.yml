@@ -7,13 +7,12 @@ permissions:
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q numpy netCDF4
-      - run: python3 scripts/probe_wetter5.py probe-ergebnis
+      - run: node scripts/lauf_wetter.js probe-ergebnis/api
       - run: |
           git config user.name "alpenexperte-bot"
           git config user.email "alpenexperte-bot@users.noreply.github.com"
           git add -f probe-ergebnis
-          git commit -q -m "Quellentest 5: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
+          git commit -q -m "Testlauf Wetter-Baustein: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
