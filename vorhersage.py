@@ -16,7 +16,7 @@ NWP = 'https://opendata.dwd.de/weather/nwp/v1/m/'
 MOS = 'https://opendata.dwd.de/weather/local_forecasts/mos/MOSMIX_L/single_stations/{0}/kml/MOSMIX_L_LATEST_{0}.kmz'
 UVD = 'https://opendata.dwd.de/climate_environment/health/forecasts/'
 UTC = dt.timezone.utc
-VERSION = 1
+VERSION = 2
 
 def hole(u, n=3):
     for i in range(n):
@@ -38,7 +38,8 @@ def werte(b):
 
 GITTER = {}
 def gitter(modell, lauf):
-    """Je Vorhersagepunkt der nächste Gitterpunkt: Index, Höhe im Modell, Abstand"""
+    """Je Vorhersagepunkt der passende Gitterpunkt (nah und auf ähnlicher Höhe: 100 m Höhenunterschied zählen wie 0,7 km Abstand):
+    Index, Höhe im Modell, Abstand, Nachbarn im Umkreis von 5 km (nur ICON-D2)"""
     if modell in GITTER: return GITTER[modell]
     F = {}
     for p in ('CLAT', 'CLON', 'HSURF'):
@@ -49,7 +50,8 @@ def gitter(modell, lauf):
     aus = {}
     for p in PUNKTE:
         d = np.hypot((la - p['lat']) * 111.2, (lo - p['lon']) * 111.2 * math.cos(math.radians(p['lat'])))
-        i = int(np.nanargmin(d)); aus[p['id']] = (i, round(float(F['HSURF'][i])), round(float(d[i]), 1))
+        i = int(np.nanargmin(d + (0 if p['h'] is None else 0.7 * np.abs(F['HSURF'] - p['h']) / 100)))
+        aus[p['id']] = (i, round(float(F['HSURF'][i])), round(float(d[i]), 1), np.flatnonzero(d <= 5) if modell == 'icon-d2' else np.array([i]))
     GITTER[modell] = aus; return aus
 
 def vollstaendig(modell, lauf, felder, letzte):
@@ -70,8 +72,12 @@ def lade(modell, lauf, felder, stunden, pfad='{p}/r/{l}/s/'):
         for (p, k, h), b in x.map(eins, auf):
             if b is None: fehl.append((p, h)); continue
             v = werte(b)
-            for q, (i, _, _) in g.items():
+            for q, (i, _, _, nb) in g.items():
                 w = float(v[i]); aus[p][q][k] = None if math.isnan(w) else w
+                # Niederschlag: Mittel im 5-km-Umkreis. Ein einzelner 2-km-Punkt liegt leicht im Windschatten (Alm am 23.12.2026: 20 statt 35 mm).
+                if p == 'TOT_PREC': aus.setdefault('RR5', {r: [None] * len(stunden) for r in g})[q][k] = float(np.nanmean(v[nb]))
+                # Gewitter zählt, wenn es an irgendeinem Punkt im Umkreis blitzt
+                if p == 'WW' and len(nb) > 1 and np.nanmax(v[nb]) >= 95: aus[p][q][k] = 95.0
     ohne0 = [f for f in fehl if f[1] != 0]
     if len(ohne0) > 5: raise RuntimeError(f'{modell} {lauf}: {len(ohne0)} Dateien fehlen, z. B. {ohne0[:3]}')
     if ohne0: print('  fehlend:', ohne0)
@@ -102,8 +108,8 @@ def stundenwerte(R, lauf, stunden, g, ziel=None):
             def d(f):
                 a, b = W[f][k - 1] if h0 else 0, W[f][k]
                 return None if a is None or b is None else max(0.0, b - a)
-            rr = d('TOT_PREC'); teile = [d(f) for f in ('SNOW_GSP', 'GRAU_GSP', 'SNOW_CON') if f in W]
-            sn = None if rr is None or None in teile else min(rr, sum(teile))
+            rp, rr = d('TOT_PREC'), d('RR5'); teile = [d(f) for f in ('SNOW_GSP', 'GRAU_GSP', 'SNOW_CON') if f in W]
+            anteil = None if rp is None or None in teile or rp < 0.05 else min(1, sum(teile) / rp)   # Schneeanteil am eigenen Punkt
             a, b = W['ASWDIR_S'][k - 1] if h0 else 0, W['ASWDIR_S'][k]
             strahl = None if a is None or b is None else max(0.0, (b * h1 - a * h0) / n)   # Mittel seit Laufbeginn -> Mittel im Schritt
             for j in range(1, n + 1):
@@ -123,9 +129,9 @@ def stundenwerte(R, lauf, stunden, g, ziel=None):
                 if strahl is not None:
                     e = sonnenhoehe(t - dt.timedelta(minutes=30), p['lat'], p['lon'])
                     s = 60 if e > 0.05 and strahl / e > 120 else 0      # WMO: Sonnenschein ab 120 W/m² direkt
-                r1, s1 = (None if rr is None else rr / n), (None if sn is None else sn / n)
-                # Liegt der echte Ort deutlich höher/tiefer als der Modellpunkt, Schneeanteil aus der Schneefallgrenze (±100 m)
-                if r1 is not None and p.get('h') and abs(p['h'] - H) > 100: s1 = r1 * min(1, max(0, (p['h'] - (sl - 100)) / 200))
+                r1 = None if rr is None else rr / n; s1 = None
+                # Schneeanteil: vom Modellpunkt, oder aus der Schneefallgrenze (±100 m), wenn der echte Ort deutlich höher/tiefer liegt
+                if r1 is not None: s1 = r1 * (anteil if anteil is not None and abs((p.get('h') or H) - H) <= 100 else min(1, max(0, ((p.get('h') or H) - (sl - 100)) / 200)))
                 reihe[int(t.timestamp() // 3600)] = dict(
                     t=None if T is None else round(T - 273.15 + (H - zh) * 0.0065, 2), td=None if Td is None else round(Td - 273.15 + (H - zh) * 0.0065, 2),
                     rr=None if r1 is None else round(r1, 2), sn=None if s1 is None else round(s1, 2), sh=None if m('H_SNOW') is None else round(m('H_SNOW'), 3),
