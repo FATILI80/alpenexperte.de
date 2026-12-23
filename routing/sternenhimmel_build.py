@@ -675,7 +675,7 @@ _html.append('<style>details.kapitel>summary::-webkit-details-marker{display:non
              'var k=document.getElementById("k-alle");if(k)k.addEventListener("click",function(){var ds=document.querySelectorAll("details.kapitel"),zu=[].some.call(ds,function(d){return!d.open});'
              '[].forEach.call(ds,function(d){d.open=zu;});k.textContent=zu?"Alle Kapitel zuklappen":"Alle Kapitel aufklappen";});'
              'window.addEventListener("beforeprint",function(){[].forEach.call(document.querySelectorAll("details.kapitel"),function(d){d.open=true;});});'
-             'if(location.hash)oeffne(location.hash);})();</script>')
+             'if(location.hash){oeffne(location.hash);var bew=0;["touchstart","wheel","keydown","mousedown"].forEach(function(e){addEventListener(e,function(){bew=1},{passive:true,once:true})});addEventListener("load",function(){[400,1500].forEach(function(ms){setTimeout(function(){if(!bew)oeffne(location.hash)},ms)})});}})();</script>')
 b = _html
 KNAV = [(k[0], k[1].replace('&amp;', '&')) for k in KAPITEL]
 
