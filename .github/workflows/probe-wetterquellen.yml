@@ -10,9 +10,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/probe_wetter2.py probe-ergebnis
+      - run: pip install -q numpy netCDF4 pypdf
+      - run: python3 scripts/probe_wetter3.py probe-ergebnis
       - run: |
           git config user.name "alpenexperte-bot"
           git config user.email "alpenexperte-bot@users.noreply.github.com"
           git add -f probe-ergebnis
-          git commit -q -m "Quellentest: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
+          git commit -q -m "Quellentest 3: Ergebnisse" && git push -q origin HEAD:probe-wetterquellen
