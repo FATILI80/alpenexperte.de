@@ -163,18 +163,36 @@ NEU = [('23.12.2026', '/wetter-webcams.html#webcams', 'Mehr Farbe: jede Rubrik h
        ('10.12.2026', '/content/sicherheit/index.html#notfall-karte', 'Notfall-Kärtchen zum Ausdrucken'),
        ('10.12.2026', '/bildnachweis.html', 'Bildnachweis: alle Fotos mit Quelle und Lizenz'),
        ('9.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel: Sternkarte mit Handy-Modus, Meteor-Kalender, Mondphasen, Kamera-Rechner und eigene Nachtfotos')]
+# Mini-Bilder für „Neu auf der Seite“ (23.12.2026, Fatihs Wunsch); ohne eigenes Bild ein Symbol
+NEU_BILD = {'/#highlights': 'sonnwendjoch-firstalm-2026-12-900.webp', '/content/gravel/touren/f09.html#flug3d': 'neu-3d-flug-f09.webp',
+            '/content/winter/index.html#alm-notiz': 'alm-notiz-2026-12-22-sterne-400.webp', '/content/sternenhimmel/index.html': 'sternennacht-firstalm-2026-12-22-900.webp'}
+NEU_SYM = [('farbe', '🎨'), ('lawin', '⚠️'), ('notfall', '🆘'), ('satellit', '🛰️'), ('iss', '🛰️'), ('stern', '🌌'), ('nacht', '🌙'), ('mond', '🌙'),
+           ('rodel', '🛷'), ('schnee', '❄️'), ('winter', '❄️'), ('eis', '🧊'), ('wetter', '⛅'), ('gewitter', '⛈️'), ('gravel', '🚴'), ('mtb', '🚵'),
+           ('wander', '🥾'), ('tour', '🥾'), ('hütte', '🏠'), ('kind', '🧒'), ('familie', '🧒'), ('wald', '🌲'), ('see', '🌊'), ('natur', '🌿'),
+           ('foto', '📸'), ('bild', '📸'), ('karte', '🗺️'), ('geschichte', '📜'), ('licht', '💡'), ('suche', '🔎'), ('kompass', '🧭')]
+def _neu_li(d, u, t):
+    import re as _re
+    b = NEU_BILD.get(u)
+    if b:
+        mini = f'<img src="/images/{b}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none;">'
+    else:
+        tl = t.lower()
+        sym = next((e for w, e in NEU_SYM if w in tl), '🆕')
+        mini = f'<span aria-hidden="true" style="width:56px;height:56px;border-radius:10px;flex:none;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">{sym}</span>'
+    return (f'<li style="padding:9px 12px;border-top:1px solid #f1f5f9;display:flex;gap:12px;align-items:center;">{mini}<div style="min-width:0;">'
+            f'<span style="display:block;color:#6b7280;font-size:.8rem;">{d}</span>'
+            f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></div></li>')
+NEU_QUELLE = '<p style="margin:6px 2px 0;font-size:.72rem;color:#64748b;">Vorschaubild 3D: Gelände Mapterhorn (Bayerische Vermessungsverwaltung, CC BY 4.0), Strecke © OpenStreetMap-Mitwirkende. Fotos: Fatih Özhan.</p>'
 teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Neu auf der Seite')
              + '<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
-             + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'
-                       f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU[:8])
-             + '</ul><p style="margin:10px 0 0;"><a href="/neuigkeiten.html" style="color:#14532d;font-weight:700;">Alle Neuigkeiten →</a></p></section>')
+             + ''.join(_neu_li(d, u, t) for d, u, t in NEU[:8])
+             + '</ul>' + NEU_QUELLE + '<p style="margin:10px 0 0;"><a href="/neuigkeiten.html" style="color:#14532d;font-weight:700;">Alle Neuigkeiten →</a></p></section>')
 
 # Volle Liste auf eigener Seite (19.12.2026, von Fatih freigegeben: Startseite zeigt nur die 8 neuesten)
 def _neuigkeiten_seite():
     from kern import seite as _seite
     _ul = ('<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
-           + ''.join(f'<li style="padding:9px 14px;border-top:1px solid #f1f5f9;"><span style="display:inline-block;min-width:92px;color:#6b7280;font-size:.86rem;">{d}</span>'
-                     f'<a href="{u}" style="color:#14532d;font-weight:600;">{t.replace("&", "&amp;")}</a></li>' for d, u, t in NEU) + '</ul>')
+           + ''.join(_neu_li(d, u, t) for d, u, t in NEU) + '</ul>' + NEU_QUELLE)
     _seite('neuigkeiten.html', 'Neu auf alpenexperte.de', '🆕 Neu auf der Seite',
            'Alle neuen und überarbeiteten Seiten der letzten Wochen, das Neueste oben.', '',
            [('liste', '🆕 Liste')], '<section id="liste">' + _ul + '</section>',
