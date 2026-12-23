@@ -1,0 +1,9 @@
+firstalm 200 1943 ms 16287 public, s-maxage=1200, stale-while-revalidate=7200 ok
+vier 200 2306 ms 62782 public, s-maxage=1200, stale-while-revalidate=7200 ok
+drei 200 2023 ms 47037 public, s-maxage=1200, stale-while-revalidate=7200 ok
+foehn 200 1142 ms 30250 public, s-maxage=1200, stale-while-revalidate=7200 ok
+regen 200 1722 ms 31435 public, s-maxage=1200, stale-while-revalidate=7200 ok
+rotwand 200 971 ms 15789 public, s-maxage=1200, stale-while-revalidate=7200 ok
+schliersee 200 927 ms 15556 public, s-maxage=1200, stale-while-revalidate=7200 ok
+spitzingsee 200 1902 ms 15552 public, s-maxage=1200, stale-while-revalidate=7200 ok
+r23 200 1239 ms 15687 public, s-maxage=1200, stale-while-revalidate=7200 ok
