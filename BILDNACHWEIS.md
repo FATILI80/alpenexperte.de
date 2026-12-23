@@ -156,3 +156,8 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | klettern-klettersteig.jpg | Absamer Klettersteig 01.jpg – Simon Legner (User:simon04), Wikimedia Commons (https://commons.wikimedia.org/wiki/File:Absamer_Klettersteig_01.jpg), verkleinert | CC BY-SA 4.0 |
 | nordic-walking.jpg | A man doing Isometric walking.jpg – Vlad Kozh (Wikimedia Commons) | CC0 |
 | neu-3d-flug-f09.webp | Ausschnitt eigener Bildschirmaufnahme der 3D-Ansicht – Gelände: Mapterhorn (Bayerische Vermessungsverwaltung, CC BY 4.0; Copernicus GLO-30), Strecke © OpenStreetMap-Mitwirkende (ODbL) | CC BY 4.0 / ODbL |
+| postkarte-mondnacht-baenke.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
+| postkarte-mondnacht-baenke-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
+| postkarte-schneemaenner-sternennacht.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
+| postkarte-schneemaenner-sternennacht-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
+| nebelmeer-mondnacht-firstalm-2026-12-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
