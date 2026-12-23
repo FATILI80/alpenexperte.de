@@ -1,0 +1,130 @@
+[
+{
+"id": "schliersee",
+"name": "Schliersee",
+"lat": 47.7363,
+"lon": 11.8597,
+"h": 784,
+"mosmix": "K4181"
+},
+{
+"id": "firstalm",
+"name": "Obere Firstalm",
+"lat": 47.6701,
+"lon": 11.854,
+"h": 1375,
+"mosmix": "P966"
+},
+{
+"id": "spitzingsee",
+"name": "Spitzingsee",
+"lat": 47.662,
+"lon": 11.8906,
+"h": 1100,
+"mosmix": "Z932"
+},
+{
+"id": "brecherspitz",
+"name": "Brecherspitz",
+"lat": 47.68,
+"lon": 11.87,
+"h": 1625,
+"mosmix": "Z931"
+},
+{
+"id": "rotwand",
+"name": "Rotwand",
+"lat": 47.6514,
+"lon": 11.9314,
+"h": 1884,
+"mosmix": null
+},
+{
+"id": "bozen",
+"name": "Bozen",
+"lat": 46.4983,
+"lon": 11.3548,
+"h": 262,
+"mosmix": null
+},
+{
+"id": "innsbruck",
+"name": "Innsbruck",
+"lat": 47.2692,
+"lon": 11.4041,
+"h": 574,
+"mosmix": null
+},
+{
+"id": "gg-at-02",
+"name": "Höchster Punkt GG-AT-02",
+"lat": 47.5645,
+"lon": 12.0908,
+"h": null,
+"mosmix": null
+},
+{
+"id": "gg-it-01",
+"name": "Höchster Punkt GG-IT-01",
+"lat": 46.3241,
+"lon": 12.0955,
+"h": null,
+"mosmix": null
+},
+{
+"id": "gg-it-02",
+"name": "Höchster Punkt GG-IT-02",
+"lat": 46.8411,
+"lon": 11.2908,
+"h": null,
+"mosmix": null
+},
+{
+"id": "gg-it-03",
+"name": "Höchster Punkt GG-IT-03",
+"lat": 46.6282,
+"lon": 11.2833,
+"h": null,
+"mosmix": null
+},
+{
+"id": "gg-it-04",
+"name": "Höchster Punkt GG-IT-04",
+"lat": 46.9652,
+"lon": 11.3233,
+"h": null,
+"mosmix": null
+},
+{
+"id": "r42",
+"name": "Höchster Punkt R42",
+"lat": 47.6641,
+"lon": 11.5246,
+"h": null,
+"mosmix": null
+},
+{
+"id": "r45",
+"name": "Höchster Punkt R45",
+"lat": 47.6643,
+"lon": 11.7953,
+"h": null,
+"mosmix": null
+},
+{
+"id": "r49",
+"name": "Höchster Punkt R49",
+"lat": 47.6499,
+"lon": 11.4676,
+"h": null,
+"mosmix": null
+},
+{
+"id": "m22",
+"name": "Höchster Punkt M22",
+"lat": 47.602,
+"lon": 11.8549,
+"h": null,
+"mosmix": null
+}
+]
