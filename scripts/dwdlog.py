@@ -1,5 +1,5 @@
-"""Stündliches Zweit-Protokoll (dwdlog.csv): DWD-Vorhersage (MOSMIX über brightsky.dev) und Open-Meteo für die Messpunkte,
-damit sich beide Modelle fair gegen die Messung vergleichen lassen. Temperatur gemessen wird an der LWD-Station Brecherspitz (ca. 1.625 m),
+"""Stündliches Zweit-Protokoll (dwdlog.csv): DWD-Vorhersage (MOSMIX über brightsky.dev) für die Messpunkte.
+Die Spalten om_* (Open-Meteo) bleiben seit 23.12.2026 leer; das ICON-D2-Modell steht in modelllog.csv. Temperatur gemessen wird an der LWD-Station Brecherspitz (ca. 1.625 m),
 die Schneehöhe an Spitzingsee Freiland (1.100 m); Niederschlag an der DWD-Station 04617 Obere Firstalm."""
 import csv, json, os, sys, urllib.request, datetime as dt
 DATEI = sys.argv[1] if len(sys.argv) > 1 else 'dwdlog.csv'
@@ -26,16 +26,6 @@ try:
     w = [x for x in d.get('weather', []) if x.get('precipitation') is not None]
     z['mess_firstalm_nied_1h'] = w[-1]['precipitation'] if w else ''
 except Exception as e: print('Station', e)
-# Open-Meteo an denselben Punkten (jetzt und +24 h)
-try:
-    O = [('brecherspitze', 47.68, 11.87, 1625), ('firstalm', 47.6701, 11.854, 1375)]
-    d = hole('https://api.open-meteo.com/v1/forecast?latitude=' + ','.join(str(o[1]) for o in O) + '&longitude=' + ','.join(str(o[2]) for o in O)
-             + '&elevation=' + ','.join(str(o[3]) for o in O) + '&hourly=temperature_2m,precipitation&past_hours=1&forecast_hours=26&timezone=GMT')
-    for (n, *_), o in zip(O, d if isinstance(d, list) else [d]):
-        h = o['hourly']; i = h['time'].index(jetzt.strftime('%Y-%m-%dT%H:%M'))
-        z[f'om_{n}_temp'] = h['temperature_2m'][i]; z[f'om_{n}_temp_24h'] = h['temperature_2m'][i + 24]
-        if n == 'firstalm': z['om_firstalm_nied_1h'] = h['precipitation'][i]
-except Exception as e: print('Open-Meteo', e)
 # Messung Temperatur Brecherspitz
 try:
     m = hole('https://alpenexperte.de/api/brecherspitz'); v = (m.get('temperatur') or [None])[0]

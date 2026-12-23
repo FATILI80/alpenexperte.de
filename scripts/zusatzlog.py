@@ -3,9 +3,9 @@ inversion.csv – stündlich gemessene Temperatur Spitzingsee Freiland (1.100 m)
                Zeiten wie auf gkd.bayern.de (MEZ). Fehlende Stunden der letzten Tage werden nachgetragen.
 lawine.csv    – Gefahrenstufe des Lawinenwarndienstes Bayern für die Region DE-BY-42 (Bayerische Voralpen Mitte), ein Eintrag pro Tag,
                aus den EAWS-Lageberichten (static.avalanche.report); nur abgeschlossene Tage, fehlende seit 1. November werden nachgetragen.
-sonne.csv     – Sonnenscheindauer pro Tag aus dem Wettermodell (Open-Meteo, sunshine_duration) für Obere Firstalm und Spitzingsee.
-               Modellwert, keine Messung; Bergschatten ist nicht berücksichtigt. Nur abgeschlossene Tage, die letzten 7 Tage werden nachgetragen (seit 21.12.2026).
-staub.csv     – (23.12.2026 kurz aufgezeichnet, sofort wieder angehalten: Open-Meteo gilt für diese Seite als kommerzielle Nutzung.)
+sonne.csv     – Sonnenscheindauer pro Tag aus dem Wettermodell (bis 23.12.2026 Open-Meteo, seitdem DWD ICON-D2) für Obere Firstalm und Spitzingsee.
+               Modellwert, keine Messung; Bergschatten ist nicht berücksichtigt. Nur abgeschlossene Tage, fehlende der letzten Tage werden nachgetragen (seit 21.12.2026).
+staub.csv     – Saharastaub an der Oberen Firstalm aus dem DWD-Staubmodell ICON-ART-EU (seit 23.12.2026), je Tag: Höchstwert am Boden, optische Dicke, mit Niederschlag ausgewaschen.
 Aufruf: python3 zusatzlog.py <ordner>"""
 import csv, json, os, sys, urllib.request, datetime as dt
 ORDNER = sys.argv[1] if len(sys.argv) > 1 else '.'
@@ -74,21 +74,29 @@ try:
     print('Beobachtungen gesichert:', len(L or []))
 except Exception as e: print('Beobachtungen fehlgeschlagen:', e)
 
-# 4) Sonnenscheindauer pro Tag (Modell, keine Messung)
+# 4) Sonnenscheindauer pro Tag (Modell, keine Messung) und 5) Saharastaub, beides aus unserer DWD-Auswertung (vorhersage.py)
 try:
-    datei = os.path.join(ORDNER, 'sonne.csv'); da = vorhanden(datei, 'datum')
-    url = ('https://api.open-meteo.com/v1/forecast?latitude=47.6701,47.6620&longitude=11.8540,11.8906&elevation=1375,1100'
-           '&daily=sunshine_duration,daylight_duration&past_days=7&forecast_days=1&timezone=Europe%2FBerlin')
-    d = hole(url); fa, see = d[0]['daily'], d[1]['daily']
-    heute = dt.datetime.now(dt.timezone(dt.timedelta(hours=1))).date().isoformat()
+    import math
+    v = hole('https://raw.githubusercontent.com/FATILI80/alpenexperte.de/vorhersage/vorhersage.json')
+    MEZ = dt.timezone(dt.timedelta(hours=1)); tag_von = lambda t: dt.datetime.fromtimestamp(t * 3600, MEZ).date().isoformat()
+    heute = dt.datetime.now(MEZ).date().isoformat()
+    datei = os.path.join(ORDNER, 'sonne.csv'); da = vorhanden(datei, 'datum'); S = {}
+    for ort in ('firstalm', 'spitzingsee'):
+        for i, x in enumerate(v['punkte'][ort]['so']):
+            if x is not None: S.setdefault(tag_von(v['t0'] + i), {}).setdefault(ort, []).append(x)
     neu = []
-    for i, tag in enumerate(fa['time']):
-        if tag >= heute or tag in da: continue
-        sf, ss, tl = fa['sunshine_duration'][i], see['sunshine_duration'][i], fa['daylight_duration'][i]
-        if sf is None or ss is None: continue
-        neu.append({'datum': tag, 'firstalm_sonne_h': round(sf / 3600, 1), 'spitzingsee_sonne_h': round(ss / 3600, 1),
-                    'tageslaenge_h': round(tl / 3600, 1) if tl is not None else '', 'quelle': 'Open-Meteo Modell'})
-    anhaengen(datei, ['datum', 'firstalm_sonne_h', 'spitzingsee_sonne_h', 'tageslaenge_h', 'quelle'], neu)
-    print('Sonne: neue Tage', len(neu))
-except Exception as e: print('Sonne fehlgeschlagen:', e)
-
+    for tag, o in sorted(S.items()):
+        if tag >= heute or tag in da or any(len(o.get(k, [])) < 24 for k in ('firstalm', 'spitzingsee')): continue
+        n = dt.date.fromisoformat(tag).timetuple().tm_yday; dek = math.radians(-23.44) * math.cos(2 * math.pi * (n + 10) / 365.25)
+        tl = 24 / math.pi * math.acos(max(-1, min(1, (math.sin(math.radians(-0.833)) - math.sin(math.radians(47.67)) * math.sin(dek)) / (math.cos(math.radians(47.67)) * math.cos(dek)))))
+        neu.append({'datum': tag, 'firstalm_sonne_h': round(sum(o['firstalm']) / 60, 1), 'spitzingsee_sonne_h': round(sum(o['spitzingsee']) / 60, 1), 'tageslaenge_h': round(tl, 1), 'quelle': 'DWD ICON-D2 Modell'})
+    anhaengen(datei, ['datum', 'firstalm_sonne_h', 'spitzingsee_sonne_h', 'tageslaenge_h', 'quelle'], neu); print('Sonne: neue Tage', len(neu))
+    st = v.get('staub')
+    if st:   # je Modell-Lauf (00 UTC) eine Zeile: Höchstwerte der ersten 24 Stunden
+        datei = os.path.join(ORDNER, 'staub.csv'); da = vorhanden(datei, 'datum') if os.path.exists(datei) and 'aod_max' in open(datei).readline() else None
+        if da is None: os.path.exists(datei) and os.rename(datei, datei + '.alt'); da = set()
+        tag = st['lauf'][:10]
+        if tag not in da:
+            anhaengen(datei, ['datum', 'boden_max_ug_m3', 'aod_max', 'nass_24h_mg_m2', 'quelle'], [{'datum': tag, 'boden_max_ug_m3': max(x or 0 for x in st['boden_ug'][:9]), 'aod_max': max(x or 0 for x in st['aod'][:9]), 'nass_24h_mg_m2': st['nass_mg_summe'][8], 'quelle': 'DWD ICON-ART-EU'}])
+            print('Staub: neuer Tag', tag)
+except Exception as e: print('Sonne/Staub fehlgeschlagen:', e)

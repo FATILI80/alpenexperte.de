@@ -1,0 +1,43 @@
+name: Vorhersage aus DWD-Modelldaten
+# Holt neue Läufe von ICON-D2/ICON-EU/MOSMIX/ICON-ART beim Deutschen Wetterdienst und legt die Werte für unsere Punkte
+# als vorhersage.json im Branch "vorhersage" ab (immer nur ein Commit). /api/wetter liest diese Datei.
+# Wie beim Messlog: ein Lauf bleibt knapp 6 Stunden aktiv, sieht alle 40 Minuten nach und startet danach seinen Nachfolger.
+on:
+  schedule:
+    - cron: '50 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: vorhersage
+  cancel-in-progress: false
+jobs:
+  rechnen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: main
+          sparse-checkout: scripts
+      - run: pip install --quiet eccodes numpy
+      - name: Branch vorhersage holen oder anlegen
+        run: |
+          URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git clone --quiet --depth 1 --branch vorhersage "$URL" daten || (mkdir daten && cd daten && git init -q -b vorhersage && git remote add origin "$URL")
+          cd daten && git config user.name "vorhersage-bot" && git config user.email "vorhersage-bot@users.noreply.github.com"
+      - name: Vorhersage laufend erneuern (bis ca. 5 h 40 min)
+        run: |
+          ENDE=$((SECONDS + 20000))
+          while true; do
+            python3 -u main/scripts/vorhersage.py daten || echo "Fehlgeschlagen, nächster Versuch später"
+            (cd daten && git checkout -q --orphan neu && git add -A && git commit -q -m "Vorhersage $(date -u +%FT%H:%M)" && git branch -M neu vorhersage && git push -q -f origin vorhersage) || echo "Speichern fehlgeschlagen"
+            [ $((SECONDS + 2400)) -gt $ENDE ] && break
+            sleep 2400
+          done
+      - name: Nächsten Lauf starten
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run vorhersage.yml --repo ${{ github.repository }} --ref main

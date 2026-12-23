@@ -1,5 +1,6 @@
-"""Stündliches Protokoll: Wettermodell (Open-Meteo) gegen Messung (LfU, über /api/brecherspitz).
-Hängt eine Zeile an messlog.csv an. Läuft per GitHub Actions auf dem Branch 'messlog'."""
+"""Stündliches Protokoll: Messung (LfU, über /api/brecherspitz) nach messlog.csv und dazu unsere Vorhersage aus DWD-Modelldaten nach modelllog.csv.
+Bis 23.12.2026 stand das Modell (Open-Meteo) direkt in messlog.csv; diese Spalten bleiben seitdem leer.
+Hängt je eine Zeile an. Läuft per GitHub Actions auf dem Branch 'messlog'."""
 import csv, json, os, sys, urllib.request, datetime as dt
 
 DATEI = sys.argv[1] if len(sys.argv) > 1 else 'messlog.csv'
@@ -28,24 +29,22 @@ try:
 except Exception as e:
     print('Messung fehlgeschlagen:', e)
 
-# Modell: Station Spitzingsee Freiland (1.100 m) und Obere Firstalm (1.375 m)
-ORTE = [('spitzingsee', 47.6620, 11.8906, 1100), ('firstalm', 47.6701, 11.8540, 1375)]
-url = ('https://api.open-meteo.com/v1/forecast?latitude=' + ','.join(str(o[1]) for o in ORTE)
-       + '&longitude=' + ','.join(str(o[2]) for o in ORTE)
-       + '&elevation=' + ','.join(str(o[3]) for o in ORTE)
-       + '&hourly=snowfall,precipitation,temperature_2m,snow_depth&past_hours=3&forecast_hours=25&timezone=GMT')
+# Modell: unsere Vorhersage aus ICON-D2 (Branch "vorhersage", siehe vorhersage.py) -> eigene Datei modelllog.csv
 try:
-    d = hole(url)
-    d = d if isinstance(d, list) else [d]
-    ziel = jetzt.strftime('%Y-%m-%dT%H:%M')
-    for (name, *_), o in zip(ORTE, d):
-        h = o['hourly']; i = h['time'].index(ziel)
-        zeile[f'{name}_modell_schnee_letzte_std_cm'] = h['snowfall'][i]
-        zeile[f'{name}_modell_niederschlag_letzte_std_mm'] = h['precipitation'][i]
-        zeile[f'{name}_modell_temp'] = h['temperature_2m'][i]
-        sd = h['snow_depth'][i]
-        zeile[f'{name}_modell_schneehoehe_cm'] = round(sd * 100) if sd is not None else ''
-        zeile[f'{name}_modell_neuschnee_24h_cm'] = round(sum(x or 0 for x in h['snowfall'][i + 1:i + 25]), 1)
+    v = hole('https://raw.githubusercontent.com/FATILI80/alpenexperte.de/vorhersage/vorhersage.json')
+    i = int(jetzt.timestamp() // 3600) - v['t0']; m = {'abruf_utc': zeile['abruf_utc'], 'lauf_utc': v['laeufe']['icon_d2']}
+    for ort, h in (('spitzingsee', 1100), ('firstalm', 1375), ('brecherspitz', 1625)):
+        p = v['punkte'][ort]; k = (p['modellhoehe'] - h) * 0.0065
+        t = lambda j: '' if p['t'][j] is None else round(p['t'][j] + k, 1)
+        summe = lambda f: round(sum(x or 0 for x in p[f][i + 1:i + 25]), 1)
+        m.update({f'{ort}_temp': t(i), f'{ort}_temp_24h': t(i + 24), f'{ort}_nied_1h_mm': p['rr'][i], f'{ort}_schnee_1h_mm': p['sn'][i], f'{ort}_schneehoehe_cm': '' if p['sh'][i] is None else round(p['sh'][i] * 100, 1),
+                  f'{ort}_nied_24h_mm': summe('rr'), f'{ort}_schnee_24h_mm': summe('sn'), f'{ort}_boe_kmh': p['bo'][i], f'{ort}_schneefallgrenze_m': p['sg'][i]})
+    D2 = os.path.join(os.path.dirname(DATEI) or '.', 'modelllog.csv'); neu = not os.path.exists(D2)
+    with open(D2, 'a', newline='', encoding='utf-8') as f:
+        w = csv.DictWriter(f, fieldnames=list(m))
+        if neu: w.writeheader()
+        w.writerow(m)
+    print(m)
 except Exception as e:
     print('Modell fehlgeschlagen:', e)
 
