@@ -5,22 +5,20 @@ def g(u):
     try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=90).read()
     except Exception as e: print('LIVE FEHLT',u[-80:],e); return b''
 def ls(u): return [x for x in re.findall(r'href="([^"?][^"]*)"',g(u).decode('utf8','replace')) if not x.startswith('.')]
-C='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/'
-for p in ['daily/more_precip/historical/','daily/more_precip/recent/','daily/kl/historical/','daily/kl/recent/','daily/water_equiv/historical/','hourly/precipitation/historical/','hourly/precipitation/recent/','10_minutes/precipitation/historical/']:
-    f=[x for x in ls(C+p) if '04617' in x]; print('LIVE',p,f[:4],len(f))
-    for x in f:
-        if x.endswith('.zip') and 'daily' in p or x.endswith('.zip') and 'hourly' in p:
-            z=zipfile.ZipFile(io.BytesIO(g(C+p+x)))
-            for n in z.namelist():
-                t=z.read(n).decode('latin1')
-                if n.startswith('produkt'):
-                    L=t.replace('\r','').strip().split('\n'); print('LIVE  ',n,len(L),L[0][:120],L[1][:90],L[-1][:90])
-                    open('daten/'+n,'w').write(t)
-                elif n.startswith('Metadaten_Geographie') or 'Geraete' in n or 'Fehl' in n: open('daten/'+n,'w').write(t)
 open('daten/snow4.txt','w').write('x')
 W='https://opendata.dwd.de/weather/nwp/'
 t=bz2.decompress(g(W+'snow4/grid/snow4_grid_germany.dat.bz2')).decode('latin1').split('\n'); k=next(i for i,l in enumerate(t) if l.startswith('====') and i>5); print('LIVE SNOW4 Kopf',t[k-6:k+3])
-G=[l.split() for l in t[k+1:] if l.strip()]; G=np.array([[float(x) for x in r[:3]] for r in G if len(r)>=3]); print('LIVE SNOW4',G.shape,G[0])
+print('LIVE Kopf2',[x[:160] for x in t[k:k+5]])
+felder=[];akt=None
+for z in t[k+1:]:
+    if z.startswith('Feld'): akt=[]; felder.append(akt); continue
+    if akt is None or 'Spalte' in z or z.startswith('=') or not z.strip(): continue
+    akt.append(z)
+print('LIVE Felder',[(len(x),x[0][:70],x[-1][:40]) for x in felder])
+def zahl(F):
+    A=[l.split() for l in F]; n=max(len(x) for x in A[:5]); A=[x[1:] if len(x)==672 else x for x in A]; return np.array([[float(y) for y in x] for x in A if len(x)==671])
+F=[zahl(x) for x in felder[:3]]; print('LIVE Form',[x.shape for x in F],[x[0,0] for x in F])
+G=np.column_stack([x.ravel() for x in F])
 d=np.hypot((G[:,1]-47.6701)*111.2,(G[:,0]-11.854)*74.9); I=np.argsort(d)[:9]; print('LIVE nah',[(int(i),round(float(d[i]),2),float(G[i,2])) for i in I])
 for a in ['gdn','gwn','obdn','obwn','obnd']:
     l=[x for x in ls(W+f'snow4/{a}/') if x.endswith('.zip')]
