@@ -16,6 +16,8 @@ def pruefe(u, basis, herkunft):
     u = urllib.parse.unquote(u)
     if re.match(r"(https?:|mailto:|tel:|data:|javascript:|//|\{|\$\{|/_vercel/)", u) or not u.strip():
         return
+    m = re.fullmatch(r"/api/([a-z]+)", u)          # Server-Funktionen (Downloads): Datei api/<name>.js muss existieren
+    if m and os.path.isfile(f"api/{m[1]}.js"): return
     p = u.lstrip("/") if u.startswith("/") else os.path.normpath(os.path.join(basis, u))
     if any(os.path.isfile(c) for c in (p, p + "index.html", os.path.join(p, "index.html"), p + ".html")) or p in ("", "."):
         return
