@@ -122,7 +122,11 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('23.12.2026', '/wetter-webcams.html#live', 'Eigene Wettervorhersage: Wir rechnen jetzt direkt mit den Modelldaten des Deutschen Wetterdienstes – mit einem Rechenpunkt 100 m neben der Alm'),
+NEU = [('23.12.2026', '/wetter-webcams.html#jetzt', 'Jetzt an der Alm: Regenradar für die nächsten 2 Stunden, amtliche Warnungen und Saharastaub'),
+       ('23.12.2026', '/content/winter/schneekarte.html#schneegrenze', 'Schneegrenze vom Satelliten: wie weit der Schnee rund um die Firstalm hinunterreicht – mit früheren Wintern'),
+       ('23.12.2026', '/content/limnologie/index.html#seetemp', 'Wie warm sind Schliersee und Spitzingsee? Wassertemperatur vom Satelliten'),
+       ('23.12.2026', '/content/sternenhimmel/index.html#ueberfluege', 'Helle Satelliten und Starlink-Ketten: wann sie heute Nacht über die Alm ziehen'),
+       ('23.12.2026', '/wetter-webcams.html#live', 'Eigene Wettervorhersage: Wir rechnen jetzt direkt mit den Modelldaten des Deutschen Wetterdienstes – mit einem Rechenpunkt 100 m neben der Alm'),
        ('23.12.2026', '/wetter-webcams.html#webcams', 'Mehr Farbe: jede Rubrik hat ihre eigene Farbe – Wetter blau, Lawinen und Sicherheit orange-rot, Winter eisblau, Nacht indigo'),
        ('23.12.2026', '/content/winter/index.html#alm-notiz', 'An der Alm beobachtet: Mondnacht mit Nebel über dem Spitzingsee und Blick zum Sonnwendjoch (22.12.)'),
        ('22.12.2026', '/#highlights', 'Startseite: „Handy hochhalten“ – Sternkarte und Rundumblick ganz oben, mit eigenen Fotos von der Alm'),

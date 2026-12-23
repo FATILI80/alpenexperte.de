@@ -366,7 +366,15 @@ b.append('<div id="iss-box" style="background:#fff;border:1px solid #c7d2fe;bord
          '<script>(function(){var b=document.getElementById("iss-knopf"),o=document.getElementById("iss-o");if(!b)return;b.addEventListener("click",function(){b.disabled=true;b.textContent="rechnet …";'
          'function lade(u){return new Promise(function(ok,f){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=f;document.head.appendChild(s);});}'
          '(window.WZ?Promise.resolve():lade("/js/wz/_basis.js?v=20261223")).then(function(){return lade("/js/wz/iss.js?v=20261222a");}).then(function(){b.style.display="none";WZ.iss(o);}).catch(function(){b.disabled=false;b.textContent="Nochmal versuchen";});});})();</script>')
-b.append(P('Auch eine Kette von Starlink-Satelliten haben wir hier oben schon gesehen. Für sie gibt es keine feste Vorhersage auf dieser Seite.'))
+b.append(P('Neben der ISS ziehen jede Nacht weitere Satelliten über die Alm. Die hellsten sieht man mit bloßem Auge als ruhig wandernde Lichtpunkte. Besonders auffällig sind frisch gestartete Starlink-Satelliten: In den ersten Tagen nach dem Start fliegen sie noch tief und hintereinander, wie eine Perlenschnur.'))
+b.append('<div id="sat-box" style="background:#fff;border:1px solid #c7d2fe;border-radius:12px;padding:14px 16px;margin:10px 0 14px;">'
+         '<p style="margin:0 0 8px;font-weight:700;color:#312e81;">✨ Helle Satelliten und Starlink-Ketten über der Alm</p>'
+         '<button type="button" id="sat-knopf" style="border:0;background:#312e81;color:#fff;border-radius:10px;padding:10px 16px;font:700 .95rem system-ui,sans-serif;min-height:44px;cursor:pointer">▶ Heute Nacht berechnen</button>'
+         '<div id="sat-o" aria-live="polite" style="margin-top:6px;font-size:.93rem;line-height:1.55;"></div></div>'
+         '<script>(function(){var b=document.getElementById("sat-knopf"),o=document.getElementById("sat-o");if(!b)return;b.addEventListener("click",function(){b.disabled=true;b.textContent="rechnet …";'
+         'function lade(u){return new Promise(function(ok,f){var s=document.createElement("script");s.src=u;s.onload=ok;s.onerror=f;document.head.appendChild(s);});}'
+         '(window.WZ?Promise.resolve():lade("/js/wz/_basis.js?v=20261223")).then(function(){return lade("/js/wz/satelliten.js?v=20261223a");}).then(function(){b.style.display="none";WZ.satelliten(o);}).catch(function(){b.disabled=false;b.textContent="Nochmal versuchen";});});})();</script>')
+b.append(P('Auch eine Kette von Starlink-Satelliten haben wir hier oben schon gesehen. Wann die nächste frische Kette über die Alm zieht, rechnet der Kasten oben.'))
 b.append(H2('polarlicht', '🌌 Polarlicht: wann es in Bayern möglich ist', 'Selten, und nur bei sehr starken Sonnenstürmen.'))
 b.append(P('Bayern liegt weit südlich der üblichen Polarlichtzonen. Sichtbar wird es nur bei starken geomagnetischen Stürmen, etwa ab Kp 7 bis 8, in sehr starken Fällen bei Kp 8 bis 9.' + q(*KP2) + q(*KP3)
            + ' Der Kp-Index geht von 0 bis 9; die NOAA ordnet Kp 5 als Sturmstufe G1 ein.' + q(*KP1) + ' Dazu braucht es klaren Himmel und freie Sicht nach Norden; Smartphone-Kameras zeigen schwaches Licht oft früher als das Auge.'))

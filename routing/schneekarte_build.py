@@ -5,6 +5,7 @@ Getestet 21.12.2026: Kacheln für beide Satelliten abrufbar, CORS erlaubt."""
 import sys
 sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL
+import schneegrenze_grafik
 
 q = Q('Stand: 21. Dezember 2026.')
 GIBS = ('NASA Global Imagery Browse Services (GIBS) – Kartenbilder der Erdbeobachtungssatelliten', 'https://nasa-gibs.github.io/gibs-api-docs/')
@@ -91,6 +92,17 @@ b.append(BOX('<b>Kurz gesagt:</b> Zwei Wettersatelliten der NASA fotografieren d
              'Oben wählst du den Tag, unten vergleichst du ihn mit demselben Tag in einem anderen Jahr – zurück bis 2003.', '#e0f2fe', '#0369a1'))
 b.append(H2('karte', '🛰️ Die Schneekarte'))
 b.append(KARTE)
+S2 = ('Copernicus Sentinel-2 L2A, Szenenklassifikation (SCL) – über Earth Search (Element 84)', 'https://registry.opendata.aws/sentinel-2-l2a-cogs/')
+GLO = ('Copernicus DEM GLO-30 – Höhenmodell (ESA, AWS Open Data)', 'https://registry.opendata.aws/copernicus-dem/')
+_sg, _n = schneegrenze_grafik.grafik()
+b.append(H2('schneegrenze', '📉 Schneegrenze vom Satelliten'))
+b.append(P('Ab welcher Höhe ist es rund um die Alm weiß? Das rechnen wir aus jeder klaren Aufnahme der Sentinel-2-Satelliten aus – '
+           'auf 20 Meter genau, für Brecherspitz, Bodenschneid, Rotwand und den Spitzingsee. Die gestrichelte Linie ist die Höhe der Oberen Firstalm.' + q(*S2)))
+b.append('<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin:8px 0 6px;">' + _sg + '</div>')
+b.append(BOX('<strong>So rechnen wir:</strong> Für jede 50-Meter-Höhenstufe zählen wir, welcher Anteil der Flächen als Schnee erkannt wird (Höhen aus dem Copernicus-Höhenmodell).'
+             ' Schneegrenze ist die unterste Stufe, ab der alle höheren Stufen zu mindestens der Hälfte weiß sind. Wald zählt nicht mit, weil der Satellit dort nur die Baumkronen sieht – nur Wiesen, Almen, Pisten und Fels.'
+             ' Eine Aufnahme zählt nur, wenn mindestens 60 % dieser Flächen frei von Wolken und Schatten sind. Deshalb gibt es bei trübem Wetter oft tagelang keinen neuen Punkt.'
+             f' Bisher {_n} gültige Aufnahmen seit Herbst 2017; wir prüfen jeden Tag, ob eine neue dazukommt.' + q(*GLO)))
 b.append(H2('lesen', '🔎 So liest du die Karte'))
 b.append(UL([
     '<b>Gelb bis Rot</b> ist Schnee. Je röter, desto geschlossener die Schneedecke im Bildpunkt.' + q(*GIBS),
@@ -119,7 +131,7 @@ b.append(q.liste())
 seite('content/winter/schneekarte.html', 'Schneekarte vom Satelliten – Spitzingsee, Schliersee, Tegernsee',
       '🛰️ Schneekarte vom Satelliten',
       'Wo liegt heute Schnee rund um den Spitzingsee – und wie war es am selben Tag vor einem, fünf oder zwanzig Jahren? Tägliche Satellitenbilder der NASA, zurück bis 2003.',
-      '', [('karte', 'Karte'), ('lesen', 'Lesen'), ('wie', 'Wie'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
+      '', [('karte', 'Karte'), ('schneegrenze', 'Schneegrenze'), ('lesen', 'Lesen'), ('wie', 'Wie'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
       ''.join(b),
       'Tägliche Schneekarte vom Satelliten für Spitzingsee, Schliersee und Tegernsee: Tag wählen, mit demselben Tag in früheren Jahren vergleichen (ab 2003). Daten: NASA GIBS.',
       '<a href="/content/winter/index.html">Winter</a> › Schneekarte',

@@ -31,3 +31,5 @@ module.exports = async (req, res) => {
   res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=1800');
   res.status(200).json(out);
 };
+// Für /api/jetzt: letzte 10-Minuten-Werte
+module.exports.zehn = async () => zeilen(await hole('10_minutes/precipitation/now/10minutenwerte_nieder_04617_now.zip')).map((r) => ({ t: `${r[1].slice(0, 4)}-${r[1].slice(4, 6)}-${r[1].slice(6, 8)}T${r[1].slice(8, 10)}:${r[1].slice(10, 12)}:00Z`, mm: +r[4] })).filter((x) => x.mm >= 0).slice(-6);

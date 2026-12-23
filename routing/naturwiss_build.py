@@ -100,6 +100,19 @@ b.append(P('<b>Was man daraus ablesen kann:</b> In den letzten neun Wintern war 
 b.append(UL(['<b>Die Daten sind Momentaufnahmen:</b> Der Satellit kommt alle paar Tage und sieht nur bei klarem Himmel. Der See kann also einige Tage früher zugefroren oder offen gewesen sein.',
              '<b>Weiß heißt Schnee auf dem Eis.</b> Dünnes, dunkles Eis ohne Schnee erkennt der Satellit oft als Wasser.',
              '<b>Nichts davon sagt, ob das Eis trägt.</b> Siehe oben: Eis nur betreten, wenn die Gemeinde es freigibt.']))
+# --- Seetemperatur vom Satelliten (data/seetemp.csv aus scripts/seetemp_landsat.py, Branch seetemp) ---
+import seetemp_grafik as _stg
+_st_html, _st_n = _stg.grafik()
+LANDSAT = ('USGS – Landsat Collection 2, Oberflächentemperatur (Level 2, ST_B10)', 'https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature')
+PCL = ('Microsoft Planetary Computer – Landsat Collection 2 Level 2', 'https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2')
+b.append(H2('seetemp', '🌡️ Wie warm die Seen sind – vom Satelliten', 'Landsat 8 und 9 messen die Wärme der Wasseroberfläche – seit 2013.'))
+b.append(P('Die Landsat-Satelliten haben eine Wärmekamera an Bord. Aus jeder klaren Aufnahme rechnen wir die Temperatur der Wasseroberfläche von Schliersee und Spitzingsee aus – '
+           'nur aus der Seemitte, damit das Ufer nicht mitzählt. Jeder Punkt ist ein Vormittag gegen 11 Uhr.' + q(*LANDSAT) + q(*PCL)))
+b.append(_st_html)
+b.append(UL(['<b>Gemessen wird die oberste Wasserhaut.</b> An sonnigen Sommertagen ist sie oft wärmer als das Wasser einen Meter tiefer, wo die Messstationen messen; in klaren Nächten kühlt sie stärker ab.',
+             '<b>Der Spitzingsee ist für die Wärmekamera klein.</b> Sie löst nur etwa 100 Meter auf – über dem See bleiben wenige Bildpunkte. Die Werte sind deshalb gröber als am Schliersee.',
+             '<b>Werte um 0 °C und darunter im Winter</b> zeigen meist Eis oder Schnee auf dem See, nicht Wasser.',
+             f'<b>Jeden Tag prüfen wir, ob eine neue Aufnahme da ist.</b> Ein Satellit kommt alle 8 Tage vorbei, mit Landsat 8 und 9 im Wechsel alle 4 Tage – aber nur bei klarem Himmel gibt es einen Wert. Bisher {_st_n} Werte.']))
 TP_SP = ('tourispo – Badesee Spitzingsee', 'https://tourispo.de/badesee/spitzingsee.html')
 MUC_SP = ('muenchen.de – Spitzingsee', 'https://www.muenchen.de/freizeit/seen/spitzingsee')
 TP_W = ('tourispo – wärmste Seen der Alpenregion Tegernsee Schliersee', 'https://tourispo.de/waermste_seen/alpenregion-tegernsee-schliersee')
@@ -219,7 +232,7 @@ forst = (b, q4)
 for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
     ('content/limnologie/index.html', 'Seen & Baden: Spitzingsee, Schliersee, Tegernsee', '💧 Seen &amp; Baden', 'Wo man baden kann, wie warm und wie sauber das Wasser ist – und wie die Seen funktionieren: warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde.',
      FIG('spitzingsee-perfekt.jpg', 'Spitzingsee', 'Der Spitzingsee auf 1.084 m.'),
-     [('seen', '💧 Seen'), ('eis', '❄️ Eis'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
+     [('seen', '💧 Seen'), ('eis', '❄️ Eis'), ('seetemp', '🌡️ Temperatur'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
      'Baden am Spitzingsee, Schliersee und Tegernsee: Strandbäder, Wassertemperatur, Wasserqualität (LGL), Hunde, Schutzzonen – und wie die Seen funktionieren. Mit Quellen.', 'Seen & Baden'),
 ]:
     body.append(qq.liste())
