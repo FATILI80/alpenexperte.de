@@ -36,7 +36,7 @@ jobs:
             python3 main/scripts/messlog.py log/messlog.csv || echo "Lauf fehlgeschlagen, nächste Stunde erneut"
             python3 main/scripts/dwdlog.py log/dwdlog.csv || echo "DWD-Protokoll fehlgeschlagen"
             python3 main/scripts/zusatzlog.py log || echo "Zusatz-Protokoll fehlgeschlagen"
-            (cd log && git add messlog.csv dwdlog.csv inversion.csv lawine.csv sonne.csv 2>/dev/null; git add beobachtung.csv 2>/dev/null; git add messlog.csv && (git diff --cached --quiet || (git commit -q -m "messlog $(date -u +%Y-%m-%dT%H:%M)" && git push -q origin messlog)))
+            (cd log && git add messlog.csv dwdlog.csv inversion.csv lawine.csv sonne.csv staub.csv 2>/dev/null; git add beobachtung.csv 2>/dev/null; git add messlog.csv && (git diff --cached --quiet || (git commit -q -m "messlog $(date -u +%Y-%m-%dT%H:%M)" && git push -q origin messlog)))
             MIN=$((10#$(date -u +%M))); SEK=$((10#$(date -u +%S)))
             WART=$(( ((85 - MIN) % 60) * 60 - SEK )); [ $WART -le 60 ] && WART=$((WART + 3600))
             [ $((SECONDS + WART)) -gt $ENDE ] && break
