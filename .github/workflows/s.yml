@@ -1,3 +1,3 @@
 name: Sonde DWD
 on: {push: {branches: [sonde-dwd]}}
-jobs: {s: {runs-on: ubuntu-latest, timeout-minutes: 9, steps: [{uses: actions/checkout@v4},{run: "node t.js; mkdir l; python3 messlog.py l/messlog.csv; python3 dwdlog.py l/dwdlog.csv; python3 zusatzlog.py l; for f in l/*.csv; do echo LIVE $f; tail -n 2 $f | sed s/^/LIVE_/; done"}]}}
+jobs: {s: {runs-on: ubuntu-latest, timeout-minutes: 9, steps: [{uses: actions/checkout@v4},{run: "node t.js; mkdir l; git clone -q --depth 1 -b messlog https://github.com/FATILI80/alpenexperte.de log; cp log/lawine.csv log/sonne.csv log/inversion.csv l/; python3 zusatzlog.py l; tail -n 3 l/sonne.csv l/staub.csv"}]}}
