@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/probe_wetter.py probe-ergebnis
+      - run: python3 scripts/probe_wetter2.py probe-ergebnis
       - run: |
           git config user.name "alpenexperte-bot"
           git config user.email "alpenexperte-bot@users.noreply.github.com"
