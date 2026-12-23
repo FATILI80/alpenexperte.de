@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 B='https://alpenexperte.de'
 S=urllib.request.urlopen(urllib.request.Request(B+'/sitemap.xml',headers={'User-Agent':'alpenexperte.de Pruefung'})).read().decode()
 U=[u.replace(B,'') or '/' for u in re.findall(r'<loc>([^<]+)</loc>',S) if '.xml' not in u]; print('LIVE Seiten',len(U))
-A=['/api/wetter?latitude=47.6701&longitude=11.854&current=temperature_2m','/api/jetzt','/api/tle','/api/tle?gruppe=hell','/api/tle?gruppe=neu','/api/messlog','/api/brecherspitz','/api/firstalm','/api/dwd','/api/lawine','/api/rodelstatus','/api/seetemp','/api/beobachtung']
+A=['/api/wetter?latitude=47.6701&longitude=11.854&current=temperature_2m','/api/jetzt','/api/tle','/api/tle?gruppe=hell','/api/tle?gruppe=neu','/api/messlog','/api/brecherspitz','/api/firstalm','/api/dwd','/api/lawine','/api/rodelstatus','/api/seetemp','/api/beobachtung','/api/wetter?spanne=1']+['/api/messlog?reihe='+x for x in 'messlog modelllog spanne dwdlog inversion schneewasser sonne staub schneegrenze seetemp seeeis'.split()]
 F=collections.defaultdict(list)
 with sync_playwright() as p:
     b=p.chromium.launch(); c=b.new_context(viewport={'width':400,'height':860},timezone_id='Europe/Berlin',locale='de-DE'); g=c.new_page(); akt=['']
@@ -31,7 +31,7 @@ with sync_playwright() as p:
         g.wait_for_timeout(w)
         try: print('LIVE TEXT',u,s,'→',(g.text_content(s,timeout=3000) or '')[:n].replace('\n',' | '))
         except Exception as e: print('LIVE TEXT',u,s,'FEHLT')
-    t('/wetter-webcams.html','#jetzt-box'); t('/wetter-webcams.html','#wx'); t('/wetter-webcams.html','#ns-sum'); t('/wetter-webcams.html','#ms-out')
+    t('/wetter-webcams.html','#jetzt-box'); t('/wetter-webcams.html','#spanne-box',n=700); t('/content/winter/schneekarte.html','#sg-letzte'); t('/wetter-webcams.html','#wx'); t('/wetter-webcams.html','#ns-sum'); t('/wetter-webcams.html','#ms-out')
     for s in ['#wh-status','#wh-ampel','#wh-drei','#fo-out','#wh-mess']: t('/content/winter/index.html',s,n=330)
     t('/content/winter/schneekarte.html','#schneegrenze ~ div'); t('/gravel.html','#am-ergebnis',"document.getElementById('am-pruefen').click()"); t('/content/mtb/index.html','#am-ergebnis',"document.getElementById('am-pruefen').click()")
     t('/content/sternenhimmel/index.html','#sat-o',"document.getElementById('sat-knopf').click()",4000,1500); t('/content/sternenhimmel/index.html','#hn-drei')
