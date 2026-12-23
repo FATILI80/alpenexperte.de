@@ -1,0 +1,439 @@
+{
+ "links": {
+  "nwp-v2-1h-1km": [
+   "https://public.hub.geosphere.at/public/resources/misc/forecast/Hilfestellung_DE_nwp-ensemble-v2-1h-1km.pdf",
+   "https://public.hub.geosphere.at/public/resources/misc/nwp_oro-v2-1km.nc"
+  ],
+  "nwp-v2-1h-1km_resources": [
+   "/dataset/nwp-v2-1h-1km/resource/nwp-v2-1h-1km-api",
+   "/dataset/nwp-v2-1h-1km/resource/nwp-v2-1h-1km-api-forecast",
+   "/dataset/nwp-v2-1h-1km/resource/nwp-v2-1h-1km-http",
+   [],
+   [],
+   []
+  ],
+  "ensemble-v2-1h-1km": [
+   "https://public.hub.geosphere.at/public/resources/misc/forecast/Hilfestellung_DE_nwp-ensemble-v2-1h-1km.pdf",
+   "https://public.hub.geosphere.at/public/resources/misc/nwp_oro-v2-1km.nc"
+  ],
+  "ensemble-v2-1h-1km_resources": [
+   "/dataset/ensemble-v2-1h-1km/resource/ensemble-v2-1h-1km-api",
+   "/dataset/ensemble-v2-1h-1km/resource/ensemble-v2-1h-1km-api-forecast",
+   "/dataset/ensemble-v2-1h-1km/resource/ensemble-v2-1h-1km-http",
+   [],
+   [],
+   []
+  ],
+  "nowcast-v1-15min-1km": [
+   "https://public.hub.geosphere.at/public/resources/misc/forecast/Hilfestellung_DE_nowcast-v1-15min-1km.pdf",
+   "https://public.hub.geosphere.at/public/resources/misc/forecast/nowcast-v1-15min-1km_DEM.nc"
+  ],
+  "nowcast-v1-15min-1km_resources": [
+   "/dataset/nowcast-v1-15min-1km/resource/nowcast-v1-15min-1km-api",
+   "/dataset/nowcast-v1-15min-1km/resource/nowcast-v1-15min-1km-api-forecast",
+   "/dataset/nowcast-v1-15min-1km/resource/nowcast-v1-15min-1km-http",
+   [],
+   [],
+   []
+  ]
+ },
+ "pdf": "FEHLER: ModuleNotFoundError(\"No module named 'pypdf'\")",
+ "orografie": "FEHLER: ModuleNotFoundError(\"No module named 'numpy'\")",
+ "radar": {
+  "n": 25,
+  "erste": "2026-12-23T10:20:00+00:00",
+  "letzte": "2026-12-23T12:20:00+00:00",
+  "quelle": "RADARCOMP::RV::2026-12-23T10:20:00+00:00",
+  "bbox": [
+   941,
+   643,
+   1041,
+   743
+  ],
+  "pos": {
+   "x": 49.527,
+   "y": 49.688
+  },
+  "geometry": {
+   "type": "Polygon",
+   "coordinates": [
+    [
+     11.24669,
+     48.10272
+    ],
+    [
+     11.2197,
+     47.25602
+    ],
+    [
+     12.4591,
+     47.22892
+    ],
+    [
+     12.51346,
+     48.07486
+    ]
+   ]
+  },
+  "punkt_und_max": [
+   [
+    "10:20",
+    0,
+    5
+   ],
+   [
+    "10:25",
+    0,
+    4
+   ],
+   [
+    "10:30",
+    0,
+    4
+   ],
+   [
+    "10:35",
+    0,
+    4
+   ],
+   [
+    "10:40",
+    0,
+    4
+   ],
+   [
+    "10:45",
+    0,
+    5
+   ],
+   [
+    "10:50",
+    0,
+    1
+   ],
+   [
+    "10:55",
+    0,
+    1
+   ],
+   [
+    "11:00",
+    0,
+    1
+   ],
+   [
+    "11:05",
+    0,
+    1
+   ],
+   [
+    "11:10",
+    0,
+    1
+   ],
+   [
+    "11:15",
+    0,
+    1
+   ],
+   [
+    "11:20",
+    0,
+    1
+   ],
+   [
+    "11:25",
+    0,
+    2
+   ],
+   [
+    "11:30",
+    0,
+    2
+   ],
+   [
+    "11:35",
+    0,
+    2
+   ],
+   [
+    "11:40",
+    0,
+    2
+   ],
+   [
+    "11:45",
+    0,
+    2
+   ],
+   [
+    "11:50",
+    0,
+    2
+   ],
+   [
+    "11:55",
+    0,
+    2
+   ],
+   [
+    "12:00",
+    0,
+    2
+   ],
+   [
+    "12:05",
+    0,
+    2
+   ],
+   [
+    "12:10",
+    0,
+    2
+   ],
+   [
+    "12:15",
+    0,
+    2
+   ],
+   [
+    "12:20",
+    0,
+    2
+   ]
+  ],
+  "kb": 32
+ },
+ "ensemble": {
+  "reftime": "2026-12-23T03:00+00:00",
+  "ts0": "2026-12-23T11:00+00:00",
+  "n": 53,
+  "summen_24h": {
+   "sf_p10": 1.3,
+   "sf_p50": 2.8,
+   "sf_p90": 8.8,
+   "tp_p10": 1.4,
+   "tp_p50": 3.4,
+   "tp_p90": 14.1
+  },
+  "stunden": {
+   "sf_p10": [
+    0.114,
+    0.197,
+    0.229,
+    0.208,
+    0.244,
+    0.194,
+    0.128,
+    0.027,
+    0.003,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sf_p50": [
+    0.28,
+    0.364,
+    0.326,
+    0.381,
+    0.342,
+    0.332,
+    0.217,
+    0.168,
+    0.039,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "sf_p90": [
+    0.442,
+    0.488,
+    0.455,
+    0.474,
+    0.543,
+    0.573,
+    0.698,
+    0.429,
+    0.082,
+    0.012,
+    0.0,
+    0.0
+   ],
+   "tp_p10": [
+    0.117,
+    0.201,
+    0.238,
+    0.222,
+    0.25,
+    0.198,
+    0.129,
+    0.029,
+    0.003,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tp_p50": [
+    0.291,
+    0.387,
+    0.354,
+    0.402,
+    0.362,
+    0.342,
+    0.221,
+    0.172,
+    0.039,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tp_p90": [
+    0.459,
+    0.511,
+    0.491,
+    0.507,
+    0.568,
+    0.591,
+    0.727,
+    0.445,
+    0.083,
+    0.013,
+    0.001,
+    0.001
+   ],
+   "2t_p10": [
+    -2.4,
+    -2.3,
+    -2.3,
+    -2.3,
+    -2.4,
+    -2.6,
+    -2.8,
+    -3.1,
+    -3.5,
+    -3.3,
+    -3.0,
+    -3.1
+   ],
+   "2t_p50": [
+    -2.0,
+    -2.1,
+    -2.1,
+    -2.2,
+    -2.3,
+    -2.3,
+    -2.5,
+    -2.7,
+    -3.3,
+    -3.1,
+    -2.6,
+    -2.5
+   ],
+   "2t_p90": [
+    -1.8,
+    -1.8,
+    -1.9,
+    -2.0,
+    -2.1,
+    -2.2,
+    -2.3,
+    -2.5,
+    -2.8,
+    -2.3,
+    -2.1,
+    -2.1
+   ],
+   "snowlmt_p10": [
+    755.7,
+    768.2,
+    770.7,
+    759.1,
+    748.3,
+    724.0,
+    701.5,
+    679.2,
+    685.9,
+    791.6,
+    842.2,
+    872.9
+   ],
+   "snowlmt_p50": [
+    804.8,
+    802.2,
+    799.3,
+    784.3,
+    769.0,
+    746.1,
+    741.8,
+    706.3,
+    710.9,
+    811.6,
+    885.1,
+    941.9
+   ],
+   "snowlmt_p90": [
+    840.0,
+    838.0,
+    828.5,
+    805.5,
+    792.2,
+    780.2,
+    759.3,
+    736.4,
+    811.5,
+    894.6,
+    950.6,
+    977.4
+   ],
+   "10fg_p90": [
+    9.8,
+    10.7,
+    12.0,
+    13.1,
+    13.4,
+    13.1,
+    13.7,
+    14.1,
+    13.0,
+    12.7,
+    12.9,
+    13.1
+   ]
+  }
+ },
+ "nwp_lauf": {
+  "reftime": "2026-12-23T06:00+00:00",
+  "ts": [
+   "2026-12-23T11:00+00:00",
+   "2026-12-25T18:00+00:00"
+  ],
+  "n": 56,
+  "sy_werte": [
+   5.0,
+   9.0,
+   11.0,
+   12.0,
+   14.0,
+   15.0
+  ],
+  "pt_werte": [
+   0.0,
+   1.0,
+   5.0,
+   6.0,
+   193.0,
+   205.0,
+   206.0,
+   213.0
+  ],
+  "sf_24h": 3.21,
+  "tp_24h": 4.41,
+  "kopf": {
+   "reference_time": "2026-12-23T06:00+00:00",
+   "media_type": "application/json",
+   "type": "FeatureCollection",
+   "version": "v1",
+   "datapoints": 336
+  }
+ }
+}

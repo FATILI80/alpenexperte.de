@@ -1,0 +1,38 @@
+{
+ "nwp-v2-1h-1km": [
+  "https://public.hub.geosphere.at/public/resources/misc/forecast/Hilfestellung_DE_nwp-ensemble-v2-1h-1km.pdf",
+  "https://public.hub.geosphere.at/public/resources/misc/nwp_oro-v2-1km.nc"
+ ],
+ "nwp-v2-1h-1km_resources": [
+  "/dataset/nwp-v2-1h-1km/resource/nwp-v2-1h-1km-api",
+  "/dataset/nwp-v2-1h-1km/resource/nwp-v2-1h-1km-api-forecast",
+  "/dataset/nwp-v2-1h-1km/resource/nwp-v2-1h-1km-http",
+  [],
+  [],
+  []
+ ],
+ "ensemble-v2-1h-1km": [
+  "https://public.hub.geosphere.at/public/resources/misc/forecast/Hilfestellung_DE_nwp-ensemble-v2-1h-1km.pdf",
+  "https://public.hub.geosphere.at/public/resources/misc/nwp_oro-v2-1km.nc"
+ ],
+ "ensemble-v2-1h-1km_resources": [
+  "/dataset/ensemble-v2-1h-1km/resource/ensemble-v2-1h-1km-api",
+  "/dataset/ensemble-v2-1h-1km/resource/ensemble-v2-1h-1km-api-forecast",
+  "/dataset/ensemble-v2-1h-1km/resource/ensemble-v2-1h-1km-http",
+  [],
+  [],
+  []
+ ],
+ "nowcast-v1-15min-1km": [
+  "https://public.hub.geosphere.at/public/resources/misc/forecast/Hilfestellung_DE_nowcast-v1-15min-1km.pdf",
+  "https://public.hub.geosphere.at/public/resources/misc/forecast/nowcast-v1-15min-1km_DEM.nc"
+ ],
+ "nowcast-v1-15min-1km_resources": [
+  "/dataset/nowcast-v1-15min-1km/resource/nowcast-v1-15min-1km-api",
+  "/dataset/nowcast-v1-15min-1km/resource/nowcast-v1-15min-1km-api-forecast",
+  "/dataset/nowcast-v1-15min-1km/resource/nowcast-v1-15min-1km-http",
+  [],
+  [],
+  []
+ ]
+}
