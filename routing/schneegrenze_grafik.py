@@ -78,7 +78,7 @@ def grafik(heute=None):
         txt = 'Schnee bis ganz unten (unter 750 m)' if v == UNTEN else ('kaum Schnee, auch ganz oben' if v == OBEN else f'Schnee ab etwa {v:,} m'.replace(',', '.'))
         kopf = f'<p id="sg-letzte" style="margin:0 0 8px;font-size:1.05rem;"><strong>Letzte klare Aufnahme, {d.strftime("%d.%m.%Y")}:</strong> {txt}.</p>'
     live = ('<script>(function(){var e=document.getElementById("sg-letzte");if(!e)return;'
-            'fetch("/api/reihe?name=schneegrenze",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){'
+            'fetch("/api/messlog?reihe=schneegrenze",{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){'
             'var z=t.trim().split("\\n").map(function(l){return l.trim().split(",")}).filter(function(c){return c[2]==="1"&&c[3]});if(!z.length)return;var c=z[z.length-1],g=c[3],d=c[0].split("-");'
             'var txt=g.charAt(0)==="<"?"Schnee bis ganz unten (unter 750 m)":g.charAt(0)===">"?"kaum Schnee, auch ganz oben":"Schnee ab etwa "+(+g).toLocaleString("de-DE")+" m";'
             'e.innerHTML="<strong>Letzte klare Aufnahme, "+d[2]+"."+d[1]+"."+d[0]+":</strong> "+txt+".";}).catch(function(){});})();</script>')

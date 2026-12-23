@@ -13,7 +13,18 @@ async function csv(name) {
 }
 const n = (x) => (x == null || x === '' || isNaN(+x) ? null : +x);
 const sicher = async (f) => { try { return await f(); } catch (e) { return []; } };
+// ?reihe=schneegrenze|seeeis|seetemp: unsere Satelliten-Messreihen als CSV (über unseren Server, damit Besucher GitHub nicht direkt aufrufen).
+// Bewusst hier und nicht als eigene Datei: Vercel erlaubt im Hobby-Tarif höchstens 12 Funktionen im Ordner api.
+const REIHEN = { schneegrenze: 'schneegrenze/schneegrenze.csv', seeeis: 'seeeis/seeeis.csv', seetemp: 'seetemp/seetemp.csv' };
+async function reihe(name, res) {
+  if (!REIHEN[name]) return res.status(404).json({ fehler: 'unbekannte Reihe' });
+  try {
+    const r = await fetch('https://raw.githubusercontent.com/FATILI80/alpenexperte.de/' + REIHEN[name]); if (!r.ok) throw new Error(r.status);
+    const t = await r.text(); res.setHeader('Content-Type', 'text/csv; charset=utf-8'); res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=86400'); return res.status(200).send(t);
+  } catch (e) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'gerade nicht erreichbar' }); }
+}
 module.exports = async (req, res) => {
+  if (req.query && req.query.reihe) return reihe(req.query.reihe, res);
   const [ml, dl, iv, lw, md] = await Promise.all(['messlog.csv', 'dwdlog.csv', 'inversion.csv', 'lawine.csv', 'modelllog.csv'].map((d) => sicher(() => csv(d))));
   const D2 = {}; md.forEach((o) => { D2[o.abruf_utc] = o; });
   const d2 = (o, k) => (D2[o.abruf_utc] ? n(D2[o.abruf_utc][k]) : null), oder = (a, b) => (a != null ? a : b);
