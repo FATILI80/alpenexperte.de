@@ -1,3 +1,3 @@
 name: Sonde DWD
 on: {push: {branches: [sonde-dwd]}}
-jobs: {s: {runs-on: ubuntu-latest, timeout-minutes: 15, steps: [{uses: actions/checkout@v4},{run: python3 sonde.py}]}}
+jobs: {s: {runs-on: ubuntu-latest, timeout-minutes: 15, steps: [{uses: actions/checkout@v4},{run: "pip -q install eccodes numpy && python3 sonde.py"}]}}
