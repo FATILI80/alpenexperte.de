@@ -42,24 +42,19 @@ WZ.satelliten = function (el) {
     hell.forEach(function (t) { passagen(t, 14, 20).forEach(function (p) { p.n = name(t.name); alle.push(p); }); });
     alle.sort(function (x, y) { return y.max - x.max; });
     var top = alle.slice(0, 10).sort(function (x, y) { return x.ab - y.ab; });
-    // 2) Starlink-Ketten: frisch gestartete Satelliten fliegen noch tief (unter ca. 450 km) und hintereinander
-    var ketten = {};
-    neu.forEach(function (t) {
-      var mm = parseFloat(t.l2.slice(52, 63)), a = Math.pow(398600.4418 / Math.pow(mm * 2 * Math.PI / 86400, 2), 1 / 3) - 6378;
-      var start = t.l1.slice(9, 14).trim(); if (a < 450 && !ketten[start]) ketten[start] = { t: t, hoehe: Math.round(a), n: 0 };
-      if (ketten[start]) ketten[start].n++;
-    });
+    // 2) Starlink-Ketten: frisch gestartete Satelliten fliegen noch tief (unter 400 km) und dicht hintereinander; die Auswahl trifft /api/tle?gruppe=neu
     var kp = [];
-    Object.keys(ketten).forEach(function (k) { var c = ketten[k]; if (c.n < 10) return; passagen(c.t, 72, 15).forEach(function (p) { p.k = c; kp.push(p); }); });
+    neu.forEach(function (t) { passagen(t, 72, 15).forEach(function (p) { p.k = t; kp.push(p); }); });
     kp.sort(function (x, y) { return x.ab - y.ab; });
     var h = '';
     h += '<p style="margin:0 0 6px;"><strong>✨ Die hellsten Satelliten heute Nacht</strong> (die 10 höchsten Überflüge):</p>';
     h += top.length ? '<ul style="margin:0;padding-left:20px;line-height:1.6;">' + top.map(function (p) { return zeile(p, p.n); }).join('') + '</ul>'
                     : '<p style="margin:0;">Heute Nacht kein heller Satellit hoch genug am Himmel.</p>';
     h += '<p style="margin:12px 0 6px;"><strong>🚂 Starlink-Ketten in den nächsten 3 Nächten:</strong></p>';
-    h += kp.length ? '<ul style="margin:0;padding-left:20px;line-height:1.6;">' + kp.slice(0, 6).map(function (p) { return zeile(p, 'Starlink-Kette (' + p.k.n + ' Satelliten, ca. ' + p.k.hoehe + ' km hoch)', ' – wie eine Perlenschnur, die Minuten dauert'); }).join('') + '</ul>'
+    if (!a[3] || a[3].ok === false) h += '<p style="margin:0;">Die Starlink-Bahndaten sind gerade nicht erreichbar.</p>';
+    else h += kp.length ? '<ul style="margin:0;padding-left:20px;line-height:1.6;">' + kp.slice(0, 6).map(function (p) { return zeile(p, 'Starlink-Kette (' + p.k.n + ' Satelliten, ca. ' + p.k.hoehe + ' km hoch)', ' – wie eine Perlenschnur, die Minuten dauert'); }).join('') + '</ul>'
                    : '<p style="margin:0;">Gerade keine frische Starlink-Kette, die über der Alm sichtbar wäre. Ketten sieht man nur in den ersten Tagen nach einem Start, solange die Satelliten noch tief fliegen.</p>';
     h += '<p style="margin:8px 0 0;">Satelliten ziehen ruhig und ohne Blinken über den Himmel – blinkt es, ist es ein Flugzeug. Berge können niedrige Überflüge verdecken.</p>';
-    el.innerHTML = h + WZ.quelle('Bahndaten: CelesTrak (Gruppen „visual“ und „last-30-days“). Berechnung: satellite.js (SGP4, MIT-Lizenz) und Astronomy Engine; Erdschatten vereinfacht. Die Helligkeit wird nicht berechnet, nur ob der Satellit beleuchtet und hoch genug ist. Zeiten können um ein bis zwei Minuten abweichen.');
+    el.innerHTML = h + WZ.quelle('Bahndaten: CelesTrak (Gruppen „visual“ und „starlink“). Berechnung: satellite.js (SGP4, MIT-Lizenz) und Astronomy Engine; Erdschatten vereinfacht. Die Helligkeit wird nicht berechnet, nur ob der Satellit beleuchtet und hoch genug ist. Zeiten können um ein bis zwei Minuten abweichen.');
   }).catch(function () { WZ.fehler(el); });
 };
