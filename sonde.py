@@ -1,8 +1,8 @@
-import urllib.request as u, json, time
-H={'User-Agent':'alpenexperte Pruefung'}
-g=lambda x:u.urlopen(u.Request(x,headers=H),timeout=40).read().decode()
-s=g('https://alpenexperte.de/wetter-webcams.html?x=%d'%time.time())
-print('LIVE neu:', 'kein nennenswerter Niederschlag' in s,'alt weg:','repeat(7,1fr)' not in s,'Regen Karte:','snowfall_sum,rain_sum&forecast_days=3' in s, flush=True)
-for n,e,h in((47.6701,11.854,1375),(47.6497,11.9283,1884),(47.736,11.86,784)):
-    d=json.loads(g(f'https://alpenexperte.de/api/wetter?latitude={n}&longitude={e}&elevation={h}&daily=snowfall_sum,rain_sum,temperature_2m_max,temperature_2m_min&forecast_days=7&timezone=Europe%2FBerlin'))
-    print('LIVE',d['ort'],d['erzeugt'],json.dumps(d['daily']),flush=True)
+import urllib.request as u,time,json,re
+g=lambda x:u.urlopen(u.Request('https://alpenexperte.de/'+x,headers={'User-Agent':'alpenexperte Pruefung'}),timeout=40).read().decode()
+t='?x=%d'%time.time()
+s=g('gravel.html'+t);print('LIVE Gravel main.js',s.count('main.js?v='),'70 der 71' in s)
+print('LIVE Affiliate',g('rechtliches/affiliate-transparenz.html'+t).count('/js/script.js'))
+for f in('shopping.html','content/klima/index.html','wetter-webcams.html','content/mtb/index.html'): print('LIVE',f,re.search(r'og:title"\s+content="([^"]*)',g(f+t))[1])
+v=re.search(r'suche-index.json\?v=\w+',g('suche.html'+t))[0];i=json.loads(g('js/'+v));print('LIVE Suche',len(i),any('w35' in x['u'] for x in i),any('routing' in x['u'] for x in i))
+print('LIVE Navi','w35' in g('js/navi-index.json'+t))
