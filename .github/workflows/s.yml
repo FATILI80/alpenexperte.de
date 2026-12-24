@@ -3,8 +3,7 @@ on: {push: {branches: [sonde-dwd]}}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q playwright && playwright install --with-deps chromium >/dev/null
-      - run: python3 -u pruef.py
+      - run: python3 sonde.py
