@@ -122,7 +122,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('24.12.2026', '/content/wandern/index.html#tagesuhr', 'Wandern und Gravel: Welche Tageszeit ist im Sommer am besten? Regen und Gewitter nach Uhrzeit'),
+NEU = [('24.12.2026', '/content/sternenhimmel/index.html#ausblick', 'Sternatlas für die Obere Firstalm: 53 Sternbilder und über 800 Sterne mit Helligkeit und Entfernung, dazu ein Handy-Modus'),
+       ('24.12.2026', '/content/wandern/index.html#tagesuhr', 'Wandern und Gravel: Welche Tageszeit ist im Sommer am besten? Regen und Gewitter nach Uhrzeit'),
        ('24.12.2026', '/content/daten/index.html', 'Daten-Kompendium: Regenuhr, Gewitteruhr, klarste Sternenabende, schneefreie Wege und 70 freie Datenquellen für unsere Berge'),
        ('24.12.2026', '/content/wandern/touren/w35.html', 'Neue Wandertour: von der Oberen Firstalm über die Freudenreichalm hinunter nach Rottach-Egern – meine Lieblingswanderung für den Sommer'),
        ('23.12.2026', '/content/methodik/index.html', 'So messen und rechnen wir: Methoden, Fehlerbuch, fünf feste Fragen für den Winter und alle Messreihen zum Herunterladen'),
