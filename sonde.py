@@ -1,53 +1,30 @@
-# Taegliche Schneebedeckung MODIS Terra+Aqua (MOD10A1/MYD10A1 v061, 500 m) ueber Planetary Computer, feste Punkte
-import json,urllib.request,os,csv,time,concurrent.futures as cf,datetime as dt
-import rasterio,numpy as np
-from rasterio.warp import transform
-os.makedirs('daten/modis',exist_ok=True)
-os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='1',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',GDAL_HTTP_MULTIPLEX='YES')
-ORTE={'firstalm':(47.6701,11.8540),'spitzingsee_ort':(47.6660,11.8900),'rotwand_sued':(47.6480,11.9310),'brecherspitz':(47.6770,11.8740),'bodenschneid':(47.6760,11.8230),'sonnwendjoch':(47.6190,11.9390),'valepp':(47.6190,11.8890),'schliersee':(47.7380,11.8620),'rottach':(47.6886,11.7705),'wallberg':(47.6650,11.7960),'holzkirchen':(47.8780,11.7000)}
-API='https://planetarycomputer.microsoft.com/api/stac/v1/search'
-def post(b):
-    for v in range(5):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request(API,data=json.dumps(b).encode(),headers={'Content-Type':'application/json'}),timeout=90))
-        except Exception as e: err=e; time.sleep(3)
-    raise err
-def token(): return json.load(urllib.request.urlopen('https://planetarycomputer.microsoft.com/api/sas/v1/token/modiseuwest/modis-061-cogs',timeout=60))['token']
-IT=[]
-for j in range(2000,2027):
-    for a,b in (('01-01','06-30'),('07-01','12-31')):
-        body={'collections':['modis-10A1-061'],'bbox':[11.85,47.66,11.86,47.68],'datetime':f'{j}-{a}T00:00:00Z/{j}-{b}T23:59:59Z','limit':1000,'fields':{'include':['id','properties.datetime','properties.start_datetime','assets.NDSI_Snow_Cover.href'],'exclude':['links']}}
-        while True:
-            d=post(body); IT+=[(f['id'],f['assets']['NDSI_Snow_Cover']['href']) for f in d['features'] if 'h18v04' in f['id']]
-            nx=[l for l in d.get('links',[]) if l.get('rel')=='next']
-            if not nx: break
-            body=nx[0].get('body',body)
-    print('LIVE',j,len(IT),flush=True)
-IT=sorted(set(IT)); print('LIVE Dateien',len(IT),IT[0],IT[-1],flush=True)
-T=[token()]; TZ=[time.time()]
-P=None
-def lies(x):
-    global P
-    i,h=x
-    for v in range(4):
+# HOSTRADA Wolken, 1995-2026, stuendlich, feste Punkte. Datei fuer Datei, Zwischenstand auf Platte, Zeitgrenze 45 min.
+import urllib.request,re,os,gzip,time,concurrent.futures as cf,numpy as np
+os.makedirs('daten/hostrada',exist_ok=True)
+U='https://opendata.dwd.de/climate_environment/CDC/grids_germany/hourly/hostrada/cloud_cover/'
+ORTE={'firstalm':(47.6701,11.8540),'schliersee':(47.7360,11.8600),'wendelstein':(47.7035,12.0119),'holzkirchen':(47.8780,11.7000),'muenchen':(48.1374,11.5755),'hohenpeissenberg':(47.8009,11.0108)}
+def eins(f):
+    import netCDF4
+    for n in range(3):
         try:
-            if time.time()-TZ[0]>1500: TZ[0]=time.time(); T[0]=token()
-            with rasterio.open(h+'?'+T[0]) as ds:
-                if P is None:
-                    xs,ys=transform('EPSG:4326',ds.crs,[b for a,b in ORTE.values()],[a for a,b in ORTE.values()]); inv=~ds.transform; P=[tuple(int(q) for q in inv*(x1,y1)) for x1,y1 in zip(xs,ys)]
-                c0=min(c for c,r in P);c1=max(c for c,r in P);r0=min(r for c,r in P);r1=max(r for c,r in P)
-                A=ds.read(1,window=((r0-1,r1+2),(c0-1,c1+2)))
-                return i,[int(A[r-r0+1,c-c0+1]) for c,r in P],[int(q) for q in A[P[0][1]-r0:P[0][1]-r0+3,P[0][0]-c0:P[0][0]-c0+3].ravel()]
-        except Exception as e: err=e; time.sleep(1+v)
-    return i,None,str(err)[:100]
-n=0;f=0;t=time.time()
-probe=[lies(x) for x in IT[::2500]]; print('LIVE Probe',[(p[0],p[1] if p[1] else p[2]) for p in probe],flush=True)
-if all(p[1] is None for p in probe): raise SystemExit('LIVE Probe fehlgeschlagen')
-with open('daten/modis/schnee.csv','w',newline='') as fh, cf.ThreadPoolExecutor(32) as ex:
-    w=csv.writer(fh); w.writerow(['sat','datum']+list(ORTE)+['alm3x3'])
-    for i,z,q in ex.map(lies,IT):
-        n+=1; p=i.split('.'); d=dt.datetime.strptime(p[1][1:],'%Y%j').date().isoformat()
-        if z is None: f+=1; 
-        else: w.writerow([p[0][:3],d]+z+[' '.join(map(str,q))])
-        if n%1000==0: fh.flush()
-        if n%2000==0: print('LIVE Stand',n,'Fehler',f,round(time.time()-t),'s',flush=True)
-print('LIVE fertig',n,'Fehler',f,round(time.time()-t),'s',P)
+            b=urllib.request.urlopen(urllib.request.Request(U+f,headers={'User-Agent':'alpenexperte.de'}),timeout=240).read(); d=netCDF4.Dataset('x',memory=b); la=d['lat'][:];lo=d['lon'][:]; P=[np.unravel_index(np.argmin((la-a)**2+((lo-c)*np.cos(np.radians(a)))**2),la.shape) for a,c in ORTE.values()]
+            v=d['clt']; v.set_auto_mask(False); T=netCDF4.num2date(d['time'][:],d['time'].units,d['time'].calendar); o=[]
+            for i in range(len(T)):
+                A=v[i]; o.append(f"{T[i].strftime('%Y-%m-%d %H')},"+','.join('' if A[j,k]<0 else f'{float(A[j,k]):.1f}' for j,k in P))
+            d.close(); return f,o
+        except Exception as e: err=repr(e)[:160]; time.sleep(4)
+    return f,err
+if __name__=='__main__':
+    F=re.findall(r'href="(clt_[^"]+\.nc)"',urllib.request.urlopen(U,timeout=60).read().decode()); t0=time.time(); n=0; schlecht=[]
+    r=eins(F[0]); print('LIVE Probe',r[0],r[1][:2] if isinstance(r[1],list) else r[1],round(time.time()-t0,1),'s',flush=True)
+    if not isinstance(r[1],list): raise SystemExit('LIVE Probe fehlgeschlagen')
+    ex=cf.ProcessPoolExecutor(3,max_tasks_per_child=20)
+    with gzip.open('daten/hostrada/wolken.csv.gz','wt') as g:
+        g.write('utc,'+','.join(ORTE)+'\n')
+        for f,o in ex.map(eins,F):
+            n+=1
+            if isinstance(o,str): schlecht.append((f,o)); continue
+            g.write('\n'.join(o)+'\n')
+            if n%40==0: print('LIVE Stand',n,round(time.time()-t0),'s',flush=True)
+            if time.time()-t0>2700: print('LIVE Zeitgrenze'); break
+    print('LIVE fertig',n,'von',len(F),'Fehler',schlecht[:5],round(time.time()-t0),'s',flush=True); os.system('ls -la daten/hostrada'); os._exit(0)
