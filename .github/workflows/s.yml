@@ -1,11 +1,10 @@
 name: Sonde DWD
 on: {push: {branches: [sonde-dwd]}}
-permissions: {contents: write}
 jobs:
   s:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 sonde.py
-      - run: "git config user.name sonde; git config user.email sonde@users.noreply.github.com; git checkout -q --orphan sonde-daten && git rm -rq --cached . && git add -f daten && git commit -qm Testdaten && git push -qf origin sonde-daten"
+      - run: pip install -q playwright && playwright install --with-deps chromium >/dev/null
+      - run: python3 -u pruef.py

@@ -1,25 +1,16 @@
-import urllib.request,urllib.parse,json,time
-UA={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}
-def g(u,d=None):
-    for i in range(3):
-        try: return urllib.request.urlopen(urllib.request.Request(u,data=d,headers=UA),timeout=90).read().decode()
-        except Exception as e: er=e; time.sleep(5)
-    print('LIVE FEHLER',u[:80],er); return ''
-q='[out:json][timeout:60];(nwr["name"~"Freudenreich|Firstalm|Kühzagl|Bodenschneid|Rainer|Rettenbeck|Grindel|Hainz|Krain|Raineralm|Bäcker|Sutten|Moni"](47.65,11.74,47.71,11.88););out center tags;'
-r=g('https://overpass-api.de/api/interpreter',urllib.parse.urlencode({'data':q}).encode())
-P={}
-for e in json.loads(r or '{"elements":[]}')['elements']:
-    t=e['tags']; la=e.get('lat') or e['center']['lat']; lo=e.get('lon') or e['center']['lon']
-    if t.get('highway') and 'route' not in t: continue
-    print('LIVE',t['name'],round(la,5),round(lo,5),t.get('tourism') or t.get('natural') or t.get('building') or t.get('place') or t.get('route') or t.get('amenity') or '')
-    P.setdefault(t['name'],(la,lo))
-fr=next((v for k,v in P.items() if 'Freudenreichalm' in k),None) or next((v for k,v in P.items() if 'Freudenreich' in k),None)
-print('LIVE FR',fr)
-A=(47.6701,11.854); Z=(47.6886,11.7705)
-for name,via in (('ueber Freudenreich',[fr] if fr else []),('direkt',[])):
-    pts='|'.join(f'{o},{a}' for a,o in [A,*via,Z])
-    for prof in ('hiking-mountain',):
-        for alt in (0,1):
-            j=g(f'https://brouter.de/brouter?lonlats={urllib.parse.quote(pts)}&profile={prof}&alternativeidx={alt}&format=geojson')
-            if not j.startswith('{'): print('LIVE',name,j[:200]); continue
-            f=json.loads(j)['features'][0]; p=f['properties']; c=f['geometry']['coordinates']; print('LIVE ROUTE',name,alt,p['track-length'],p['filtered ascend'],'max',max(x[2] for x in c),'min',min(x[2] for x in c),len(c)); print('LIVEGEO|'+name+str(alt)+'|'+json.dumps(c)); time.sleep(2)
+from playwright.sync_api import sync_playwright
+B='https://alpenexperte.de'
+with sync_playwright() as p:
+    b=p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']); g=b.new_page(viewport={'width':412,'height':900}); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:150]))
+    bad=[]; g.on('response',lambda r: bad.append((r.status,r.url[:120])) if r.status>=400 else None)
+    r=g.goto(B+'/content/wandern/touren/w35.html'); g.wait_for_timeout(5000)
+    print('LIVE w35',r.status,g.inner_text('#tr2-out').replace('\n',' '),'|',g.inner_text('#tl-box')[:60].replace('\n',' '))
+    g.locator('#tourkarte').scroll_into_view_if_needed(); g.wait_for_timeout(3000)
+    print('LIVE Kacheln',g.locator('#tourkarte img.leaflet-tile-loaded').count(),'Linie',g.locator('#tourkarte path').count())
+    k=g.locator('.flug3d button').first; k.scroll_into_view_if_needed(); k.click(); g.wait_for_timeout(25000)
+    print('LIVE 3D canvas',g.locator('canvas').count(),'Text:',g.evaluate("(document.querySelector('.flug3d').innerText||'').slice(0,300)").replace('\n',' '))
+    f=g.get_by_text('abfliegen').locator('visible=true'); print('LIVE Flugknopf',f.count())
+    r=g.request.get(B+'/content/wandern/gpx/W35.gpx'); print('LIVE gpx',r.status,len(r.body()))
+    for u in ('/content/wandern/touren/w30.html','/content/wandern/index.html','/content/heute/index.html','/','/neuigkeiten.html'):
+        r=g.goto(B+u); g.wait_for_timeout(2500); print('LIVE',u,r.status,'w35-Links',g.locator('a[href*="w35.html"]').count(), g.inner_text('#tr2-out')[:60] if 'w30' in u else '')
+    print('LIVE Fehler',er,bad[:8]); b.close()
