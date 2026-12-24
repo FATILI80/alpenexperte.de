@@ -1,1 +1,4 @@
-
+pypdf
+h5py
+numpy
+pyproj

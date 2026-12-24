@@ -1,26 +1,35 @@
-import urllib.request,urllib.error,urllib.parse,os,time,json,concurrent.futures as cf
-os.makedirs('daten/b',exist_ok=True)
-UA={'User-Agent':'alpenexperte.de Quellenpruefung (Kontakt: siehe Impressum)'}
-D='https://opendata.dwd.de/'; C=D+'climate_environment/CDC/'; R=D+'weather/radar/'; G='https://dataset.api.hub.geosphere.at/v1/'
-P={
- 'snowras':C+'grids_germany/daily/snowras_de/','snowras_m':C+'grids_germany/monthly/hyras_de/','hyras_rr':C+'grids_germany/daily/hyras_de/precipitation/','hyras_t':C+'grids_germany/daily/hyras_de/air_temperature_mean/','hostrada':C+'grids_germany/hourly/hostrada/','soilm':C+'grids_germany/daily/soil_moisture/','soilm2':C+'grids_germany/daily/soil_moist/','drought':C+'grids_germany/annual/drought_index/','snowdays':C+'grids_germany/annual/snowcover_days/','tmean_a':C+'grids_germany/annual/air_temperature_mean/','vegbeg':C+'grids_germany/annual/vegetation_begin/','pheno_g':C+'grids_germany/annual/phenology/','ret':C+'grids_germany/return_periods/','fire':C+'derived_germany/fire_danger_index/','soil_d':C+'derived_germany/soil/','techn':C+'derived_germany/techn/','climate_d':C+'derived_germany/climate/',
- 'hymecng':R+'composite/hymecng/','hg':R+'composite/hg/','vii':R+'composite/vii/','dmax':R+'composite/dmax/','hx':R+'composite/hx/','radolan':R+'radolan/','radvor':R+'radvor/','sat_clouds':D+'weather/satellite/clouds/','sat_rad':D+'weather/satellite/radiation/','webcam':D+'weather/webcam/','crowd':D+'weather/crowdsourcing/','health_f':D+'climate_environment/health/forecasts/','health_a':D+'climate_environment/health/alerts/','health_h':D+'climate_environment/health/historical_alerts/','catrare':C+'event_catalogues/germany/precipitation/CatRaRE_v2026.01/','pheno_w':C+'observations_germany/phenology/annual_reporters/wild/historical/','rr10':C+'observations_germany/climate/10_minutes/precipitation/historical/','cloudh':C+'observations_germany/climate/hourly/cloudiness/historical/','wx_h':C+'observations_germany/climate/hourly/weather_phenomena/historical/','rea_dream':D+'climate_environment/REA/ICON-DREAM-EU/','misc':D+'climate_environment/misc/','sites':R+'sites/',
- 'zen_efda':'https://zenodo.org/api/records/21722408','zen_efda_files':'https://zenodo.org/api/records/21722408/files',
- 'gan_page':'https://globeatnight.org/maps-data/','baysis_wfs':'https://www.baysis.bayern.de/internet/geodaten/wfs/index.html','baysis_wms':'https://www.baysis.bayern.de/internet/geodaten/wms/index.html',
- 'lwf_wks':'https://www.lwf.bayern.de/boden-klima/umweltmonitoring/index.php','bayerncloud':'https://bayerncloud.digital/','unfall1':'https://unfallatlas.statistikportal.de/_opendata2025.html','unfall2':'https://www.opengeodata.nrw.de/produkte/transport_verkehr/unfallatlas/','unfall3':'https://unfallatlas.statistikportal.de/',
- 'mvv_gtfs_kopf':'https://www.mvv-muenchen.de/fileadmin/mediapool/developer/opendata/gesamt_gtfs.zip','euclid':'https://www.cosmos.esa.int/web/euclid/euclid-dr1','cobs2':'https://cobs.si/api/comet_list.api','jplfb':'https://ssd-api.jpl.nasa.gov/fireball.api?limit=20&req-loc=true','gmn_m12':'https://globalmeteornetwork.org/data/traj_summary_data/monthly/traj_summary_monthly_202612.txt','ghsl_sdg':'https://human-settlement.emergency.copernicus.eu/','rtsw':'https://services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json','noaa_cycle':'https://services.swpc.noaa.gov/json/solar-cycle/predicted-solar-cycle.json','moon':'https://svs.gsfc.nasa.gov/','nasa_iss':'https://eol.jsc.nasa.gov/SearchPhotos/','lgl_bad':'https://www.lgl.bayern.de/gesundheit/hygiene/wasser/badeseen/index.htm','rki':'https://www.rki.de/DE/Themen/Infektionskrankheiten/Infektionskrankheiten-A-Z/F/FSME/fsme-node.html',
- 'tirol_wege':'https://data-tiris.opendata.arcgis.com/','lawis':'https://lawis.at/','openaq':'https://api.openaq.org/v3/locations?coordinates=47.67,11.854&radius=25000','nmdb':'https://www.nmdb.eu/nest/draw_graph.php?formchk=1&stations[]=JUNG&output=ascii&tabchoice=revori&dtype=corr_for_efficiency&date_choice=last&last_days=2&yunits=0','eumetnet':'https://eumetnet.eu/','viirs_list':'https://ladsweb.modaps.eosdis.nasa.gov/archive/allData/5200/','sar3':'https://wui.cmsaf.eu/safira/action/viewProduktList?dId=3',
-}
-def h(k):
-    u=P[k]; t=time.time(); cap=40000 if 'zip' in u else 8_000_000
-    for v in range(2):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=75) as r: b=r.read(cap); ct=r.headers.get('Content-Type',''); st=r.status; ln=r.headers.get('Content-Length')
-            break
-        except urllib.error.HTTPError as e: b=e.read(3000); ct=e.headers.get('Content-Type',''); st=e.code; ln=None; break
-        except Exception as e:
-            if v: return f'LIVE|{k}|FEHLER|{type(e).__name__} {str(e)[:100]}'
-    open('daten/b/'+k+'.txt','wb').write(b)
-    return f'LIVE|{k}|{st}|{ct[:30]}|{len(b)}|{ln}|{time.time()-t:.1f}s'
-with cf.ThreadPoolExecutor(12) as ex:
-    for z in ex.map(h,P): print(z,flush=True)
+import urllib.request,os,re,io,json,time,concurrent.futures as cf
+os.makedirs('daten/c',exist_ok=True)
+UA={'User-Agent':'alpenexperte.de Quellenpruefung'}
+def get(u,cap=None,head=None):
+    with urllib.request.urlopen(urllib.request.Request(u,headers=dict(UA,**(head or {}))),timeout=120) as r: return r.read(cap) if cap else r.read()
+C='https://opendata.dwd.de/climate_environment/CDC/'; R='https://opendata.dwd.de/weather/radar/'
+def liste(u):
+    s=get(u).decode('utf8','replace'); return re.findall(r'<a href="([^"]+)">[^<]*</a>\s+(\S+ \S+)\s+(\S+)',s)
+for k,u in {'snowras':C+'grids_germany/daily/snowras_de/snow_depth/','hostrada_cc':C+'grids_germany/hourly/hostrada/cloud_cover/','hostrada_t':C+'grids_germany/hourly/hostrada/air_temperature_mean/','soil_grass':C+'grids_germany/daily/soil_moisture/grass/','soil_comp':C+'grids_germany/daily/soil_moisture/composite/','hyras_tx':C+'grids_germany/daily/hyras_de/air_temperature_max/','hyras_tn':C+'grids_germany/daily/hyras_de/air_temperature_min/','cth':'https://opendata.dwd.de/weather/satellite/clouds/CTH/','ts':'https://opendata.dwd.de/weather/satellite/clouds/TS/','sid':'https://opendata.dwd.de/weather/satellite/radiation/sid/','fire_w':C+'derived_germany/fire_danger_index/woodland/','catdata':C+'event_catalogues/germany/precipitation/CatRaRE_v2026.01/data/','crowd':'https://opendata.dwd.de/weather/crowdsourcing/warnwetter/','uvi':'https://opendata.dwd.de/climate_environment/health/alerts/','techn_d':C+'derived_germany/techn/daily/','clim_h':C+'derived_germany/climate/hourly/','pheno_spruce':C+'grids_germany/annual/phenology/','ret':C+'grids_germany/return_periods/precipitation/'}.items():
+    try: L=liste(u); print('LISTE',k,len(L),L[:3],'...',L[-3:],flush=True)
+    except Exception as e: print('LISTE',k,'FEHLER',e)
+from pypdf import PdfReader
+for k,u in {'snowras':C+'grids_germany/daily/snowras_de/BESCHREIBUNG_SNOWRAS_DE_de.pdf','hostrada':C+'grids_germany/hourly/hostrada/BESCHREIBUNG_gridsgermany_hourly_hostrada_de.pdf','hyras_rr':C+'grids_germany/daily/hyras_de/precipitation/BESCHREIBUNG_HYRAS-DE-PR_V6-1_de.pdf','tmean':C+'grids_germany/annual/air_temperature_mean/BESCHREIBUNG_gridsgermany_annual_air_temperature_mean_de.pdf','snowdays':C+'grids_germany/annual/snowcover_days/BESCHREIBUNG_gridsgermany_annual_snowcover_days_de.pdf','vegbeg':C+'grids_germany/annual/vegetation_begin/BESCHREIBUNG_gridsgermany_annual_vegetation_begin_de.pdf','catrare':C+'event_catalogues/germany/precipitation/CatRaRE_v2026.01/BESCHREIBUNG_CatRaRE_W3_Eta_v2026.01_de.pdf','drought':C+'grids_germany/annual/drought_index/BESCHREIBUNG_gridsgermany_annual_drought_index_de.pdf','soilm':C+'grids_germany/daily/soil_moist/BESCHREIBUNG_gridsgermany_daily_soil_moist_de.pdf','rea_terms':'https://opendata.dwd.de/climate_environment/REA/Nutzungsbedingungen_German.pdf','cloud_h':C+'observations_germany/climate/hourly/cloudiness/BESCHREIBUNG_obsgermany_climate_hourly_cloudiness_de.pdf','rr10':C+'observations_germany/climate/10_minutes/precipitation/BESCHREIBUNG_obsgermany_climate_10min_precipitation_de.pdf'}.items():
+    try:
+        t='\n'.join(p.extract_text() or '' for p in PdfReader(io.BytesIO(get(u))).pages); open(f'daten/c/pdf_{k}.txt','w').write(t); print('PDF',k,len(t),flush=True)
+    except Exception as e: print('PDF',k,'FEHLER',e,flush=True)
+# Niederschlagsart am Boden aus dem Radar (HymecNG) an der Alm, heute
+import h5py,numpy as np
+s=get(R+'composite/hymecng/').decode(); F=re.findall(r'href="(composite_HymecNG_2026122[34]_\d{4}_000-hd5)"',s); print('hymec',len(F),F[-1])
+def dump(b):
+    h=h5py.File(io.BytesIO(b),'r'); o=[]
+    h.visititems(lambda n,x:o.append((n,getattr(x,'shape',None),{a:(v.tolist() if hasattr(v,'tolist') else (v.decode() if isinstance(v,bytes) else str(v)))for a,v in x.attrs.items()})))
+    return h,o
+h,o=dump(get(R+'composite/hymecng/'+F[-1])); json.dump(o,open('daten/c/hymec_struktur.json','w'),default=str,indent=0)
+import pyproj
+w=dict(h['where'].attrs); pd=w['projdef']; pd=pd.decode() if isinstance(pd,bytes) else pd; print('projdef',pd,{k:(v.tolist() if hasattr(v,'tolist') else v) for k,v in w.items() if k!='projdef'})
+T=pyproj.Transformer.from_crs('EPSG:4326',pyproj.CRS.from_proj4(pd),always_xy=True)
+x0,y0=T.transform(float(w['UL_lon']),float(w['UL_lat'])); x,y=T.transform(11.854,47.6701); xs,ys=float(w['xscale']),float(w['yscale']); c,r=int((x-x0)/xs),int((y0-y)/ys); print('Zelle',r,c,float(w['xsize']),float(w['ysize']))
+def eins(f):
+    try:
+        h=h5py.File(io.BytesIO(get(R+'composite/hymecng/'+f)),'r'); d=h['dataset1/data1/data'] if 'dataset1/data1/data' in h else h['dataset1/data1/data']
+        a=d[r-3:r+4,c-3:c+4]; return f[19:32],int(a[3,3]),a.tolist()
+    except Exception as e: return f[19:32],None,str(e)
+with cf.ThreadPoolExecutor(8) as ex: E=list(ex.map(eins,F[::3]))
+json.dump(E,open('daten/c/hymec_alm.json','w')); print([(a,b) for a,b,_ in E][-60:])
