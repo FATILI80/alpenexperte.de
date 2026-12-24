@@ -1,2 +1,2 @@
-pypdf
-playwright
+netCDF4
+numpy

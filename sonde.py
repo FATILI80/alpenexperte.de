@@ -1,59 +1,32 @@
-import os,io,csv,zipfile,urllib.request,json,re,math,collections,time,datetime as dt
-os.makedirs('daten/verkehr',exist_ok=True)
-UA={'User-Agent':'Mozilla/5.0 (alpenexperte.de Datenauswertung)'}
-def get(u,t=180,h=None,data=None):
-    return urllib.request.urlopen(urllib.request.Request(u,headers=dict(UA,**(h or {})),data=data),timeout=t).read()
-# 1) Fahrplan MVV (GTFS)
-try:
-    b=get('https://www.mvv-muenchen.de/fileadmin/mediapool/developer/opendata/gesamt_gtfs.zip',300); z=zipfile.ZipFile(io.BytesIO(b)); print('LIVE gtfs',len(b)/1e6,z.namelist())
-    T=lambda n:csv.DictReader(io.TextIOWrapper(z.open(n),'utf-8-sig'))
-    for n in ('feed_info.txt','agency.txt'):
-        if n in z.namelist(): print('LIVE',n,list(T(n))[:12])
-    S={r['stop_id']:r for r in T('stops.txt')}; print('LIVE stops',len(S))
-    rx=re.compile(r'rottach|spitzing|schliersee|tegernsee|valepp|enterrottach|neuhaus|fischhausen|bayrischzell|firstalm|kreuth',re.I)
-    nah={k:r for k,r in S.items() if rx.search(r['stop_name']) or (47.55<float(r['stop_lat'] or 0)<47.80 and 11.65<float(r['stop_lon'] or 0)<12.05)}
-    json.dump(list(nah.values()),open('daten/verkehr/halte.json','w'),ensure_ascii=False); print('LIVE nahe Halte',len(nah),sorted({r['stop_name'] for r in nah.values()})[:150])
-    C=list(T('calendar.txt')) if 'calendar.txt' in z.namelist() else []; print('LIVE kalender',len(C),min((c['start_date'] for c in C),default=None),max((c['end_date'] for c in C),default=None))
-    R={r['route_id']:r for r in T('routes.txt')}; trips={}; 
-    for r in T('trips.txt'): trips[r['trip_id']]=r
-    print('LIVE trips',len(trips)); nahtrips=collections.defaultdict(list)
-    treff=set()
-    for r in T('stop_times.txt'):
-        if r['stop_id'] in nah: treff.add(r['trip_id'])
-    print('LIVE trips nahe',len(treff))
-    with open('daten/verkehr/stop_times.csv','w',newline='') as f:
-        w=csv.writer(f); w.writerow(['trip_id','route','service_id','dep','arr','stop_id','stop_name','seq','kopf'])
-        for r in T('stop_times.txt'):
-            if r['trip_id'] in treff:
-                t=trips[r['trip_id']]; q=R[t['route_id']]; w.writerow([r['trip_id'],q.get('route_short_name') or q.get('route_long_name'),t['service_id'],r['departure_time'],r['arrival_time'],r['stop_id'],S[r['stop_id']]['stop_name'],r['stop_sequence'],t.get('trip_headsign','')])
-    sv={trips[t]['service_id'] for t in treff}
-    json.dump({'calendar':[c for c in C if c['service_id'] in sv],'dates':[c for c in T('calendar_dates.txt') if c['service_id'] in sv] if 'calendar_dates.txt' in z.namelist() else []},open('daten/verkehr/kalender.json','w'))
-    if 'transfers.txt' in z.namelist(): json.dump([r for r in T('transfers.txt') if r['from_stop_id'] in nah or r['to_stop_id'] in nah],open('daten/verkehr/umstieg.json','w'))
-except Exception as e: print('LIVE gtfs FEHLER',repr(e)[:400])
-# 2) Seepegel GKD
-for u in ('https://www.gkd.bayern.de/de/seen/wasserstand/tabellen','https://www.gkd.bayern.de/de/seen/wasserstand/isar/schliersee-18222008/messwerte/tabelle'):
-    try: s=get(u,60).decode('utf8','replace'); print('LIVE gkd',u,len(s),sorted(set(re.findall(r'href="([^"]*(?:schliersee|tegernsee|gmund|spitzing)[^"]*)"',s)))[:20])
-    except Exception as e: print('LIVE gkd',u,repr(e)[:120])
-# 3) Verkehrszaehlung Miesbach
-from pypdf import PdfReader
-for j in (2021,2015):
-    try: t='\n'.join(p.extract_text() for p in PdfReader(io.BytesIO(get(f'https://www.baysis.bayern.de/media/internet/verdat/svz/kk/{j}/dtv/lkr/svz_{j}_mw_mb.pdf',60))).pages); open(f'daten/verkehr/svz_{j}.txt','w').write(t); print('LIVE svz',j,t[:1500].replace('\n',' / '))
-    except Exception as e: print('LIVE svz',j,repr(e)[:150])
-# 4) Unfallatlas: Netzwerkzugriffe der amtlichen Karte ansehen
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    br=p.chromium.launch(); g=br.new_page(); U=[]
-    g.on('request',lambda r:U.append(r.url)); 
+# HOSTRADA Wolkenbedeckung stuendlich 1995-2026, 1 km: Punkte rund um die Alm
+import urllib.request,re,os,gzip,time,concurrent.futures as cf,numpy as np
+os.makedirs('daten/hostrada',exist_ok=True)
+U='https://opendata.dwd.de/climate_environment/CDC/grids_germany/hourly/hostrada/cloud_cover/'
+ORTE={'firstalm':(47.6701,11.8540),'schliersee':(47.7360,11.8600),'wendelstein':(47.7035,12.0119),'holzkirchen':(47.8780,11.7000),'muenchen':(48.1374,11.5755),'hohenpeissenberg':(47.8009,11.0108),'winklmoos':(47.6560,12.5760)}
+def get(u):
+    for v in range(4):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de'}),timeout=300) as r: return r.read()
+        except Exception as e: err=e; time.sleep(4)
+    raise err
+def eins(f):
+    import netCDF4
     try:
-        g.goto('https://unfallatlas.statistikportal.de/?BL=BY&Jhr=2025&Beteiligung=Fahrrad&scl=24000&E=713800&N=5284500',wait_until='load',timeout=90000); g.wait_for_timeout(15000)
-    except Exception as e: print('LIVE karte',e)
-    print('LIVE karte Anfragen',len(U)); [print('LIVE url',u[:400]) for u in dict.fromkeys(U) if any(s in u.lower() for s in ('arcgis','rest','query','mapserver','featureserver','wms'))][:0]
-    json.dump(U,open('daten/verkehr/unfall_urls.json','w')); g.screenshot(path='daten/verkehr/unfall.png')
-    # BAYSIS Zaehlstellen: Links
-    try:
-        g.goto('https://www.baysis.bayern.de/internet/verdat/svz/zaehlstellenauswahl/index.html',timeout=60000); g.wait_for_timeout(3000); open('daten/verkehr/baysis_wahl.txt','w').write(g.inner_text('body')+'\n'+'\n'.join(g.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.innerText.trim()+' | '+a.href)")))
-    except Exception as e: print('LIVE baysis',str(e)[:100])
-    br.close()
-for u in ('http://www.opengeodata.nrw.de/produkte/transport_verkehr/unfallatlas/','https://www.opengeodata.nrw.de/produkte/transport_verkehr/unfallatlas/Unfallorte2025_EPSG25832_CSV.zip'):
-    try: b=get(u,40); print('LIVE unfall',u,len(b),b[:200])
-    except Exception as e: print('LIVE unfall',u,repr(e)[:120])
+        d=netCDF4.Dataset('x',memory=get(U+f)); la=d['lat'][:];lo=d['lon'][:]; P=[np.unravel_index(np.argmin((la-a)**2+((lo-c)*np.cos(np.radians(a)))**2),la.shape) for a,c in ORTE.values()]
+        t=d['time']; T=netCDF4.num2date(t[:],t.units,t.calendar); v=d['clt']; v.set_auto_mask(False); o=[]
+        for i in range(len(T)):
+            A=v[i]; o.append(f"{str(T[i])[:13]},"+','.join('' if A[j,k]<-900 else f'{float(A[j,k]):.1f}' for j,k in P))
+        return f,o
+    except Exception as e: return f,'FEHLER '+repr(e)[:200]
+if __name__=='__main__':
+    F=re.findall(r'href="(clt_[^"]+\.nc)"',get(U).decode()); print('LIVE Dateien',len(F),flush=True); n=0; t0=time.time(); R={}
+    with cf.ProcessPoolExecutor(4) as ex:
+        for f,o in ex.map(eins,F):
+            n+=1
+            if isinstance(o,str): print('LIVE',f,o,flush=True); continue
+            R[f]=o
+            if n%30==0: print('LIVE Stand',n,round(time.time()-t0),'s',flush=True)
+    with gzip.open('daten/hostrada/wolken.csv.gz','wt') as g:
+        g.write('utc,'+','.join(ORTE)+'\n')
+        for f in sorted(R): g.write('\n'.join(R[f])+'\n')
+    print('LIVE fertig',n,len(R),round(time.time()-t0),'s')
