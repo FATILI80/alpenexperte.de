@@ -118,18 +118,18 @@ function zeiten(){var t=Date.now()-30*60000;t=Math.floor(t/600000)*600000;var a=
 var Z=zeiten();
 function iso(d){return d.toISOString().slice(0,16)+':00Z';}
 function hm(d){return d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' Uhr';}
-/* Jedes Bild wird unsichtbar geladen und erst gezeigt, wenn alle Kacheln da sind; bis dahin bleibt das vorige stehen. */
+/* Ein ganzes Bild je Zeitpunkt (eine Anfrage statt vieler Kacheln). Gezeigt wird es erst, wenn es fertig geladen ist; bis dahin bleibt das vorige stehen. */
 function bild(e,i){
  var k=e+iso(Z[i]);if(lager[k])return lager[k];
- var opt={format:'image/png',transparent:true,version:'1.3.0',tileSize:512,opacity:0,keepBuffer:0,time:iso(Z[i]),attribution:'EUMETSAT'},L2=[];
- if(e==='blitze')L2.push(L.tileLayer.wms(W,Object.assign({},opt,{layers:EB.wolken.l,transparent:false})));
- L2.push(L.tileLayer.wms(W,Object.assign({},opt,{layers:EB[e].l})));
- var b=lager[k]={k:k,s:L2};
- b.fertig=Promise.all(L2.map(function(s){return new Promise(function(ok){
-  var fehl=0,uhr2=setTimeout(function(){ok(false);},15000);
-  s.on('tileerror',function(x){if(!x.tile.nochmal){x.tile.nochmal=1;fehl++;setTimeout(function(){x.tile.onload=function(){fehl--;x.tile.style.visibility='inherit';pruef();};x.tile.onerror=function(){clearTimeout(uhr2);ok(false);};x.tile.src=x.tile.src+'&n=2';},700);}});
-  var da=false;function pruef(){if(da&&!fehl){clearTimeout(uhr2);ok(true);}}
-  s.on('load',function(){da=true;pruef();});s.addTo(m);});})).then(function(r){var g=r.every(Boolean);if(!g&&lager[k]===b)weg(k);return g;});
+ var g=m.getBounds().pad(.25),P=L.CRS.EPSG3857,sw=P.project(g.getSouthWest()),no=P.project(g.getNorthEast()),q=m.getSize();
+ var url=W+'?service=WMS&request=GetMap&version=1.3.0&styles=&format=image/jpeg&crs=EPSG:3857&layers='+(e==='blitze'?EB.wolken.l+',':'')+EB[e].l+'&width='+Math.round(q.x*1.5)+'&height='+Math.round(q.y*1.5)+'&time='+iso(Z[i])+'&bbox='+[sw.x,sw.y,no.x,no.y].map(Math.round).join(',');
+ var b=lager[k]={k:k,s:[]};
+ function versuch(n){return new Promise(function(ok){
+  var im=new Image(),t=setTimeout(function(){ok(false);},20000);
+  im.onload=function(){clearTimeout(t);if(lager[k]!==b){ok(false);return;}var o=L.imageOverlay(im.src,g,{opacity:0,attribution:'EUMETSAT'});b.s=[o];o.once('load',function(){ok(true);});o.addTo(m);};
+  im.onerror=function(){clearTimeout(t);if(n)setTimeout(function(){versuch(n-1).then(ok);},800);else ok(false);};
+  im.src=url+(n?'':'&n=2');});}
+ b.fertig=versuch(1).then(function(r){if(!r&&lager[k]===b)weg(k);return r;});
  return b;}
 function weg(k){var b=lager[k];if(!b||b===sicht)return;b.s.forEach(function(s){m.removeLayer(s);});delete lager[k];}
 function raeumen(){Object.keys(lager).forEach(weg);}
@@ -148,7 +148,7 @@ knopf.addEventListener('click',function(){
  var nr=lauf=Date.now(),i=0;wunsch++;knopf.textContent='⏸ Anhalten';
  (function weiter(){
   if(lauf!==nr)return;if(i>18){stopp();return;}
-  for(var j=i;j<Math.min(19,i+4);j++)bild(eb,j);                 /* drei Bilder vorausladen */
+  for(var j=i;j<Math.min(19,i+6);j++)bild(eb,j);                 /* fünf Bilder vorausladen */
   var n=i++,b=bild(eb,n),pause=new Promise(function(ok){setTimeout(ok,n?(ruhig?2500:700):0);});
   if(!n)uhr.textContent='lädt …';
   Promise.all([b.fertig,pause]).then(function(r){if(lauf!==nr)return;if(r[0])zeige(b,n);weiter();});
