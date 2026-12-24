@@ -19,7 +19,7 @@ KARTE = (
     f'<button type="button" class="sat-eb" data-eb="wolken" aria-pressed="true" style="{KN}">☁️ Wolken</button>'
     f'<button type="button" class="sat-eb" data-eb="nebel" aria-pressed="false" style="{KN}">🌫️ Nebel</button>'
     f'<button type="button" class="sat-eb" data-eb="blitze" aria-pressed="false" style="{KN}">⚡ Blitze</button></div>'
-    '<div id="sat-karte" style="height:420px;border-radius:10px;background:#0b1530;" role="region" aria-label="Satellitenbild der Alpen"></div>'
+    '<div id="sat-karte" style="position:relative;isolation:isolate;height:420px;border-radius:10px;background:#0b1530;" role="region" aria-label="Satellitenbild der Alpen"></div>'
     '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:8px;">'
     f'<button type="button" id="sat-play" style="{KN}">▶ Letzte 3 Stunden abspielen</button>'
     '<label for="sat-zeit" style="font-size:.85rem;color:#334155;">Zeit:</label>'
@@ -40,26 +40,46 @@ var m=L.map('sat-karte',{center:[47.4,11.6],zoom:7,minZoom:4,maxZoom:10});
 m.attributionControl.setPrefix('');
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:10,opacity:.35,attribution:'© OpenStreetMap'}).addTo(m);
 L.circleMarker([47.6701,11.8540],{radius:7,color:'#0b1530',weight:2,fillColor:'#facc15',fillOpacity:1}).bindTooltip('Obere Firstalm').addTo(m);
-var eb='wolken',schichten=[],slider=document.getElementById('sat-zeit'),uhr=document.getElementById('sat-uhr'),info=document.getElementById('sat-info'),lauf=null;
+var eb='wolken',slider=document.getElementById('sat-zeit'),uhr=document.getElementById('sat-uhr'),info=document.getElementById('sat-info'),knopf=document.getElementById('sat-play'),lauf=0,wunsch=0,sicht=null,lager={};
 function zeiten(){var t=Date.now()-30*60000;t=Math.floor(t/600000)*600000;var a=[];for(var i=18;i>=0;i--)a.push(new Date(t-i*600000));return a;}
 var Z=zeiten();
 function iso(d){return d.toISOString().slice(0,16)+':00Z';}
 function hm(d){return d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/Berlin'})+' Uhr';}
-function lage(i){
- schichten.forEach(function(s){m.removeLayer(s);});schichten=[];
- var opt={format:'image/png',transparent:true,version:'1.3.0',time:iso(Z[i]),attribution:'EUMETSAT'};
- if(eb==='blitze')schichten.push(L.tileLayer.wms(W,Object.assign({},opt,{layers:EB.wolken.l,transparent:false})).addTo(m));
- schichten.push(L.tileLayer.wms(W,Object.assign({},opt,{layers:EB[eb].l})).addTo(m));
- uhr.textContent=hm(Z[i]);info.textContent=EB[eb].t;
-}
-document.querySelectorAll('.sat-eb').forEach(function(b){b.addEventListener('click',function(){eb=b.getAttribute('data-eb');
+/* Jedes Bild wird unsichtbar geladen und erst gezeigt, wenn alle Kacheln da sind; bis dahin bleibt das vorige stehen. */
+function bild(e,i){
+ var k=e+iso(Z[i]);if(lager[k])return lager[k];
+ var opt={format:'image/png',transparent:true,version:'1.3.0',tileSize:512,opacity:0,keepBuffer:0,time:iso(Z[i]),attribution:'EUMETSAT'},L2=[];
+ if(e==='blitze')L2.push(L.tileLayer.wms(W,Object.assign({},opt,{layers:EB.wolken.l,transparent:false})));
+ L2.push(L.tileLayer.wms(W,Object.assign({},opt,{layers:EB[e].l})));
+ var b=lager[k]={k:k,s:L2};
+ b.fertig=Promise.all(L2.map(function(s){return new Promise(function(ok){
+  var fehl=0,uhr2=setTimeout(function(){ok(false);},15000);
+  s.on('tileerror',function(x){if(!x.tile.nochmal){x.tile.nochmal=1;fehl++;setTimeout(function(){x.tile.onload=function(){fehl--;x.tile.style.visibility='inherit';pruef();};x.tile.onerror=function(){clearTimeout(uhr2);ok(false);};x.tile.src=x.tile.src+'&n=2';},700);}});
+  var da=false;function pruef(){if(da&&!fehl){clearTimeout(uhr2);ok(true);}}
+  s.on('load',function(){da=true;pruef();});s.addTo(m);});})).then(function(r){var g=r.every(Boolean);if(!g&&lager[k]===b)weg(k);return g;});
+ return b;}
+function weg(k){var b=lager[k];if(!b||b===sicht)return;b.s.forEach(function(s){m.removeLayer(s);});delete lager[k];}
+function raeumen(){Object.keys(lager).forEach(weg);}
+function zeige(b,i){if(sicht&&sicht!==b)sicht.s.forEach(function(s){s.setOpacity(0);});b.s.forEach(function(s){s.setOpacity(1);});sicht=b;slider.value=i;uhr.textContent=hm(Z[i]);}
+function lage(i){var w=++wunsch,b=bild(eb,i);info.textContent=EB[eb].t;uhr.textContent=hm(Z[i])+' …';
+ return b.fertig.then(function(g){if(w!==wunsch)return;if(g)zeige(b,i);else uhr.textContent=hm(Z[i])+': Bild fehlt';});}
+function stopp(){lauf=0;knopf.textContent='▶ Letzte 3 Stunden abspielen';}
+m.on('movestart zoomstart',function(){stopp();raeumen();});
+m.on('moveend',function(){lage(+slider.value);});
+document.querySelectorAll('.sat-eb').forEach(function(b){b.addEventListener('click',function(){eb=b.getAttribute('data-eb');stopp();raeumen();
  document.querySelectorAll('.sat-eb').forEach(function(x){var an=x===b;x.setAttribute('aria-pressed',an);x.style.background=an?'#0c4a6e':'#fff';x.style.color=an?'#fff':'#0c4a6e';});lage(+slider.value);});});
-slider.addEventListener('input',function(){lage(+slider.value);});
+slider.addEventListener('input',function(){stopp();lage(+slider.value);});
 var ruhig=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('sat-play').addEventListener('click',function(){
- if(lauf){clearInterval(lauf);lauf=null;this.textContent='▶ Letzte 3 Stunden abspielen';return;}
- var i=0,b=this;b.textContent='⏸ Anhalten';
- lauf=setInterval(function(){slider.value=i;lage(i);i++;if(i>18){clearInterval(lauf);lauf=null;b.textContent='▶ Letzte 3 Stunden abspielen';}},ruhig?2500:1200);
+knopf.addEventListener('click',function(){
+ if(lauf){stopp();return;}
+ var nr=lauf=Date.now(),i=0;wunsch++;knopf.textContent='⏸ Anhalten';
+ (function weiter(){
+  if(lauf!==nr)return;if(i>18){stopp();return;}
+  for(var j=i;j<Math.min(19,i+4);j++)bild(eb,j);                 /* drei Bilder vorausladen */
+  var n=i++,b=bild(eb,n),pause=new Promise(function(ok){setTimeout(ok,n?(ruhig?2500:700):0);});
+  if(!n)uhr.textContent='lädt …';
+  Promise.all([b.fertig,pause]).then(function(r){if(lauf!==nr)return;if(r[0])zeige(b,n);weiter();});
+ })();
 });
 document.querySelector('.sat-eb').click();
 })();

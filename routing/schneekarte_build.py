@@ -39,7 +39,7 @@ KARTE = (
     + LEG +
     '<p style="font-size:.78rem;color:#64748b;margin:6px 0 0;">Kartenbilder: NASA GIBS / Worldview. Hintergrund ist das echte Satellitenfoto desselben Tages – so siehst du, ob Wolken die Sicht verdecken.</p>'
     '</div>'
-    '<script src="/vendor/leaflet-1.9.4/leaflet.js"></script>'
+    '<style id="karte-ebene">.leaflet-container{position:relative;isolation:isolate}</style><script src="/vendor/leaflet-1.9.4/leaflet.js"></script>'
     r'''<script>
 (function(){
 if(!window.L)return;

@@ -188,7 +188,7 @@ for idx, (rid, card, gp, g) in enumerate(touren):
         s = s.replace('</head>', '<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css">\n</head>', 1)
     if '/js/flug3d.js' not in s:
         s = s.replace('</body>', '<script src="/js/flug3d.js?v=20261222c" defer></script>\n</body>', 1)
-    s = s.replace('</body>', '<script src="/vendor/leaflet-1.9.4/leaflet.js"></script><script>(function(){var el=document.getElementById("tourkarte");if(!el||typeof L==="undefined")return;'
+    s = s.replace('</body>', '<style id="karte-ebene">.leaflet-container{position:relative;isolation:isolate}</style><script src="/vendor/leaflet-1.9.4/leaflet.js"></script><script>(function(){var el=document.getElementById("tourkarte");if(!el||typeof L==="undefined")return;'
                   'var m=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(m);'
                   'fetch(el.dataset.geo).then(function(r){return r.json()}).then(function(g){var l=L.geoJSON(g,{style:{color:"#dc2626",weight:4}}).addTo(m);m.fitBounds(l.getBounds(),{padding:[12,12]});})'
                   '.catch(function(){el.innerHTML="<p style=\\"padding:10px\\">Karte konnte nicht geladen werden – GPX steht unten zum Download.</p>";});})();</script>\n</body>', 1)
