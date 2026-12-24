@@ -108,7 +108,7 @@ teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-h
              + '</div></section>')
 
 # 3) Touren-Teaser
-teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('touren-teaser', '🧭 Touren mit Höhenprofil', '62 Tourenseiten mit Karte, Höhenprofil und GPX – hier ein paar Klassiker.')
+teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('touren-teaser', '🧭 Touren mit Höhenprofil', '63 Tourenseiten mit Karte, Höhenprofil und GPX – hier ein paar Klassiker.')
              + f'<div style="{GRID}">'
              + tourkarte('/content/wandern/touren/w26.html', 'Wandern', 'Stümpfling &amp; Suttenstein', '3,4', '237', 'ca. 1:40 h')
              + tourkarte('/content/wandern/touren/w02.html', 'Wandern', 'Bodenschneid (1.669 m)', '3,4', '296', 'ca. 2:00 h')
@@ -234,7 +234,7 @@ HERO_JS = ("<script>(function(){document.documentElement.classList.add('modus-an
 HERO = ('<section class="hero" aria-label="Alpen-Panorama">' + HERO_CSS + '<div class="hero-img-wrap">' + ''.join(m[2] for m in MODI) + '</div>'
         '<div class="hero-overlay"><div class="container"><div class="modus-schalter" role="group" aria-label="Jahreszeit wählen">'
         + ''.join(f'<button type="button" data-modus="{m[0]}" aria-pressed="false">{m[1]}</button>' for m in MODI) + '</div>'
-        + '<h1 class="hero-title">Alpenexperte.de</h1>'
+        + '<h1 class="hero-title">alpenexperte.de</h1>'
         + ''.join(f'<div class="modus-text" data-m="{k}"><span class="hero-badge">{b}</span><p class="hero-subtitle">{t}</p><div class="hero-ctas">'
                   + ''.join(f'<a href="{u}" class="btn btn--{c}">{x}</a>' for u, x, c in ctas) + '</div></div>' for k, n, img, b, t, ctas in MODI)
         + '</div></div>' + HERO_JS + '</section>')
