@@ -23,6 +23,8 @@ jobs:
           git clone --quiet --branch schneegrenze "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
           || (mkdir daten && cd daten && git init -q -b schneegrenze && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
           cd daten && git config user.name "schneegrenze-bot" && git config user.email "schneegrenze-bot@users.noreply.github.com"
+          # ohne diese Datei legt Vercel für jeden Datenstand eine Vorschau an (Tageslimit 100, erreicht am 24.12.2026)
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > vercel.json
       - run: pip install --quiet rasterio numpy scipy
       - name: Auswerten
         run: python3 -u main/scripts/schneegrenze.py daten

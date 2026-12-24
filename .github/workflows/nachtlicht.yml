@@ -24,6 +24,8 @@ jobs:
           git clone --quiet --branch nachtlicht "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" daten \
           || (mkdir daten && cd daten && git init -q -b nachtlicht && git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git")
           cd daten && git config user.name "nachtlicht-bot" && git config user.email "nachtlicht-bot@users.noreply.github.com"
+          # ohne diese Datei legt Vercel für jeden Datenstand eine Vorschau an (Tageslimit 100, erreicht am 24.12.2026)
+          printf '%s\n' '{"git":{"deploymentEnabled":false}}' > vercel.json
       - run: pip install --quiet h5py numpy
       - name: Jahreswerte holen
         env:
@@ -32,4 +34,4 @@ jobs:
       - name: Speichern
         if: always()
         run: |
-          cd daten && [ -f nachtlicht.json ] && git add nachtlicht.json && (git diff --cached --quiet || git commit -qm "Nachtlicht $(date -u +%F)") && git push -q origin HEAD:nachtlicht
+          cd daten && [ -f nachtlicht.json ] && git add nachtlicht.json vercel.json && (git diff --cached --quiet || git commit -qm "Nachtlicht $(date -u +%F)") && git push -q origin HEAD:nachtlicht
