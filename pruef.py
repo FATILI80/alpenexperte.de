@@ -1,17 +1,25 @@
-import time,base64
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    g=p.chromium.launch().new_page(viewport={'width':400,'height':860},timezone_id='Europe/Berlin',locale='de-DE'); f={}
-    g.on('response',lambda r:f.__setitem__(r.status,f.get(r.status,0)+1) if 'eumetsat' in r.url else None)
-    g.goto('https://alpenexperte.de/content/satellit/index.html'); g.wait_for_timeout(6000); print('LIVE Start',g.inner_text('#sat-uhr'))
-    for eb in (2,0,1):
-        g.evaluate(f"document.querySelectorAll('.sat-eb')[{eb}].click()"); g.wait_for_timeout(4000); g.evaluate("document.getElementById('sat-play').click()"); t=time.time(); z=[]
-        while time.time()-t<150:
-            u=g.inner_text('#sat-uhr')
-            if not z or z[-1][0]!=u: z.append((u,round(time.time()-t,1)))
-            if 'abspielen' in g.inner_text('#sat-play'): break
-            g.wait_for_timeout(100)
-        print('LIVE',eb,round(time.time()-t),'s',len(z),z)
-    print('LIVE Status',f)
-    g.locator('#sat-karte').screenshot(path='k.jpg',type='jpeg',quality=60); b=base64.b64encode(open('k.jpg','rb').read()).decode()
-    for i in range(0,len(b),3000): print('BILD'+b[i:i+3000])
+import urllib.request,urllib.parse,json,time
+UA={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}
+def g(u,d=None):
+    for i in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(u,data=d,headers=UA),timeout=90).read().decode()
+        except Exception as e: er=e; time.sleep(5)
+    print('LIVE FEHLER',u[:80],er); return ''
+q='[out:json][timeout:60];(nwr["name"~"Freudenreich|Firstalm|Kühzagl|Bodenschneid|Rainer|Rettenbeck|Grindel|Hainz|Krain|Raineralm|Bäcker|Sutten|Moni"](47.65,11.74,47.71,11.88););out center tags;'
+r=g('https://overpass-api.de/api/interpreter',urllib.parse.urlencode({'data':q}).encode())
+P={}
+for e in json.loads(r or '{"elements":[]}')['elements']:
+    t=e['tags']; la=e.get('lat') or e['center']['lat']; lo=e.get('lon') or e['center']['lon']
+    if t.get('highway') and 'route' not in t: continue
+    print('LIVE',t['name'],round(la,5),round(lo,5),t.get('tourism') or t.get('natural') or t.get('building') or t.get('place') or t.get('route') or t.get('amenity') or '')
+    P.setdefault(t['name'],(la,lo))
+fr=next((v for k,v in P.items() if 'Freudenreichalm' in k),None) or next((v for k,v in P.items() if 'Freudenreich' in k),None)
+print('LIVE FR',fr)
+A=(47.6701,11.854); Z=(47.6886,11.7705)
+for name,via in (('ueber Freudenreich',[fr] if fr else []),('direkt',[])):
+    pts='|'.join(f'{o},{a}' for a,o in [A,*via,Z])
+    for prof in ('hiking-mountain',):
+        for alt in (0,1):
+            j=g(f'https://brouter.de/brouter?lonlats={urllib.parse.quote(pts)}&profile={prof}&alternativeidx={alt}&format=geojson')
+            if not j.startswith('{'): print('LIVE',name,j[:200]); continue
+            f=json.loads(j)['features'][0]; p=f['properties']; c=f['geometry']['coordinates']; print('LIVE ROUTE',name,alt,p['track-length'],p['filtered ascend'],'max',max(x[2] for x in c),'min',min(x[2] for x in c),len(c)); print('LIVEGEO|'+name+str(alt)+'|'+json.dumps(c)); time.sleep(2)
