@@ -91,7 +91,7 @@ document.getElementById('hw-go').addEventListener('click',function(){
 
 body = (H2('fragen', '🤔 Vier kurze Fragen') + CSS + UI + JS
         + H2('so', 'ℹ️ So entstehen die Vorschläge')
-        + P('Die Vorschläge kommen aus unseren eigenen Seiten: 35 Wanderungen ab der Oberen Firstalm mit Länge, Höhenmetern und Gehzeit nach DAV-Formel, '
+        + P('Die Vorschläge kommen aus unseren eigenen Seiten: 36 Wanderungen ab der Oberen Firstalm mit Länge, Höhenmetern und Gehzeit nach DAV-Formel, '
             'dazu im Winter Rodelbahn, Winterwanderungen, Langlauf, Skitouren und das Skigebiet. Mit Kindern zeigen wir nur Touren bis 450 Hm ohne anspruchsvolle Abschnitte. '
             'Bei Sturm oder Gewitter im Modell lassen wir ausgesetzte Grate und Gipfel ab 1.700 m weg.')
         + P('Das Wetter holt die Seite erst, wenn du auf „Zeig mir Vorschläge“ tippst – aus dem Modell des Deutschen Wetterdienstes, für die Höhe der Alm. Ohne Häkchen wird nichts geladen.'))

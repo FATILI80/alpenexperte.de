@@ -34,6 +34,10 @@
   };
   function hm(d) { return d ? d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) : '–'; }
   var box = document.getElementById('tl-box'); if (!box) return;
+  var mon = new Date().getMonth() + 1;
+  if (box.getAttribute('data-sommer') && (mon === 12 || mon <= 3)) {
+    box.innerHTML = '<div style="font-weight:800;">❄️ Jetzt ist Winter: diese Tour bitte nicht gehen</div><div style="font-size:.9rem;color:#334155;margin-top:4px;">Sie ist nur etwas für die schneefreie Zeit.</div>'; return;
+  }
   var geh = +box.getAttribute('data-geh') || 0, r = window.Tageslicht(new Date());
   var start = r.unter ? new Date(r.unter.getTime() - (geh + 30) * 6e4) : null, jetzt = new Date();
   var spaet = start && jetzt > start, lang = start && r.auf && start < r.auf;

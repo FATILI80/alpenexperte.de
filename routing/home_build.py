@@ -116,13 +116,14 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              + tourkarte('/content/gravel/touren/f02.html', 'Gravel', 'Schliersee: Bahnhof &amp; Seeufer', '14,4', '61')
              + tourkarte('/content/gravel/touren/f14.html', 'Gravel', 'Bayrischzell &amp; Ursprungtal', '18,9', '78')
              + tourkarte('/content/gravel/touren/f04.html', 'Gravel', 'Tegernsee: Bahnhof &amp; Ostufer', '21,0', '396')
-             + '</div><p style="margin:12px 0 0;"><a href="/content/wandern/index.html" style="font-weight:700;color:#14532d;">Alle 35 Wanderrouten →</a> &nbsp;·&nbsp; '
+             + '</div><p style="margin:12px 0 0;"><a href="/content/wandern/index.html" style="font-weight:700;color:#14532d;">Alle 36 Wanderrouten →</a> &nbsp;·&nbsp; '
              '<a href="/gravel.html" style="font-weight:700;color:#1d4ed8;">Alle 71 Gravel-Touren →</a> &nbsp;·&nbsp; '
              '<a href="/content/gravel/tour-einreichen.html" style="font-weight:700;color:#c2410c;">Eigene Tour einreichen →</a></p>'
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('23.12.2026', '/content/methodik/index.html', 'So messen und rechnen wir: Methoden, Fehlerbuch, fünf feste Fragen für den Winter und alle Messreihen zum Herunterladen'),
+NEU = [('24.12.2026', '/content/wandern/touren/w35.html', 'Neue Wandertour: von der Oberen Firstalm über die Freudenreichalm hinunter nach Rottach-Egern – meine Lieblingswanderung für den Sommer'),
+       ('23.12.2026', '/content/methodik/index.html', 'So messen und rechnen wir: Methoden, Fehlerbuch, fünf feste Fragen für den Winter und alle Messreihen zum Herunterladen'),
        ('23.12.2026', '/wetter-webcams.html#spanne', 'Neuschnee mit Spanne: 20 Vorhersagen nebeneinander zeigen, wie sicher die Prognose ist'),
        ('23.12.2026', '/wetter-webcams.html#jetzt', 'Jetzt an der Alm: Regenradar für die nächsten 2 Stunden, amtliche Warnungen und Saharastaub'),
        ('23.12.2026', '/content/winter/schneekarte.html#schneegrenze', 'Schneegrenze vom Satelliten: wie weit der Schnee rund um die Firstalm hinunterreicht – mit früheren Wintern'),

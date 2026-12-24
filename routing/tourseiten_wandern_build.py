@@ -142,7 +142,9 @@ for idx, (rid, card, gp, g) in enumerate(touren):
     pfad = f'{ORDNER}/{slug}.html'
     grad = re.search(r'·\s*(T\d[–+-]?(?:\s*[–-]\s*T\d)?)\s*·', kopf); grad = grad.group(1) if grad else ''
     kkm = re.search(r'([\d,]+)\s*km', kopf); khm = re.search(r'↑↓?\s*([\d.]+)\s*Hm', kopf); kzeit = re.search(r'ca\.\s*([\d:]+\s*Std\.[^·]*)', kopf)
-    fakten = [('📏 Länge', (kkm.group(1) if kkm else kmfmt(laenge)) + ' km'), ('⛰️ Höhenmeter', (khm.group(1) if khm else tsd(hm)) + ' Hm'),
+    kab = re.search(r'↓\s*([\d.]+)\s*Hm', kopf) if '/ ↓' in kopf else None  # Streckentour: Abstieg extra zeigen
+    hmt = (f"↑ {(re.search(r'↑\s*([\d.]+)', kopf) or [0, tsd(hm)])[1]} / ↓ {kab.group(1)}" if kab else (khm.group(1) if khm else tsd(hm))) + ' Hm'
+    fakten = [('📏 Länge', (kkm.group(1) if kkm else kmfmt(laenge)) + ' km'), ('⛰️ Höhenmeter', hmt),
               ('⏱️ Gehzeit', 'ca. ' + kzeit.group(1).strip() if kzeit else '–'), ('🧗 Schwierigkeit', grad or '–'),
               ('🔝 Höchster Punkt', tsd(hi) + ' m' if hi else '–'), ('🚩 Start', E(start))]
     body = ('<div style="display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px;">' + ''.join(BLAU(f) for f in fakten) + '</div>'
@@ -181,7 +183,7 @@ for idx, (rid, card, gp, g) in enumerate(touren):
           body,
           f'{name}: {fakten[0][1]}, {fakten[1][1]}, {fakten[2][1]} ab {start}. Höhenprofil, Wegeart, Karte und GPX-Download.',
           f'<a href="/content/wandern/index.html">Wandern</a> › {E(name)}',
-          '← <a href="/content/wandern/index.html">Alle 35 Wandertouren</a> · <a href="/huetten.html">Hüttenführer</a>')
+          '← <a href="/content/wandern/index.html">Alle 36 Wandertouren</a> · <a href="/huetten.html">Hüttenführer</a>')
     # Karte + Leaflet in die fertige Seite
     s = open(pfad, encoding='utf-8').read()
     if 'leaflet.css' not in s:

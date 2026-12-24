@@ -303,6 +303,17 @@
     "quelle": "Ziele aus dem Kartentitel; Treffer per Nominatim prüfen"
   },
   {
+    "kennung": "W35",
+    "name": "Firstalm → Freudenreichalm → Rottach-Egern",
+    "wegpunkte": [
+      "Freudenreichalm",
+      "Rottach-Egern"
+    ],
+    "strecke": true,
+    "alt": "Karte auf content/wandern/index.html",
+    "quelle": "Weg von Fatih am 24.12.2026 bestätigt"
+  },
+  {
     "kennung": "W31",
     "name": "Firstalm → Schliersbergalm → Bahnhof Schliersee",
     "wegpunkte": [

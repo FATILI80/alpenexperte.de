@@ -310,6 +310,16 @@
 "strecke": true
 },
 {
+"id": "w35",
+"t": "Streckentour: Firstalm → Freudenreichalm → Rottach-Egern",
+"km": 9.5,
+"hm": 14,
+"min": 180,
+"t3": false,
+"hoch": 1380,
+"strecke": true
+},
+{
 "id": "w31",
 "t": "Streckentour: Firstalm → Schliersbergalm → Bahnhof Schliersee",
 "km": 13.7,

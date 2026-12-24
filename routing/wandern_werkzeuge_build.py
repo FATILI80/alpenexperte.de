@@ -12,15 +12,16 @@ for f in sorted(glob.glob('content/wandern/touren/*.html')):
     rid = f.split('/')[-1][:-5]
     titel = re.sub('<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', s, re.S).group(1)).replace('🥾', '').strip().replace('&amp;', '&')
     def wert(lbl):
-        m = re.search(lbl + r'.{0,200}?>\s*(?:ca\.\s*)?([\d.,:]+)\s*(km|Hm|m|Std)', s, re.S)
+        m = re.search(lbl + r'.{0,200}?>\s*(?:ca\.\s*)?(?:↑\s*)?([\d.,:]+)(?:\s*/\s*↓\s*[\d.]+)?\s*(km|Hm|m|Std)', s, re.S)
         return m.group(1) if m else None
     km = wert('Länge'); hm = wert('Höhenmeter'); hi = wert('Höchster Punkt'); gz = wert('Gehzeit')
     sw = re.search(r'Schwierigkeit.{0,200}?>\s*(T\d(?:[–-]T\d)?)', s, re.S)
     runde = '(Runde)' in s[:s.find('</header>')] if '</header>' in s else '(Runde)' in s
     if not (km and hm):
         continue
+    ab = re.search(r'⛰️ Höhenmeter</b><br>↑[^<]*↓\s*([\d.]+)', s)
     touren.append({'id': rid, 't': titel, 'km': float(km.replace('.', '').replace(',', '.')), 'hm': int(hm.replace('.', '')),
-                   'max': int(hi.replace('.', '')) if hi else None, 'sw': sw.group(1) if sw else '', 'gz': gz or '',
+                   'max': int(hi.replace('.', '')) if hi else None, 'sw': sw.group(1) if sw else '', 'gz': gz or '', **({'ab': int(ab.group(1).replace('.', ''))} if ab else {}),
                    'runde': runde, 'url': f'/content/wandern/touren/{rid}.html'})
 open('js/wandern-touren-daten.js', 'w', encoding='utf-8').write(
     '/* Automatisch erzeugt von routing/wandern_werkzeuge_build.py aus den Tourseiten. */\nwindow.WANDER_TOUREN='

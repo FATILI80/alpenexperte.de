@@ -18,7 +18,7 @@ WZ.gpx = function (el) {
     }
     q('#gx-o').innerHTML = html;
   }
-  WZ.json('/js/wz/touren.json').then(function (t) { T = t; q('#gx-t').innerHTML += t.map(function (x, i) { return '<option value="' + i + '">' + x[0] + '</option>'; }).join(''); });
+  WZ.json('/js/wz/touren.json?v=36').then(function (t) { T = t; q('#gx-t').innerHTML += t.map(function (x, i) { return '<option value="' + i + '">' + x[0] + '</option>'; }).join(''); });
   q('#gx-t').addEventListener('change', function () { var t = T[this.value]; if (!t) { ihre = null; zeig(); return; } WZ.json(t[1]).then(function (g) { var f = g.features ? g.features[0] : g, c = f.geometry.coordinates; ihre = { name: t[0], w: werte(c.map(function (p) { return [p[0], p[1], p[2] != null ? p[2] : null]; })) }; zeig(); }); });
   q('#gx-f').addEventListener('change', function () {
     var f = this.files && this.files[0]; if (!f) return;
