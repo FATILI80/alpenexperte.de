@@ -4,7 +4,7 @@ import html, json, re, subprocess, sys
 sys.path.insert(0, 'routing')
 from kern import seite
 files = [f for f in subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
-         if not f.startswith(('_', 'docs/', 'templates/', 'content/en/')) and f not in ('offline.html', 'suche.html')]
+         if not f.startswith(('_', 'docs/', 'templates/', 'content/en/', 'routing/', 'content/beobachtung/')) and f not in ('offline.html', 'suche.html')]
 idx = []
 for f in sorted(files):
     s = open(f, encoding='utf-8', errors='ignore').read()
@@ -24,7 +24,7 @@ body = ('<div style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:1
         'function such(){var w=norm(q.value).split(/\\s+/).filter(Boolean);if(!w.length){out.innerHTML="";anz.textContent=I.length+" Seiten durchsuchbar";return}'
         'var R=I.map(function(e){var t=norm(e.t),d=norm(e.d),h=norm(e.h),p=0;for(var i=0;i<w.length;i++){var x=w[i],k=(t.indexOf(x)>=0?5:0)+(d.indexOf(x)>=0?2:0)+(h.indexOf(x)>=0?1:0);if(!k)return null;p+=k}return[p,e]}).filter(Boolean).sort(function(a,b){return b[0]-a[0]}).slice(0,40);'
         'anz.textContent=R.length+" Treffer";out.innerHTML=R.map(function(r){var e=r[1];return \'<a href=\\\'\'+e.u+\'\\\' style="display:block;text-decoration:none;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;margin:0 0 8px;color:#1f2933;"><strong style="color:#14532d;">\'+esc(e.t)+\'</strong><br><span style="font-size:.88rem;">\'+esc(e.d)+\'</span></a>\'}).join("")}'
-        'fetch("/js/suche-index.json?v=' + __import__('time').strftime('%Y%m%d') + '").then(function(r){return r.json()}).then(function(d){I=d;var u=new URLSearchParams(location.search).get("q");if(u)q.value=u;such()});q.addEventListener("input",such)})();</script>')
+        'fetch("/js/suche-index.json?v=' + __import__('hashlib').sha256(open('js/suche-index.json', 'rb').read()).hexdigest()[:10] + '").then(function(r){return r.json()}).then(function(d){I=d;var u=new URLSearchParams(location.search).get("q");if(u)q.value=u;such()});q.addEventListener("input",such)})();</script>')
 seite('suche.html', 'Suche – alle Seiten von alpenexperte.de', '🔎 Suche', 'Alle Seiten zu Touren, Hütten, Natur und Wissen durchsuchen.', '', [], body,
       'Alle Seiten von alpenexperte.de durchsuchen: Touren, Hütten, Natur, Sterne und Wissen.', 'Suche', 'Zurück zur <a href="/">Startseite</a>')
 print('Suchindex:', len(idx), 'Seiten')

@@ -222,6 +222,7 @@ def main():
     import rtab_inject; rtab_inject.main()
     import nav_werkzeuge_inject; nav_werkzeuge_inject.main()
     import css_build; css_build.main()
+    import vorschau_inject; vorschau_inject.main()
 
 if __name__ == '__main__':
     main()

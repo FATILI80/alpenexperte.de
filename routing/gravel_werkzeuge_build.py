@@ -98,7 +98,7 @@ SEL = 'padding:7px;border-radius:8px;border:1px solid #94a3b8;background:#fff;co
 BLOCK = f'''<!--GRAVEL-WERKZEUGE-START-->
 <section id="werkzeuge" style="max-width:1100px;margin:20px auto;padding:0 16px;">
 <h2 style="color:#14532d;margin:0 0 6px;">🧮 Tour-Finder</h2>
-<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">Alle {len(touren)} Touren mit Karte auf einen Blick. Filtern und sortieren rechnet in deinem Browser, es werden keine Daten verschickt.</p>
+<p style="color:#1f2933;margin:0 0 10px;line-height:1.5;">{len(touren)} der 71 Touren mit Karte auf einen Blick. Es fehlt nur F06 (Kreuth &amp; Weißachtal), deren Strecke noch nicht berechnet ist. Filtern und sortieren rechnet in deinem Browser, es werden keine Daten verschickt.</p>
 <div id="gf-filter" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">
 <label style="font-size:.82rem;color:#334155;">Art<br><select id="gf-typ" style="{SEL}width:100%;"><option value="">alle</option><option>Runde</option><option>Zieltour</option><option>Grenzgänger</option></select></label>
 <label style="font-size:.82rem;color:#334155;">Länge<br><select id="gf-km" style="{SEL}width:100%;"><option value="">alle</option><option value="0-25">bis 25 km</option><option value="25-50">25–50 km</option><option value="50-100">50–100 km</option><option value="100-9999">über 100 km</option></select></label>

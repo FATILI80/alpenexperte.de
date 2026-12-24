@@ -107,7 +107,7 @@ seite('content/en/index.html',
       FIG('obere-firstalm-terrasse.jpg', 'Terrace of the Obere Firstalm', 'The Obere Firstalm (1,375 m) above the Spitzingsattel.'),
       [('where', '📍 Where'), ('getting', '🚆 Getting there'), ('stay', '🛏 Stay'), ('hiking', '🥾 Hiking'), ('huts', '🏠 Huts'), ('gravel', '🚴 Gravel'), ('winter', '🛷 Winter'), ('dogs', '🐕 Dogs'), ('food', '🍽 Food'), ('history', '📜 History'), ('safety', '🆘 Emergency'), ('quellen', '📚 Sources')],
       ''.join(b),
-      'English guide to Spitzingsee and the Obere Firstalm (1,375 m): train and bus from Munich, room prices and direct booking, 35 hikes and 71 gravel tours with GPX, Bavaria vs. Tyrol cycling rules.',
+      'English guide to Spitzingsee and the Obere Firstalm (1,375 m): train and bus from Munich, room prices and direct booking, 36 hikes and 71 gravel tours with GPX, Bavaria vs. Tyrol cycling rules.',
       'English guide', 'More: <a href="/content/uebernachten/index.html">Übernachten (German)</a> · <a href="/gravel.html">Gravel</a> · <a href="/content/wandern/index.html">Wandern</a>')
 
 p = 'content/en/index.html'
