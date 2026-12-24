@@ -1,51 +1,41 @@
-# Taegliche Schneebedeckung MODIS Terra+Aqua (MOD10A1/MYD10A1 v061, 500 m) ueber Planetary Computer, feste Punkte
-import json,urllib.request,os,csv,time,concurrent.futures as cf,datetime as dt
-import rasterio,numpy as np
+# Waldstoerungen rund um den Spitzingsee: Hansen (Landsat, 2001-2025) und European Forest Disturbance Atlas v3 (1985-2024)
+import os,json,urllib.request,zipfile,time,math,numpy as np,rasterio
 from rasterio.warp import transform
-os.makedirs('daten/modis',exist_ok=True)
-os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',GDAL_HTTP_MAX_RETRY='4',GDAL_HTTP_RETRY_DELAY='1',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif',GDAL_HTTP_MULTIPLEX='YES')
-ORTE={'firstalm':(47.6701,11.8540),'spitzingsee_ort':(47.6660,11.8900),'rotwand_sued':(47.6480,11.9310),'brecherspitz':(47.6770,11.8740),'bodenschneid':(47.6760,11.8230),'sonnwendjoch':(47.6190,11.9390),'valepp':(47.6190,11.8890),'schliersee':(47.7380,11.8620),'rottach':(47.6886,11.7705),'wallberg':(47.6650,11.7960),'holzkirchen':(47.8780,11.7000)}
-API='https://planetarycomputer.microsoft.com/api/stac/v1/search'
-def post(b):
-    for v in range(5):
-        try: return json.load(urllib.request.urlopen(urllib.request.Request(API,data=json.dumps(b).encode(),headers={'Content-Type':'application/json'}),timeout=90))
-        except Exception as e: err=e; time.sleep(3)
-    raise err
-def token(): return json.load(urllib.request.urlopen('https://planetarycomputer.microsoft.com/api/sas/v1/token/modis-10A1-061',timeout=60))['token']
-IT=[]
-for j in range(2000,2027):
-    for a,b in (('01-01','06-30'),('07-01','12-31')):
-        body={'collections':['modis-10A1-061'],'bbox':[11.85,47.66,11.86,47.68],'datetime':f'{j}-{a}T00:00:00Z/{j}-{b}T23:59:59Z','limit':1000,'fields':{'include':['id','properties.datetime','properties.start_datetime','assets.NDSI_Snow_Cover.href'],'exclude':['links']}}
-        while True:
-            d=post(body); IT+=[(f['id'],f['assets']['NDSI_Snow_Cover']['href']) for f in d['features'] if 'h18v04' in f['id']]
-            nx=[l for l in d.get('links',[]) if l.get('rel')=='next']
-            if not nx: break
-            body=nx[0].get('body',body)
-    print('LIVE',j,len(IT),flush=True)
-IT=sorted(set(IT)); print('LIVE Dateien',len(IT),IT[0],IT[-1],flush=True)
-T=[token()]; TZ=[time.time()]
-P=None
-def lies(x):
-    global P
-    i,h=x
-    for v in range(4):
-        try:
-            if time.time()-TZ[0]>1500: TZ[0]=time.time(); T[0]=token()
-            with rasterio.open(h+'?'+T[0]) as ds:
-                if P is None:
-                    xs,ys=transform('EPSG:4326',ds.crs,[b for a,b in ORTE.values()],[a for a,b in ORTE.values()]); inv=~ds.transform; P=[tuple(int(q) for q in inv*(x1,y1)) for x1,y1 in zip(xs,ys)]
-                c0=min(c for c,r in P);c1=max(c for c,r in P);r0=min(r for c,r in P);r1=max(r for c,r in P)
-                A=ds.read(1,window=((r0-1,r1+2),(c0-1,c1+2)))
-                return i,[int(A[r-r0+1,c-c0+1]) for c,r in P],[int(q) for q in A[P[0][1]-r0:P[0][1]-r0+3,P[0][0]-c0:P[0][0]-c0+3].ravel()]
-        except Exception as e: err=e; time.sleep(1+v)
-    return i,None,str(err)[:100]
-n=0;f=0;t=time.time()
-lies(IT[0])
-with open('daten/modis/schnee.csv','w',newline='') as fh, cf.ThreadPoolExecutor(32) as ex:
-    w=csv.writer(fh); w.writerow(['sat','datum']+list(ORTE)+['alm3x3'])
-    for i,z,q in ex.map(lies,IT):
-        n+=1; p=i.split('.'); d=dt.datetime.strptime(p[1][1:],'%Y%j').date().isoformat()
-        if z is None: f+=1; 
-        else: w.writerow([p[0][:3],d]+z+[' '.join(map(str,q))])
-        if n%2000==0: print('LIVE Stand',n,'Fehler',f,round(time.time()-t),'s',flush=True)
-print('LIVE fertig',n,'Fehler',f,round(time.time()-t),'s',P)
+from rasterio.windows import Window
+os.makedirs('daten/wald',exist_ok=True)
+os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif')
+MX,MY=11.8840,47.6660 # Mitte Spitzingsee
+H='https://storage.googleapis.com/earthenginepartners-hansen/GFC-2025-v1.13/Hansen_GFC-2025-v1.13_{}_50N_010E.tif'
+def fenster(ds,rkm):
+    dla=rkm/111.32; dlo=rkm/(111.32*math.cos(math.radians(MY))); inv=~ds.transform
+    c0,r0=inv*(MX-dlo,MY+dla); c1,r1=inv*(MX+dlo,MY-dla); return Window(int(c0),int(r0),int(c1-c0),int(r1-r0))
+try:
+    erg={}
+    with rasterio.open(H.format('lossyear')) as l, rasterio.open(H.format('treecover2000')) as t, rasterio.open(H.format('gain')) as g:
+        for rk in (5,10):
+            w=fenster(l,rk); L=l.read(1,window=w); T=t.read(1,window=w); G=g.read(1,window=w); tr=l.window_transform(w)
+            yy=tr.f+tr.e*(np.arange(L.shape[0])+.5); xx=tr.c+tr.a*(np.arange(L.shape[1])+.5); X,Y=np.meshgrid(xx,yy)
+            D=np.hypot((X-MX)*111.32*math.cos(math.radians(MY)),(Y-MY)*111.32); K=D<=rk
+            ha=(abs(tr.a)*111320*np.cos(np.radians(Y)))*(abs(tr.e)*111320)/1e4
+            W=K&(T>=30); erg[rk]={'wald2000_ha':float(ha[W].sum()),'kreis_ha':float(ha[K].sum()),'verlust':{2000+j:round(float(ha[W&(L==j)].sum()),1) for j in range(1,26)},'gewinn2000_2012_ha':float(ha[K&(G==1)].sum())}
+            print('LIVE hansen',rk,erg[rk],flush=True)
+    json.dump(erg,open('daten/wald/hansen.json','w'))
+except Exception as e: print('LIVE hansen FEHLER',repr(e)[:300])
+t=time.time(); u='https://zenodo.org/api/records/21722408/files/Germany.zip/content'
+urllib.request.urlretrieve(u,'/tmp/de.zip'); print('LIVE EFDA geladen',os.path.getsize('/tmp/de.zip')/1e6,'MB',round(time.time()-t),'s',flush=True)
+z=zipfile.ZipFile('/tmp/de.zip'); N=z.namelist(); print('LIVE EFDA Dateien',len(N),N[:60],flush=True)
+erg={}
+for n in N:
+    if n.endswith(('.txt','.csv','.md')): print('LIVE TEXT',n,z.read(n)[:3000].decode('utf8','replace'))
+    if not n.endswith('.tif'): continue
+    if any(s in n for s in ('probab','severity')): continue
+    try:
+        ziel='/tmp/x.tif'; open(ziel,'wb').write(z.read(n))
+        with rasterio.open(ziel) as ds:
+            x,y=transform('EPSG:4326',ds.crs,[MX],[MY]); inv=~ds.transform; c,r=inv*(x[0],y[0]); R=int(10000/abs(ds.transform.a))+1
+            A=ds.read(window=Window(int(c)-R,int(r)-R,2*R+1,2*R+1)); rr,cc=np.mgrid[-R:R+1,-R:R+1]; D=np.hypot(rr,cc)*abs(ds.transform.a)/1000; px=ds.transform.a**2/1e4
+            print('LIVE',n,ds.count,ds.crs.to_epsg(),ds.transform.a,ds.nodata,ds.descriptions[:3],A.shape,np.unique(A)[:20],flush=True)
+            np.savez_compressed('daten/wald/'+os.path.basename(n)[:-4]+'.npz',A=A)
+            erg[os.path.basename(n)]={'baender':ds.count,'bez':list(ds.descriptions),'tags':ds.tags()}
+    except Exception as e: print('LIVE',n,'FEHLER',repr(e)[:200])
+json.dump(erg,open('daten/wald/efda.json','w'),default=str)
