@@ -1,17 +1,18 @@
-import time,base64
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    g=p.chromium.launch().new_page(viewport={'width':400,'height':860},timezone_id='Europe/Berlin',locale='de-DE'); f={}
-    g.on('response',lambda r:f.__setitem__(r.status,f.get(r.status,0)+1) if 'eumetsat' in r.url else None)
-    g.goto('https://alpenexperte.de/content/satellit/index.html'); g.wait_for_timeout(6000); print('LIVE Start',g.inner_text('#sat-uhr'))
-    for eb in (0,1):
-        g.evaluate(f"document.querySelectorAll('.sat-eb')[{eb}].click()"); g.wait_for_timeout(4000); g.evaluate("document.getElementById('sat-play').click()"); t=time.time(); z=[]
-        while time.time()-t<150:
-            u=g.inner_text('#sat-uhr')
-            if not z or z[-1][0]!=u: z.append((u,round(time.time()-t,1)))
-            if 'abspielen' in g.inner_text('#sat-play'): break
-            g.wait_for_timeout(100)
-        print('LIVE',eb,round(time.time()-t),'s',len(z),z)
-    print('LIVE Status',f)
-    g.locator('#sat-karte').screenshot(path='k.jpg',type='jpeg',quality=60); b=base64.b64encode(open('k.jpg','rb').read()).decode()
-    for i in range(0,len(b),3000): print('BILD'+b[i:i+3000])
+import time,urllib.request,datetime as dt,concurrent.futures as cf,math
+W='https://view.eumetsat.int/geoserver/'
+now=dt.datetime.now(dt.timezone.utc)-dt.timedelta(minutes=30); now=now.replace(minute=now.minute//10*10,second=0,microsecond=0)
+def merc(la,lo): return lo*20037508.34/180, math.log(math.tan(math.pi/4+la*math.pi/360))*6378137
+x,y=merc(47.4,11.6); r=1222.99 # m/px z7
+def u(k,w,h,fmt,l='mtg_fd:rgb_geocolour'):
+    t=(now-dt.timedelta(minutes=10*k)).strftime('%Y-%m-%dT%H:%M:00Z'); return W+f'ows?service=WMS&request=GetMap&version=1.3.0&layers={l}&styles=&format={fmt}&transparent=true&crs=EPSG:3857&width={w}&height={h}&time={t}&bbox={x-w*r/2},{y-h*r/2},{x+w*r/2},{y+h*r/2}'
+def g(a):
+    t=time.time()
+    try: q=urllib.request.urlopen(a,timeout=90); b=q.read(); return round(time.time()-t,1),len(b),q.headers.get('content-type'),q.headers.get('cache-control')
+    except Exception as e: return round(time.time()-t,1),str(e)[:60]
+print('LIVE einzeln',[g(u(k,344,420,'image/png')) for k in (0,1,2)]); print('LIVE nochmal',[g(u(k,344,420,'image/png')) for k in (0,1,2)])
+print('LIVE jpeg',[g(u(k,344,420,'image/jpeg')) for k in (3,4)])
+print('LIVE gross',[g(u(k,900,900,'image/jpeg')) for k in (5,6)])
+for n,ks in ((3,range(7,13)),(6,range(13,19))):
+    t=time.time()
+    with cf.ThreadPoolExecutor(n) as x_: r_=list(x_.map(lambda k:g(u(k,344,420,'image/jpeg','mtg_fd:rgb_fog')),ks))
+    print('LIVE parallel',n,round(time.time()-t,1),r_)
