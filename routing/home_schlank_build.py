@@ -37,7 +37,7 @@ open(F, 'w', encoding='utf-8').write(s)
 
 seite('entdecken.html', 'Entdecken – Themen, Naturwissen, Quiz und FAQ rund um den Spitzingsee',
       '🧭 Entdecken rund um Spitzingsee und Schliersee',
-      'Alles, was früher auf der Startseite stand: Aktivitäten, Hütten, Naturwissen, Klassiker-Routen, DAV-Hütten, Schwurbel-Alarm, das große Quiz und die häufigen Fragen.',
+      'Alle Themen auf einen Blick: Aktivitäten, Hütten, Naturwissen, Klassiker-Routen, DAV-Hütten, Schwurbel-Alarm, das große Quiz und die häufigen Fragen.',
       '', [('aktivitaeten-title', 'Aktivitäten'), ('fauna-title', 'Natur'), ('toprouten-title', 'Klassiker'), ('schwurbel-title', 'Schwurbel-Alarm'), ('faq-title', 'FAQ')],
       block, 'Themen, Naturwissen, Klassiker-Routen, DAV-Hütten, Schwurbel-Alarm, Quiz und FAQ zum Spitzingsee und Mangfallgebirge.',
       'Entdecken', 'Zurück zur <a href="/">Startseite</a>')

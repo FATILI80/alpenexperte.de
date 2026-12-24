@@ -1,7 +1,8 @@
 /* Sprachwahl (2026-11-30): öffnet die aktuelle Seite über Google Übersetzer (translate.goog).
    Keine Einbindung von Google-Skripten auf unserer Seite – erst der Klick führt zu Google. */
 (function () {
-    if (/translate\.goog$/.test(location.hostname) || document.getElementById('langPick')) return;
+    if (/translate\.goog$/.test(location.hostname)) { hinweis(); return; }
+    if (document.getElementById('langPick')) return;
     var langs = [['en', '🇬🇧', 'English'], ['tr', '🇹🇷', 'Türkçe'], ['ru', '🇷🇺', 'Русский'], ['zh-CN', '🇨🇳', '中文'], ['ja', '🇯🇵', '日本語'], ['it', '🇮🇹', 'Italiano'], ['fr', '🇫🇷', 'Français']];
     function url(tl) {
         return 'https://alpenexperte-de.translate.goog' + location.pathname + '?_x_tr_sl=de&_x_tr_tl=' + tl + '&_x_tr_hl=' + tl + '&_x_tr_pto=wapp' + location.hash;
@@ -26,4 +27,24 @@
         + '#langPick [role=menu] p{margin:4px 8px 4px;font-size:.72rem;color:#6b7280;line-height:1.3}';
     document.head.appendChild(css);
     document.body.appendChild(box);
+
+    /* Übersetzte Sicherheitsseiten: Hinweis, dass die deutsche Fassung gilt */
+    function hinweis() {
+        if (!/^\/(content\/(sicherheit|winter|satellit)\/|wetter-webcams|haftungsausschluss)/.test(location.pathname)) return;
+        var T = {
+            en: ['Machine translation. For avalanche, weather and safety information, the German version applies.', 'Open the German original'],
+            tr: ['Makine çevirisi. Çığ, hava durumu ve güvenlik bilgilerinde Almanca metin geçerlidir.', 'Almanca orijinali aç'],
+            ru: ['Машинный перевод. Для информации о лавинах, погоде и безопасности действует немецкая версия.', 'Открыть немецкий оригинал'],
+            'zh-CN': ['机器翻译。有关雪崩、天气和安全的信息以德文版为准。', '打开德文原文'],
+            ja: ['機械翻訳です。雪崩・天気・安全に関する情報はドイツ語版が優先されます。', 'ドイツ語の原文を開く'],
+            it: ['Traduzione automatica. Per valanghe, meteo e sicurezza vale la versione tedesca.', "Apri l'originale tedesco"],
+            fr: ["Traduction automatique. Pour les avalanches, la météo et la sécurité, la version allemande fait foi.", "Ouvrir l'original allemand"]
+        };
+        var tl = (/[?&]_x_tr_tl=([^&]+)/.exec(location.search) || [])[1] || 'en', t = T[tl] || T.en, d = document.createElement('div'), a = document.createElement('a');
+        d.id = 'uebersetzt-hinweis'; d.className = 'notranslate'; d.setAttribute('translate', 'no'); d.lang = T[tl] ? tl : 'en';
+        d.style.cssText = 'background:#fef3c7;color:#1f2933;border:2px solid #b45309;border-radius:12px;padding:12px 14px;margin:12px 16px;line-height:1.5';
+        d.textContent = '⚠️ ' + t[0] + ' ';
+        a.href = 'https://alpenexperte.de' + location.pathname; a.textContent = t[1] + ' →'; a.style.cssText = 'color:#1d4ed8;font-weight:700'; d.appendChild(a);
+        var m = document.querySelector('main') || document.body; m.insertBefore(d, m.firstChild);
+    }
 })();

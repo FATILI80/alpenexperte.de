@@ -201,6 +201,7 @@ teile.append(f'<section aria-labelledby="neu" style="{W}">' + H2('neu', '🆕 Ne
 # Volle Liste auf eigener Seite (19.12.2026, von Fatih freigegeben: Startseite zeigt nur die 8 neuesten)
 def _neuigkeiten_seite():
     from kern import seite as _seite
+    _alt = open('neuigkeiten.html', encoding='utf-8').read()
     _ul = ('<ul style="list-style:none;padding:0;margin:0;background:#fff;border:1px solid #e5e7eb;border-radius:12px;">'
            + ''.join(_neu_li(d, u, t) for d, u, t in NEU) + '</ul>' + NEU_QUELLE)
     _seite('neuigkeiten.html', 'Neu auf alpenexperte.de', '🆕 Neu auf der Seite',
@@ -208,6 +209,10 @@ def _neuigkeiten_seite():
            [('liste', '🆕 Liste')], '<section id="liste">' + _ul + '</section>',
            'Alle Neuigkeiten auf alpenexperte.de: neue Seiten, Werkzeuge und Überarbeitungen rund um Spitzingsee, Schliersee und Tegernsee.',
            'Neuigkeiten', 'Zurück zur <a href="/">Startseite</a>')
+    # Kopfdaten (SEO, Vorschaubild, Datum) der bestehenden Seite behalten, nur die Liste tauschen
+    if _alt.count('<section id="liste">') == 1:
+        _i = _alt.index('<section id="liste">'); _j = _alt.index('</section>', _i) + len('</section>')
+        open('neuigkeiten.html', 'w', encoding='utf-8').write(_alt[:_i] + '<section id="liste">' + _ul + '</section>' + _alt[_j:])
 
 
 # HERO mit Schalter Winter/Sommer/Nacht (14.12.2026, von Fatih freigegeben)
@@ -311,7 +316,13 @@ i = s.index('<section id="heute"')
 j = s.index('</section>', i) + len('</section>')
 s = s[:j] + '\n' + BLOCK + s[j:]
 a = s.index('<section class="hero"'); b = s.index('<!-- ===== TOUREN-FINDER', a)
-s = s[:a] + HERO + '\n' + HIGHLIGHTS + '\n' + GRUPPEN_HTML + '\n\n    ' + s[b:]
+# Gruß (Weihnachten, Neujahr …) aus routing/gruss.html: bleibt beim Bauen erhalten und fällt nach dem Tag „BIS JJJJ-MM-TT“ von selbst weg
+def _gruss():
+    import datetime, os
+    g = open('routing/gruss.html', encoding='utf-8').read() if os.path.exists('routing/gruss.html') else ''
+    m = re.match(r'<!-- BIS (\d{4}-\d{2}-\d{2})[^>]*-->\n', g)
+    return g[m.end():].strip() + '\n' if m and datetime.date.today().isoformat() <= m[1] else ''
+s = s[:a] + HERO + '\n' + _gruss() + HIGHLIGHTS + '\n' + GRUPPEN_HTML + '\n\n    ' + s[b:]
 # Newsletter-Platzhalter entfernen (leeres Versprechen)
 s = re.sub(r'<section class="newsletter section" aria-labelledby="newsletter-title">.*?</section>\s*', '', s, flags=re.S)
 open(P, 'w', encoding='utf-8').write(s)

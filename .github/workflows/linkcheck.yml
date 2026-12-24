@@ -9,6 +9,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
       - uses: actions/setup-node@v4
         with:
           node-version: 20
@@ -17,3 +19,5 @@ jobs:
         run: python3 routing/linkcheck.py
       - name: vercel.json gültig und unter 2048 Routen
         run: python3 -c "import json;d=json.load(open('vercel.json'));n=len(d.get('redirects',[]))+len(d.get('rewrites',[]))+len(d.get('headers',[]));print(n,'Routen');assert n<2048"
+      - name: Namen, Schreibweise, Tourenzahlen, Menü, Vorschautexte und Skript-Versionen prüfen
+        run: python3 routing/pruefung.py HEAD~1
