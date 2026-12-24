@@ -1,24 +1,24 @@
-import urllib.request,json,os,sys
-os.makedirs('daten',exist_ok=True)
-def hol(u): 
-    r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte Pruefung'}),timeout=60); return r.status,r.headers.get('content-type'),r.read()
-B='https://alpenexperte.de'
-for u in ('/content/daten/index.html','/data/kompendium.json','/content/daten/','/sitemap.xml','/js/navi-index.json?v=2026-12-24','/js/suche-index.json?v=20261224b'):
-    try: s,c,b=hol(B+u); print('LIVE',u,s,c,len(b),b'content/daten' in b)
-    except Exception as e: print('LIVE',u,repr(e)[:120])
-j=json.loads(hol(B+'/data/kompendium.json')[2]); print('LIVE json',list(j)[:14])
-from playwright.sync_api import sync_playwright
-with sync_playwright() as pw:
-    b=pw.chromium.launch(); c=b.new_context(viewport={'width':390,'height':844},device_scale_factor=2,locale='de-DE',timezone_id='Europe/Berlin'); p=c.new_page(); F=[]; p.on('pageerror',lambda e:F.append(str(e)[:150]))
-    p.goto(B+'/content/daten/index.html',wait_until='load'); p.wait_for_timeout(2500)
-    if p.locator('#cookieDecline:visible').count(): p.locator('#cookieDecline').click()
-    g=p.locator('.kd').nth(5).locator('[data-t]').nth(12); g.scroll_into_view_if_needed(); g.dispatch_event('click'); print('LIVE Gewitter',p.locator('.kd').nth(5).locator('.kd-w').inner_text())
-    p.locator('.kf button').nth(1).click(); print('LIVE Filter',[d.evaluate('e=>[e.id,e.querySelector(".kn").textContent]') for d in p.locator('.kk').all()]); print('LIVE Breite',p.evaluate('document.documentElement.scrollWidth'),'Fehler',F)
-    p.evaluate("window.scrollTo(0,document.getElementById('sterne').getBoundingClientRect().top+scrollY-130)"); p.wait_for_timeout(600); p.screenshot(path='daten/live1.png')
-    p.goto(B+'/index.html',wait_until='load'); p.wait_for_timeout(2000); print('LIVE Start',p.locator('a[href="/content/daten/index.html"]').count(),'Gruss',p.locator('#weihnachtsgruss').count())
-    p.locator('#neu').scroll_into_view_if_needed(); p.wait_for_timeout(700); p.screenshot(path='daten/live2.png'); b.close()
-# Nachtlicht-Skript: Nachfolger wird gefunden?
-sys.path.insert(0,'.'); open('nl.py','wb').write(hol('https://raw.githubusercontent.com/FATILI80/alpenexperte.de/main/scripts/nachtlicht.py')[2]); import nl
-nl.NEU_AB=2025
-try: print('LIVE nachtlicht',nl.datei(2025),nl.produkt(2024))
-except Exception as e: print('LIVE nachtlicht',repr(e)[:200])
+import re,urllib.request,os,time,json,resource
+os.makedirs('daten',exist_ok=True); open('daten/ok.txt','w').write('ok')
+U='https://opendata.dwd.de/climate_environment/CDC/grids_germany/hourly/hostrada/cloud_cover/'
+t=urllib.request.urlopen(U,timeout=60).read().decode(); Z=re.findall(r'href="(clt_[^"]+\.nc)">[^<]*</a>\s+(\S+ \S+)\s+(\d+)',t); print('LIVE Dateien',len(Z),Z[0],Z[-1],'Summe GB',round(sum(int(z[2]) for z in Z)/1e9,1),flush=True)
+t0=time.time(); f=Z[-2][0]; b=urllib.request.urlopen(U+f,timeout=300).read(); print('LIVE Laden',f,len(b)/1e6,'MB',round(time.time()-t0,1),'s',flush=True)
+import netCDF4,numpy as np
+t0=time.time(); d=netCDF4.Dataset('x',memory=b); la=d['lat'][:];lo=d['lon'][:]; j,k=np.unravel_index(np.argmin((la-47.6701)**2+((lo-11.854)*.673)**2),la.shape); v=d['clt']; v.set_auto_mask(False); x=[float(v[i,j,k]) for i in range(0,v.shape[0])]; print('LIVE Punkt',j,k,len(x),x[:24],round(time.time()-t0,1),'s','RSS MB',resource.getrusage(resource.RUSAGE_SELF).ru_maxrss/1024,flush=True)
+# MODIS: Fehler anzeigen
+import rasterio
+os.environ.update(GDAL_DISABLE_READDIR_ON_OPEN='EMPTY_DIR',CPL_VSIL_CURL_ALLOWED_EXTENSIONS='.tif')
+API='https://planetarycomputer.microsoft.com/api/stac/v1/search'
+body={'collections':['modis-10A1-061'],'bbox':[11.85,47.66,11.86,47.68],'datetime':'2026-03-01T00:00:00Z/2026-03-04T23:59:59Z','limit':10}
+d=json.load(urllib.request.urlopen(urllib.request.Request(API,data=json.dumps(body).encode(),headers={'Content-Type':'application/json'}),timeout=60)); print('LIVE STAC',len(d['features']),[(f['id'],list(f['assets'])[:9]) for f in d['features'][:2]],flush=True)
+f=d['features'][0]; h=f['assets']['NDSI_Snow_Cover']['href']; print('LIVE href',h)
+for art in ('modis-10A1-061','modiseuwest/modis-061-cogs'):
+    try:
+        k=json.load(urllib.request.urlopen('https://planetarycomputer.microsoft.com/api/sas/v1/token/'+art,timeout=60)); print('LIVE token',art,str(k)[:120])
+        with rasterio.open(h+'?'+k['token']) as ds: print('LIVE offen',ds.shape,ds.crs.to_string()[:60],ds.transform[:6],ds.nodata)
+        break
+    except Exception as e: print('LIVE',art,repr(e)[:300])
+try:
+    s=json.load(urllib.request.urlopen('https://planetarycomputer.microsoft.com/api/sas/v1/sign?href='+h,timeout=60)); print('LIVE sign',s['href'][:160])
+    with rasterio.open(s['href']) as ds: print('LIVE offen2',ds.shape)
+except Exception as e: print('LIVE sign',repr(e)[:300])
