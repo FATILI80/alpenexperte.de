@@ -13,8 +13,8 @@ if len(sys.argv)>1 and sys.argv[1]=='eins':
         A=v[i:i+s]
         for q in range(A.shape[0]): o.append(f"{T[i+q].strftime('%Y-%m-%d %H')},"+','.join('' if A[q,j,k]<0 else f'{float(A[q,j,k]):.1f}' for j,k in P))
     d.close(); os.remove(p); open('daten/hostrada/'+f+'.csv','w').write('\n'.join(o)+'\n'); print(f'{gr/1e6:.0f} MB, laden {t1-t0:.0f} s, lesen {time.time()-t1:.0f} s, chunks {ch}'); sys.exit()
-os.makedirs('daten/hostrada',exist_ok=True); GRENZE=float(os.environ.get('GRENZE','600')); t0=time.time()
-F=re.findall(r'href="(clt_[^"]+\.nc)"',urllib.request.urlopen(U,timeout=60).read().decode()); AUSWAHL=lambda F:F[::55]
+os.makedirs('daten/hostrada',exist_ok=True); GRENZE=float(os.environ.get('GRENZE','2400')); t0=time.time()
+F=re.findall(r'href="(clt_[^"]+\.nc)"',urllib.request.urlopen(U,timeout=60).read().decode()); AUSWAHL=lambda F:F
 F=AUSWAHL(F); print('LIVE Dateien',len(F),F[0],F[-1],os.cpu_count(),'Kerne',flush=True)
 def lauf(f):
     if time.time()-t0>GRENZE: return f,'nicht begonnen'
