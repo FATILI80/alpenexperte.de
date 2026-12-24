@@ -1,32 +1,42 @@
-# HOSTRADA Wolkenbedeckung stuendlich 1995-2026, 1 km: Punkte rund um die Alm
-import urllib.request,re,os,gzip,time,concurrent.futures as cf,numpy as np
-os.makedirs('daten/hostrada',exist_ok=True)
-U='https://opendata.dwd.de/climate_environment/CDC/grids_germany/hourly/hostrada/cloud_cover/'
-ORTE={'firstalm':(47.6701,11.8540),'schliersee':(47.7360,11.8600),'wendelstein':(47.7035,12.0119),'holzkirchen':(47.8780,11.7000),'muenchen':(48.1374,11.5755),'hohenpeissenberg':(47.8009,11.0108),'winklmoos':(47.6560,12.5760)}
-def get(u):
-    for v in range(4):
+# Global Meteor Network: gemessene Sternschnuppen, deren Leuchtspur im Umkreis der Alm lag
+import urllib.request,re,os,math,csv,concurrent.futures as cf,json,collections
+os.makedirs('daten/gmn',exist_ok=True)
+B='https://globalmeteornetwork.org/data/traj_summary_data/monthly/'
+UA={'User-Agent':'alpenexperte.de (Auswertung, CC BY 4.0)'}
+def km(a,b,c=47.6701,d=11.854):
+    p=math.pi/180; return 6371*math.acos(min(1,math.sin(a*p)*math.sin(c*p)+math.cos(a*p)*math.cos(c*p)*math.cos((b-d)*p)))
+L=sorted(set(re.findall(r'traj_summary_monthly_\d{6}\.txt',urllib.request.urlopen(urllib.request.Request(B,headers=UA),timeout=60).read().decode())))
+print('LIVE Monate',len(L),L[0],L[-1],flush=True)
+def monat(f):
+    o=[];n=0;by=0
+    for v in range(3):
         try:
-            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de'}),timeout=300) as r: return r.read()
-        except Exception as e: err=e; time.sleep(4)
-    raise err
-def eins(f):
-    import netCDF4
-    try:
-        d=netCDF4.Dataset('x',memory=get(U+f)); la=d['lat'][:];lo=d['lon'][:]; P=[np.unravel_index(np.argmin((la-a)**2+((lo-c)*np.cos(np.radians(a)))**2),la.shape) for a,c in ORTE.values()]
-        t=d['time']; T=netCDF4.num2date(t[:],t.units,t.calendar); v=d['clt']; v.set_auto_mask(False); o=[]
-        for i in range(len(T)):
-            A=v[i]; o.append(f"{str(T[i])[:13]},"+','.join('' if A[j,k]<-900 else f'{float(A[j,k]):.1f}' for j,k in P))
-        return f,o
-    except Exception as e: return f,'FEHLER '+repr(e)[:200]
-if __name__=='__main__':
-    F=re.findall(r'href="(clt_[^"]+\.nc)"',get(U).decode()); print('LIVE Dateien',len(F),flush=True); n=0; t0=time.time(); R={}
-    with cf.ProcessPoolExecutor(4) as ex:
-        for f,o in ex.map(eins,F):
-            n+=1
-            if isinstance(o,str): print('LIVE',f,o,flush=True); continue
-            R[f]=o
-            if n%30==0: print('LIVE Stand',n,round(time.time()-t0),'s',flush=True)
-    with gzip.open('daten/hostrada/wolken.csv.gz','wt') as g:
-        g.write('utc,'+','.join(ORTE)+'\n')
-        for f in sorted(R): g.write('\n'.join(R[f])+'\n')
-    print('LIVE fertig',n,len(R),round(time.time()-t0),'s')
+            o=[];n=0;by=0
+            with urllib.request.urlopen(urllib.request.Request(B+f,headers=UA),timeout=300) as r:
+                rest=b''
+                while True:
+                    c=r.read(1<<20)
+                    if not c: break
+                    by+=len(c); c=rest+c; Z=c.split(b'\n'); rest=Z.pop()
+                    for z in (q.strip() for q in Z):
+                        if len(z)<200 or z[:1]==b'#': continue
+                        p=[x.strip() for x in z.decode('latin1').split(';')]; n+=1
+                        try: la1,lo1,h1,la2,lo2,h2=(float(p[i]) for i in (63,65,67,69,71,73))
+                        except Exception:
+                            continue
+                        if not (45<la1<51 and 6<lo1<18): continue
+                        d=min(km(la1,lo1),km(la2,lo2),km((la1+la2)/2,(lo1+lo2)/2))
+                        if d<=200: o.append([p[0],p[2][:19],p[4],p[15],round(la1,4),round(lo1,4),h1,round(la2,4),round(lo2,4),h2,p[75],p[76],round(d,1),p[82] if len(p)>82 else '',p[-1]])
+            return f,n,by,o
+        except Exception as e: err=e
+    return f,-1,by,[['FEHLER',str(err)]]
+# Spaltenpruefung an einer Datei
+z=urllib.request.urlopen(urllib.request.Request(B+L[-1],headers=UA),timeout=60).read(9000).decode('latin1').splitlines()
+K=[[x.strip() for x in q.split(';')] for q in z if q.startswith('#') and ';' in q][:2]; D=[q for q in z if q and q[0]!='#' and len(q)>200][0].split(';')
+print('LIVE Spalten',[(i,K[0][i] if i<len(K[0]) else '',D[i].strip()) for i in range(len(D))],flush=True)
+ges=collections.OrderedDict(); alle=[]
+with cf.ThreadPoolExecutor(6) as ex:
+    for f,n,by,o in ex.map(monat,L): ges[f[-10:-4]]=(n,round(by/1e6),len(o)); alle+=o; print('LIVE',f[-10:-4],n,round(by/1e6),'MB nahe',len(o),flush=True)
+with open('daten/gmn/nahe200km.csv','w',newline='') as fh:
+    w=csv.writer(fh); w.writerow('id utc schauer vgeo lat1 lon1 h1 lat2 lon2 h2 dauer absmag dist nst stationen'.split()); w.writerows(alle)
+json.dump(ges,open('daten/gmn/monate.json','w'))
