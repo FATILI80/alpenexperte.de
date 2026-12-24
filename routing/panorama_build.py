@@ -22,7 +22,7 @@ CSS = ('<style>.pa-w{position:relative;border-radius:14px;overflow:hidden;border
        '.pa-c{position:absolute;left:50%;top:0;bottom:0;width:2px;background:rgba(234,88,12,.9);pointer-events:none;display:none}'
        '.pa-r{position:absolute;left:50%;transform:translateX(-50%);bottom:40px;background:rgba(15,41,66,.85);color:#fff;border-radius:999px;padding:4px 12px;font:700 .9rem system-ui;pointer-events:none}'
        '.pa-a{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pa-a button{border:2px solid #2e7d32;background:#fff;color:#14532d;border-radius:999px;padding:9px 14px;font:700 .92rem system-ui;min-height:44px;cursor:pointer}'
-       '.pa-a button.an{background:#14532d;color:#fff}#pa-ziel a{color:#fde68a}#pa-info{background:#fff;border:1px solid #d1e7d6;border-left:6px solid #2e7d32;border-radius:12px;padding:10px 14px;margin:10px 0;min-height:24px}</style>')
+       '#pa-voll{position:fixed;inset:0;z-index:2147483000;background:#0a1a2b;color:#fff;display:flex;flex-direction:column;padding:8px 8px calc(8px + env(safe-area-inset-bottom));box-sizing:border-box;overscroll-behavior:none;touch-action:none}#pa-voll .pa-w{flex:1 1 0;min-height:0}#pa-voll .pa-s{height:100%;overflow:hidden;touch-action:none}#pa-voll #pa-ziel{flex:0 0 auto;height:6.2em;overflow:hidden;font-size:min(1rem,20px)!important;line-height:1.4;margin-bottom:6px}#pa-voll #pa-ziel small{font-size:.8em;line-height:1.3}#pa-voll #pa-ziel span{font-size:.88em!important}#pa-voll #pa-stop{margin-top:6px;background:#1b2f47!important;color:#fff!important;border:1px solid #64748b!important;min-height:46px;font-size:min(1rem,20px)}#pa-voll #pa-eich{min-height:46px;font-size:min(1rem,20px)}#pa-voll #pa-sel{min-height:46px;font-size:min(1rem,20px);background:#1b2f47;color:#fff;border:1px solid #64748b}@media (max-height:480px){#pa-voll #pa-ziel{height:2.9em}#pa-voll #pa-ziel small{display:none}}.pa-a button.an{background:#14532d;color:#fff}#pa-ziel a{color:#fde68a}#pa-info{background:#fff;border:1px solid #d1e7d6;border-left:6px solid #2e7d32;border-radius:12px;padding:10px 14px;margin:10px 0;min-height:24px}</style>')
 UI = ('<div class="pa-w"><div class="pa-s" id="pa-s"></div><div class="pa-c" id="pa-c"></div><div class="pa-r" id="pa-r">Richtung</div></div>'
       '<div class="pa-a"><button type="button" data-go="0">N</button><button type="button" data-go="90">O</button><button type="button" data-go="180">S</button><button type="button" data-go="270">W</button>'
       '<button type="button" id="pa-komp">📱 Handy auf den Berg halten</button></div>'
@@ -66,9 +66,10 @@ function hinfo(h){return '🏠 <a href="/huetten.html#'+h.id+'"><strong>'+h.n+'<
 sc.querySelectorAll('.pa-h').forEach(function(el){el.addEventListener('click',function(){var h=HU[+el.getAttribute('data-h')];
  document.getElementById('pa-info').innerHTML=hinfo(h)+'<br><small>Die meisten Hütten liegen hinter einem Bergrücken – das Häuschen zeigt nur die Richtung.</small>'})});
 var R2=['Nord','Nordost','Ost','Südost','Süd','Südwest','West','Nordwest'];
-function mitte(){var a=((sc.scrollLeft+sc.clientWidth/2)/PX)%360;document.getElementById('pa-r').textContent=R2[Math.round(a/45)%8]+' · '+Math.round(a)+'°'}
-function geh(a,glatt){sc.style.scrollBehavior=glatt?'smooth':'auto';var x=((a%360)+360)%360*PX-sc.clientWidth/2;if(x<0)x+=W;sc.scrollLeft=x}
-sc.addEventListener('scroll',function(){if(sc.scrollLeft>W+W/2)sc.scrollLeft-=W;else if(sc.scrollLeft<W/4&&sc.scrollLeft<1)sc.scrollLeft+=W;mitte()});
+var F=1;function mass(f){F=f;var g=sc.querySelector('svg');g.setAttribute('width',W*2*F);g.setAttribute('height',HH*F)}
+function mitte(){var a=((sc.scrollLeft+sc.clientWidth/2)/PX/F)%360;document.getElementById('pa-r').textContent=R2[Math.round(a/45)%8]+' · '+Math.round(a)+'°'}
+function geh(a,glatt){sc.style.scrollBehavior=glatt?'smooth':'auto';var x=((a%360)+360)%360*PX*F-sc.clientWidth/2;if(x<0)x+=W*F;sc.scrollLeft=x}
+sc.addEventListener('scroll',function(){if(sc.scrollLeft>(W+W/2)*F)sc.scrollLeft-=W*F;else if(sc.scrollLeft<W/4&&sc.scrollLeft<1)sc.scrollLeft+=W*F;mitte()});
 document.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){geh(+b.getAttribute('data-go'),true)})});
 var RAD=Math.PI/180,an=false,v=null,off=0,gesehen=false,geeicht=false,letzt=0,verlauf=[],manuell=false,tippZeit=0,bar=null;
 function zeiger(a,b,g){a*=RAD;b*=RAD;g*=RAD;var sA=Math.sin(a),cA=Math.cos(a),sB=Math.sin(b),cB=Math.cos(b),sG=Math.sin(g),cG=Math.cos(g);return[-(cG*sA*sB+cA*sG),-(sA*sG-cA*cG*sB),-cB*cG]}
@@ -77,26 +78,36 @@ function ziel(az){var best=null;G.forEach(function(g){var d=Math.abs(((g.az-az+5
 function ereignis(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;gesehen=true;var z=zeiger(e.alpha,e.beta,e.gamma);
  v=v?[v[0]*.8+z[0]*.2,v[1]*.8+z[1]*.2,v[2]*.8+z[2]*.2]:z;var t=Date.now();verlauf.push([t,roh()]);while(verlauf.length&&verlauf[0][0]<t-2000)verlauf.shift();if(t-letzt<80)return;letzt=t;
  var az=((roh()+off)%360+360)%360;geh(az,false);var b=ziel(az),info=document.getElementById('pa-ziel'),hb=null;HU.forEach(function(h){var dd=Math.abs(((h.az-az+540)%360)-180);if(dd<4&&(!hb||dd<hb.dd||(Math.abs(dd-hb.dd)<1&&h.d<hb.h.d)))hb={dd:dd,h:h}});
- info.innerHTML=b?'🎯 <strong>'+b.g.n+'</strong> · '+b.g.e.toLocaleString('de-DE')+' m · '+b.g.d.toString().replace('.',',')+' km'+(b.g.weg?' · eher verdeckt':''):'🎯 Kein Gipfel im Fadenkreuz – langsam weiterdrehen';
+ info.innerHTML=b?'🎯 <strong>'+b.g.n+'</strong> · '+b.g.e.toLocaleString('de-DE')+' m · '+b.g.d.toString().replace('.',',')+' km'+(b.g.weg?' · eher verdeckt':''):'Kein Gipfel auf der Linie, langsam weiterdrehen';
  if(hb)info.innerHTML+='<br><span style="font-size:.95rem">In dieser Richtung: '+hinfo(hb.h)+'</span>';
- if(!geeicht)info.innerHTML+='<br><small>Noch nicht geeicht: einen Gipfel, den du sicher kennst, ruhig ins Fadenkreuz halten, oben in der Leiste wählen und „Eichen“ tippen.</small>';
+ if(!geeicht)info.innerHTML+='<br><small>Noch nicht geeicht: bekannten Gipfel auf die orange Linie halten, unten wählen, „Eichen“ tippen.</small>';
  if(b&&!manuell&&document.activeElement!==sel){var ix=String(G.indexOf(b.g));for(var k=0;k<sel.options.length;k++)if(sel.options[k].value===ix){sel.value=ix;break}}}
 var sel=document.getElementById('pa-sel');G.filter(function(g){return !g.weg}).slice().sort(function(a,b){return b.e-a.e}).forEach(function(g){var o=document.createElement('option');o.value=G.indexOf(g);o.textContent=g.n+' ('+g.e+' m)';sel.appendChild(o)});
 function kreismittel(w){var x=0,y=0;w.forEach(function(a){x+=Math.cos(a*RAD);y+=Math.sin(a*RAD)});return Math.atan2(y,x)/RAD}
 document.getElementById('pa-eich').addEventListener('pointerdown',function(){tippZeit=Date.now()});
 sel.addEventListener('change',function(){manuell=true});
 document.getElementById('pa-eich').addEventListener('click',function(){if(!v||!verlauf.length)return;var g=G[+sel.value],t=tippZeit||Date.now();var w=verlauf.filter(function(x){return x[0]>=t-800&&x[0]<=t-120}).map(function(x){return x[1]});if(!w.length)w=[verlauf[verlauf.length-1][1]];off=((g.az-kreismittel(w))%360+540)%360-180;tippZeit=0;geeicht=true;manuell=false;document.getElementById('pa-ziel').innerHTML='✅ Geeicht auf <strong>'+g.n+'</strong> (Korrektur '+(off>=0?'+':'')+Math.round(off)+'°).'+(Math.abs(off)>45?' Das ist viel – stimmt der gewählte Gipfel?':'')});
-function leiste(){if(bar)return bar;bar=document.createElement('div');bar.style.cssText='position:absolute;left:8px;right:8px;bottom:8px;flex-wrap:nowrap;display:flex;gap:6px;align-items:center;flex-wrap:wrap;background:rgba(15,41,66,.9);border:1px solid rgba(255,255,255,.3);border-radius:10px;padding:6px 8px;color:#e2e8f0;font:600 .82rem system-ui,sans-serif;z-index:3';var l=document.createElement('span');l.textContent='Ziel:';sel.style.maxWidth='none';sel.style.flex='1';sel.style.minWidth='0';sel.style.padding='6px';var e=document.getElementById('pa-eich');e.textContent='✔ Eichen';bar.appendChild(l);bar.appendChild(sel);bar.appendChild(e);document.querySelector('.pa-w').appendChild(bar);return bar}
+function leiste(){if(bar)return bar;bar=document.createElement('div');bar.style.cssText='display:flex;gap:6px;align-items:center;margin-top:6px;color:#e2e8f0;font:600 .9rem system-ui,sans-serif';var l=document.createElement('span');l.textContent='Ziel:';sel.style.maxWidth='none';sel.style.flex='1';sel.style.minWidth='0';sel.style.padding='6px';var e=document.getElementById('pa-eich');e.textContent='✔ Eichen';bar.appendChild(l);bar.appendChild(sel);bar.appendChild(e);return bar}
+// Vollbild im Handy-Modus: Der Rundumblick füllt den Bildschirm, die Seite dahinter kann nicht wegrutschen
+var voll=null,platz=null,wach=null,wrap=document.querySelector('.pa-w'),hd=document.getElementById('pa-handy'),alt=0;
+function passe(){if(!voll)return;mass(Math.max(.4,sc.clientHeight/HH))}
+function vollEin(){if(voll)return;alt=((sc.scrollLeft+sc.clientWidth/2)/PX/F)%360;platz=document.createElement('div');platz.style.height=wrap.offsetHeight+'px';wrap.parentNode.insertBefore(platz,wrap);
+ voll=document.createElement('div');voll.id='pa-voll';voll.appendChild(document.getElementById('pa-ziel'));voll.appendChild(wrap);voll.appendChild(leiste());voll.appendChild(document.getElementById('pa-stop'));document.body.appendChild(voll);document.documentElement.style.overflow='hidden';passe();geh(alt,false);
+ try{history.pushState({pa:1},'')}catch(e){}if(navigator.wakeLock)navigator.wakeLock.request('screen').then(function(w){if(voll)wach=w;else w.release()}).catch(function(){})}
+function vollAus(zur){if(!voll)return;var a=((sc.scrollLeft+sc.clientWidth/2)/PX/F)%360,v0=voll;voll=null;platz.parentNode.insertBefore(wrap,platz);platz.remove();hd.insertBefore(document.getElementById('pa-ziel'),hd.firstChild);hd.children[1].appendChild(document.getElementById('pa-stop'));v0.remove();mass(1);document.documentElement.style.overflow='';geh(a,false);if(wach){wach.release();wach=null}
+ if(!zur&&history.state&&history.state.pa)history.back();setTimeout(function(){wrap.scrollIntoView({block:'center'})},60)}
+window.addEventListener('popstate',function(){if(voll)aus(true)});window.addEventListener('resize',passe);
+
 function ein(){an=true;gesehen=false;verlauf=[];manuell=false;
  if('ondeviceorientationabsolute' in window){window.addEventListener('deviceorientationabsolute',ereignis,true);setTimeout(function(){if(an&&!gesehen)window.addEventListener('deviceorientation',ereignis,true)},1000)}else window.addEventListener('deviceorientation',ereignis,true);
- leiste().style.display='flex';document.getElementById('pa-r').style.bottom='62px';setTimeout(function(){document.querySelector('.pa-w').scrollIntoView({behavior:'smooth',block:'center'})},100);
- document.getElementById('pa-handy').style.display='block';document.getElementById('pa-c').style.display='block';document.getElementById('pa-komp').style.display='none';
- setTimeout(function(){if(!gesehen)document.getElementById('pa-ziel').textContent='Dein Gerät liefert keine Sensordaten. Das geht nur mit einem Handy mit Kompass – und der Erlaubnis im Browser.'},2500)}
-function aus(){an=false;v=null;off=0;geeicht=false;if(bar)bar.style.display='none';document.getElementById('pa-r').style.bottom='';window.removeEventListener('deviceorientationabsolute',ereignis,true);window.removeEventListener('deviceorientation',ereignis,true);
+ vollEin();
+ document.getElementById('pa-c').style.display='block';document.getElementById('pa-komp').style.display='none';
+ setTimeout(function(){if(an&&!gesehen)document.getElementById('pa-ziel').textContent='Dein Gerät liefert keine Sensordaten. Das geht nur mit einem Handy mit Kompass – und der Erlaubnis im Browser.'},2500)}
+function aus(zur){vollAus(zur===true);an=false;v=null;off=0;geeicht=false;window.removeEventListener('deviceorientationabsolute',ereignis,true);window.removeEventListener('deviceorientation',ereignis,true);
  document.getElementById('pa-handy').style.display='none';document.getElementById('pa-c').style.display='none';document.getElementById('pa-komp').style.display=''}
 document.getElementById('pa-komp').addEventListener('click',function(){var Dv=window.DeviceOrientationEvent;
  if(Dv&&typeof Dv.requestPermission==='function'){Dv.requestPermission().then(function(r){if(r==='granted')ein();else document.getElementById('pa-info').textContent='Ohne Erlaubnis für Bewegungssensoren geht das nicht.'}).catch(function(){})}else ein()});
-document.getElementById('pa-stop').addEventListener('click',aus);
+document.getElementById('pa-stop').addEventListener('click',function(){aus()});
 window.PA={D:D,G:G,y:y,PX:PX,W:W,HH:HH,Hmax:Hmax,MIN:MIN,svg:sc.querySelector('svg'),geh:geh};geh(105,false);mitte();})();</script>'''
 
 SONNE_UI = ('<div id="so-box" style="background:#fff;border:1px solid #fed7aa;border-left:6px solid #ea580c;border-radius:12px;padding:12px 14px;margin:12px 0;">'
