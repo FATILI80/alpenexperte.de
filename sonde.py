@@ -1,12 +1,22 @@
-import urllib.request,urllib.parse,json,os,time
-os.makedirs('daten/n11',exist_ok=True)
-UA={'User-Agent':'alpenexperte.de Datenauswertung'}
-def get(u,t=300): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=t).read()
-B='https://dataset.api.hub.geosphere.at/v1/timeseries/historical/apolis-v2-1d-100m'
-m=json.loads(get(B+'/metadata',60)); print('LIVE meta',m['start_time'],m['end_time'],m.get('license'),m.get('citation'),str(m)[:300])
-P={'firstalm':(47.6701,11.8540),'spitzingsee_ort':(47.6660,11.8900),'brecherspitz':(47.6790,11.8725),'rotwand':(47.6514,11.9314),'freudenreichalm':(47.6790,11.8560),'schliersee':(47.7360,11.8600),'untere_firstalm':(47.6640,11.8660)}
-for n,(la,lo) in P.items():
-    try:
-        b=get(B+f'?parameters=SSD,RSSD,DIR_real&start=2012-06-11&end=2026-12-22&lat_lon={la},{lo}&output_format=csv'); open(f'daten/n11/apolis_{n}.csv','wb').write(b); L=b.decode().splitlines(); print('LIVE',n,len(L),L[0],L[1],L[-1],flush=True)
-    except Exception as e: print('LIVE',n,repr(e)[:150], getattr(e,'read',lambda:b'')()[:200],flush=True)
-    time.sleep(2)
+# Nachtlicht: Suomi NPP (VNP46A4) gegen NOAA-20 (VJ146A4) an denselben Orten
+import sys,os,json,tempfile,urllib.request
+os.makedirs('daten/n12',exist_ok=True)
+open('nl.py','w').write(urllib.request.urlopen('https://raw.githubusercontent.com/FATILI80/alpenexperte.de/main/scripts/nachtlicht.py',timeout=60).read().decode())
+import nl
+R={}
+for prod in ('VJ146A4','VNP46A4'):
+    for j in range(2018,2026):
+        if prod=='VNP46A4' and j not in (2024,2025): continue
+        url=None
+        for coll in ('5200','5201','5000'):
+            try:
+                L=json.loads(nl.hole(f'{nl.BASIS}/archive/allData/{coll}/{prod}/{j}/001.json')); L=L.get('content',L) if isinstance(L,dict) else L
+                for e in L:
+                    n=e.get('name','')
+                    if '.h19v04.' in n and n.endswith('.h5'): url=f'{nl.BASIS}/archive/allData/{coll}/{prod}/{j}/001/{n}'; break
+            except Exception as e: print('LIVE',prod,j,coll,repr(e)[:120],flush=True)
+            if url: break
+        if not url: print('LIVE',prod,j,'keine Datei',flush=True); continue
+        with tempfile.NamedTemporaryFile(suffix='.h5') as t:
+            nl.hole(url,t.name); w,ds,sk=nl.werte(t.name)
+        R[f'{prod}_{j}']=w; print('LIVE',prod,j,w,url.rsplit('/',1)[1],flush=True); json.dump(R,open('daten/n12/vergleich.json','w'))
