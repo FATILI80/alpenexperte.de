@@ -1,92 +1,51 @@
-# DWD-Raster und Stationen fuer die Zelle der Oberen Firstalm (und Nachbarorte)
-import urllib.request,os,re,io,json,time,gzip,zipfile,csv,concurrent.futures as cf
-import numpy as np, pyproj, netCDF4
-os.makedirs('daten/dwd',exist_ok=True)
-C='https://opendata.dwd.de/climate_environment/CDC/'
-def get(u,v=3):
-    for i in range(v):
+# Dokumente/Verzeichnisse, die JavaScript brauchen, plus SWOT-See-Nummern
+import os,json,urllib.request,urllib.parse,io,zipfile,re,time,urllib.error
+os.makedirs('daten/d',exist_ok=True)
+TOKEN=os.environ.get('EARTHDATA_TOKEN','').strip()
+import http.cookiejar
+class K(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self,*a,**k): return None
+OP=urllib.request.build_opener(K,urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
+def nasa(u):
+    for _ in range(10):
+        H={'User-Agent':'alpenexperte'}; 
+        if 'earthdata' in u and 'cloudfront' not in u and 'X-Amz' not in u: H['Authorization']='Bearer '+TOKEN
+        try: return OP.open(urllib.request.Request(u,headers=H),timeout=300).read()
+        except urllib.error.HTTPError as e:
+            if e.code in(301,302,303,307,308): u=urllib.parse.urljoin(u,e.headers['Location']); continue
+            print('NASA',e.code,u[:100],e.read()[:200]); raise
+import shapefile
+from datetime import datetime
+S='https://cmr.earthdata.nasa.gov/search/granules.json?short_name=SWOT_L2_HR_LakeSP_D&point=11.887,47.663&page_size=60&sort_key=-start_date&options[producer_granule_id][pattern]=true&producer_granule_id=*Prior*'
+try:
+    j=json.load(urllib.request.urlopen(S,timeout=60)); E=j['feed']['entry']; print('LIVE swot',len(E),[e['title'] for e in E[:8]])
+    ges={}
+    paesse=set()
+    for e in E:
+        p=e['title'].split('_')[6]
+        if p in paesse: continue
+        paesse.add(p); u=[l['href'] for l in e['links'] if l['href'].endswith('.zip') and l['href'].startswith('https')][0]
+        z=zipfile.ZipFile(io.BytesIO(nasa(u))); n=[x[:-4] for x in z.namelist() if x.endswith('.shp')][0]
+        r=shapefile.Reader(shp=io.BytesIO(z.read(n+'.shp')),dbf=io.BytesIO(z.read(n+'.dbf')),shx=io.BytesIO(z.read(n+'.shx'))); f=[x[0] for x in r.fields[1:]]
+        if not ges: print('LIVE felder',f)
+        for rec in r.records():
+            d=dict(zip(f,rec)); 
+            try: lo,la=float(d.get('p_lon')),float(d.get('p_lat'))
+            except Exception: continue
+            if 47.55<la<47.80 and 11.60<lo<12.10: ges.setdefault(d['lake_id'],[]).append((p,e['title'][-45:-22],round(la,4),round(lo,4),d.get('lake_name'),d.get('p_ref_area'),d.get('wse'),d.get('wse_u'),d.get('area_total'),d.get('quality_f'),d.get('partial_f'),d.get('p_ref_wse')))
+        print('LIVE pass',p,e['title'],len(ges),flush=True)
+    for k,v in ges.items(): print('LIVE see',k,v)
+    json.dump(ges,open('daten/d/swot_seen.json','w'),default=str)
+    for k in ges:
+        u=f'https://soto.podaac.earthdatacloud.nasa.gov/hydrocron/v1/timeseries?feature=PriorLake&feature_id={k}&start_time=2023-01-01T00:00:00Z&end_time=2026-12-24T00:00:00Z&fields=lake_id,time_str,wse,wse_u,wse_std,area_total,quality_f,partial_f,xovr_cal_q,ice_clim_f,dark_frac,pass_id,cycle_id,crid&output=csv'
+        try: q=json.load(urllib.request.urlopen(u,timeout=60)); open(f'daten/d/swot_{k}.csv','w').write(q['results']['csv']); print('LIVE hydrocron',k,q.get('hits'))
+        except Exception as x: print('LIVE hydrocron',k,x)
+except Exception as x: print('LIVE swot FEHLER',repr(x)[:500])
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(locale='de-DE',viewport={'width':1300,'height':1800})
+    for k,u in {'ldbv_download':'https://geodaten.bayern.de/opengeodata/OpenDataProdukte.html','ldbv_dienste':'https://geodaten.bayern.de/opengeodata/OpenDataServices.html','ldbv_wege':'https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=freizeitwege','ldbv_start':'https://geodaten.bayern.de/opengeodata/','unfall':'https://unfallatlas.statistikportal.de/','unfall_od':'https://unfallatlas.statistikportal.de/_opendata2024.html','bbd':'https://bodenbewegungsdienst.bgr.de/','egms_doc':'https://land.copernicus.eu/en/products/european-ground-motion-service','hrsi':'https://land.copernicus.eu/en/products/snow','hrvpp':'https://land.copernicus.eu/en/products/vegetation','baysis_od':'https://www.baysis.bayern.de/internet/geodaten/index.html','baysis_svz':'https://www.baysis.bayern.de/internet/verdat/svz/kennwerte/index.html','lwf':'https://www.lwf.bayern.de/boden-klima/umweltmonitoring/index.php','wendel_wetter':'https://www.wendelstein-observatorium.de/','gan':'https://globeatnight.org/maps-data/','euclid':'https://www.cosmos.esa.int/web/euclid/euclid-dr1','bcloud':'https://bayerncloud.digital/','digitize':'https://content.digitizetheplanet.org/','ufz':'https://www.ufz.de/index.php?de=37937'}.items():
         try:
-            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de'}),timeout=180) as r: return r.read()
-        except Exception as e:
-            if i==v-1: raise
-            time.sleep(3)
-def liste(u): return re.findall(r'<a href="([^"]+)">',get(u).decode('utf8','replace'))
-ORTE={'firstalm':(47.6701,11.8540),'spitzingsee':(47.6640,11.8870),'rotwand':(47.6514,11.9314),'brecherspitz':(47.6800,11.8700),'schliersee':(47.7360,11.8600),'rottach':(47.6886,11.7705),'muenchen':(48.1374,11.5755),'sonnwendjoch':(47.6190,11.9390)}
-# 1) Jahresraster (ESRI ASCII, GK3)
-T=pyproj.Transformer.from_crs('EPSG:4326','EPSG:31467',always_xy=True); XY={k:T.transform(b,a) for k,(a,b) in ORTE.items()}
-def asc(b):
-    L=gzip.decompress(b).decode('latin1').splitlines(); H={}; i=0
-    while re.match(r'^[A-Za-z]',L[i].strip()): k,v=L[i].split()[:2]; H[k.upper()]=float(v); i+=1
-    A=np.array([l.split() for l in L[i:] if l.strip()],float); cs=H['CELLSIZE']; x0=H.get('XLLCORNER',H.get('XLLCENTER',0)-cs/2); y0=H.get('YLLCORNER',H.get('YLLCENTER',0)-cs/2); n=A.shape[0]
-    return {k:A[int(n-1-(y-y0)//cs),int((x-x0)//cs)] for k,(x,y) in XY.items()}
-erg={}
-for p in ('air_temperature_mean','air_temperature_max','air_temperature_min','snowcover_days','frost_days','ice_days','hot_days','summer_days','sunshine_duration','precipitation','precipGE30mm_days','vegetation_begin','vegetation_end','drought_index'):
-    try:
-        F=[f for f in liste(C+f'grids_germany/annual/{p}/') if f.endswith('.asc.gz')]
-        def e(f):
-            m=re.search(r'(1[89]\d\d|20\d\d)',f); return m[1],asc(get(C+f'grids_germany/annual/{p}/{f}'))
-        with cf.ThreadPoolExecutor(8) as ex: erg[p]=dict(sorted(ex.map(e,F)))
-        k=list(erg[p]); print('LIVE',p,len(k),k[0],k[-1],erg[p][k[-1]],flush=True)
-    except Exception as x: print('LIVE',p,'FEHLER',repr(x)[:200],flush=True)
-json.dump(erg,open('daten/dwd/jahresraster.json','w'))
-# 2) SNOWRAS
-def nc_punkt(b,var=None):
-    d=netCDF4.Dataset('x',memory=b); return d
-def snow(f):
-    b=get(C+'grids_germany/daily/snowras_de/snow_depth/'+f); d=netCDF4.Dataset('m',memory=b); v=d['snow_depth']; info=None
-    if f.endswith('2025_2026_v1.nc'): info=str(d)[:2500]+'\n'+'\n'.join(f'{n}: {x.dimensions} {x.shape} { {a:x.getncattr(a) for a in x.ncattrs()} } chunk {x.chunking()}' for n,x in d.variables.items())
-    la=lo=None
-    for n in d.variables:
-        if n.lower() in('lat','latitude'): la=d[n][:]
-        if n.lower() in('lon','longitude'): lo=d[n][:]
-    t=d['time']; D=[str(x)[:10] for x in netCDF4.num2date(t[:],t.units,getattr(t,'calendar','standard'))]; o={}
-    for k,(a,c) in ORTE.items():
-        if la is not None and la.ndim==2: j,i=np.unravel_index(np.argmin((la-a)**2+((lo-c)*np.cos(np.radians(a)))**2),la.shape)
-        else: raise RuntimeError('kein lat/lon '+str(list(d.variables)))
-        o[k]=[None if np.ma.is_masked(z) or not np.isfinite(float(z)) else round(float(z),1) for z in v[:,j,i]]
-    return f,D,o,info
-F=[f for f in liste(C+'grids_germany/daily/snowras_de/snow_depth/') if f.endswith('.nc')]
-try:
-    r=snow(F[-1]); print('LIVE snowras',r[0],len(r[1]),r[3],flush=True)
-    with cf.ThreadPoolExecutor(6) as ex: S=list(ex.map(snow,F))
-    with open('daten/dwd/snowras.csv','w') as fh:
-        fh.write('datum,'+','.join(ORTE)+'\n')
-        for _,D,o,_ in sorted(S):
-            for i,x in enumerate(D): fh.write(x+','+','.join('' if o[k][i] is None else str(o[k][i]) for k in ORTE)+'\n')
-    print('LIVE snowras fertig',len(S),flush=True)
-except Exception as x: print('LIVE snowras FEHLER',repr(x)[:1500],flush=True)
-# 3) Stationen
-B=C+'observations_germany/climate/'
-def zips(u,rx):
-    o=[]
-    for f in liste(u):
-        if re.search(rx,f): o.append((f,get(u+f)))
-    return o
-for name,u,rx in (('wolken_05467',B+'hourly/cloudiness/historical/','N_05467'),('wolken_02290',B+'hourly/cloudiness/historical/','N_02290'),('wolken_02290r',B+'hourly/cloudiness/recent/','N_02290'),('wolken_00856',B+'hourly/cloudiness/historical/','N_00856'),('ww_05467',B+'hourly/weather_phenomena/historical/','WW_05467'),('ww_02290',B+'hourly/weather_phenomena/historical/','WW_02290'),('rr10_04617',B+'10_minutes/precipitation/historical/','_04617_'),('rr10_04617r',B+'10_minutes/precipitation/recent/','_04617_'),('rrh_04617',B+'hourly/precipitation/historical/','_04617_'),('sicht_05467',B+'hourly/visibility/historical/','_05467_')):
-    try:
-        for f,b in zips(u,rx):
-            z=zipfile.ZipFile(io.BytesIO(b)); 
-            for n in z.namelist():
-                if n.startswith('produkt') or 'Parameter' in n and n.endswith('.txt') or 'Geraete' in n:
-                    with gzip.open(f'daten/dwd/{name}__{n[:60]}.gz','wb') as g: g.write(z.read(n))
-            print('LIVE',name,f,len(b),flush=True)
-    except Exception as x: print('LIVE',name,'FEHLER',repr(x)[:200],flush=True)
-# 4) CatRaRE
-for t in ('W3','T5'):
-    try: b=get(C+f'event_catalogues/germany/precipitation/CatRaRE_v2026.01/data/CatRaRE_2001_2025_{t}_Eta_v2026_01.csv'); gzip.open(f'daten/dwd/catrare_{t}.csv.gz','wb').write(b); print('LIVE catrare',t,len(b),b[:300],flush=True)
-    except Exception as x: print('LIVE catrare FEHLER',x)
-# 5) HOSTRADA Aufbau
-try:
-    b=get(C+'grids_germany/hourly/hostrada/cloud_cover/clt_1hr_HOSTRADA-v1-0_BE_gn_2026100100-2026103123.nc'); d=netCDF4.Dataset('h',memory=b); print('LIVE hostrada','\n'.join(f'{n}: {x.dimensions} {x.shape} chunk {x.chunking()} { {a:str(x.getncattr(a))[:60] for a in x.ncattrs()} }' for n,x in d.variables.items()),flush=True)
-except Exception as x: print('LIVE hostrada FEHLER',repr(x)[:300])
-# 6) Radar-Klassen
-import h5py
-b=get('https://opendata.dwd.de/weather/radar/composite/hymecng/composite_HymecNG_LATEST_000-hd5'); h=h5py.File(io.BytesIO(b)); print('LIVE hymec Klassen',h['dataset1/data1/legend'][()].tolist(),flush=True)
-# 7) Nutzer-Meldungen WarnWetter
-W='https://opendata.dwd.de/weather/crowdsourcing/warnwetter/'
-for y in range(2020,2027):
-    try: L=liste(W+f'{y}/'); print('LIVE crowd',y,len(L),L[1:4],L[-2:],flush=True)
-    except Exception as x: print('LIVE crowd',y,x)
-try:
-    import bz2; b=bz2.decompress(get(W+'opendata_wettermeldung_LATEST.geojson.bz2')); open('daten/dwd/crowd_latest.geojson','wb').write(b); print('LIVE crowd latest',len(b),b[:900])
-except Exception as x: print('LIVE crowd latest FEHLER',x)
+            g=c.new_page(); g.goto(u,wait_until='load',timeout=60000); g.wait_for_timeout(5000); t=g.inner_text('body'); L=g.evaluate("[...document.querySelectorAll('a[href]')].map(a=>a.innerText.trim().slice(0,80)+' | '+a.href)"); open(f'daten/d/{k}.txt','w').write(t+'\n\n#LINKS\n'+'\n'.join(L)); print('LIVE seite',k,len(t),len(L),flush=True); g.close()
+        except Exception as x: print('LIVE seite',k,'FEHLER',str(x)[:150],flush=True)
+    b.close()
