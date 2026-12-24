@@ -13,4 +13,4 @@ jobs:
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
       - if: always()
-        run: "Z=$(cat ziel.txt); git config user.name sonde; git config user.email sonde@users.noreply.github.com; git checkout -q --orphan $Z && git rm -rq --cached . && git add -f daten && git commit -qm Testdaten && git push -qf origin $Z || true"
+        run: "Z=$(cat ziel.txt); git config user.name sonde; git config user.email sonde@users.noreply.github.com; git checkout -q --orphan $Z && git rm -rq --cached . && git add -f daten vercel.json && git commit -qm Testdaten && git push -qf origin $Z || true"
