@@ -1,42 +1,35 @@
-# Global Meteor Network: gemessene Sternschnuppen, deren Leuchtspur im Umkreis der Alm lag
-import urllib.request,re,os,math,csv,concurrent.futures as cf,json,collections
-os.makedirs('daten/gmn',exist_ok=True)
-B='https://globalmeteornetwork.org/data/traj_summary_data/monthly/'
-UA={'User-Agent':'alpenexperte.de (Auswertung, CC BY 4.0)'}
-def km(a,b,c=47.6701,d=11.854):
-    p=math.pi/180; return 6371*math.acos(min(1,math.sin(a*p)*math.sin(c*p)+math.cos(a*p)*math.cos(c*p)*math.cos((b-d)*p)))
-L=sorted(set(re.findall(r'traj_summary_monthly_\d{6}\.txt',urllib.request.urlopen(urllib.request.Request(B,headers=UA),timeout=60).read().decode())))
-print('LIVE Monate',len(L),L[0],L[-1],flush=True)
-def monat(f):
-    o=[];n=0;by=0
+import urllib.request,urllib.parse,json,os,re,csv,time,html,concurrent.futures as cf,datetime as dt
+os.makedirs('daten/n5',exist_ok=True)
+UA={'User-Agent':'Mozilla/5.0 (alpenexperte.de Datenauswertung)'}
+def get(u,t=120,data=None):
     for v in range(3):
-        try:
-            o=[];n=0;by=0
-            with urllib.request.urlopen(urllib.request.Request(B+f,headers=UA),timeout=300) as r:
-                rest=b''
-                while True:
-                    c=r.read(1<<20)
-                    if not c: break
-                    by+=len(c); c=rest+c; Z=c.split(b'\n'); rest=Z.pop()
-                    for z in (q.strip() for q in Z):
-                        if len(z)<200 or z[:1]==b'#': continue
-                        p=[x.strip() for x in z.decode('latin1').split(';')]; n+=1
-                        try: la1,lo1,h1,la2,lo2,h2=(float(p[i]) for i in (63,65,67,69,71,73))
-                        except Exception:
-                            continue
-                        if not (45<la1<51 and 6<lo1<18): continue
-                        d=min(km(la1,lo1),km(la2,lo2),km((la1+la2)/2,(lo1+lo2)/2))
-                        if d<=200: o.append([p[0],p[2][:19],p[4],p[15],round(la1,4),round(lo1,4),h1,round(la2,4),round(lo2,4),h2,p[75],p[76],round(d,1),p[82] if len(p)>82 else '',p[-1]])
-            return f,n,by,o
-        except Exception as e: err=e
-    return f,-1,by,[['FEHLER',str(err)]]
-# Spaltenpruefung an einer Datei
-z=urllib.request.urlopen(urllib.request.Request(B+L[-1],headers=UA),timeout=60).read(9000).decode('latin1').splitlines()
-K=[[x.strip() for x in q.split(';')] for q in z if q.startswith('#') and ';' in q][:2]; D=[q for q in z if q and q[0]!='#' and len(q)>200][0].split(';')
-print('LIVE Spalten',[(i,K[0][i] if i<len(K[0]) else '',D[i].strip()) for i in range(len(D))],flush=True)
-ges=collections.OrderedDict(); alle=[]
-with cf.ThreadPoolExecutor(6) as ex:
-    for f,n,by,o in ex.map(monat,L): ges[f[-10:-4]]=(n,round(by/1e6),len(o)); alle+=o; print('LIVE',f[-10:-4],n,round(by/1e6),'MB nahe',len(o),flush=True)
-with open('daten/gmn/nahe200km.csv','w',newline='') as fh:
-    w=csv.writer(fh); w.writerow('id utc schauer vgeo lat1 lon1 h1 lat2 lon2 h2 dauer absmag dist nst stationen'.split()); w.writerows(alle)
-json.dump(ges,open('daten/gmn/monate.json','w'))
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA,data=data),timeout=t).read()
+        except Exception as e: err=e; time.sleep(2)
+    raise err
+# Unfallatlas (amtlicher Kartendienst der Statistischen Aemter)
+M='https://www.gis-idmz.nrw.de/arcgis/rest/services/stba/unfallstatistik/MapServer'
+try:
+    j=json.loads(get(M+'?f=json')); print('LIVE dienst',j.get('copyrightText'),j.get('maxRecordCount'),j.get('capabilities'),[(l['id'],l['name'],l.get('parentLayerId')) for l in j['layers']][:60])
+    l=json.loads(get(M+'/100?f=json')); print('LIVE layer100',l['name'],l.get('capabilities'),[(f['name'],f.get('alias')) for f in l['fields']])
+    # 25 km um die Alm in UTM32
+    X,Y=714300,5283700; R=30000
+    alle=[]
+    for jahr in range(2016,2026):
+        off=0
+        while True:
+            q={'where':f'UJAHR={jahr}','geometry':f'{X-R},{Y-R},{X+R},{Y+R}','geometryType':'esriGeometryEnvelope','inSR':25832,'outSR':4326,'spatialRel':'esriSpatialRelIntersects','outFields':'*','returnGeometry':'true','resultOffset':off,'resultRecordCount':1000,'f':'json'}
+            d=json.loads(get(M+'/100/query',data=urllib.parse.urlencode(q).encode()))
+            if 'error' in d: print('LIVE fehler',jahr,d['error']); break
+            F=d.get('features',[]); alle+=[dict(f['attributes'],lon=f['geometry']['x'],lat=f['geometry']['y']) for f in F]; off+=len(F)
+            if not d.get('exceededTransferLimit') or not F: break
+        print('LIVE',jahr,len(alle),flush=True)
+    json.dump(alle,open('daten/n5/unfaelle.json','w'))
+    if alle: print('LIVE beispiel',alle[0])
+except Exception as e: print('LIVE unfall FEHLER',repr(e)[:300])
+# GKD Seepegel
+def tab(s): return [[re.sub('<[^>]+>','',html.unescape(c)).strip() for c in re.findall(r'<t[dh][^>]*>(.*?)</t[dh]>',r,re.S)] for r in re.findall(r'<tr[^>]*>(.*?)</tr>',s,re.S)]
+G='https://www.gkd.bayern.de/de/seen/wasserstand/isar/schliersee-18222008/'
+for u in ('gesamtzeitraum','gesamtzeitraum/tabelle','monatswerte','monatswerte/tabelle?beginn=01.06.2026&ende=30.06.2026','messwerte/tabelle?beginn=01.06.2026&ende=30.06.2026','download'):
+    try: s=get(G+u).decode('utf8','replace'); T=tab(s); print('LIVE gkd',u,len(s),len(T),T[:4],T[-2:]); open('daten/n5/gkd_'+re.sub(r'\W+','_',u)+'.html','w').write(s)
+    except Exception as e: print('LIVE gkd',u,repr(e)[:100])
+s=get('https://www.gkd.bayern.de/de/seen/wasserstand/tabellen').decode('utf8','replace'); print('LIVE seen',[(x) for x in re.findall(r'/seen/wasserstand/([a-z_]+/[a-z0-9-]+)/messwerte',s)])
