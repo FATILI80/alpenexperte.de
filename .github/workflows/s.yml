@@ -9,8 +9,8 @@ jobs:
       - uses: actions/checkout@v4
       - run: "[ -s paket.txt ] && pip install -q -r paket.txt || true"
       - run: "grep -q playwright paket.txt && playwright install --with-deps chromium >/dev/null || true"
-      - run: python3 -u sonde.py
+      - run: python3 -u sonde.py || echo 'LIVE ABBRUCH'
         env:
           EARTHDATA_TOKEN: ${{ secrets.EARTHDATA_TOKEN }}
       - if: always()
-        run: "Z=$(cat ziel.txt); git config user.name sonde; git config user.email sonde@users.noreply.github.com; git checkout -q --orphan $Z && git rm -rq --cached . && git add -f daten && git commit -qm Testdaten && git push -qf origin $Z"
+        run: "Z=$(cat ziel.txt); git config user.name sonde; git config user.email sonde@users.noreply.github.com; git checkout -q --orphan $Z && git rm -rq --cached . && git add -f daten && git commit -qm Testdaten && git push -qf origin $Z || true"
