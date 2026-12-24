@@ -80,7 +80,7 @@ function ereignis(e){if(e.alpha==null||e.beta==null||e.gamma==null)return;gesehe
  var az=((roh()+off)%360+360)%360;geh(az,false);var b=ziel(az),info=document.getElementById('pa-ziel'),hb=null;HU.forEach(function(h){var dd=Math.abs(((h.az-az+540)%360)-180);if(dd<4&&(!hb||dd<hb.dd||(Math.abs(dd-hb.dd)<1&&h.d<hb.h.d)))hb={dd:dd,h:h}});
  info.innerHTML=b?'🎯 <strong>'+b.g.n+'</strong> · '+b.g.e.toLocaleString('de-DE')+' m · '+b.g.d.toString().replace('.',',')+' km'+(b.g.weg?' · eher verdeckt':''):'Kein Gipfel auf der Linie, langsam weiterdrehen';
  if(hb)info.innerHTML+='<br><span style="font-size:.95rem">In dieser Richtung: '+hinfo(hb.h)+'</span>';
- if(!geeicht)info.innerHTML+='<br><small>Noch ungenau: unten Gipfel wählen und eichen.</small>';
+ if(!geeicht)info.innerHTML+='<br><small>Ungenau? Gipfel wählen und eichen.</small>';
  if(b&&!manuell&&document.activeElement!==sel){var ix=String(G.indexOf(b.g));for(var k=0;k<sel.options.length;k++)if(sel.options[k].value===ix){sel.value=ix;break}}}
 var sel=document.getElementById('pa-sel');G.filter(function(g){return !g.weg}).slice().sort(function(a,b){return b.e-a.e}).forEach(function(g){var o=document.createElement('option');o.value=G.indexOf(g);o.textContent=g.n+' ('+g.e+' m)';sel.appendChild(o)});
 function kreismittel(w){var x=0,y=0;w.forEach(function(a){x+=Math.cos(a*RAD);y+=Math.sin(a*RAD)});return Math.atan2(y,x)/RAD}
