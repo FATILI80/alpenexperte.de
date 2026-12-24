@@ -1,35 +1,92 @@
-import urllib.request,os,re,io,json,time,concurrent.futures as cf
-os.makedirs('daten/c',exist_ok=True)
-UA={'User-Agent':'alpenexperte.de Quellenpruefung'}
-def get(u,cap=None,head=None):
-    with urllib.request.urlopen(urllib.request.Request(u,headers=dict(UA,**(head or {}))),timeout=120) as r: return r.read(cap) if cap else r.read()
-C='https://opendata.dwd.de/climate_environment/CDC/'; R='https://opendata.dwd.de/weather/radar/'
-def liste(u):
-    s=get(u).decode('utf8','replace'); return re.findall(r'<a href="([^"]+)">[^<]*</a>\s+(\S+ \S+)\s+(\S+)',s)
-for k,u in {'snowras':C+'grids_germany/daily/snowras_de/snow_depth/','hostrada_cc':C+'grids_germany/hourly/hostrada/cloud_cover/','hostrada_t':C+'grids_germany/hourly/hostrada/air_temperature_mean/','soil_grass':C+'grids_germany/daily/soil_moisture/grass/','soil_comp':C+'grids_germany/daily/soil_moisture/composite/','hyras_tx':C+'grids_germany/daily/hyras_de/air_temperature_max/','hyras_tn':C+'grids_germany/daily/hyras_de/air_temperature_min/','cth':'https://opendata.dwd.de/weather/satellite/clouds/CTH/','ts':'https://opendata.dwd.de/weather/satellite/clouds/TS/','sid':'https://opendata.dwd.de/weather/satellite/radiation/sid/','fire_w':C+'derived_germany/fire_danger_index/woodland/','catdata':C+'event_catalogues/germany/precipitation/CatRaRE_v2026.01/data/','crowd':'https://opendata.dwd.de/weather/crowdsourcing/warnwetter/','uvi':'https://opendata.dwd.de/climate_environment/health/alerts/','techn_d':C+'derived_germany/techn/daily/','clim_h':C+'derived_germany/climate/hourly/','pheno_spruce':C+'grids_germany/annual/phenology/','ret':C+'grids_germany/return_periods/precipitation/'}.items():
-    try: L=liste(u); print('LISTE',k,len(L),L[:3],'...',L[-3:],flush=True)
-    except Exception as e: print('LISTE',k,'FEHLER',e)
-from pypdf import PdfReader
-for k,u in {'snowras':C+'grids_germany/daily/snowras_de/BESCHREIBUNG_SNOWRAS_DE_de.pdf','hostrada':C+'grids_germany/hourly/hostrada/BESCHREIBUNG_gridsgermany_hourly_hostrada_de.pdf','hyras_rr':C+'grids_germany/daily/hyras_de/precipitation/BESCHREIBUNG_HYRAS-DE-PR_V6-1_de.pdf','tmean':C+'grids_germany/annual/air_temperature_mean/BESCHREIBUNG_gridsgermany_annual_air_temperature_mean_de.pdf','snowdays':C+'grids_germany/annual/snowcover_days/BESCHREIBUNG_gridsgermany_annual_snowcover_days_de.pdf','vegbeg':C+'grids_germany/annual/vegetation_begin/BESCHREIBUNG_gridsgermany_annual_vegetation_begin_de.pdf','catrare':C+'event_catalogues/germany/precipitation/CatRaRE_v2026.01/BESCHREIBUNG_CatRaRE_W3_Eta_v2026.01_de.pdf','drought':C+'grids_germany/annual/drought_index/BESCHREIBUNG_gridsgermany_annual_drought_index_de.pdf','soilm':C+'grids_germany/daily/soil_moist/BESCHREIBUNG_gridsgermany_daily_soil_moist_de.pdf','rea_terms':'https://opendata.dwd.de/climate_environment/REA/Nutzungsbedingungen_German.pdf','cloud_h':C+'observations_germany/climate/hourly/cloudiness/BESCHREIBUNG_obsgermany_climate_hourly_cloudiness_de.pdf','rr10':C+'observations_germany/climate/10_minutes/precipitation/BESCHREIBUNG_obsgermany_climate_10min_precipitation_de.pdf'}.items():
+# DWD-Raster und Stationen fuer die Zelle der Oberen Firstalm (und Nachbarorte)
+import urllib.request,os,re,io,json,time,gzip,zipfile,csv,concurrent.futures as cf
+import numpy as np, pyproj, netCDF4
+os.makedirs('daten/dwd',exist_ok=True)
+C='https://opendata.dwd.de/climate_environment/CDC/'
+def get(u,v=3):
+    for i in range(v):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de'}),timeout=180) as r: return r.read()
+        except Exception as e:
+            if i==v-1: raise
+            time.sleep(3)
+def liste(u): return re.findall(r'<a href="([^"]+)">',get(u).decode('utf8','replace'))
+ORTE={'firstalm':(47.6701,11.8540),'spitzingsee':(47.6640,11.8870),'rotwand':(47.6514,11.9314),'brecherspitz':(47.6800,11.8700),'schliersee':(47.7360,11.8600),'rottach':(47.6886,11.7705),'muenchen':(48.1374,11.5755),'sonnwendjoch':(47.6190,11.9390)}
+# 1) Jahresraster (ESRI ASCII, GK3)
+T=pyproj.Transformer.from_crs('EPSG:4326','EPSG:31467',always_xy=True); XY={k:T.transform(b,a) for k,(a,b) in ORTE.items()}
+def asc(b):
+    L=gzip.decompress(b).decode('latin1').splitlines(); H={}; i=0
+    while re.match(r'^[A-Za-z]',L[i].strip()): k,v=L[i].split()[:2]; H[k.upper()]=float(v); i+=1
+    A=np.array([l.split() for l in L[i:] if l.strip()],float); cs=H['CELLSIZE']; x0=H.get('XLLCORNER',H.get('XLLCENTER',0)-cs/2); y0=H.get('YLLCORNER',H.get('YLLCENTER',0)-cs/2); n=A.shape[0]
+    return {k:A[int(n-1-(y-y0)//cs),int((x-x0)//cs)] for k,(x,y) in XY.items()}
+erg={}
+for p in ('air_temperature_mean','air_temperature_max','air_temperature_min','snowcover_days','frost_days','ice_days','hot_days','summer_days','sunshine_duration','precipitation','precipGE30mm_days','vegetation_begin','vegetation_end','drought_index'):
     try:
-        t='\n'.join(p.extract_text() or '' for p in PdfReader(io.BytesIO(get(u))).pages); open(f'daten/c/pdf_{k}.txt','w').write(t); print('PDF',k,len(t),flush=True)
-    except Exception as e: print('PDF',k,'FEHLER',e,flush=True)
-# Niederschlagsart am Boden aus dem Radar (HymecNG) an der Alm, heute
-import h5py,numpy as np
-s=get(R+'composite/hymecng/').decode(); F=re.findall(r'href="(composite_HymecNG_2026122[34]_\d{4}_000-hd5)"',s); print('hymec',len(F),F[-1])
-def dump(b):
-    h=h5py.File(io.BytesIO(b),'r'); o=[]
-    h.visititems(lambda n,x:o.append((n,getattr(x,'shape',None),{a:(v.tolist() if hasattr(v,'tolist') else (v.decode() if isinstance(v,bytes) else str(v)))for a,v in x.attrs.items()})))
-    return h,o
-h,o=dump(get(R+'composite/hymecng/'+F[-1])); json.dump(o,open('daten/c/hymec_struktur.json','w'),default=str,indent=0)
-import pyproj
-w=dict(h['where'].attrs); pd=w['projdef']; pd=pd.decode() if isinstance(pd,bytes) else pd; print('projdef',pd,{k:(v.tolist() if hasattr(v,'tolist') else v) for k,v in w.items() if k!='projdef'})
-T=pyproj.Transformer.from_crs('EPSG:4326',pyproj.CRS.from_proj4(pd),always_xy=True)
-x0,y0=T.transform(float(w['UL_lon']),float(w['UL_lat'])); x,y=T.transform(11.854,47.6701); xs,ys=float(w['xscale']),float(w['yscale']); c,r=int((x-x0)/xs),int((y0-y)/ys); print('Zelle',r,c,float(w['xsize']),float(w['ysize']))
-def eins(f):
+        F=[f for f in liste(C+f'grids_germany/annual/{p}/') if f.endswith('.asc.gz')]
+        def e(f):
+            m=re.search(r'(1[89]\d\d|20\d\d)',f); return m[1],asc(get(C+f'grids_germany/annual/{p}/{f}'))
+        with cf.ThreadPoolExecutor(8) as ex: erg[p]=dict(sorted(ex.map(e,F)))
+        k=list(erg[p]); print('LIVE',p,len(k),k[0],k[-1],erg[p][k[-1]],flush=True)
+    except Exception as x: print('LIVE',p,'FEHLER',repr(x)[:200],flush=True)
+json.dump(erg,open('daten/dwd/jahresraster.json','w'))
+# 2) SNOWRAS
+def nc_punkt(b,var=None):
+    d=netCDF4.Dataset('x',memory=b); return d
+def snow(f):
+    b=get(C+'grids_germany/daily/snowras_de/snow_depth/'+f); d=netCDF4.Dataset('m',memory=b); v=d['snow_depth']; info=None
+    if f.endswith('2025_2026_v1.nc'): info=str(d)[:2500]+'\n'+'\n'.join(f'{n}: {x.dimensions} {x.shape} { {a:x.getncattr(a) for a in x.ncattrs()} } chunk {x.chunking()}' for n,x in d.variables.items())
+    la=lo=None
+    for n in d.variables:
+        if n.lower() in('lat','latitude'): la=d[n][:]
+        if n.lower() in('lon','longitude'): lo=d[n][:]
+    t=d['time']; D=[str(x)[:10] for x in netCDF4.num2date(t[:],t.units,getattr(t,'calendar','standard'))]; o={}
+    for k,(a,c) in ORTE.items():
+        if la is not None and la.ndim==2: j,i=np.unravel_index(np.argmin((la-a)**2+((lo-c)*np.cos(np.radians(a)))**2),la.shape)
+        else: raise RuntimeError('kein lat/lon '+str(list(d.variables)))
+        o[k]=[None if np.ma.is_masked(z) or not np.isfinite(float(z)) else round(float(z),1) for z in v[:,j,i]]
+    return f,D,o,info
+F=[f for f in liste(C+'grids_germany/daily/snowras_de/snow_depth/') if f.endswith('.nc')]
+try:
+    r=snow(F[-1]); print('LIVE snowras',r[0],len(r[1]),r[3],flush=True)
+    with cf.ThreadPoolExecutor(6) as ex: S=list(ex.map(snow,F))
+    with open('daten/dwd/snowras.csv','w') as fh:
+        fh.write('datum,'+','.join(ORTE)+'\n')
+        for _,D,o,_ in sorted(S):
+            for i,x in enumerate(D): fh.write(x+','+','.join('' if o[k][i] is None else str(o[k][i]) for k in ORTE)+'\n')
+    print('LIVE snowras fertig',len(S),flush=True)
+except Exception as x: print('LIVE snowras FEHLER',repr(x)[:1500],flush=True)
+# 3) Stationen
+B=C+'observations_germany/climate/'
+def zips(u,rx):
+    o=[]
+    for f in liste(u):
+        if re.search(rx,f): o.append((f,get(u+f)))
+    return o
+for name,u,rx in (('wolken_05467',B+'hourly/cloudiness/historical/','N_05467'),('wolken_02290',B+'hourly/cloudiness/historical/','N_02290'),('wolken_02290r',B+'hourly/cloudiness/recent/','N_02290'),('wolken_00856',B+'hourly/cloudiness/historical/','N_00856'),('ww_05467',B+'hourly/weather_phenomena/historical/','WW_05467'),('ww_02290',B+'hourly/weather_phenomena/historical/','WW_02290'),('rr10_04617',B+'10_minutes/precipitation/historical/','_04617_'),('rr10_04617r',B+'10_minutes/precipitation/recent/','_04617_'),('rrh_04617',B+'hourly/precipitation/historical/','_04617_'),('sicht_05467',B+'hourly/visibility/historical/','_05467_')):
     try:
-        h=h5py.File(io.BytesIO(get(R+'composite/hymecng/'+f)),'r'); d=h['dataset1/data1/data'] if 'dataset1/data1/data' in h else h['dataset1/data1/data']
-        a=d[r-3:r+4,c-3:c+4]; return f[19:32],int(a[3,3]),a.tolist()
-    except Exception as e: return f[19:32],None,str(e)
-with cf.ThreadPoolExecutor(8) as ex: E=list(ex.map(eins,F[::3]))
-json.dump(E,open('daten/c/hymec_alm.json','w')); print([(a,b) for a,b,_ in E][-60:])
+        for f,b in zips(u,rx):
+            z=zipfile.ZipFile(io.BytesIO(b)); 
+            for n in z.namelist():
+                if n.startswith('produkt') or 'Parameter' in n and n.endswith('.txt') or 'Geraete' in n:
+                    with gzip.open(f'daten/dwd/{name}__{n[:60]}.gz','wb') as g: g.write(z.read(n))
+            print('LIVE',name,f,len(b),flush=True)
+    except Exception as x: print('LIVE',name,'FEHLER',repr(x)[:200],flush=True)
+# 4) CatRaRE
+for t in ('W3','T5'):
+    try: b=get(C+f'event_catalogues/germany/precipitation/CatRaRE_v2026.01/data/CatRaRE_2001_2025_{t}_Eta_v2026_01.csv'); gzip.open(f'daten/dwd/catrare_{t}.csv.gz','wb').write(b); print('LIVE catrare',t,len(b),b[:300],flush=True)
+    except Exception as x: print('LIVE catrare FEHLER',x)
+# 5) HOSTRADA Aufbau
+try:
+    b=get(C+'grids_germany/hourly/hostrada/cloud_cover/clt_1hr_HOSTRADA-v1-0_BE_gn_2026100100-2026103123.nc'); d=netCDF4.Dataset('h',memory=b); print('LIVE hostrada','\n'.join(f'{n}: {x.dimensions} {x.shape} chunk {x.chunking()} { {a:str(x.getncattr(a))[:60] for a in x.ncattrs()} }' for n,x in d.variables.items()),flush=True)
+except Exception as x: print('LIVE hostrada FEHLER',repr(x)[:300])
+# 6) Radar-Klassen
+import h5py
+b=get('https://opendata.dwd.de/weather/radar/composite/hymecng/composite_HymecNG_LATEST_000-hd5'); h=h5py.File(io.BytesIO(b)); print('LIVE hymec Klassen',h['dataset1/data1/legend'][()].tolist(),flush=True)
+# 7) Nutzer-Meldungen WarnWetter
+W='https://opendata.dwd.de/weather/crowdsourcing/warnwetter/'
+for y in range(2020,2027):
+    try: L=liste(W+f'{y}/'); print('LIVE crowd',y,len(L),L[1:4],L[-2:],flush=True)
+    except Exception as x: print('LIVE crowd',y,x)
+try:
+    import bz2; b=bz2.decompress(get(W+'opendata_wettermeldung_LATEST.geojson.bz2')); open('daten/dwd/crowd_latest.geojson','wb').write(b); print('LIVE crowd latest',len(b),b[:900])
+except Exception as x: print('LIVE crowd latest FEHLER',x)
