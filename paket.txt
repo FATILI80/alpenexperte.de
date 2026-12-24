@@ -1,4 +1,1 @@
-numpy
-pyproj
-netCDF4
-h5py
+pyshp
