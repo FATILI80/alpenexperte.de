@@ -155,7 +155,7 @@
   function laden(cb) {
     if (IDX) return cb();
     if (ladend) return; ladend = true;
-    fetch('/js/navi-index.json?v=20261222').then(function (r) { return r.json(); }).then(function (d) { IDX = d; cb(); })
+    fetch('/js/navi-index.json?v=' + new Date().toISOString().slice(0, 10)).then(function (r) { return r.json(); }).then(function (d) { IDX = d; cb(); })
       .catch(function () { inhalt.innerHTML = '<p class="ng">Suche gerade nicht verfügbar.</p>'; });
   }
   function norm(t) { return t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFKD').replace(/[\u0300-\u036f]/g, ''); }

@@ -96,14 +96,14 @@ def _zeile(*z):
 SAT = [
     ('<b>Meteosat MTG-I1</b><br><small>EUMETSAT</small>', 'Wolken, Nebel und Blitze über Europa, alle 10 Minuten', '<a href="#karte">Satellit live</a> (diese Seite)', 'nur Anzeige, wir speichern nichts'),
     ('<b>NOAA-20</b> und <b>Aqua</b><br><small>NOAA / NASA</small>', 'Schneebedeckung, einmal am Tag (Aqua bis 2017, NOAA-20 ab 2018)', '<a href="/content/winter/schneekarte.html">Schneekarte</a>, Vergleich bis 2003', 'nur Anzeige'),
-    ('<b>Suomi NPP</b><br><small>NASA / NOAA</small>', 'nächtliche Helligkeit der Erde („Black Marble“)', '<a href="/content/sternenhimmel/index.html#satellit">Lichtverschmutzung</a> 2012 bis heute', 'Jahreswerte gespeichert, jedes Jahr im März ergänzt'),
+    ('<b>Suomi NPP</b> (bis November 2026), danach <b>NOAA-20</b><br><small>NASA / NOAA</small>', 'nächtliche Helligkeit der Erde („Black Marble“)', '<a href="/content/sternenhimmel/index.html#satellit">Lichtverschmutzung</a> 2012 bis heute', 'Jahreswerte gespeichert, jedes Jahr im März ergänzt'),
     ('<b>Sentinel-2</b> (2A, 2B, 2C)<br><small>ESA / Copernicus</small>', 'Farb- und Infrarotbilder mit 10 bis 20 m Auflösung', '<a href="/content/natur/index.html#waldkrank">Wald von oben</a> (Grünwert seit 2018) und <a href="/content/limnologie/index.html#eis">Eis auf dem Spitzingsee</a> (seit 2016), <a href="/content/winter/schneekarte.html#schneegrenze">Schneegrenze</a>', 'Wald: einmal im Jahr; Seeeis: zweimal pro Woche; Schneegrenze: täglich geprüft, neue Werte bei klarem Himmel'),
     ('<b>Landsat 8</b> und <b>9</b><br><small>NASA / USGS</small>', 'Wärmestrahlung der Oberfläche', '<a href="/content/limnologie/index.html#seetemp">Wassertemperatur von Schliersee und Spitzingsee</a>', 'täglich geprüft, neue Werte bei klarem Himmel'),
     ('<b>Sentinel-1</b> (1C, 1D)<br><small>ESA / Copernicus</small>', 'Radar, sieht durch Wolken und bei Nacht', 'nasser Schnee an den Hängen um die Alm', 'täglich automatisch, <b>noch nicht veröffentlicht</b> (Prüfphase bis zur Schneeschmelze)'),
 ]
 b.append(H2('unsere-satelliten', '📡 Welche Satelliten wir nutzen', 'Daten von elf Satelliten aus sechs Missionen – alle frei zugänglich.'))
 b.append(P('Alles, was auf alpenexperte.de vom Satelliten kommt, auf einen Blick: woher die Daten stammen, was wir damit machen und was wir dauerhaft aufzeichnen. '
-           'Die Rohdaten gehören den Betreibern; wir werten sie für die Gegend um die Obere Firstalm aus und nennen bei jeder Grafik die Quelle.'))
+           'Die Rohdaten gehören den Betreibern; wir werten sie für die Gegend um die Obere Firstalm aus und nennen bei jeder Grafik die Quelle. Was es sonst noch gibt und was die Daten zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>.'))
 b.append('<div style="overflow-x:auto;margin:8px 0 12px;"><table style="width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #cbd5e1;">'
          '<thead><tr style="background:#e0f2fe;text-align:left;"><th style="padding:7px 8px;">Satellit</th><th style="padding:7px 8px;">misst</th><th style="padding:7px 8px;">wofür bei uns</th><th style="padding:7px 8px;">aufgezeichnet?</th></tr></thead><tbody>'
          + ''.join(_zeile(*z) for z in SAT) + '</tbody></table></div>')

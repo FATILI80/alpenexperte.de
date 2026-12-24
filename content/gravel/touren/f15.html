@@ -152,5 +152,5 @@
 <script src="/js/lang.js?v=20261130a" defer></script>
 <script src="/js/flug3d.js?v=20261222c" defer></script>
 <style id="karte-ebene">.leaflet-container{position:relative;isolation:isolate}</style><script src="/vendor/leaflet-1.9.4/leaflet.js"></script><script>(function(){var el=document.getElementById("tourkarte");if(!el||typeof L==="undefined")return;var m=L.map(el,{scrollWheelZoom:false});L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:18,attribution:"© OpenStreetMap"}).addTo(m);fetch(el.dataset.geo).then(function(r){return r.json()}).then(function(g){var l=L.geoJSON(g,{style:{color:"#dc2626",weight:4}}).addTo(m);m.fitBounds(l.getBounds(),{padding:[12,12]});}).catch(function(){el.innerHTML="<p style=\"padding:10px\">Karte konnte nicht geladen werden – GPX steht unten zum Download.</p>";});})();</script>
-<script src="/js/navi.js?v=20261222b" defer></script></body>
+<script src="/js/navi.js?v=20261224" defer></script></body>
 </html>

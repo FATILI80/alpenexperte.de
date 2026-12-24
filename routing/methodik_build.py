@@ -36,10 +36,11 @@ b.append(TAB(['Reihe', 'Woher', 'Seit', 'Wie genau?', 'Daten'], [
     ['<b>Inversion</b>', 'Temperatur See gegen Gipfel, gleiche Stunde', '20.12.2026, stündlich', 'Zwei Stationen, 525 m Höhenunterschied; Sonne auf den Fühler kann einzelne Werte verfälschen.', DL('inversion')],
     ['<b>Wasser im Schnee</b>', 'SNOW4 des DWD: Messungen, auf ein 1-km-Raster übertragen' + q(*SNOW), '23.12.2026, täglich', 'Mittelwert für einen Quadratkilometer, kein Wert für einen einzelnen Hang.', DL('schneewasser')],
     ['<b>Sonnenstunden und Saharastaub</b>', 'Modelle des DWD', '21.12. und 23.12.2026, täglich', 'Reine Modellwerte. Der Schatten der Berge fehlt.', DL('sonne') + '<br>' + DL('staub')],
-    ['<b>Schneegrenze</b>', 'Sentinel-2, 20 m Auflösung', '2017, bei klarem Himmel', 'In 50-m-Stufen. Im Wald sieht der Satellit nur die Baumkronen.', DL('schneegrenze')],
+    ['<b>Schneegrenze</b>', 'Sentinel-2, 20 m Auflösung', '2018, bei klarem Himmel', 'In 50-m-Stufen. Im Wald sieht der Satellit nur die Baumkronen.', DL('schneegrenze')],
     ['<b>Seetemperatur</b>', 'Landsat 8 und 9', '2013, bei klarem Himmel', 'Oberste Haut des Wassers. Der Spitzingsee ist für die Kamera klein, der Wert ist gröber.', DL('seetemp')],
     ['<b>Eis auf dem Spitzingsee</b>', 'Sentinel-2', '2016, bei klarem Himmel', 'Tage mit Wolken fehlen; der Zeitpunkt des Zufrierens ist nur eingegrenzt.', DL('seeeis')],
 ]))
+b.append(P('<b>Noch mehr Daten:</b> Welche öffentlichen Quellen es für unsere Gegend gibt und was sie zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>.'))
 b.append(P('<b>Verwenden erlaubt:</b> Unsere Auswertungen stehen unter der Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>. Bitte nenne „alpenexperte.de“ und die ursprüngliche Quelle aus der Tabelle. In den Reihen bis 23.12.2026 stehen auch Modellwerte von Open-Meteo (CC BY 4.0). '
            'Leere Felder heißen: kein Wert, nicht null. Zeiten mit „utc“ im Namen sind Weltzeit, die übrigen Messzeiten Winterzeit.'))
 b.append(H2('rechnen', '🧮 So rechnen wir'))

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Jahreswerte der nächtlichen Helligkeit (NASA Black Marble VNP46A4, jährliches Komposit) für feste Orte.
+"""Jahreswerte der nächtlichen Helligkeit (NASA Black Marble, jährliches Komposit) für feste Orte.
+Bis 2025 Suomi NPP (VNP46A4). Der Satellit liefert seit 2.11.2026 nichts mehr, ab 2026 deshalb NOAA-20 (VJ146A4), angeglichen mit dem
+mittleren Verhältnis 2018 bis 2025 an Schliersee, Tegernsee, Miesbach, Holzkirchen und München (NOAA-20 / Suomi NPP = 0,933).
 Braucht EARTHDATA_TOKEN (Umgebungsvariable). Kachel h19v04 deckt 10-20° Ost, 40-50° Nord ab.
 Aufruf: python3 nachtlicht.py <ausgabe.json>"""
 import json, os, sys, urllib.request, urllib.error, urllib.parse, datetime as dt, tempfile
@@ -11,6 +13,8 @@ ORTE = [('firstalm', 'Obere Firstalm', 47.6701, 11.8540), ('spitzingsee', 'Spitz
         ('miesbach', 'Miesbach', 47.7890, 11.8330), ('holzkirchen', 'Holzkirchen', 47.8850, 11.6990),
         ('muenchen', 'München (Marienplatz)', 48.1374, 11.5755)]
 BASIS = 'https://ladsweb.modaps.eosdis.nasa.gov'
+NEU_AB, VERHAELTNIS = 2026, 0.933
+produkt = lambda jahr: 'VJ146A4' if jahr >= NEU_AB else 'VNP46A4'
 
 
 import http.cookiejar
@@ -62,7 +66,7 @@ def hole(url, ziel=None):
 def datei(jahr):
     for coll in ('5200', '5000'):
         try:
-            lst = json.loads(hole(f'{BASIS}/archive/allData/{coll}/VNP46A4/{jahr}/001.json'))
+            lst = json.loads(hole(f'{BASIS}/archive/allData/{coll}/{produkt(jahr)}/{jahr}/001.json'))
         except Exception as e:
             print(jahr, coll, 'Liste nicht abrufbar:', e)
             continue
@@ -70,7 +74,7 @@ def datei(jahr):
         for e in eintr:
             n = e.get('name', '')
             if '.h19v04.' in n and n.endswith('.h5'):
-                return coll, f'{BASIS}/archive/allData/{coll}/VNP46A4/{jahr}/001/{n}'
+                return coll, f'{BASIS}/archive/allData/{coll}/{produkt(jahr)}/{jahr}/001/{n}'
     return None, None
 
 
@@ -115,7 +119,9 @@ def main():
         with tempfile.NamedTemporaryFile(suffix='.h5') as t:
             hole(url, t.name)
             w, ds, sk = werte(t.name)
-        jahre[str(j)] = {'werte': w, 'datei': url.rsplit('/', 1)[1], 'collection': coll}
+        if j >= NEU_AB:
+            w = {k: None if v is None else round(v / VERHAELTNIS, 2) for k, v in w.items()}
+        jahre[str(j)] = {'werte': w, 'satellit': 'NOAA-20, angeglichen' if j >= NEU_AB else 'Suomi NPP', 'datei': url.rsplit('/', 1)[1], 'collection': coll}
         print(j, w, flush=True)
         speichern(jahre)
     speichern(jahre)
@@ -123,7 +129,7 @@ def main():
 
 def speichern(jahre):
     out = {'orte': [{'id': k, 'name': n, 'lat': la, 'lon': lo} for k, n, la, lo in ORTE],
-           'einheit': 'nW/cm²/sr', 'quelle': 'NASA Black Marble VNP46A4 (jährlich, AllAngle_Composite_Snow_Free), Mittel aus 3×3 Bildpunkten (~1,4 km)',
+           'einheit': 'nW/cm²/sr', 'quelle': 'NASA Black Marble VNP46A4, ab 2026 VJ146A4 angeglichen (jährlich, AllAngle_Composite_Snow_Free), Mittel aus 3×3 Bildpunkten (~1,4 km)',
            'jahre': dict(sorted(jahre.items())), 'stand': dt.date.today().isoformat()}
     json.dump(out, open(AUS, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
