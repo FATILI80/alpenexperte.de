@@ -1,2 +1,2 @@
-rasterio
-numpy
+pypdf
+playwright
