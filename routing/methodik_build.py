@@ -56,6 +56,8 @@ b.append(UL(['<b>Dafür spricht:</b> eine lange Reihe am selben Ort, und der Rü
 b.append(P('Alle langen Reihen mit Grafiken: <a href="/content/klima/index.html">Klima am Spitzing</a>.'))
 b.append(H2('fehler', '🔧 Fehlerbuch', 'Was wir falsch gemacht oder übersehen und dann korrigiert haben.'))
 b.append(TAB(['Datum', 'Was war falsch', 'Was wir geändert haben'], [
+    ['24.12.2026', 'In der Grafik „20 Winter am Spitzingsee“ standen Messfehler als größte Schneehöhe, zum Beispiel 266 cm im Winter 2025/26. Der Sensor war für einen Tag von 44 auf 266 und zurück auf 40 cm gesprungen.', 'Sieben solche Tage sind entfernt. Die größte Schneehöhe 2025/26 war 87 cm, 2024/25 54 cm (statt 108) und 2011/12 201 cm (statt 255).'],
+    ['24.12.2026', 'An 153 Tagen ohne Schneehöhe hatten wir versehentlich das Wasser im Schnee (Millimeter) als Schneehöhe gelesen.', 'Diese Tage sind jetzt leer. Der Winter 2020/21 zählt dadurch als lückenhaft (82 % der Tage gemessen). Die Zahl der Schneetage ändert sich um höchstens vier.'],
     ['23.12.2026', 'Der Rechenpunkt an der Alm zeigte für den 24.12. nur 17 mm Niederschlag, die Umgebung rund das Doppelte.', 'Niederschlag ist jetzt das Mittel im Umkreis von 5 km.'],
     ['23.12.2026', 'Das Regenradar meldete „trocken“, während die Station an der Alm 0,6 mm in einer Stunde maß.', 'Der Kasten zeigt jetzt zusätzlich die Messung und weist auf den Unterschied hin.'],
     ['14.12.2026', 'Die Schneehöhen der Firstalm passen seit 2018/19 nicht mehr zu den Nachbarstationen.', 'Diese Jahre zeigen wir in der Klima-Grafik nicht.'],
