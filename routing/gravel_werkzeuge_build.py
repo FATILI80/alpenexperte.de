@@ -163,3 +163,4 @@ for rid in re.findall(r'class="mini-karte" data-route="([^"]+)"', G):
         G = G.replace(f'class="mini-karte" data-route="{rid}"', f'id="tour-{rid}" class="mini-karte" data-route="{rid}"', 1)
 open(F, 'w', encoding='utf-8').write(G)
 print('Touren im Finder:', len(touren))
+import runpy; runpy.run_path('routing/tagesuhr_inject.py')  # Kasten „Welche Tageszeit ist im Sommer am besten?“ steht im erzeugten Block und muss danach wieder hinein
