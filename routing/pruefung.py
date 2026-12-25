@@ -16,11 +16,11 @@ S = {f: lies(f) for f in seiten}
 fehler = []
 def melde(art, f, text): fehler.append(f'{art}: {f} – {text}')
 
-# 1 gesperrte Namen (ganze Wörter) in allem, was öffentlich ist
+# 1 gesperrte Namen (ganze Wörter) in allem, was öffentlich ist; Ausnahme: der Name eines Taxibetriebs direkt hinter „Taxi“ (Freigabe Fatih, 25.12.2026)
 hat = {}
 for f in alle:
     if f.endswith(('.html', '.js', '.json', '.py', '.md', '.svg', '.yml', '.geojson', '.gpx')) and '/vendor/' not in '/' + f and os.path.exists(f):
-        for w in set(re.findall(r'[A-Za-zÄÖÜäöüß]{4,}', S.get(f) or lies(f))):
+        for w in set(re.findall(r'[A-Za-zÄÖÜäöüß]{4,}', re.sub(r'\b[Tt]axi L[a-z]{6}\b', 'Taxi', S.get(f) or lies(f)))):
             w = w.lower()
             if w not in hat: hat[w] = hashlib.sha256(w.encode()).hexdigest() in GESPERRT
             if hat[w]: melde('Name', f, 'gesperrter Name gefunden (' + w[0] + '…)')

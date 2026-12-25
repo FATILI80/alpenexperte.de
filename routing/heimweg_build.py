@@ -12,7 +12,7 @@ GEM = ('Markt Schliersee – Gäste-Information, Taxi', 'https://www.schliersee.
 SEE = ('Taxi am See – eigene Webseite', 'https://taxiamsee.de/')
 GS = ('Gelbe Seiten – Taxi in Hausham', 'https://www.gelbeseiten.de/branchen/taxi/hausham')
 # Name, Ort, Anzeige, tel, Zusatz, Quelle
-NAH = [('Taxi Huber', 'Schliersee', '08026 4607', '+4980264607', '', LK), ('Taxi am See', 'Hausham', '08026 9298393', '+4980269298393', 'Großraumtaxi, bis 7 Fahrgäste. Mobil: 0160 3389761', SEE),
+NAH = [('Taxi Leitner', 'Spitzingsattel', '08026 920246', '+498026920246', 'Mobil: 0173 8786693', GEM), ('Taxi Huber', 'Schliersee', '08026 4607', '+4980264607', '', LK), ('Taxi am See', 'Hausham', '08026 9298393', '+4980269298393', 'Großraumtaxi, bis 7 Fahrgäste. Mobil: 0160 3389761', SEE),
        ('Taxi Sepp', 'Hausham', '0178 6352666', '+491786352666', '', LK), ('Taxi Wullinger', 'Hausham', '0178 7120715', '+491787120715', '', LK),
        ('Taxi Lotte', 'Hausham', '0170 4450505', '+491704450505', '', LK), ('Taxi Melzer', 'Hausham', '08026 58761', '+49802658761', '', GEM)]
 MB = [('Taxi Oberland', 'Miesbach', '08025 6637', '+4980256637', 'laut Gelbe Seiten rund um die Uhr', GS), ('Taxi Pektas', 'Miesbach', '08025 9936911', '+4980259936911', '', LK), ('Taxi Stegmayer', 'Miesbach', '08025 995095', '+498025995095', '', LK),
@@ -24,12 +24,12 @@ def karten(l, q): return '<div style="display:grid;grid-template-columns:repeat(
 def heimweg():
     q = Q(f'Stand: {STAND}. Fahrpläne und Nummern können sich ändern.')
     b = [f'<div id="hw-jetzt" aria-live="polite" style="background:#14532d;color:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;line-height:1.55;">Letzter Bus ab Spitzingsattel: Montag bis Freitag 17:32 Uhr, Wochenende und Feiertag 18:02 Uhr.</div>',
-         BOX('<b>Mein Tipp:</b> Ruf das Taxi eine halbe bis eine Stunde vorher an, am besten noch von der Alm. Das Auto muss erst aus dem Tal herauf, und so steht es pünktlich am Spitzingsattel.', '#fef9c3', '#a16207'),
+         BOX('<b>Mein Tipp:</b> Ruf das Taxi eine halbe bis eine Stunde vorher an, am besten noch von der Alm. Die meisten Autos müssen erst aus dem Tal herauf, und so steht es pünktlich am Spitzingsattel.', '#fef9c3', '#a16207'),
          H2('bus', '🚌 Der letzte Bus', 'Linie 362 vom Spitzingsattel nach Neuhaus und Schliersee.'),
          TAFEL(['', 'Ab Sattel', 'Schliersee Bahnhof', 'Zug nach München'], [['Montag bis Freitag', '<b>17:32</b>', '17:52', '17:59'], ['Samstag, Sonntag, Feiertag', '<b>18:02</b>', '18:22', '18:30']]),
          P(f'Der Fahrplan gilt vom 13. Dezember 2026 bis 31. Oktober 2027.{q(*MVV)} Geh oben spätestens 45 Minuten vor der Abfahrt los. Verspätungen und Ausfälle zeigt die <a href="https://www.mvv-muenchen.de/" target="_blank" rel="noopener">MVV-Auskunft</a>.'),
          H2('taxi', '🚕 Taxi rufen', 'Danach geht es nur noch mit dem Taxi oder zu Fuß ins Tal. Antippen zum Anrufen.'),
-         '<h3 style="color:#14532d;margin:14px 0 4px;">Schliersee und Hausham, am nächsten</h3>', karten(NAH, q), '<h3 style="color:#14532d;margin:14px 0 4px;">Miesbach</h3>', karten(MB, q),
+         '<h3 style="color:#14532d;margin:14px 0 4px;">Spitzingsattel, Schliersee und Hausham</h3>', karten(NAH, q), '<h3 style="color:#14532d;margin:14px 0 4px;">Miesbach</h3>', karten(MB, q),
          '<h3 style="color:#14532d;margin:14px 0 4px;">Tegernsee, falls du dort hinunter willst</h3>', karten(TEG, q),
          P('<small>Reihenfolge nach Entfernung, keine Werbung und keine Provision. Die Nummern stehen so beim Landkreis, bei der Gemeinde oder beim Unternehmen. Angerufen haben wir sie nicht. Stimmt eine nicht mehr, sag mir bitte Bescheid.</small>'),
          H2('sagen', '🗣️ Das solltest du am Telefon sagen'),
@@ -38,7 +38,7 @@ def heimweg():
          '<p><a href="/downloads/aushang-heimweg.pdf" style="display:inline-block;background:#14532d;color:#fff;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700;">🖨️ Aushang zum Ausdrucken (PDF)</a></p>', q.liste(), '<script src="/js/blick.js?v=20261225" defer></script>']
     os.makedirs('content/heimweg', exist_ok=True)
     seite('content/heimweg/index.html', 'Heimweg am Abend: letzter Bus und Taxi am Spitzingsattel', '🚕 So kommst du abends heim', 'Letzter Bus und Taxi-Nummern für den Spitzingsattel und die Obere Firstalm.', '', [('bus', 'Letzter Bus'), ('taxi', 'Taxi'), ('sagen', 'Am Telefon'), ('quellen', 'Quellen')], ''.join(b),
-          'Letzter Bus ab Spitzingsattel: werktags 17:32, am Wochenende und an Feiertagen 18:02 Uhr. Danach Taxi: Telefonnummern aus Schliersee, Hausham, Miesbach und vom Tegernsee.', 'Heimweg am Abend', '← <a href="/anreise.html">Anreise &amp; Parken</a> · <a href="/content/uebernachten/index.html">Oder oben übernachten</a>')
+          'Letzter Bus ab Spitzingsattel: werktags 17:32, am Wochenende und an Feiertagen 18:02 Uhr. Danach Taxi: Telefonnummern vom Spitzingsattel, aus Schliersee, Hausham, Miesbach und vom Tegernsee.', 'Heimweg am Abend', '← <a href="/anreise.html">Anreise &amp; Parken</a> · <a href="/content/uebernachten/index.html">Oder oben übernachten</a>')
 def status():
     b = ['<div id="status-box"><p>Frage die Quellen ab …</p></div><script src="/js/status.js?v=20261225" defer></script>', H2('bedeutung', '🚦 Was heißt das?'),
          UL(['<b>Aktuell:</b> Der neueste Wert ist so frisch, wie er bei dieser Quelle sein soll.', '<b>Verzögert:</b> Die Quelle antwortet, der Wert ist aber älter als üblich.', '<b>Kein Wert:</b> Die Quelle antwortet, liefert aber nichts. Beim Lawinenbericht ist das außerhalb der Saison normal.', '<b>Nicht erreichbar:</b> Unsere Abfrage ist fehlgeschlagen. Auf den anderen Seiten steht dann ein Hinweis statt einer Zahl.']),
