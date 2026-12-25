@@ -95,6 +95,7 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | lyra-alm-innen.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | lyra-alm-kabine.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | lyra-alm-terrasse.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| gravelbike-schnee-firstalm-nov-2026.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | obere-firstalm-schnee-nov-2026.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | oebf-malerschlag-valeppstrasse.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | ratskeller-schliersee-gaststube.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
