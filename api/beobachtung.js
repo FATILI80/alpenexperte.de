@@ -5,7 +5,9 @@
 const crypto = require('crypto');
 const HASH = 'f44ffec6cd20be0fbfc4cf135ad0f47656cc82ed56661e85ef18225b343329f8';
 const NEBEL = ['nein', 'teilweise', 'ja'], RODEL = ['', 'gut', 'mittel', 'schlecht', 'geschlossen'];
+const warnung = require('./_warnung.js'); // /api/warnung läuft hier mit (höchstens 12 Funktionen bei Vercel Hobby)
 module.exports = async (req, res) => {
+  if ((req.query || {}).modul === 'warnung') return warnung(req, res);
   res.setHeader('Cache-Control', 'no-store');
   const url = process.env.KV_REST_API_URL || process.env.UPSTASH_REDIS_REST_URL;
   const token = process.env.KV_REST_API_TOKEN || process.env.UPSTASH_REDIS_REST_TOKEN;

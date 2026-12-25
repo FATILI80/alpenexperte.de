@@ -1,0 +1,30 @@
+name: Alm-Warnung prüfen
+# Stößt alle 5 Minuten die Prüfung auf Hagel, Gewitter, Sturm und Schnee an (api/_warnung.js). Rechnen und Versenden macht der Server, hier liegt kein Schlüssel.
+# Wie messlog.yml: Jeder Lauf bleibt knapp 6 Stunden aktiv und startet am Ende den nächsten; der Zeitplan ist nur Reserve.
+# Abschalten: in GitHub unter Actions diesen Ablauf deaktivieren.
+on:
+  schedule:
+    - cron: '7 * * * *'
+  workflow_dispatch:
+permissions:
+  actions: write
+concurrency:
+  group: warnung
+  cancel-in-progress: false
+jobs:
+  takt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    steps:
+      - name: Alle 5 Minuten prüfen
+        run: |
+          ENDE=$((SECONDS + 20700))
+          while [ $SECONDS -lt $ENDE ]; do
+            echo "$(date -u +%H:%M) $(curl -s -m 40 --retry 2 'https://alpenexperte.de/api/warnung?aktion=pruefen' | head -c 400)"
+            sleep $((300 - $(date +%s) % 300 + 20))
+          done
+      - name: Nächsten Lauf starten
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run warnung.yml --repo ${{ github.repository }} --ref main

@@ -88,3 +88,4 @@ module.exports = async (req, res) => {
   res.status(200).json(aus.length === 1 ? aus[0] : aus);
 };
 module.exports.daten = daten;
+module.exports.schneeCm = schneeCm;
