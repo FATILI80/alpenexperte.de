@@ -1,19 +1,17 @@
-import urllib.request,gzip,json,tarfile,io,re,datetime as D,struct
-def raw(u):
-    return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'gzip'}),timeout=90)
-for d in ('https://opendata.dwd.de/weather/radar/composite/','https://opendata.dwd.de/weather/radar/composite/rv/'):
-    r=raw(d); b=r.read(); b=gzip.decompress(b) if r.headers.get('Content-Encoding')=='gzip' else b
-    print('LIVE dir',d,re.findall(r'href="([^"]+)"',b.decode())[-12:])
-try:
-    b=urllib.request.urlopen('https://opendata.dwd.de/weather/radar/composite/rv/DE1200_RV_LATEST.tar.bz2',timeout=90).read()
-    t=tarfile.open(fileobj=io.BytesIO(b)); m=t.getmembers()[0]; x=t.extractfile(m).read(); i=x.index(b'\x03'); print('LIVE kopf',m.name,x[:i][:160])
-    import collections
-    v=[ (a&0x0fff) for a in struct.unpack('<%dH'%((len(x)-i-1)//2),x[i+1:]) if not a&0x2000]; print('LIVE werte',len(v),'max',max(v),collections.Counter(v).most_common(10))
-except Exception as e: print('LIVE rv-fehler',repr(e))
-r=raw('https://api.brightsky.dev/openapi.json'); b=r.read(); b=gzip.decompress(b) if r.headers.get('Content-Encoding')=='gzip' else b
-s=b.decode()
-for k in re.finditer('precipitation_5',s): print('LIVE doku',s[max(0,k.start()-250):k.start()+350].replace('\n',' '))
-n=D.datetime.now(D.timezone.utc)
-r=raw('https://api.brightsky.dev/radar?lat=51&lon=10&distance=400000&format=plain&date='+n.strftime('%Y-%m-%dT%H:%M:%SZ')+'&last_date='+n.strftime('%Y-%m-%dT%H:%M:%SZ')); 
-j=json.loads(gzip.decompress(r.read())); 
-for q in j['radar'][:1]: F=[a for z in q['precipitation_5'] for a in z if a is not None]; print('LIVE brightsky ganz',q['timestamp'],q.get('source'),len(F),'max',max(F))
+import urllib.request,gzip,json,tarfile,io,h5py,numpy as np
+G=lambda u,**h:urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0',**h}),timeout=90).read()
+t=tarfile.open(fileobj=io.BytesIO(G('https://opendata.dwd.de/weather/radar/composite/rv/composite_rv_LATEST.tar'))); ms=sorted(t.getmembers(),key=lambda m:m.name)
+print('LIVE dateien',len(ms),ms[0].name,ms[0].size,ms[-1].name)
+h=h5py.File(io.BytesIO(t.extractfile(ms[0]).read()))
+def z(n,o):
+    print('LIVE h5',n,dict((k,str(v)[:90]) for k,v in o.attrs.items()),getattr(o,'shape',''),getattr(o,'dtype',''))
+h.visititems(z)
+ds=[]; h.visititems(lambda n,o: ds.append(o) if isinstance(o,h5py.Dataset) and o.ndim==2 else None)
+d=ds[0][()]; print('LIVE roh',d.shape,d.dtype,np.unique(d,return_counts=True)[0][:15],np.unique(d)[-5:])
+ts=ms[0].name; 
+import re; m=re.search(r'(\d{8})_(\d{4})',ts); iso=f'{m[1][:4]}-{m[1][4:6]}-{m[1][6:]}T{m[2][:2]}:{m[2][2:]}:00Z'
+r=G('https://api.brightsky.dev/radar?format=plain&date='+iso+'&last_date='+iso,**{'Accept-Encoding':'gzip'}); j=json.loads(gzip.decompress(r)); q=j['radar'][0]; a=np.array([[(-1 if v is None else v) for v in z] for z in q['precipitation_5']])
+print('LIVE bright',iso,q['timestamp'],q['source'],a.shape,'max',a.max(),np.unique(a)[:15])
+if a.shape==d.shape:
+    for nm,b in (('gleich',d),('gespiegelt',d[::-1])):
+        k=(a>0)&(b>0)&(b<60000); print('LIVE vergleich',nm,k.sum(),'korr',np.corrcoef(a[k],b[k].astype(float))[0,1],[(int(v),float(np.median(b[a==v])),float(b[a==v].min()),float(b[a==v].max())) for v in (0,1,2,3,5,10) if (a==v).any()])
