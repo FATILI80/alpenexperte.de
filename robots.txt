@@ -1,4 +1,4 @@
-# robots.txt – AlpenExperte
+# robots.txt – alpenexperte.de
 # https://alpenexperte.de/robots.txt
 #
 # Stand: 1. Dezember 2026

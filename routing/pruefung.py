@@ -25,6 +25,10 @@ for f in alle:
             if w not in hat: hat[w] = hashlib.sha256(w.encode()).hexdigest() in GESPERRT
             if hat[w]: melde('Name', f, 'gesperrter Name gefunden (' + w[0] + '…)')
 
+# Hauptadresse: immer ohne www und gleich der eigenen Adresse (sonst wertet Google die Seite als Duplikat)
+for f in seiten:
+    m = re.search(r'rel="canonical" href="([^"]+)"', S[f])
+    if m and m.group(1).replace('index.html', '').rstrip('/') != ('https://alpenexperte.de/' + f).replace('index.html', '').rstrip('/'): melde('Hauptadresse', f, 'canonical zeigt auf ' + m.group(1))
 zaehl = lambda muster, f: len(re.findall(muster, S[f]))
 wander = len([f for f in seiten if f.startswith('content/wandern/touren/')])
 gravelseiten = len([f for f in seiten if f.startswith('content/gravel/touren/')])
