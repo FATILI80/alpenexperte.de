@@ -1,3 +1,3 @@
-import urllib.request
-def g(u): r=urllib.request.urlopen(urllib.request.Request('https://alpenexperte.de'+u,headers={'User-Agent':'Mozilla/5.0'}),timeout=60); return r.status,r.read()
-s,t=g('/wetter-webcams.html'); print('LIVE seite',s,b'gravelbike-schnee' in t); s,t=g('/images/gravelbike-schnee-firstalm-nov-2026.webp'); print('LIVE bild',s,len(t))
+import urllib.request,re
+t=urllib.request.urlopen(urllib.request.Request('https://www.lgl.bayern.de/gesundheit/hygiene/wasserhygiene/badeseen/eu_badestellen_bayern_links.htm',headers={'User-Agent':'Mozilla/5.0'}),timeout=60).read().decode('utf8','replace')
+x=re.sub(r'<[^>]+>','|',t); print('LIVE len',len(x)); print('LIVE',[re.sub(r'\s+',' ',m) for m in re.findall(r'[^|\n]*(?:pitzing|chliersee|egernsee|eehamer)[^|\n]*',x)])
