@@ -31,7 +31,7 @@ KOMPAKT = ('<!--HOME-THEMEN-START--><section id="themen" style="max-width:1100px
            '<p style="color:#4b5563;margin:0 0 12px;">Jede Kategorie mit eigener Seite, Touren und Kompendium.</p>'
            f'<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:8px;">{kach}</div>'
            '<p style="margin:14px 0 0;"><a href="/entdecken.html" style="display:inline-block;background:#14532d;color:#fff;font-weight:700;padding:10px 16px;border-radius:8px;text-decoration:none;">'
-           'Mehr entdecken: Naturwissen, Klassiker-Routen, DAV-Hütten, Schwurbel-Alarm, Quiz &amp; FAQ →</a></p></section><!--HOME-THEMEN-ENDE-->\n')
+           'Quiz, Schwurbel-Alarm und häufige Fragen →</a></p></section><!--HOME-THEMEN-ENDE-->\n')
 s = s[:a] + KOMPAKT + s[z:]
 open(F, 'w', encoding='utf-8').write(s)
 
