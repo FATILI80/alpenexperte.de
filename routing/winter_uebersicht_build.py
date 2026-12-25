@@ -31,6 +31,7 @@ PAGES={
    [('rotwand-ausblick-im-winter.jpg','content/winter/schneeschuh/spitzingsee-runde.html','ca. 3 km · 20–30 Hm · 1 h · leicht'),
     ('rodelpiste.jpg','content/winter/schneeschuh/firstalm.html','ca. 250 Hm · 45 min · leicht'),
     ('rotwandhaus-winter.jpg','content/winter/schneeschuh/rotwand.html','660–800 Hm · 2:30–2:45 h Aufstieg · mittel')],
+   '<aside id="guide" style="background:#f0fdf4;border:1px solid #bbf7d0;border-left:5px solid #15803d;border-radius:12px;padding:14px 16px;margin:18px 0;color:#1f2933;"><h2 style="margin:0 0 6px;color:#14532d;font-size:1.15rem;">🧭 Lieber mit Guide?</h2><p style="margin:0 0 10px;line-height:1.55;">Wildpfade führt Schneeschuhtouren rund um Schliersee, Spitzingsee und Tegernsee, auch für Anfänger. Dazu gibt es für Gruppen eine Winterwanderung mit Nachtrodeln. Preise, Termine und Anmeldung direkt bei Wildpfade.</p><p style="margin:0;"><a href="https://wildpfade.eu/" target="_blank" rel="noopener" style="font-weight:700;color:#14532d;">→ wildpfade.eu</a></p><p style="margin:8px 0 0;font-size:.82rem;color:#475569;">Unbezahlter Tipp: Wir kennen uns, Geld gibt es dafür keines.</p></aside>'
    '<p style="margin-top:14px;"><a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a></p>')}
 
 for f,(crumb,h1,lead,cards,extra) in PAGES.items():
