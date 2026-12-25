@@ -13,6 +13,7 @@
   function stufe(v) { v = +v || 0; return v < 0.5 ? '–' : v < 2 ? 'wenig' : v < 5 ? '2–5 cm' : v < 10 ? '5–10 cm' : v < 20 ? '10–20 cm' : 'über 20 cm'; }
   function z(n, d) { return (+n).toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function E(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
   function tagName(iso, i) { var d = new Date(iso + 'T12:00:00'); var t = TAGE[d.getDay()] + ', ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; return i === 0 ? 'Heute (' + t + ')' : i === 1 ? 'Morgen (' + t + ')' : i === 2 ? 'Übermorgen (' + t + ')' : t; }
   var FARBE = { g: ['#dcfce7', '#15803d', '🟢'], y: ['#fef9c3', '#a16207', '🟡'], r: ['#fee2e2', '#b91c1c', '🔴'] };
 
@@ -30,7 +31,7 @@
     Promise.all([fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }), MESS, BAHN]).then(function (a) {
       var j = a[0], d = a[1]; BAHNST = a[2];
       if (!Array.isArray(j)) j = [j];
-      $('wh-status').innerHTML = 'Modellprognose, Datenbasis: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (eigene Auswertung), abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }) + ' Uhr.';
+      $('wh-status').innerHTML = 'Modellprognose, Datenbasis: <a href="https://www.dwd.de/" target="_blank" rel="noopener">Deutscher Wetterdienst</a> (eigene Auswertung), abgerufen ' + new Date().toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }) + ' Uhr.';
       zeige(j, d);
     }).catch(function () {
       messung(null); $('wh-status').innerHTML = 'Die Wetterdaten konnten gerade nicht geladen werden. Siehe <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.';
@@ -178,7 +179,7 @@
     // Gemessene Schichtung: Spitzingsee Freiland 1 (1.100 m) gegen Brecherspitz (1.625 m), gleiche Messstunde
     var A = d && d.temp_see || [], B = d && d.temperatur || [], a = null, b = null;
     for (var i = 0; i < A.length && !b; i++) for (var k = 0; k < B.length; k++) if (B[k].zeit === A[i].zeit) { a = A[i]; b = B[k]; break; }
-    if (!a || Date.now() - new Date(a.zeit).getTime() > 4 * 3600e3) return '';
+    if (!a || Date.now() - new Date(a.zeit + ':00+01:00').getTime() > 4 * 3600e3) return '';
     var diff = b.wert - a.wert, txt;
     if (diff > 0.3) txt = '🔁 <strong>Inversion gemessen:</strong> Am Brecherspitz ist es ' + z(diff, 1) + ' °C <em>wärmer</em> als am Spitzingsee. Normal wäre es oben rund 3,4 °C kälter.';
     else if (diff > -1.5) txt = '➖ <strong>Kaum Abkühlung nach oben</strong> (' + z(diff, 1).replace('-', '−') + ' °C auf 525 m): stabile Luft, normal wären rund −3,4 °C.';
@@ -186,7 +187,7 @@
     return '<p style="font-size:.95rem;margin:0 0 10px;background:#ecfeff;border:1px solid #a5f3fc;border-radius:10px;padding:8px 12px;">📡 Gemessen um ' + a.zeit.slice(11) + ' Uhr: Spitzingsee (1.100 m) <strong>' + z(a.wert, 1) + ' °C</strong> · Brecherspitz (1.625 m) <strong>' + z(b.wert, 1) + ' °C</strong>.<br>' + txt + '</p>';
   }
   function inversion(j, d) {
-    var jetzt = new Date(), key = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0') + 'T' + String(jetzt.getHours()).padStart(2, '0') + ':00';
+    var jetzt = bz(new Date()), key = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0') + 'T' + String(jetzt.getHours()).padStart(2, '0') + ':00';
     var i = j[1].hourly.time.indexOf(key); if (i < 0) i = 0;
     var T = j.map(function (o) { return o.hourly.temperature_2m[i]; }), L = j.map(function (o) { return o.hourly.cloud_cover_low[i]; });
     var soll1 = T[0] - 0.65 * (1375 - 784) / 100, inv = T[1] > T[0] + 0.3 || T[2] > T[0] + 0.3;

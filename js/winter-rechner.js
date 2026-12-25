@@ -44,7 +44,7 @@
     if (!$('u-datum') || typeof Astronomy === 'undefined') return;
     OBS = OBS || new Astronomy.Observer(47.6701, 11.854, 1375);
     var d = $('u-datum').value ? new Date($('u-datum').value + 'T12:00:00') : new Date();
-    var start = new Date(d); start.setHours(4, 0, 0, 0);
+    var start = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 3));
     var su = Astronomy.SearchRiseSet(Astronomy.Body.Sun, OBS, -1, start, 1);
     var dam = Astronomy.SearchAltitude(Astronomy.Body.Sun, OBS, -1, start, 1, -6);
     var ab = num('u-ab'), puffer = num('u-puffer'), berg = $('u-schatten').checked ? 30 : 0;

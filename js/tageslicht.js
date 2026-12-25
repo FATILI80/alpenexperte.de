@@ -22,7 +22,7 @@
   }
   function berg(az) { if (az < 180 || az > 330) return -90; return HOR[Math.round((az - 180) * 2)]; }
   window.Tageslicht = function (datum) {
-    var t0 = new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), 12, 0).getTime(), r = {};
+    var t0 = Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate(), 11), r = {};
     for (var k = 0; k <= 720; k++) { if (sonne(t0 - k * 6e4).alt < -0.833) { r.auf = new Date(t0 - (k - 1) * 6e4); break; } }
     for (var m = 0; m <= 600; m++) {
       var t = t0 + m * 6e4, s = sonne(t);

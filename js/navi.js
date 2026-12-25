@@ -51,8 +51,9 @@
   } catch (e) { zuletzt = []; }
 
   // ---------- Jetzt passend ----------
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
   function vorschlaege() {
-    var d = new Date(), m = d.getMonth() + 1, h = d.getHours() + d.getMinutes() / 60;
+    var d = bz(new Date()), m = d.getMonth() + 1, h = d.getHours() + d.getMinutes() / 60;
     // ungefährer Sonnenuntergang (Ortszeit) am Spitzingsee je Monat
     var su = [0, 16.8, 17.5, 18.2, 20.0, 20.7, 21.2, 21.2, 20.6, 19.6, 18.5, 16.8, 16.4][m];
     var dunkel = h >= su + 0.7 || h < 6.5;

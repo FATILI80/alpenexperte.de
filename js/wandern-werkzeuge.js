@@ -23,15 +23,16 @@
 
   var sel = $('gz-tour');
   T.forEach(function (t) { var o = document.createElement('option'); o.value = t.id; o.textContent = t.t + ' (' + z(t.km, 1) + ' km, ' + z(t.hm) + ' Hm)'; sel.appendChild(o); });
-  var d0 = new Date(); $('gz-datum').value = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0') + '-' + String(d0.getDate()).padStart(2, '0');
+  var d0 = bz(new Date()); $('gz-datum').value = d0.getFullYear() + '-' + String(d0.getMonth() + 1).padStart(2, '0') + '-' + String(d0.getDate()).padStart(2, '0');
   sel.addEventListener('change', function () {
     var t = T.filter(function (x) { return x.id === sel.value; })[0]; if (!t) return;
     $('gz-km').value = t.km; $('gz-auf').value = t.hm; $('gz-ab').value = t.runde ? t.hm : t.hm; rechne();
   });
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
   function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function sonne(dt) {
     if (typeof Astronomy === 'undefined') return null;
-    try { var r = Astronomy.SearchRiseSet(Astronomy.Body.Sun, new Astronomy.Observer(47.6701, 11.854, 1375), -1, new Date(dt.getFullYear(), dt.getMonth(), dt.getDate(), 6, 0), 1); return r ? r.date : null; } catch (e) { return null; }
+    try { var r = Astronomy.SearchRiseSet(Astronomy.Body.Sun, new Astronomy.Observer(47.6701, 11.854, 1375), -1, new Date(Date.UTC(dt.getFullYear(), dt.getMonth(), dt.getDate(), 6)), 1); return r ? bz(r.date) : null; } catch (e) { return null; }
   }
   function rechne() {
     var km = +$('gz-km').value || 0, auf = +$('gz-auf').value || 0, ab = +$('gz-ab').value || 0;

@@ -2,13 +2,15 @@
 (function () {
   function $(i) { return document.getElementById(i); }
   function z(n, d) { return (+n).toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
-  function uhr(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
-  function heuteIso() { var t = new Date(); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
+  function uhr(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
+  function echt(w) { return new Date(2 * w.getTime() - bz(w).getTime()); } // Ortszeit der Alm -> wirklicher Zeitpunkt
+  function heuteIso() { var t = bz(new Date()); return t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0'); }
 
   /* ---------- Foto-Licht: goldene und blaue Stunde ---------- */
   function foto() {
     if (!$('fl-datum') || typeof Astronomy === 'undefined') return;
-    var obs = new Astronomy.Observer(47.6701, 11.854, 1375), d = new Date(($('fl-datum').value || heuteIso()) + 'T00:00:00');
+    var obs = new Astronomy.Observer(47.6701, 11.854, 1375), d = echt(new Date(($('fl-datum').value || heuteIso()) + 'T00:00:00'));
     function alt(richt, grad, ab) { var r = Astronomy.SearchAltitude(Astronomy.Body.Sun, obs, richt, ab || d, 1, grad); return r ? r.date : null; }
     var mB0 = alt(+1, -8), mB1 = alt(+1, -4), mG1 = alt(+1, 6), aG0 = alt(-1, 6, new Date(+d + 12 * 36e5)), aB0 = alt(-1, -4, new Date(+d + 12 * 36e5)), aB1 = alt(-1, -8, new Date(+d + 12 * 36e5));
     if (!mB0 || !aB1) { $('fl-out').textContent = ''; return; }
@@ -26,6 +28,7 @@
   if ($('fl-datum')) { $('fl-datum').value = heuteIso(); $('fl-datum').addEventListener('change', foto); if (typeof Astronomy === 'undefined') window.addEventListener('load', foto); else foto(); }
 
   /* ---------- Winterabend an der Oberen Firstalm planen ---------- */
+  function uhrLokal(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); } // eingegebene Uhrzeit, nicht umrechnen
   function abend() {
     if (!$('wa-an')) return;
     var p = $('wa-an').value.split(':'), pers = +$('wa-pers').value || 1, leih = +$('wa-leih').value || 0;
@@ -45,7 +48,7 @@
       '<line x1="' + x(licht) + '" x2="' + x(licht) + '" y1="18" y2="54" stroke="#7c3aed" stroke-dasharray="3 3"/><text x="' + x(licht) + '" y="76" text-anchor="middle" font-size="9" fill="#7c3aed">Licht aus 22:30</text>' +
       [16, 18, 20, 22, 24].map(function (s) { return '<text x="' + (10 + (s - 16) / 8 * 400) + '" y="60" text-anchor="middle" font-size="9" fill="#475569">' + (s % 24) + ' h</text>'; }).join('') + '</svg>';
     $('wa-grafik').innerHTML = svg;
-    $('wa-out').innerHTML = '🥾 Start Spitzingsattel <strong>' + uhr(t) + '</strong> → oben ca. <strong>' + uhr(oben) + '</strong> → Abfahrt ca. <strong>' + uhr(essen) + ' Uhr</strong><br>💶 Parken 8 € pro Auto' + (leih ? ' + ' + leih + ' Leihschlitten à 7 €' : '') + ' = <strong>' + kosten + ' €</strong> (ohne Essen)' +
+    $('wa-out').innerHTML = '🥾 Start Spitzingsattel <strong>' + uhrLokal(t) + '</strong> → oben ca. <strong>' + uhrLokal(oben) + '</strong> → Abfahrt ca. <strong>' + uhrLokal(essen) + ' Uhr</strong><br>💶 Parken 8 € pro Auto' + (leih ? ' + ' + leih + ' Leihschlitten à 7 €' : '') + ' = <strong>' + kosten + ' €</strong> (ohne Essen)' +
       (warn.length ? '<p style="margin:6px 0 0;color:#b91c1c;">⚠️ ' + warn.join(' ') + '</p>' : '<p style="margin:6px 0 0;color:#334155;">Zeitplan passt.</p>') +
       (pers >= 8 ? '<p style="margin:4px 0 0;">Ab einer größeren Gruppe bitte vorher reservieren (firstalm.de).</p>' : '');
   }

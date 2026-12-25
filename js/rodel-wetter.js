@@ -4,7 +4,7 @@
   function z(n, d) { return n.toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   function mond() {
     if (typeof Astronomy === 'undefined') { $('rw-mond').textContent = ''; return; }
-    var obs = new Astronomy.Observer(47.6701, 11.854, 1375), h = new Date(); h.setHours(20, 0, 0, 0);
+    var obs = new Astronomy.Observer(47.6701, 11.854, 1375), h = new Date(); h.setUTCHours(19, 0, 0, 0);
     var ill = Astronomy.Illumination(Astronomy.Body.Moon, h).phase_fraction * 100;
     var eq = Astronomy.Equator(Astronomy.Body.Moon, h, obs, true, true), hor = Astronomy.Horizon(h, obs, eq.ra, eq.dec, 'normal');
     $('rw-mond').innerHTML = '🌙 Mond heute um 20 Uhr: <strong>' + z(ill) + ' % beleuchtet</strong>, ' + (hor.altitude > 0 ? z(hor.altitude) + '° über dem Horizont' : 'unter dem Horizont') + ' (berechnet).';

@@ -253,7 +253,7 @@ b.append('<p style="text-align:right;margin:4px 0 0;"><button id="rotlicht-knopf
          '<script src="/js/rotlicht.js?v=20261209" defer></script>')
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
-         '<script src="/js/himmel-heute.js?v=20261223" defer></script>')
+         '<script src="/js/himmel-heute.js?v=20261225" defer></script>')
 b.append(H2('sternkarte', '🗺️ Rundkarte: der ganze Himmel auf einmal', 'Wie eine drehbare Sternkarte, fest eingestellt auf den Moment, in dem du die Seite öffnest.'))
 b.append('<details class="unter" style="margin:10px 0;border:1px solid #c7d2fe;border-radius:12px;background:#fafaff;"><summary style="cursor:pointer;padding:11px 14px;font-weight:700;color:#1e1b4b;">Rundkarte und Erklärung anzeigen</summary><div style="padding:0 12px 10px;">')
 b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Die Karte ist fest und lässt sich nicht verschieben, damit sie beim Scrollen stehen bleibt. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))

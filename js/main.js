@@ -413,7 +413,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 weatherWidget.innerHTML = '<div style="text-align: center; padding: var(--space-lg); color: var(--color-text-light);">'
                     + '<p style="font-size: 1.5rem; margin-bottom: var(--space-sm);">⚠️</p>'
                     + '<p>Wetterdaten konnten nicht geladen werden.</p>'
-                    + '<p style="font-size: 0.8rem; margin-top: var(--space-xs);">(' + err.message + ')</p>'
+                    + '<p style="font-size: 0.85rem; margin-top: var(--space-xs);">Bitte später noch einmal versuchen. <a href="https://www.dwd.de/" target="_blank" rel="noopener">Wetter beim Deutschen Wetterdienst</a></p>'
                     + '</div>';
                 console.warn('🌤️ Wetter-Widget Fehler:', err.message);
             });

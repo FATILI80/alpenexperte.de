@@ -67,7 +67,7 @@ BLOCK = f'''<!--MTB-WERKZEUGE-START-->
 <div id="fz-ergebnis" style="margin-top:10px;border-radius:12px;padding:12px 14px;background:#fff;border:2px solid #14532d;color:#1f2933;line-height:1.6;">…</div>
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Fahrzeit aus dem BRouter-Modell, Tempo-Regler in 15-%-Schritten. Sonnenuntergang für die Obere Firstalm (astronomy-engine).</p>
 </section>
-<script src="/js/mtb-touren-daten.js?v={len(touren)}" defer></script><script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/gravel-werkzeuge.js?v=7" defer></script>
+<script src="/js/mtb-touren-daten.js?v={len(touren)}" defer></script><script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/gravel-werkzeuge.js?v=20261225" defer></script>
 <!--MTB-WERKZEUGE-ENDE-->'''
 a = G.find('<h1', G.find('<main'))
 a = G.find('</p>', a) + 4 if G.find('</p>', a) - a < 3000 else G.find('>', a) + 1

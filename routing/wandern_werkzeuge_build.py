@@ -62,7 +62,7 @@ BLOCK = f'''<!--WANDERN-WERKZEUGE-START-->
 </section>
 <script src="/js/wandern-touren-daten.js?v={len(touren)}" defer></script>
 <script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
-<script src="/js/wandern-werkzeuge.js?v=1" defer></script>
+<script src="/js/wandern-werkzeuge.js?v=20261225" defer></script>
 <!--WANDERN-WERKZEUGE-ENDE-->'''
 G = re.sub(r'<!--WANDERN-WERKZEUGE-START-->.*?<!--WANDERN-WERKZEUGE-ENDE-->\s*', '', G, flags=re.S)
 a = G.find('<!-- ===== ROUTEN-GRID')

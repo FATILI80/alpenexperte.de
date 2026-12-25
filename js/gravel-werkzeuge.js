@@ -29,15 +29,16 @@
   T.slice().sort(function (a, b) { return a.id.localeCompare(b.id, 'de', { numeric: true }); }).forEach(function (t) {
     var o = document.createElement('option'); o.value = t.id; o.textContent = t.id + ' – ' + t.t + ' (' + z(t.km, 1) + ' km)'; sel.appendChild(o);
   });
-  var heute = new Date(); $('fz-datum').value = heute.getFullYear() + '-' + String(heute.getMonth() + 1).padStart(2, '0') + '-' + String(heute.getDate()).padStart(2, '0');
+  var heute = bz(new Date()); $('fz-datum').value = heute.getFullYear() + '-' + String(heute.getMonth() + 1).padStart(2, '0') + '-' + String(heute.getDate()).padStart(2, '0');
   var STUFE = { '-3': 'deutlich gemütlicher', '-2': 'gemütlicher', '-1': 'etwas gemütlicher', '0': 'wie Modell', '1': 'etwas sportlicher', '2': 'sportlicher', '3': 'deutlich sportlicher' };
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
   function hhmm(d) { return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
   function sonnenuntergang(datum) {
     if (typeof Astronomy === 'undefined') return null;
     try {
       var obs = new Astronomy.Observer(47.6701, 11.854, 1375);
-      var r = Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, -1, new Date(datum.getFullYear(), datum.getMonth(), datum.getDate(), 6, 0), 1);
-      return r ? r.date : null;
+      var r = Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, -1, new Date(Date.UTC(datum.getFullYear(), datum.getMonth(), datum.getDate(), 6)), 1);
+      return r ? bz(r.date) : null;
     } catch (e) { return null; }
   }
   function rechne() {

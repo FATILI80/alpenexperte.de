@@ -5,6 +5,8 @@
   if (!box || typeof Astronomy === 'undefined') return;
   var A = Astronomy, O = new A.Observer(47.6701, 11.8540, 1375);
   var TZ = 'Europe/Berlin';
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
+  function echt(w) { return new Date(2 * w.getTime() - bz(w).getTime()); } // Ortszeit der Alm -> wirklicher Zeitpunkt
   function zeit(d) { return d ? d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: TZ }) : '–'; }
   function datum(d, wt) { return d.toLocaleDateString('de-DE', { weekday: wt ? 'short' : undefined, day: 'numeric', month: 'long', timeZone: TZ }); }
   function richtung(az) { return ['Norden', 'Nordosten', 'Osten', 'Südosten', 'Süden', 'Südwesten', 'Westen', 'Nordwesten'][Math.round(az / 45) % 8]; }
@@ -12,9 +14,9 @@
   function alt(dir, start, deg) { var r = A.SearchAltitude('Sun', O, dir, start, 1, deg); return r ? r.date : null; }
 
   // Bezugsnacht: heute ab 12 Uhr Ortszeit
-  var jetzt = new Date(), basis = new Date(jetzt);
+  var jetzt = new Date(), basis = bz(jetzt), hier = bz(jetzt);
   if (basis.getHours() < 7) basis.setDate(basis.getDate() - 1); // bis 7 Uhr gilt die laufende Nacht, danach die kommende
-  basis.setHours(12, 0, 0, 0);
+  basis.setHours(12, 0, 0, 0); basis = echt(basis);
   var sunset = rs('Sun', -1, basis), sunrise = rs('Sun', +1, sunset || basis);
   var nachtA = alt(-1, basis, -18), nachtE = nachtA ? alt(+1, nachtA, -18) : null;
   var dunkelA = alt(-1, basis, -12) || sunset, dunkelE = alt(+1, dunkelA, -12) || sunrise;
@@ -50,8 +52,8 @@
   var STR = [['Quadrantiden', [12, 28], [1, 12], [1, 3]], ['Lyriden', [4, 14], [4, 30], [4, 22]], ['Eta-Aquariiden', [4, 19], [5, 28], [5, 6]],
     ['Perseiden', [7, 17], [8, 24], [8, 12]], ['Orioniden', [10, 2], [11, 7], [10, 21]], ['Leoniden', [11, 6], [11, 30], [11, 17]],
     ['Geminiden', [12, 4], [12, 20], [12, 14]], ['Ursiden', [12, 17], [12, 26], [12, 22]]];
-  var Y = jetzt.getFullYear(), heute = new Date(Y, jetzt.getMonth(), jetzt.getDate());
-  function dt(y, md) { return new Date(y, md[0] - 1, md[1]); }
+  var Y = hier.getFullYear(), heute = echt(new Date(Y, hier.getMonth(), hier.getDate()));
+  function dt(y, md) { return echt(new Date(y, md[0] - 1, md[1])); }
   var aktiv = [], naechster = null;
   STR.forEach(function (s) {
     [Y - 1, Y, Y + 1].forEach(function (y) {
@@ -156,7 +158,7 @@
   var MESS_TXT = '', URTEIL_DA = false;
   // Gemessen vor Modell: steckt der Brecherspitz (1.625 m) gerade in Wolken? (LfU-Station, über /api/brecherspitz)
   if (typeof fetch === 'function' && urteil) fetch('/api/brecherspitz').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-    var F = d && d.feuchte || [], f = F[0]; if (!f || Date.now() - new Date(f.zeit).getTime() > 3 * 3600e3) return;
+    var F = d && d.feuchte || [], f = F[0]; if (!f || Date.now() - new Date(f.zeit + ':00+01:00').getTime() > 3 * 3600e3) return;
     var txt = f.wert >= 97 ? '📡 Gemessen um ' + f.zeit.slice(11) + ' Uhr: Der Brecherspitz steckt gerade in Wolken (Luftfeuchte ' + Math.round(f.wert) + ' %). Ein Blick auf die <a href="/wetter-webcams.html#webcams" style="color:#93c5fd;">Webcam der Firstalm</a> zeigt, ob auch die Alm im Nebel liegt.'
       : f.wert <= 85 ? '📡 Gemessen um ' + f.zeit.slice(11) + ' Uhr: Am Brecherspitz ist die Luft trocken (' + Math.round(f.wert) + ' %) – kein Nebel am Gipfel.' : '';
     MESS_TXT = txt; if (txt && URTEIL_DA) urteil.insertAdjacentHTML('beforeend', '<br><span style="font-size:.92em;">' + txt + '</span>');

@@ -68,7 +68,7 @@ def tourblock(art, rid):
             f'<small style="display:block;color:#4b5563;margin-top:6px;">'
             + ('Fahrzeit aus dem BRouter-Modell (ohne Pausen).' if art == 'gravel' else 'Gehzeit nach DIN 33466 (300 Hm/h bergauf, 500 Hm/h bergab, 4 km/h; kleinerer Wert halbiert und addiert).')
             + ' Sonnenuntergang für die Obere Firstalm. Beim Teilen wird nichts gespeichert; der Text geht nur an die App, die du auswählst.</small></section>'
-            f'<script src="{daten}" defer></script><script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/tour-rechner.js?v=2" defer></script>')
+            f'<script src="{daten}" defer></script><script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/tour-rechner.js?v=20261225" defer></script>')
 
 def touren():
     for art, muster in (('gravel', 'content/gravel/touren/*.html'), ('wandern', 'content/wandern/touren/*.html')):

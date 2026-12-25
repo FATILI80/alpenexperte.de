@@ -4,7 +4,7 @@ Rechnung im Browser (js/tageslicht.js). Idempotent, läuft aus seo_inject."""
 import glob, re
 KASTEN = ('<div id="tl-box" data-geh="{geh}"{so} style="background:#fff7ed;border:1px solid #fed7aa;border-left:6px solid #ea580c;'
           'border-radius:12px;padding:10px 14px;margin:0 0 14px;">🌅 Tageslicht wird berechnet …</div>'
-          '<script src="/js/tageslicht.js?v=2" defer></script>')
+          '<script src="/js/tageslicht.js?v=20261225" defer></script>')
 def main():
     n = 0
     for f in sorted(glob.glob('content/wandern/touren/*.html')):

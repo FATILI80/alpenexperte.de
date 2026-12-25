@@ -102,7 +102,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
  '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
  '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
- '</div><script src="/js/winter-heute.js?v=20261223" defer></script></section>')
+ '</div><script src="/js/winter-heute.js?v=20261225" defer></script></section>')
 
 import json as _json, winter_huetten_daten as _whd
 _HD=_json.dumps(_whd.lade(), ensure_ascii=False).replace('</','<\\/')
@@ -160,7 +160,7 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  '<div id="rodelwetter" style="line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div></div>'
  '<p style="font-size:.85rem;margin:8px 0 0;">Mehr zur Bahn: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · Wildtiere: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete und offizielle Karten</a></p></div>'
  '<script>window.WINTER_HUETTEN='+_HD+';</script>'
- '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261223" defer></script><script src="/js/winter-rechner.js?v=20261223" defer></script>'
+ '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261225" defer></script>'
  '</section>')
 
 import ast as _ast
@@ -206,7 +206,7 @@ WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wette
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Luftdruck-Unterschied zwischen Bozen und Innsbruck (Modellprognose des Deutschen Wetterdienstes). Als Faustregel für Föhn am bayerischen Alpenrand gelten etwa 4 hPa, ab 8 hPa wird es heftig; schon ab 3–4 hPa kann es örtlich föhnig sein (DHV, Meteorologe Michael Sachweh).</p></div>'
  f'<div id="tw-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b45309;">💧 Tauwetter &amp; Dachlawinen</h3><div id="tw-out">Lade …</div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hinweis, wenn laut Modell an der Oberen Firstalm Schnee liegt und es über 2 °C warm wird, Regen auf Schnee fällt oder nach Tauwetter Nachtfrost folgt.</p></div>'
- '</div><script src="/js/winter-wetter2.js?v=20261223" defer></script></section>')
+ '</div><script src="/js/winter-wetter2.js?v=20261225" defer></script></section>')
 RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeiten-titel','🦊 Ruhezeiten für Wildtiere – heute')+
  f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Wir markieren dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (unsere Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
@@ -248,7 +248,7 @@ ABENDPLAN=('<section id="abendplan" style="scroll-margin-top:140px;">'+H2('abend
  '<div>'+f'<label style="{LBL}" for="wa-an">Start am Spitzingsattel</label><select id="wa-an" style="{FELD}"><option>14:00</option><option>14:15</option><option>14:30</option><option>14:45</option><option>15:00</option><option>15:15</option><option>15:30</option><option>15:45</option><option>16:00</option><option>16:15</option><option>16:30</option><option>16:45</option><option>17:00</option><option>17:15</option><option>17:30</option><option>17:45</option><option selected>18:00</option><option>18:15</option><option>18:30</option><option>18:45</option><option>19:00</option><option>19:15</option><option>19:30</option><option>19:45</option><option>20:00</option><option>20:15</option><option>20:30</option><option>20:45</option><option>21:00</option></select>'+'</div><div>'+feld('wa-pers','Personen',wert='4',extra='min="1" step="1"')+'</div><div>'+feld('wa-leih','Leihschlitten',wert='2',extra='min="0" step="1"')+'</div></div>'
  '<div id="wa-grafik" style="margin-top:10px;"></div><div id="wa-out" style="margin-top:8px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div>'
- '<script src="/js/winter-paket4.js?v=20261220c" defer></script></section>')
+ '<script src="/js/winter-paket4.js?v=20261225" defer></script></section>')
 
 WISSEN_KACHEL=('<section id="winter-wissen" style="scroll-margin-top:140px;">'+H2('winter-wissen-titel','🔬 Winter-Wissen: Spuren, Fotolicht, Alltag und Labor')+'<a href="/content/winter/wissen.html" style="display:block;background:#fff;border:2px solid #14532d;border-radius:12px;padding:14px 16px;text-decoration:none;color:#1f2933;">''<strong style="color:#14532d;font-size:1.05rem;">Zum Winter-Wissen →</strong><br><span style="font-size:.92rem;">Spuren im Schnee bestimmen, goldene und blaue Stunde, Schneelast aufs Dach, Handy-Akku und Wachs, dazu das Winter-Labor mit Schneekristall, Rodel- und Carving-Physik.</span></a></section>')
 body=[]
@@ -326,7 +326,7 @@ open(F,'w',encoding='utf-8').write(head+'\n'.join(body).replace('</article></mai
 wb=['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
  '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <a href="/content/winter/index.html">Winter-Guide</a> › <span aria-current="page">Winter-Wissen</span></nav>',
  '<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🔬 Winter-Wissen am Spitzing</h1><p style="font-size:1.08rem;color:#1f2933;margin:0;">Spuren im Schnee, das beste Fotolicht, Schneelast, Akku und Wachs – und das Winter-Labor zum Ausprobieren. Das Wetter von heute und die Touren stehen im <a href="/content/winter/index.html">Winter-Guide</a>.</p></header>',
- SPUREN, FOTO.replace('</section>','<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/winter-paket4.js?v=20261220c" defer></script></section>',1), ALLTAG, LABOR,
+ SPUREN, FOTO.replace('</section>','<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/winter-paket4.js?v=20261225" defer></script></section>',1), ALLTAG, LABOR,
  '<p style="margin-top:22px;"><a href="/content/winter/index.html">← Zurück zum Winter-Guide</a></p>', '</article></main>']
 wb=kapitel.gliedern(wb,KAPITEL_W)
 WT='Winter-Wissen am Spitzing: Spuren, Fotolicht, Schneelast, Labor | alpenexperte.de'

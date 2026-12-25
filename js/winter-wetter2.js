@@ -4,6 +4,8 @@
   function $(i) { return document.getElementById(i); }
   function z(n, d) { return (+n).toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }); }
   var TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
+  function echt(w) { return new Date(2 * w.getTime() - bz(w).getTime()); } // Ortszeit der Alm -> wirklicher Zeitpunkt
   function tag(iso) { var d = new Date(iso + 'T12:00:00'); return TAGE[d.getDay()] + ' ' + d.getDate() + '.' + (d.getMonth() + 1) + '.'; }
   function hol(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }
   var OM = '/api/wetter?';
@@ -12,7 +14,7 @@
   /* ---------- Föhn-Check: Druckdifferenz Bozen – Innsbruck ---------- */
   if ($('fo-box')) hol(OM + 'latitude=46.4983,47.2692&longitude=11.3548,11.4041&hourly=pressure_msl&forecast_days=4&timezone=Europe%2FBerlin').then(function (j) {
     var bz = j[0].hourly, ib = j[1].hourly, t = bz.time, d = t.map(function (_, i) { return bz.pressure_msl[i] - ib.pressure_msl[i]; });
-    var jetzt = new Date(), k = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0') + 'T' + String(jetzt.getHours()).padStart(2, '0') + ':00';
+    var jetzt = bz(new Date()), k = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0') + 'T' + String(jetzt.getHours()).padStart(2, '0') + ':00';
     var i0 = Math.max(0, t.indexOf(k)), dj = d[i0], mx = Math.max.apply(null, d.slice(i0)), imx = d.indexOf(mx, i0);
     var W = 420, H = 200, mn = Math.min(-4, Math.min.apply(null, d)), mxs = Math.max(10, mx + 1);
     function x(i) { return 30 + i / (t.length - 1) * (W - 40); }
@@ -90,11 +92,11 @@
   /* ---------- Wildtier-Ruhezeiten (Dämmerung) ---------- */
   function ruhe() {
     if (!$('wr-box') || typeof Astronomy === 'undefined') return;
-    var obs = new Astronomy.Observer(47.6701, 11.854, 1375), h = new Date(), s0 = new Date(h); s0.setHours(0, 0, 0, 0);
+    var obs = new Astronomy.Observer(47.6701, 11.854, 1375), h = new Date(), s0 = bz(h); s0.setHours(0, 0, 0, 0); s0 = echt(s0);
     var auf = Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, +1, s0, 1).date, unt = Astronomy.SearchRiseSet(Astronomy.Body.Sun, obs, -1, s0, 1).date;
     var fM = [new Date(auf - 90 * 6e4), new Date(+auf + 90 * 6e4)], fA = [new Date(unt - 90 * 6e4), new Date(+unt + 90 * 6e4)];
     function px(d) { return 10 + (d - s0) / 864e5 * 400; }
-    function uhr(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+    function uhr(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Berlin' }); }
     var jetztIn = (h >= fM[0] && h <= fM[1]) || (h >= fA[0] && h <= fA[1]), nacht = h < fM[0] || h > fA[1];
     var svg = '<svg viewBox="0 0 420 70" style="width:100%;height:auto;display:block;" role="img" aria-label="Ruhezeiten heute">' +
       '<rect x="10" y="20" width="400" height="22" rx="6" fill="#1e293b"/><rect x="' + px(fM[1]) + '" y="20" width="' + (px(fA[0]) - px(fM[1])) + '" height="22" fill="#fde68a"/>' +

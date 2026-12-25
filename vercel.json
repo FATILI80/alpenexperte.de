@@ -72,6 +72,16 @@
   ],
   "redirects": [
     {
+      "source": "/ueber-uns(\\.html)?",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/touren(\\.html)?",
+      "destination": "/content/wandern/index.html",
+      "permanent": true
+    },
+    {
       "source": "/search",
       "destination": "/suche.html",
       "permanent": true
