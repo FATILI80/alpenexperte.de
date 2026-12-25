@@ -85,7 +85,7 @@ LYRA = karte('lyra-alm', 'lyra-alm-kabine.jpg', '⭐ Gehört zur Oberen Firstalm
 FIRST = karte('obere-firstalm', 'obere-firstalm-terrasse.jpg', 'Obere Firstalm · 1.375 m · täglich 8–22 Uhr',
     'Obere Firstalm', 'Die Alm oberhalb des Skigebiets: Küche 11–21 Uhr, Frühstück 8–10 Uhr, abends Mondscheinrodeln auf der beleuchteten Rodelbahn hinunter zum Spitzingsattel.',
     [('Öffnungszeiten', 'täglich 8–22 Uhr (Frühstück 8–10 Uhr), ab 22 Uhr Hüttenruhe; Küche bis 21 Uhr'),
-     ('Frühstück', '8–10 Uhr, 17,50 € pro Person'),
+     ('Frühstück', '8–10 Uhr, 18,50 € pro Person'),
      ('Rodeln', 'Mondscheinrodeln ab 27.11.2026, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €'),
      ('Übernachtung', 'Doppelzimmer 159 € pro Nacht inkl. Frühstück, Familienzimmer ab 163 €, Ferienwohnung an der Unteren Firstalm ab 110 € (je 2 Personen) – alle Preise und Buchung <a href="/huetten.html#obere-firstalm">im Hüttenführer</a> und <a href="https://www.firstalm.de/" target="_blank" rel="noopener">auf firstalm.de</a>'),
      ('Telefon', '<a href="tel:+4980267302">08026 7302</a>')],
