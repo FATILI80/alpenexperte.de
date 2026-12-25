@@ -1,7 +1,5 @@
-import urllib.request as u,re
-L=re.findall('<loc>(.*?)</loc>',u.urlopen('https://alpenexperte.de/sitemap.xml').read().decode());n=0;F=[]
-for x in L:
-    b=u.urlopen(u.Request(x,headers={'User-Agent':'Mozilla/5.0'})).read().decode('utf8','ignore');c=re.search(r'rel="canonical" href="([^"]+)"',b)
-    if c and c.group(1).replace('index.html','').rstrip('/')==x.replace('index.html','').rstrip('/') and 'noindex' not in b: n+=1
-    else: F.append((x,c and c.group(1)))
-print('LIVE',len(L),'ok',n,F[:5])
+from playwright.sync_api import sync_playwright
+with sync_playwright() as pw:
+    p=pw.chromium.launch().new_page(viewport={'width':360,'height':780},timezone_id='Europe/Berlin',locale='de-DE');E=[];p.on('pageerror',lambda e:E.append(str(e)[:100]))
+    for q,s in [('skitouren/index.html','#vh-box'),('firstalm-rodelbahn.html','#rb-status'),('wildschutzgebiete.html','header + div')]:
+        r=p.goto('https://alpenexperte.de/content/winter/'+q);p.wait_for_timeout(5000);print('LIVE',r.status,p.title(),'|',p.inner_text(s).replace('\n',' | ')[:520],E)
