@@ -221,16 +221,14 @@ AZL = ('Abendzeitung – Lichtverschmutzung: Auf der Suche nach der verlorenen N
 LEIT = ('Bayer. Umweltministerium – Leitfaden zur Eindämmung der Lichtverschmutzung (PDF)', 'https://regierung.oberfranken.bayern.de/mam/service/umwelt/natur/biodiversitaet/stmuv_leitfaden_beleuchtung_2020.pdf')
 ANL = ('ANL Bayern – Interview mit Manuel Philipp zur Lichtverschmutzung (PDF)', 'https://www.anl.bayern.de/publikationen/anliegen/doc/an46106interview_2024_philipp.pdf')
 ASTR = ('Astronomy.com – Dark adaptation', 'https://www.astronomy.com/observing/michaels-miscellany-dark-adaption')
-DAEM = ('Sterngucker – Dämmerung: wann es richtig dunkel ist', 'https://www.sterngucker.de/wissen/daemmerung/')
-MS = ('Sterngucker – Milchstraße fotografieren', 'https://www.sterngucker.de/astrofotografie/milchstrasse-fotografieren/')
-FG = ('Sterngucker – Astronomie-Fernglas', 'https://www.sterngucker.de/astronomie-fernglas/')
+DAEM = ('Spektrum Lexikon der Geowissenschaften: Dämmerung', 'https://www.spektrum.de/lexikon/geowissenschaften/daemmerung/2874')
+WMS = ('BBC Sky at Night Magazine – Take a midwinter tour of the Milky Way', 'https://www.skyatnightmagazine.com/advice/winter-milky-way')
+PLAN = ('The Planetary Society – Night sky photography for beginners', 'https://www.planetary.org/articles/night-sky-photography-for-beginners')
 SPF = ('Spektrum – Himmelsbeobachtung mit dem Fernglas', 'https://www.spektrum.de/ratgeber/himmelsbeobachtung-mit-dem-fernglas/2237998')
-EINST = ('Sterngucker – Sterne fotografieren: Einstellungen', 'https://www.sterngucker.de/astrofotografie/sterne-fotografieren-einstellungen/')
-ZR = ('Sterngucker – Zeitraffer-Rechner (500er- und NPF-Regel)', 'https://www.sterngucker.de/tools/zeitraffer-rechner/?seite=2')
 GEM = ('EarthSky – Geminid meteor shower 2026', 'https://earthsky.org/astronomy-essentials/everything-you-need-to-know-geminid-meteor-shower/?ftag=YHF4eb9d17')
 RMG = ('Royal Museums Greenwich – Geminids 2026', 'https://www.rmg.co.uk/discover/explore/geminid-meteor-shower-when-and-where-see-it-uk')
 ZDF = ('ZDFheute – Nächste Sonnenfinsternis am 2. August 2027', 'https://www.zdfheute.de/panorama/sonnenfinsternis-naechstes-jahr-2027-wann-ort-100.html')
-MOFI = ('Heidelberg24 (Daten: timeanddate) – Nächste Mondfinsternisse in Deutschland', 'https://www.heidelberg24.de/welt/naechste-mondfinsternis-in-deutschland-termine-und-ein-grosser-haken-zr-94463566.html')
+MOFI = ('NASA Goddard Space Flight Center (F. Espenak) – Lunar Eclipses 2021–2030', 'https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html')
 IDA = ('DarkSky International – Winklmoosalm Dark Sky Park', 'https://darksky.org/places/winklmoosalm-dark-sky-park/')
 RIW = ('Tourist-Info Reit im Winkl – Sternenpark Winklmoos-Alm', 'https://www.reitimwinkl.de/en/dark-sky-park-winklmoos-alm')
 RUND = ('Tourist-Info Reit im Winkl – Sternenpark-Rundweg', 'https://www.reitimwinkl.de/en/sternenpark-rundweg')
@@ -244,8 +242,8 @@ RODEL = ('bergtour-online.de – Obere Firstalm Rodeln: beleuchtet bis 22:30', '
 NASA_STS = ('NASA: Spot the Station – Sichtungen der ISS für deinen Ort', 'https://spotthestation.nasa.gov/')
 NASA_FAQ = ('NASA: Spot the Station – häufige Fragen', 'https://www.nasa.gov/general/spot-the-station-frequently-asked-questions/')
 KP1 = ('NOAA SWPC: Planetarer K-Index', 'https://www.swpc.noaa.gov/products/planetary-k-index')
-KP2 = ('web.de: Polarlichter in Deutschland, Kp-Index 7 bis 8', 'https://web.de/magazine/wissen/weltraum/deutschland-polarlichter-41862758')
-KP3 = ('Heidelberg24: Polarlichter beobachten, Kp 8 oder 9 in Süddeutschland', 'https://www.heidelberg24.de/welt/so-beobachten-und-fotografieren-sie-polarlicht-zr-94034873.html')
+KP2 = ('Deutsches Zentrum für Luft- und Raumfahrt (DLR): Polarlichter – Besonderheit der Polregionen', 'https://www.dlr.de/de/forschung-und-transfer/themen/weltraumwetter/polarlichter-die-besonderheit-der-polregionen')
+KP3 = ('DLR (6.11.2025): Polarlichter in Norddeutschland aktuell möglich – Sturm mit Kp-Index von etwa 7', 'https://www.dlr.de/de/aktuelles/nachrichten/2025/polarlichter-in-norddeutschland-aktuell-moeglich')
 b = []
 # 0 – Eigene Beobachtung + Live-Box
 b.append(P('Obere Firstalm (1.375 m): <a href="https://www.firstalm.de" target="_blank" rel="noopener"><strong>firstalm.de</strong></a>'))
@@ -253,7 +251,7 @@ b.append('<p style="text-align:right;margin:4px 0 0;"><button id="rotlicht-knopf
          '<script src="/js/rotlicht.js?v=20261209" defer></script>')
 b.append(H2('heute', '🔭 Heute Nacht am Himmel', 'Wird jeden Tag neu berechnet – Mond, Planeten, Sternschnuppen, Milchstraße.'))
 b.append('<div id="himmel-heute" style="margin:6px 0 10px;"><noscript>Für die Live-Berechnung bitte JavaScript aktivieren.</noscript></div>'
-         '<script src="/js/himmel-heute.js?v=20261225" defer></script>')
+         '<script src="/js/himmel-heute.js?v=20261226" defer></script>')
 b.append(H2('sternkarte', '🗺️ Rundkarte: der ganze Himmel auf einmal', 'Wie eine drehbare Sternkarte, fest eingestellt auf den Moment, in dem du die Seite öffnest.'))
 b.append('<details class="unter" style="margin:10px 0;border:1px solid #c7d2fe;border-radius:12px;background:#fafaff;"><summary style="cursor:pointer;padding:11px 14px;font-weight:700;color:#1e1b4b;">Rundkarte und Erklärung anzeigen</summary><div style="padding:0 12px 10px;">')
 b.append(P('Die Mitte der Karte ist der Punkt senkrecht über der Oberen Firstalm, der Rand ist der Horizont. <strong>Norden ist oben, Süden unten, Osten links und Westen rechts.</strong> Die Karte ist fest und lässt sich nicht verschieben, damit sie beim Scrollen stehen bleibt. Sonne, Mond und Planeten sind nur ungefähr eingezeichnet; für genaue Zeiten gelten die Werte in der Übersicht oben.'))
@@ -304,7 +302,7 @@ b.append(UL([
     '<b>Orion</b> steht ab dem späten Abend im Südosten – drei Gürtelsterne in einer Reihe. Darunter ein schwacher, verwaschener Fleck: der <b>Orionnebel</b>, eine Gaswolke, in der gerade Sterne entstehen, rund 1.350 Lichtjahre entfernt.',
     'Die Gürtelsterne nach links unten verlängert führen zu <b>Sirius</b>, dem hellsten Stern am Nachthimmel, 8,6 Lichtjahre entfernt. Tief über dem Horizont flackert er oft in allen Farben.',
     'Nach rechts oben führt die Linie zu den <b>Plejaden</b> – sechs bis sieben Sterne, eng beieinander wie eine winzige Schöpfkelle.',
-    'Hoch im Nordosten liegt die <b>Andromedagalaxie</b> als länglicher Nebelfleck: 2,5 Millionen Lichtjahre entfernt und für die meisten das fernste Objekt, das man ohne Hilfsmittel sehen kann. Noch weiter weg ist die Dreiecksgalaxie M33 (rund 3 Millionen Lichtjahre) – mit bloßem Auge nur mit guten Augen unter außergewöhnlich dunklem Himmel.' + q(*M33),
+    'Im Dezember steht am Abend hoch im Westen, im Herbst hoch im Osten, die <b>Andromedagalaxie</b> als länglicher Nebelfleck: 2,5 Millionen Lichtjahre entfernt und für die meisten das fernste Objekt, das man ohne Hilfsmittel sehen kann. Noch weiter weg ist die Dreiecksgalaxie M33 (rund 3 Millionen Lichtjahre) – mit bloßem Auge nur mit guten Augen unter außergewöhnlich dunklem Himmel.' + q(*M33),
     'Sirius, Rigel, Aldebaran, Kapella, Pollux und Prokyon bilden das <b>Wintersechseck</b>, das größte Sternmuster des Winterhimmels.',
     'Den <b>Polarstern</b> findet man über die hintere Kante des Großen Wagens. Er steht fast still, während sich alles andere um ihn dreht.',
     'Planeten erkennt man daran, dass sie ruhig leuchten, während Sterne funkeln – welche heute zu sehen sind, steht oben in der Live-Übersicht.']))
@@ -361,7 +359,7 @@ b.append('<div id="sat-box" style="background:#fff;border:1px solid #c7d2fe;bord
          '(window.WZ?Promise.resolve():lade("/js/wz/_basis.js?v=20261223")).then(function(){return lade("/js/wz/satelliten.js?v=20261223b");}).then(function(){b.style.display="none";WZ.satelliten(o);}).catch(function(){b.disabled=false;b.textContent="Nochmal versuchen";});});})();</script>')
 b.append(P('Auch eine Kette von Starlink-Satelliten haben wir hier oben schon gesehen. Wann die nächste frische Kette über die Alm zieht, rechnet der Kasten oben.'))
 b.append(H2('polarlicht', '🌌 Polarlicht: wann es in Bayern möglich ist', 'Selten, und nur bei sehr starken Sonnenstürmen.'))
-b.append(P('Bayern liegt weit südlich der üblichen Polarlichtzonen. Sichtbar wird es nur bei starken geomagnetischen Stürmen, etwa ab Kp 7 bis 8, in sehr starken Fällen bei Kp 8 bis 9.' + q(*KP2) + q(*KP3)
+b.append(P('Bayern liegt weit südlich der üblichen Polarlichtzonen. Nur bei geomagnetischen Stürmen dehnt sich die Zone so weit aus, dass man es auch hier als Schleier am Nordhorizont sehen kann.' + q(*KP2) + ' Bei einem Sturm um Kp 7 rechnete das DLR im November 2025 mit Polarlicht in Norddeutschland' + q(*KP3) + '; für Bayern muss der Sturm in der Regel noch stärker sein.'
            + ' Der Kp-Index geht von 0 bis 9; die NOAA ordnet Kp 5 als Sturmstufe G1 ein.' + q(*KP1) + ' Dazu braucht es klaren Himmel und freie Sicht nach Norden; Smartphone-Kameras zeigen schwaches Licht oft früher als das Auge.'))
 b.append('<div id="polarlicht-live" style="margin:8px 0;padding:10px 14px;border-radius:10px;background:#f3f4f6;color:#1f2933;font-size:.92rem;line-height:1.55;">Die Vorhersage wird geladen …</div>'
          '<script src="/js/polarlicht.js?v=20261209" defer></script>')
@@ -417,17 +415,16 @@ b.append(BOX('<strong>Im Winter:</strong> Beim <a href="/content/winter/firstalm
 LON = ('ScienceDaily / Forschungsverbund Berlin: Counting stars 2.0 – App „Loss of the Night“ für Android und iOS (2014)', 'https://sciencedaily.com/releases/2014/11/141110083358.htm')
 LON2 = ('wissenschaft.de: Handy misst Lichtverschmutzung – Daten gehen an GLOBE at Night (seit 2006)', 'https://wissenschaft.de/artikel/handy-misst-lichtverschmutzung')
 GAN = ('Wikipedia: Globe at Night – Citizen-Science-Projekt, seit 2014 mit Daten aus Loss of the Night und Dark Sky Meter', 'https://en.wikipedia.org/wiki/Globe_at_Night')
-SQM = ('astroshop.eu: Unihedron Sky Quality Meter (Version L)', 'https://www.astroshop.eu/p,20964')
 b.append(H2('messen', '📱 Selbst messen – kostenlos', 'Wie hell der Himmel über deinem Standort ist, kannst du ohne teures Gerät schätzen.'))
 b.append(P('Die kostenlose App „Loss of the Night“ (Android und iOS) wurde in einem deutschen Forschungsprojekt entwickelt.' + q(*LON)
            + ' Sie führt dich zu einzelnen Sternen und fragt, ob du sie siehst; die Ergebnisse gehen an das Projekt GLOBE at Night, das die Lichtverschmutzung seit 2006 weltweit erfasst.' + q(*LON2) + q(*GAN)))
-b.append(BOX('<strong>So geht’s:</strong> In einer mondlosen, klaren Nacht mindestens 15 Minuten im Dunkeln warten, Handy-Helligkeit ganz herunter, dann die Sterne abfragen lassen. Am besten mehrmals messen – einmal mit und einmal ohne Beleuchtung der Rodelbahn. Wer genauer messen will, braucht ein Sky Quality Meter (Handgerät rund 200 €).' + q(*SQM)))
+b.append(BOX('<strong>So geht’s:</strong> In einer mondlosen, klaren Nacht mindestens 15 Minuten im Dunkeln warten, Handy-Helligkeit ganz herunter, dann die Sterne abfragen lassen. Am besten mehrmals messen – einmal mit und einmal ohne Beleuchtung der Rodelbahn. Wer genauer messen will, braucht ein Sky Quality Meter (Handgerät ab rund 200 €).'))
 b.append(AFF([('Sky Quality Meter (Himmelshelligkeit messen)', 'sky+quality+meter+unihedron'), ('Rotlicht-Taschenlampe', 'rotlicht+taschenlampe+astronomie')]))
 b.append(H2('nacht', '🕰️ Wann es richtig dunkel ist', 'Sonnenuntergang reicht nicht: Erst wenn die Sonne 18° unter dem Horizont steht, beginnt die astronomische Nacht.'))
 b.append(P('Die astronomische Dämmerung dauert, bis die Sonne 18° unter dem Horizont steht.' + q(*DAEM) + ' Im Hochsommer bleibt dadurch auf unserer Breite nur eine kurze echte Nacht übrig:'))
 b.append(TAB(['Datum', 'Astronomische Nacht (Ortszeit)', 'Dauer'], naechte) + '<p style="font-size:.84rem;color:#4b5563;margin-top:-6px;">Eigene Berechnung (PyEphem) für die Obere Firstalm.</p>')
 b.append(BOX('<strong>Augen anpassen:</strong> Die ersten etwa 30 Minuten Dunkelanpassung sind entscheidend – die Empfindlichkeit der Augen steigt dabei um das Zehntausendfache. Wer Licht braucht, nimmt schwaches Rotlicht, kurz und gedimmt.' + q(*ASTR)
-           + ' Sterngucker rechnet mit 20 bis 30 Minuten; wer am Ende der nautischen Dämmerung beginnt, ist zur astronomischen Nacht bereit.' + q(*DAEM)))
+           + ' Wer schon am Ende der nautischen Dämmerung hinausgeht, ist zur astronomischen Nacht bereit.'))
 
 # 2 – Kalender
 b.append(H2('kalender', '📅 Das Jahr auf einen Blick (Dez. 2026 – Dez. 2027)', 'Das ganze Jahr auf einen Blick: Neumond, Vollmond, Planeten, Sternschnuppen und Milchstraße – darunter die Einzelheiten. Alle Zeiten Ortszeit, berechnet für die Obere Firstalm.'))
@@ -437,9 +434,9 @@ b.append(GRID([
       'In Deutschland ist am 2. August 2027 eine partielle Sonnenfinsternis zu sehen, deutlich geringer als im August 2026; total ist sie in Teilen Spaniens, Nordafrikas und Arabiens.' + q(*ZDF),
       [('Obere Firstalm (berechnet)', f'Maximum gegen {lokal(tmax, True)} Uhr MESZ, rund {bedeckung} % der Sonnenfläche bedeckt, Sonne etwa {salt:.0f}° hoch'),
        ('Wichtig', 'Nie ohne zertifizierte Sonnenfinsternis-Brille oder Sonnenfilter in die Sonne schauen – auch nicht bei teilweiser Bedeckung')], icon='🌘'),
- CARD('mofi-2027', 'Halbschatten-Mondfinsternis', '20. Februar 2027',
-      'Die nächste in Deutschland sichtbare Mondfinsternis am 20. Februar 2027 (Maximum 23:14 Uhr) ist nur eine Halbschattenfinsternis – mit bloßem Auge kaum zu bemerken. Die nächste totale folgt erst am 31. Dezember 2028.' + q(*MOFI),
-      [], icon='🌕'),
+ CARD('mofi-2027', 'Halbschatten-Mondfinsternis', 'Nacht vom 20. auf den 21. Februar 2027',
+      'Der Mond streift nur den Halbschatten der Erde, das Maximum ist um 0:13 Uhr – mit bloßem Auge kaum zu bemerken. Am Morgen des 12. Januar 2028 folgt eine sehr kleine teilweise Finsternis, die nächste totale am 31. Dezember 2028.' + q(*MOFI),
+      [('Obere Firstalm (berechnet)', 'Februar 2027: Mond zum Maximum etwa 51° hoch. Silvester 2028: Maximum um 17:52 Uhr, der Mond steht dann erst etwa 12° über dem Horizont')], icon='🌕'),
 ]))
 
 
@@ -456,9 +453,9 @@ b.append(H2('mondphasen', '🌙 Mondphasen bis Ende 2027', 'Rund um Neumond ist 
 b.append('<div data-zeitliste>' + TAB(['Monat', 'Mondphasen (Datum, Ortszeit)'], _mondphasen()) + '</div>')
 b.append(P('<small>Eigene Berechnung mit PyEphem; Daten in mitteleuropäischer Zeit bzw. Sommerzeit.</small>'))
 # 3 – Milchstraße
-b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Das helle Zentrum der Milchstraße steht bei uns immer tief im Süden.'))
-b.append(P('Unter dunklem Himmel zieht sich die Milchstraße in jeder Jahreszeit über den Himmel; ihren hellsten Teil, das Zentrum im Schützen, bekommt man aber nur zwischen Frühjahr und Herbst zu sehen.' + q(*MS)
-           + ' Von der Oberen Firstalm aus steigt das galaktische Zentrum höchstens rund 13° über den Südhorizont – die Berge im Süden müssen also niedrig genug sein (berechnet):'))
+b.append(H2('milchstrasse', '✨ Die Milchstraße über den Bergen', 'Zu sehen ist sie das ganze Jahr, auch im Winter. Nur ihr helles Zentrum gibt es bei uns allein im Sommerhalbjahr.'))
+b.append(P('<strong>Im Winter</strong> läuft das Band abends fast über den Scheitelpunkt: von Kassiopeia über Perseus und Fuhrmann, links am Orion vorbei bis neben Sirius. Es ist deutlich schwächer als im Sommer, aber hier oben ohne Mond gut zu sehen und mit Kamera und Stativ auch zu fotografieren.' + q(*WMS)))
+b.append(P('<strong>Im Sommer</strong> ist es heller. Der hellste Teil, das Zentrum im Sternbild Schütze, steht nur in dieser Jahreshälfte nachts über dem Horizont. Von der Oberen Firstalm aus steigt das galaktische Zentrum höchstens rund 13° über den Südhorizont – die Berge im Süden müssen also niedrig genug sein (berechnet):'))
 b.append(TAB(['Monatsmitte 2027', 'Höchster Stand des Zentrums in der astronomischen Nacht', 'Uhrzeit'],
              [(MON[m - 1], (f'{h:.0f}°' if h > 0 else 'unter dem Horizont'), z) for m, h, z in zentrum]))
 
@@ -466,9 +463,9 @@ b.append(TAB(['Monatsmitte 2027', 'Höchster Stand des Zentrums in der astronomi
 b.append(H2('ausruestung', '🔭 Ausrüstung: weniger ist mehr', 'Das erste Instrument sollte ein Fernglas sein, kein Teleskop.'))
 b.append(GRID([
  CARD('fernglas', 'Fernglas 10×50', 'der ehrliche Einstieg',
-      'Wer ohne Stativ in den Himmel schauen will, greift am besten zum 10×50: Es bündelt viel Licht (Austrittspupille 5 mm), zeigt ein weites Feld von fast 7° und wiegt meist noch unter einem Kilo.' + q(*FG),
-      [('Was du siehst', 'Andromedagalaxie als länglicher Fleck, Orionnebel als neblige Aufhellung um drei Sterne' + q(*FG)),
-       ('Warum Fernglas', 'aufrechtes Bild, großes Gesichtsfeld, freihändig – ideal zum Aufsuchen am Himmel' + q(*SPF))], icon='🔭'),
+      'Ein guter Anfang ist das 10×50: Es bündelt viel Licht (Austrittspupille 5 mm), zeigt ein weites Feld von typischerweise 5 bis 7°. Ab etwa zehnfacher Vergrößerung stört das Zittern der Hände: Stütz die Ellbogen auf oder nimm ein Stativ.' + q(*SPF),
+      [('Was du siehst', 'Andromedagalaxie als länglicher Fleck, Orionnebel als neblige Aufhellung, dazu die Sternwolken der Milchstraße'),
+       ('Warum Fernglas', 'aufrechtes Bild und großes Gesichtsfeld – ideal zum Aufsuchen am Himmel' + q(*SPF))], icon='🔭'),
  CARD('kleidung', 'Warm anziehen', 'auch im Sommer',
       'Wer still steht und nach oben schaut, kühlt am Berg schnell aus. Wie man dafür richtig schichtet, steht in unserem <a href="/content/layering/index.html">Layering-Ratgeber</a>.',
       [('Licht', 'Stirnlampe mit gedimmtem Rotlicht, damit die Dunkelanpassung erhalten bleibt' + q(*ASTR))], icon='🧥'),
@@ -477,10 +474,10 @@ b.append(AFF([('Fernglas 10×50', 'fernglas+10x50'), ('Fernglas-Stativadapter', 
 
 # 5 – Fotografieren
 b.append(H2('foto', '📸 Milchstraße fotografieren', 'Kamera auf Stativ, lichtstarkes Weitwinkel, mondlose Nacht.'))
-b.append(UL(['Belichtung 10 bis 20 Sekunden mit lichtstarkem Weitwinkel, in einer mondlosen Nacht fern der Städte' + q(*MS),
-             'Weitwinkel 14–24 mm (Vollformat) bzw. 10–16 mm (APS-C), Blende f/2.8 oder offener' + q(*MS),
-             'Manueller Modus, offene Blende, ISO 1600 bis 3200' + q(*EINST),
-             '500er-Regel: 500 ÷ (Brennweite × Crop-Faktor) = maximale Belichtung in Sekunden – für heutige hochauflösende Sensoren meist zu großzügig; die NPF-Regel ist strenger. Bei 14 mm und f/2.8 sind meist 15 bis 20 Sekunden drin' + q(*ZR)]))
+b.append(UL(['Belichtung 10 bis 30 Sekunden, am besten um Neumond: Mondlicht überstrahlt die Milchstraße' + q(*PLAN),
+             'Weitwinkel 14–24 mm (Vollformat) bzw. 10–20 mm (APS-C), Blende f/2.8 oder offener' + q(*PLAN),
+             'Manueller Modus, offene Blende, ISO 1600 bis 6400' + q(*PLAN),
+             '500er-Regel: 500 ÷ (Brennweite × Crop-Faktor) = maximale Belichtung in Sekunden' + q(*PLAN) + ' – für heutige hochauflösende Sensoren meist zu großzügig; die NPF-Regel ist strenger' + q(*NPF)]))
 
 b.append('<div id="kamera-rechner" style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;margin:12px 0;"><strong style="color:#14532d;">🧮 Belichtungs-Rechner: Wie lange, bevor Sterne zu Strichen werden?</strong>'
          '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:8px;">'
@@ -489,7 +486,7 @@ b.append('<div id="kamera-rechner" style="background:#f1f5f9;border:1px solid #c
          '<label style="font-size:.82rem;color:#334155;">Brennweite (mm, am Objektiv)<br><input id="kr-f" type="number" min="7" max="200" value="16" style="width:100%;padding:7px;border-radius:8px;border:1px solid #94a3b8;"></label>'
          '<label style="font-size:.82rem;color:#334155;">Blende f/<br><input id="kr-n" type="number" min="1" max="8" step="0.1" value="2.8" style="width:100%;padding:7px;border-radius:8px;border:1px solid #94a3b8;"></label></div>'
          '<div id="kr-out" style="margin-top:8px;font-size:.95rem;color:#1f2933;"></div>'
-         '<small style="color:#4b5563;">500er-Regel: 500 ÷ (Brennweite × Crop-Faktor). NPF-Regel in der vereinfachten Form (35 × Blende + 30 × Pixelgröße in µm) ÷ Brennweite; die Pixelgröße wird aus Sensorbreite und Megapixeln geschätzt.' + q(*NPF) + q(*ZR) + ' Gilt nicht für Handys mit Nachtmodus: die stapeln viele kurze Aufnahmen.</small></div>'
+         '<small style="color:#4b5563;">500er-Regel: 500 ÷ (Brennweite × Crop-Faktor). NPF-Regel in der vereinfachten Form (35 × Blende + 30 × Pixelgröße in µm) ÷ Brennweite; die Pixelgröße wird aus Sensorbreite und Megapixeln geschätzt.' + q(*NPF) + ' Gilt nicht für Handys mit Nachtmodus: die stapeln viele kurze Aufnahmen.</small></div>'
          '<script>(function(){function $(i){return document.getElementById(i)}function r(){var s=$("kr-sensor").value.split("|"),b=+s[0],c=+s[1],ar=+s[2],mp=+$("kr-mp").value,f=+$("kr-f").value,n=+$("kr-n").value;if(!(mp>0&&f>0&&n>0)){$("kr-out").textContent="";return}var px=Math.sqrt(mp*1e6*ar),p=b*1000/px,t5=500/(f*c),tn=(35*n+30*p)/f;$("kr-out").innerHTML="500er-Regel: <strong>"+t5.toFixed(0)+" s</strong> · NPF-Regel (strenger): <strong>"+tn.toFixed(0)+" s</strong> <span style=\\"color:#4b5563;font-size:.85rem\\">(Pixelgröße ca. "+p.toFixed(1).replace(".",",")+" µm)</span>"}["kr-sensor","kr-mp","kr-f","kr-n"].forEach(function(i){$(i).addEventListener("input",r)});r()})();</script>')
 # 6 – Orte
 b.append(AFF([('Stabiles Fotostativ', 'fotostativ+stabil'), ('Lichtstarkes Weitwinkel (z. B. 14 mm f/2.8)', 'weitwinkel+objektiv+14mm+f2.8'), ('Objektivheizung gegen Tau', 'objektivheizung+tauschutz'), ('Kabel-/Funkauslöser', 'fernausloeser+kamera'), ('Ersatzakkus', 'kamera+ersatzakku')]))

@@ -69,7 +69,19 @@
   h += k('🕰️ Dunkelheit', 'Sonnenuntergang ' + zeit(sunset) + '<br>Astronomische Nacht ' + (nachtA ? zeit(nachtA) + ' bis ' + zeit(nachtE) : 'keine (Sonne sinkt nicht tief genug)') + '<br>Sonnenaufgang ' + zeit(sunrise));
   h += k('🪐 Planeten mit bloßem Auge', pz.length ? '<ul style="margin:0;padding-left:18px;">' + pz.join('') + '</ul>' : 'Heute Nacht steht kein heller Planet hoch genug.');
   h += k('🌠 Sternschnuppen', (aktiv.length ? 'Gerade aktiv: ' + aktiv.join(', ') : 'Gerade kein großer Strom aktiv – einzelne Sternschnuppen gibt es trotzdem jede Nacht.') + (naechster ? '<br>Nächster Höhepunkt: ' + naechster.n + ', um den ' + datum(naechster.p) : ''));
-  h += k('✨ Zentrum der Milchstraße', ms ? 'Über 10° von ' + zeit(ms.von) + ' bis ' + zeit(ms.bis) + ', höchstens ' + Math.round(ms.best.alt) + '° im ' + richtung(ms.best.az) + ' – Berge im Süden können es verdecken.' : 'Heute Nacht nicht sichtbar (steht nur im Sommerhalbjahr nachts über dem Horizont). Das schwächere Band der Milchstraße siehst du trotzdem.');
+  // Band der Milchstraße: [Rektaszension h, Deklination °, Sternbild] alle 10° entlang der galaktischen Ebene; nur in der astronomischen Nacht und möglichst ohne Mond
+  var BAND = [[17.79,-28.9,'Schütze'],[18.16,-20.3,'Schütze'],[18.48,-11.5,'Schild'],[18.79,-2.6,'Adler'],[19.09,6.3,'Adler'],[19.41,15.2,'Adler'],[19.75,24.0,'Füchschen'],[20.14,32.5,'Schwan'],[20.61,40.8,'Schwan'],[21.22,48.4,'Schwan'],[22.02,55.2,'Schwan'],[23.09,60.3,'Kepheus'],[0.46,62.9,'Kassiopeia'],[1.9,62.2,'Kassiopeia'],[3.16,58.4,'Kassiopeia'],[4.11,52.5,'Perseus'],[4.82,45.3,'Perseus'],[5.36,37.3,'Fuhrmann'],[5.79,28.9,'Fuhrmann'],[6.16,20.3,'Orion'],[6.48,11.5,'Einhorn'],[6.79,2.6,'Einhorn'],[7.1,-6.3,'Einhorn'],[7.41,-15.2,'Großer Hund'],[7.75,-24.0,'Achterdeck'],[8.14,-32.5,'Achterdeck']], bandT = '';
+  if (nachtA && nachtE) {
+    var bb = null, frei = null, freiBis = null, hell = A.Illumination('Moon', new Date((nachtA.getTime() + nachtE.getTime()) / 2)).phase_fraction > 0.15;
+    for (var bt = nachtA.getTime(); bt <= nachtE.getTime(); bt += 15 * 60000) {
+      var bd = new Date(bt), be = A.Equator('Moon', bd, O, true, true), ohne = !hell || A.Horizon(bd, O, be.ra, be.dec, 'normal').altitude < 0;
+      if (ohne) { if (!frei) frei = bd; freiBis = bd; }
+      BAND.forEach(function (p) { var z = A.Horizon(bd, O, p[0], p[1], 'normal'), w = z.altitude + (ohne ? 1000 : 0); if (!bb || w > bb.w) bb = { w: w, alt: z.altitude, az: z.azimuth, d: bd, n: p[2] }; });
+    }
+    bandT = 'Das Band ist das ganze Jahr zu sehen, bei klarem Himmel und ohne Mond. ' + (frei ? (hell ? 'Mondfrei und dunkel von ' + zeit(frei) + ' bis ' + zeit(freiBis) + '. ' : 'Der Mond stört heute kaum. ') : 'Heute steht der helle Mond die ganze Nacht am Himmel und überstrahlt es weitgehend. ')
+      + 'Am höchsten steht es gegen ' + zeit(bb.d) + ': ' + (bb.alt > 75 ? 'fast senkrecht über dir' : Math.round(bb.alt) + '° hoch im ' + richtung(bb.az)) + ', beim Sternbild ' + bb.n + '.<br>';
+  }
+  h += k('✨ Milchstraße', bandT + '<b>Helles Zentrum:</b> ' + (ms ? 'Über 10° von ' + zeit(ms.von) + ' bis ' + zeit(ms.bis) + ', höchstens ' + Math.round(ms.best.alt) + '° im ' + richtung(ms.best.az) + ' – Berge im Süden können es verdecken.' : 'heute Nacht unter dem Horizont oder zu tief, es gehört zum Sommerhalbjahr.'));
   // Lohnt es sich heute Nacht? Mond (berechnet) + Wolken (DWD ICON über /api/wetter)
   var mondUeber = 0, nProben = 0;
   for (var tt = dunkelA.getTime(); tt <= dunkelE.getTime(); tt += 10 * 60000) {

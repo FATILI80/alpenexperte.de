@@ -47,13 +47,12 @@ kurz = tag('2027/12/21'); lang = tag('2027/6/21')
 
 q = Q('Stand: 30. November 2026. Zeiten berechnet mit PyEphem für die Obere Firstalm (47,670° N, 11,854° E, 1.375 m).')
 EPH = q('PyEphem – astronomische Berechnungsbibliothek (Rhodes Mill)', 'https://rhodesmill.org/pyephem/')
-DAE = q('wetter.de Wetterlexikon: Dämmerung (bürgerliche, nautische, astronomische Dämmerung)', 'https://www.wetter.de/cms/wetterlexikon-daemmerung-2398537.html')
-ALP = q('wetter.net Lexikon: Alpenglühen (am deutlichsten bei rund 4° Sonnentiefe)', 'https://www.wetter.net/lexikon/alpengluehen.html')
+DAE = q('Spektrum Lexikon der Geowissenschaften: Dämmerung (bürgerliche, nautische, astronomische)', 'https://www.spektrum.de/lexikon/geowissenschaften/daemmerung/2874')
+ALP = q('Spektrum Lexikon der Optik: Dämmerungserscheinungen (Purpurlicht bei etwa 4° Sonnentiefe, Alpenglühen)', 'https://www.spektrum.de/lexikon/optik/daemmerungserscheinungen/579')
 WMO = q('WMO International Cloud Atlas: Alpenglühen', 'https://cloudatlas.wmo.int/en/alpengluhen.html')
 SPK = q('Spektrum Lexikon der Geographie: Alpenglühen (Rayleigh-Streuung)', 'https://www.spektrum.de/lexikon/geographie/alpengluehen/273')
 INV = q('wetterdienst.de Thema des Tages: Inversionswetterlage', 'https://www.wetterdienst.de/Deutschlandwetter/Thema_des_Tages/4733/inversionswetterlage')
 HN = q('Spektrum Lexikon der Geowissenschaften: Hochnebel', 'https://www.spektrum.de/lexikon/geowissenschaften/hochnebel/6955')
-HN2 = q('wetter.de Wetterlexikon: Hochnebel', 'https://www.wetter.de/cms/wetterlexikon-hochnebel-2399621.html')
 
 b = []
 b.append(BOX('<strong>Wichtig vorab:</strong> Alle Zeiten gelten für einen <em>freien Horizont</em>. An der Firstalm stehen Berge rundum – die Sonne verschwindet hinter den Kämmen also früher und taucht später auf, als die Tabelle sagt. Für die Frage „Wann wird es dunkel?“ ist das egal: Die Dämmerung hängt vom Sonnenstand unter dem Horizont ab, nicht von den Bergen.', '#fff7ed', '#ef6c00'))
@@ -73,10 +72,10 @@ b.append(UL([
 
 b.append(H2('gluehen', '🌄 Alpenglühen: wann und warum', 'Rote Gipfel, wenn die Sonne schon weg ist.'))
 b.append(P(f'Alpenglühen ist eine Dämmerungserscheinung: Kalk- und Schneewände werden vom roten Licht der tief stehenden Sonne angestrahlt.{ALP} Physikalisch steckt die Streuung des Lichts dahinter: Blaues Licht wird in der Luft viel stärker gestreut als rotes. Bei tiefer Sonne ist der Weg durch die Atmosphäre lang, übrig bleibt das Rot.{SPK}'))
-b.append(P(f'Es verschwindet nach einer kurzen bläulichen Phase, sobald der Erdschatten die Gipfel erreicht; manchmal folgt ein zweites, schwächeres Glühen. Auch am Morgen kann man es sehen.{WMO} Am deutlichsten ist es bei einer Sonnentiefe von etwa 4° – das ist die Spalte „Alpenglühen ca.“ in der Tabelle.{ALP} Gut sichtbar ist es an hellen, nach Westen gerichteten Felswänden und bei klarem Himmel.'))
+b.append(P(f'Es verschwindet nach einer kurzen bläulichen Phase, sobald der Erdschatten die Gipfel erreicht; manchmal folgt ein zweites, schwächeres Glühen. Auch am Morgen kann man es sehen.{WMO} Das Purpurlicht, das die Gipfel nach Sonnenuntergang noch einmal färbt, entsteht bei einer Sonnentiefe von etwa 4° – das ist die Spalte „Alpenglühen ca.“ in der Tabelle.{ALP} Gut sichtbar ist es an hellen, nach Westen gerichteten Felswänden und bei klarem Himmel.'))
 
 b.append(H2('nebelmeer', '☁️ Über dem Nebelmeer', 'Unten grau, oben Sonne: die Inversionswetterlage.'))
-b.append(P(f'Normalerweise wird es mit der Höhe kälter. Bei einer <strong>Inversion</strong> liegt warme, trockene Luft über kalter, feuchter Luft. Wo die beiden Schichten aufeinandertreffen, staut sich häufig eine Nebeldecke – von der Firstalm aus ragen dann nur noch die Gipfel aus dem grauen Meer.{INV} Das passiert vor allem im Winterhalbjahr bei windarmem Hochdruck; im Winter reicht die Sonne tagsüber oft nicht, um die kalte Schicht aufzulösen.{INV}{HN2} Solcher Hochnebel kann sich tage- und wochenlang halten.{HN}'))
+b.append(P(f'Normalerweise wird es mit der Höhe kälter. Bei einer <strong>Inversion</strong> liegt warme, trockene Luft über kalter, feuchter Luft. Wo die beiden Schichten aufeinandertreffen, staut sich häufig eine Nebeldecke – von der Firstalm aus ragen dann nur noch die Gipfel aus dem grauen Meer.{INV} Das passiert vor allem im Winterhalbjahr bei windarmem Hochdruck; im Winter reicht die Sonne tagsüber oft nicht, um die kalte Schicht aufzulösen.{INV} Solcher Hochnebel kann sich tage- und wochenlang halten.{HN}'))
 b.append(FIGV('nebelmeer-mondnacht-firstalm-2026-12.jpg', 'Nachtaufnahme im Mondlicht: Nebeldecke über dem Spitzingsee, darüber verschneite Berge und einzelne Sterne', 'Nebel über dem Spitzingsee, die Alm darüber im Klaren: Blick von der Oberen Firstalm nach Südosten am 22.12.2026 gegen 19:45 Uhr im Licht des fast vollen Mondes (97 % beleuchtet, berechnet). Die Sterne oben links zeigen, dass es kein Tagfoto ist. Die Messstationen des Landesamts für Umwelt zeigten an diesem Tag die Inversion: Um 14 Uhr war es am Brecherspitz (ca. 1.625 m) 2,0 °C wärmer als am Spitzingsee (1.100 m); am Abend war der Unterschied fast verschwunden (19 Uhr: +0,3 °C) – der Nebel lag trotzdem noch im Kessel. Foto: Fatih Özhan.'))
 b.append(BOX('<strong>Woran man es erkennt:</strong> Hochdruck, kaum Wind, im Tal tagelang grau und kalt – und die Webcams in der Höhe zeigen Sonne. Ob die Firstalm (1.375 m) über oder im Nebel liegt, hängt davon ab, wie hoch die Inversion reicht. Das lässt sich nicht pauschal berechnen; die Webcams zeigen es am zuverlässigsten. <a href="/wetter-webcams.html">Zu Wetter &amp; Webcams →</a>'))
 b.append(q.liste())
