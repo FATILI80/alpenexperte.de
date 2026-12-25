@@ -31,6 +31,12 @@ assert.match(W.regen(T, reg((m) => (m >= 25 ? { mm: 0.2, umkreis: 0.3 } : trocke
 assert.match(W.regen(T, reg((m) => (m >= 25 ? { mm: 0, umkreis: 0.2 } : trocken))).titel, /etwa 25 Minuten/); // Schauer knapp daneben zählt mit
 assert.match(W.regen(T, reg(() => ({ mm: 0.5, umkreis: 0.5 }))).titel, /ist da/);
 assert.equal(W.regen(T, []), null);
+const R = (stunde, mm) => ({ t0: T / 3600e3 - 3, rr: [...Array(40)].map((_, i) => (i - 3 === stunde ? mm : 0)) });
+assert.match(W.regen(T, reg(() => trocken), R(1, 1.5)).titel, /nächsten Stunde möglich/);
+assert.match(W.regen(T, null, R(2, 0.5)).titel, /ein bis zwei Stunden/); // auch wenn das Radar ausfällt
+assert.equal(W.regen(T, [], R(0, 5)), null); // vergangene Stunde
+assert.equal(W.regen(T, [], R(3, 5)), null);
+assert.equal(W.regen(T, reg(() => ({ mm: 0.5, umkreis: 0.5 })), R(1, 2)).id, 'regen'); // Radar geht vor
 assert.equal(W.bisAbend(Date.parse('2027-07-10T08:00:00Z')), 12 * 3600); // 10 Uhr Sommerzeit bis 22 Uhr
 assert.equal(W.bisAbend(Date.parse('2027-01-10T08:00:00Z')), 13 * 3600); // 9 Uhr Winterzeit
 console.log('Auswertung in Ordnung');

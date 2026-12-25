@@ -65,12 +65,16 @@ function lage(jetzt, q) {
 }
 
 // Regen für die Terrasse (Idee einer Kollegin, 25.12.2026): nur wenn jemand „Terrasse steht“ angetippt hat. radar = [{t, mm, umkreis}] in mm je 5 Minuten
-function regen(jetzt, radar) {
-  const nass = (r) => r.mm >= 0.05 || r.umkreis >= 0.1, t = (r) => Date.parse(r.t);
+// Flächigen Bergregen sieht das Radar oft kaum (25.12.2026: rund ein Zehntel der Stationswerte), darum als zweite Quelle die Vorhersage v (Stundensummen rr, jeweils bis zur vollen Stunde)
+function regen(jetzt, radar, v) {
+  const nass = (r) => r.mm >= 0.03 || r.umkreis >= 0.1, t = (r) => Date.parse(r.t);
   const k = (radar || []).find((r) => t(r) > jetzt - 6e5 && t(r) <= jetzt + 6e6 && nass(r));
-  if (!k) return null;
+  if (!k) {
+    const i0 = Math.floor(jetzt / 3600e3) - (v ? v.t0 : 0), n = v && v.rr ? [1, 2].find((x) => (v.rr[i0 + x] || 0) >= 0.3) : 0;
+    return n ? { id: 'vor-regen', sperre: 3 * 3600, titel: n === 1 ? '🌧️ Regen in der nächsten Stunde möglich' : '🌧️ Regen in ein bis zwei Stunden möglich', text: 'So steht es in der Vorhersage, auf dem Radar ist noch nichts zu sehen. Kurz zum Himmel schauen.' } : null;
+  }
   const min = Math.round((t(k) - jetzt) / 6e4 / 5) * 5;
-  return { id: 'regen', sperre: 5400, eilig: true, titel: min <= 5 ? '🌧️ Regen ist da' : `🌧️ Regen in etwa ${min} Minuten`, text: 'Besteck, Felle und Menüs rein, dann die Polster.' };
+  return { id: 'regen', auch: ['vor-regen'], sperre: 5400, eilig: true, titel: min <= 5 ? '🌧️ Regen ist da' : `🌧️ Regen in etwa ${min} Minuten`, text: 'Besteck, Felle und Menüs rein, dann die Polster.' };
 }
 const bisAbend = (jetzt) => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(jetzt)).split(':').map(Number), s = (22 * 60 - h * 60 - m) * 60; return s > 1800 ? s : 7200; }; // schaltet sich um 22 Uhr ab
 
@@ -90,7 +94,7 @@ async function radar(jetzt) {
 async function sammle(jetzt, terrasse) {
   const q = {}, fehler = {}, f = (n, p) => p.then((x) => { q[n] = x; }).catch((e) => { fehler[n] = String(e.message || e).slice(0, 80); });
   await Promise.all([terrasse ? f('radar', radar(jetzt)) : null, f('zellen', konrad(jetzt)), f('alarme', hole(`https://api.brightsky.dev/alerts?lat=${ALM.lat}&lon=${ALM.lon}`).then((j) => j.alerts || [])),
-    f('vorhersage', wetter.daten().then((d) => { if (jetzt - Date.parse(d.erzeugt) > 12 * 3600e3) throw new Error('veraltet'); const p = d.punkte.firstalm; return { t0: d.t0, bo: p.bo, sn: p.sn, t: p.t }; }))]);
+    f('vorhersage', wetter.daten().then((d) => { if (jetzt - Date.parse(d.erzeugt) > 12 * 3600e3) throw new Error('veraltet'); const p = d.punkte.firstalm; return { t0: d.t0, bo: p.bo, sn: p.sn, rr: p.rr, t: p.t }; }))]);
   return { q, fehler };
 }
 
@@ -142,7 +146,7 @@ async function handler(req, res) {
       if (b.aktion === 'aus') { await redis('HDEL', 'warn:abos', id); return res.status(200).json({ ok: true }); }
       if (b.aktion === 'terrasse') {
         if (!(await redis('HEXISTS', 'warn:abos', id))) return res.status(404).json({ fehler: 'Dieses Gerät ist nicht angemeldet.' });
-        if (b.an) { const s = bisAbend(Date.now()); await redis('SET', 'warn:terrasse', new Date(Date.now() + s * 1000).toISOString(), 'EX', s); await redis('DEL', 'warn:sperre:regen'); } else await redis('DEL', 'warn:terrasse');
+        if (b.an) { const s = bisAbend(Date.now()); await redis('SET', 'warn:terrasse', new Date(Date.now() + s * 1000).toISOString(), 'EX', s); await redis('DEL', 'warn:sperre:regen', 'warn:sperre:vor-regen'); } else await redis('DEL', 'warn:terrasse');
         return res.status(200).json({ ok: true });
       }
       if (b.aktion === 'test') {
@@ -157,7 +161,7 @@ async function handler(req, res) {
     if (was === 'schluessel') return res.status(200).json({ schluessel: oeffentlich(await schluessel()) });
     if (was === 'pruefen') {
       if (!(await redis('SET', 'warn:takt', '1', 'NX', 'EX', 150))) return res.status(200).json({ ok: true, uebersprungen: true });
-      const jetzt = Date.now(), terrasse = await redis('GET', 'warn:terrasse'), { q, fehler } = await sammle(jetzt, terrasse), nass = terrasse ? regen(jetzt, q.radar) : null, M = lage(jetzt, q).concat(nass || []), L = await abos(), neu = [];
+      const jetzt = Date.now(), terrasse = await redis('GET', 'warn:terrasse'), { q, fehler } = await sammle(jetzt, terrasse), nass = terrasse ? regen(jetzt, q.radar, q.vorhersage) : null, M = lage(jetzt, q).concat(nass || []), L = await abos(), neu = [];
       if (L.length) {
         const jwk = await schluessel();
         for (const m of M) {
