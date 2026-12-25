@@ -1,16 +1,19 @@
-import urllib.request,gzip,json,datetime as D,collections
-def g(u):
-    r=urllib.request.urlopen(urllib.request.Request(u,headers={'Accept-Encoding':'gzip','User-Agent':'Mozilla/5.0'}),timeout=90); b=r.read()
-    return json.loads(gzip.decompress(b) if r.headers.get('Content-Encoding')=='gzip' else b)
-n=D.datetime.now(D.timezone.utc); f=lambda t:t.strftime('%Y-%m-%dT%H:%M:%SZ')
-j=g(f'https://api.brightsky.dev/radar?lat=47.6701&lon=11.854&distance=2000&format=plain&date={f(n-D.timedelta(hours=12))}&last_date={f(n)}')
-h=collections.OrderedDict()
-for r in j['radar']:
-    k=r['timestamp'][:13]; h.setdefault(k,[0,0,0]); v=r['precipitation_5'][2][2]; h[k][0]+=v/100; h[k][1]+=1; h[k][2]=max(h[k][2],v)
-for k,v in h.items(): print('LIVE radar h',k,round(v[0],2),'mm',v[1],'max5',v[2])
-j=g('https://api.brightsky.dev/radar?lat=47.6701&lon=11.854&distance=60000&format=plain'); P=j['radar'][0]['precipitation_5']; F=[x for z in P for x in z]; print('LIVE 60km',j['radar'][0]['timestamp'],len(P),collections.Counter(F).most_common(12),'max',max(F))
-w=g(f'https://api.brightsky.dev/weather?lat=47.6701&lon=11.854&date={f(n-D.timedelta(hours=12))}&last_date={f(n)}&max_dist=40000')
-S={s['id']:(s['station_name'],round(s['distance']/1000)) for s in w['sources']}
-for r in w['weather']: print('LIVE station',r['timestamp'][:13],r['precipitation'],r['condition'],S.get((r.get('fallback_source_ids') or {}).get('precipitation',r['source_id'])),r['temperature'])
-a=g('https://api.brightsky.dev/alerts?lat=47.6701&lon=11.854')['alerts']
-for x in a: print('LIVE alarm',x['headline_de'],x['onset'],x['expires'],x['description_de'][:300])
+import urllib.request,gzip,json,tarfile,io,re,datetime as D,struct
+def raw(u):
+    return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0','Accept-Encoding':'gzip'}),timeout=90)
+for d in ('https://opendata.dwd.de/weather/radar/composite/','https://opendata.dwd.de/weather/radar/composite/rv/'):
+    r=raw(d); b=r.read(); b=gzip.decompress(b) if r.headers.get('Content-Encoding')=='gzip' else b
+    print('LIVE dir',d,re.findall(r'href="([^"]+)"',b.decode())[-12:])
+try:
+    b=urllib.request.urlopen('https://opendata.dwd.de/weather/radar/composite/rv/DE1200_RV_LATEST.tar.bz2',timeout=90).read()
+    t=tarfile.open(fileobj=io.BytesIO(b)); m=t.getmembers()[0]; x=t.extractfile(m).read(); i=x.index(b'\x03'); print('LIVE kopf',m.name,x[:i][:160])
+    import collections
+    v=[ (a&0x0fff) for a in struct.unpack('<%dH'%((len(x)-i-1)//2),x[i+1:]) if not a&0x2000]; print('LIVE werte',len(v),'max',max(v),collections.Counter(v).most_common(10))
+except Exception as e: print('LIVE rv-fehler',repr(e))
+r=raw('https://api.brightsky.dev/openapi.json'); b=r.read(); b=gzip.decompress(b) if r.headers.get('Content-Encoding')=='gzip' else b
+s=b.decode()
+for k in re.finditer('precipitation_5',s): print('LIVE doku',s[max(0,k.start()-250):k.start()+350].replace('\n',' '))
+n=D.datetime.now(D.timezone.utc)
+r=raw('https://api.brightsky.dev/radar?lat=51&lon=10&distance=400000&format=plain&date='+n.strftime('%Y-%m-%dT%H:%M:%SZ')+'&last_date='+n.strftime('%Y-%m-%dT%H:%M:%SZ')); 
+j=json.loads(gzip.decompress(r.read())); 
+for q in j['radar'][:1]: F=[a for z in q['precipitation_5'] for a in z if a is not None]; print('LIVE brightsky ganz',q['timestamp'],q.get('source'),len(F),'max',max(F))
