@@ -31,7 +31,11 @@ module.exports = async (req, res) => {
   const d2 = (o, k) => (D2[o.abruf_utc] ? n(D2[o.abruf_utc][k]) : null), oder = (a, b) => (a != null ? a : b);
   // Schneefall aus dem DWD-Modell kommt als Wasserwert (mm); 1 mm entspricht bei frischem Schnee grob 1 cm
   const schnee = ml.map((o) => ({ t: o.abruf_utc, ms: n(o.mess_schnee), mod_s: oder(d2(o, 'spitzingsee_schneehoehe_cm'), n(o.spitzingsee_modell_schneehoehe_cm)), sf: oder(d2(o, 'spitzingsee_schnee_1h_mm'), n(o.spitzingsee_modell_schnee_letzte_std_cm)) })).filter((o) => o.ms != null && o.mod_s != null);
-  const temp = dl.map((o) => ({ t: o.abruf_utc, mt: n(o.mess_brecherspitz_temp), dwd: n(o.dwd_brecherspitze_temp), om: n(o.om_brecherspitze_temp), dwd24: n(o.dwd_brecherspitze_temp_24h), om24: n(o.om_brecherspitze_temp_24h), d2: d2(o, 'brecherspitz_temp'), d224: d2(o, 'brecherspitz_temp_24h') }));
+  // Gemessen wird in MEZ (ganzjährig UTC+1), vorhergesagt in UTC: Messung der gleichen Stunde heraussuchen (bis 25.12.2026 war der Vergleich um eine Stunde versetzt)
+  const MESS = {}; iv.forEach((o) => { MESS[o.zeit_mez] = n(o.brecherspitz_temp); });
+  dl.forEach((o) => { const z = o.mess_brecherspitz_temp_zeit; if (z && MESS[z] == null) MESS[z] = n(o.mess_brecherspitz_temp); });
+  const gemessen = (utc) => { const w = MESS[new Date(Date.parse(utc.replace(' ', 'T') + ':00Z') + 36e5).toISOString().slice(0, 16)]; return w == null ? null : w; };
+  const temp = dl.map((o) => ({ t: o.abruf_utc, mt: gemessen(o.abruf_utc), dwd: n(o.dwd_brecherspitze_temp), om: n(o.om_brecherspitze_temp), dwd24: n(o.dwd_brecherspitze_temp_24h), om24: n(o.om_brecherspitze_temp_24h), d2: d2(o, 'brecherspitz_temp'), d224: d2(o, 'brecherspitz_temp_24h') }));
   const modN = {}; ml.forEach((o) => { modN[o.abruf_utc] = n(o.firstalm_modell_niederschlag_letzte_std_mm); });
   const nied = dl.map((o) => ({ t: o.abruf_utc, mess: n(o.mess_firstalm_nied_1h), mod: oder(d2(o, 'firstalm_nied_1h_mm'), modN[o.abruf_utc]) })).filter((o) => o.mess != null && o.mod != null);
   const inv = iv.map((o) => ({ t: o.zeit_mez, see: n(o.spitzingsee_temp), gip: n(o.brecherspitz_temp) })).filter((o) => o.see != null && o.gip != null);

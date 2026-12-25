@@ -3,7 +3,7 @@
 import sys, os
 sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL, TAB
-q = Q('Stand: 23. Dezember 2026.')
+q = Q('Stand: 25. Dezember 2026.')
 DWD = ('Deutscher Wetterdienst – Open Data (Modelle, Messwerte, CC BY 4.0)', 'https://opendata.dwd.de/')
 LFU = ('Bayerisches Landesamt für Umwelt – Gewässerkundlicher Dienst (CC BY 4.0)', 'https://www.gkd.bayern.de/')
 SPICE = ('Kochendorfer u. a. (2018): Transfer functions for weighing precipitation gauges in WMO-SPICE, Hydrology and Earth System Sciences 22, 1437–1452', 'https://hess.copernicus.org/articles/22/1437/2018/')
@@ -57,6 +57,8 @@ b.append(UL(['<b>Dafür spricht:</b> eine lange Reihe am selben Ort, und der Rü
 b.append(P('Alle langen Reihen mit Grafiken: <a href="/content/klima/index.html">Klima am Spitzing</a>.'))
 b.append(H2('fehler', '🔧 Fehlerbuch', 'Was wir falsch gemacht oder übersehen und dann korrigiert haben.'))
 b.append(TAB(['Datum', 'Was war falsch', 'Was wir geändert haben'], [
+    ['25.12.2026', 'Beim Vergleich der Temperatur-Vorhersage mit der Messung waren die Zeiten um eine Stunde versetzt: Die Station meldet in Winterzeit, die Vorhersage steht in Weltzeit.', 'Verglichen wird jetzt dieselbe Stunde. Die Mitschriften selbst waren richtig.'],
+    ['25.12.2026', 'Stand ein Gerät auf einer anderen Zeitzone, zeigten einige Rechner den Sonnenuntergang in der falschen Uhrzeit.', 'Alle Uhrzeiten gelten jetzt für die Alm, egal wo das Gerät steht.'],
     ['24.12.2026', 'In der Grafik „20 Winter am Spitzingsee“ standen Messfehler als größte Schneehöhe, zum Beispiel 266 cm im Winter 2025/26. Der Sensor war für einen Tag von 44 auf 266 und zurück auf 40 cm gesprungen.', 'Sieben solche Tage sind entfernt. Die größte Schneehöhe 2025/26 war 87 cm, 2024/25 54 cm (statt 108) und 2011/12 201 cm (statt 255).'],
     ['24.12.2026', 'An 153 Tagen ohne Schneehöhe hatten wir versehentlich das Wasser im Schnee (Millimeter) als Schneehöhe gelesen.', 'Diese Tage sind jetzt leer. Der Winter 2020/21 zählt dadurch als lückenhaft (82 % der Tage gemessen). Die Zahl der Schneetage ändert sich um höchstens vier.'],
     ['23.12.2026', 'Der Rechenpunkt an der Alm zeigte für den 24.12. nur 17 mm Niederschlag, die Umgebung rund das Doppelte.', 'Niederschlag ist jetzt das Mittel im Umkreis von 5 km.'],
