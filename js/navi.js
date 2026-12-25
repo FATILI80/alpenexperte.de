@@ -228,3 +228,13 @@
   window.addEventListener('scroll', function () { if (!lauf) { lauf = true; requestAnimationFrame(pruefe); } }, { passive: true });
   pruefe();
 })();
+
+/* Fehler melden: eine Zeile am Ende jeder Inhaltsseite, öffnet eine vorbereitete E-Mail */
+(function () {
+  var m = document.querySelector('main') || document.querySelector('article'); if (!m || document.getElementById('melden') || /impressum|datenschutz|kontakt|haftung|suche|offline/.test(location.pathname)) return;
+  var t = document.title.replace(/ \| alpenexperte\.de$/, ''), p = document.createElement('p');
+  p.id = 'melden'; p.style.cssText = 'max-width:1040px;margin:18px auto 0;padding:12px 16px;font-size:.92rem;line-height:1.5;color:#374151;border-top:1px solid #d1d5db;';
+  p.innerHTML = 'Stimmt etwas nicht mehr? <a style="font-weight:700;">Fehler melden</a>. Ich prüfe es und korrigiere die Seite.';
+  p.querySelector('a').href = 'mailto:oezhanfatih@gmail.com?subject=' + encodeURIComponent('Fehler auf alpenexperte.de: ' + t) + '&body=' + encodeURIComponent('Seite: ' + location.href.split('#')[0] + '\n\nWas stimmt nicht?\n\n\nWoher weißt du es (wenn du magst)?\n');
+  m.appendChild(p);
+})();

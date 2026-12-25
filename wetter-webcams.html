@@ -116,7 +116,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <img src="/images/logo.svg?v=20261129" alt="alpenexperte.de" width="160" height="42" loading="lazy">
-                    <p>Verifiziertes Voralpen- & Alpinwissen. Seit 2025.</p>
+                    <p>Aus erster Hand von der Oberen Firstalm. Seit 2025.</p>
                 </div>
                 <div class="footer-links">
                     <h4 class="footer-heading">Essen & Trinken</h4>
@@ -219,5 +219,5 @@ document.getElementById('ns-sum').innerHTML=luecke===n?'Für die nächsten Tage 
 function lade(n){fetch(u).then(function(r){if(!r.ok)throw 0;return r.json()}).then(zeig).catch(function(){if(!n){setTimeout(function(){lade(1)},2500);return;}document.getElementById('ns-sum').innerHTML='Die Vorhersage konnte gerade nicht geladen werden. Alternativ: <a href="https://www.bergfex.de/spitzingsee-tegernsee/wetter/prognose/" target="_blank" rel="noopener">Bergfex-Prognose Spitzingsee</a> · <a href="#webcams">Webcams</a>';});}
 lade(0);})();
 </script>
-<script src="/js/navi.js?v=20261225" defer></script></body>
+<script src="/js/navi.js?v=20261225b" defer></script></body>
 </html>

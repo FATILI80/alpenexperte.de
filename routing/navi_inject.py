@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import subprocess
 SEITEN = [f for f in subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True, cwd=ROOT).stdout.split()
           if not f.startswith(('_', 'docs/', 'templates/', 'content/en/')) and f not in ('offline.html',)]
-TAG = '<script src="/js/navi.js?v=20261225" defer></script>'
+TAG = '<script src="/js/navi.js?v=20261225b" defer></script>'
 
 
 def main():

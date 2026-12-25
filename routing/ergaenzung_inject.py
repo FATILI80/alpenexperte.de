@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+"""Ergänzungen vom 25.12.2026, beliebig oft ausführbar: Blick-Leiste und Autor auf der Startseite, Heimweg-Hinweise,
+Fußzeile (Über mich, Datenstatus), unbelegte Versprechen ersetzt, Angaben für Suchmaschinen auf Tourenseiten."""
+import re, glob, json, html
+G = lambda f: open(f, encoding='utf-8').read()
+def S(f, neu, alt):
+    if neu != alt: open(f, 'w', encoding='utf-8').write(neu); return 1
+    return 0
+def block(h, name, inhalt, vor=None, nach=None):
+    """Block zwischen Markern einsetzen oder ersetzen."""
+    a, z = f'<!--{name}-START-->', f'<!--{name}-ENDE-->'
+    if a in h: return re.sub(re.escape(a) + r'.*?' + re.escape(z), lambda m: a + inhalt + z, h, count=1, flags=re.S)
+    anker = vor or nach; assert h.count(anker) >= 1, (name, anker)
+    i = h.index(anker) + (0 if vor else len(anker)); return h[:i] + a + inhalt + z + '\n' + h[i:]
+SEITEN = [f for f in glob.glob('**/*.html', recursive=True) if not f.startswith('routing/')]
+n = 0
+# 1) Startseite
+h0 = h = G('index.html')
+def feld(k, icon, href, wert, text): return (f'<a id="bl-{k}" href="{href}" style="flex:1 1 30%;min-width:96px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px 6px;text-align:center;text-decoration:none;color:#1f2933;line-height:1.3;">'
+    f'<span aria-hidden="true">{icon}</span> <b style="font-size:1.08rem;color:#14532d;white-space:nowrap;">{wert}</b><small style="display:block;font-size:.78rem;color:#374151;">{text}</small></a>')
+h = block(h, 'BLICK', '<section id="blick" aria-label="Auf einen Blick" style="max-width:1100px;margin:14px auto 4px;padding:0 16px;"><div style="display:flex;flex-wrap:wrap;gap:8px;">'
+    + feld('temp', '🌡️', '/content/werkzeuge/index.html#jetzt' if 'id="jetzt"' in G('content/werkzeuge/index.html') else '/wetter-webcams.html', '…', 'an der Alm (Modell)') + feld('schnee', '❄️', '/wetter-webcams.html#gemessen', '…', 'Schnee am See, gemessen')
+    + feld('lawine', '⚠️', '/content/werkzeuge/index.html#wz-lawine', '…', 'Lawinenbericht') + feld('sonne', '🌇', '/content/wandern/index.html', '…', 'Sonne geht unter') + feld('bus', '🚌', '/content/heimweg/index.html', '…', 'letzter Bus ab Sattel')
+    + feld('taxi', '🚕', '/content/heimweg/index.html#taxi', 'Taxi', 'Nummern für abends') + '</div></section><script src="/js/blick.js?v=20261225" defer></script>', vor='<!--GRUSS-START' if '<!--GRUSS-START' in h else '<section id="highlights"')
+h = block(h, 'AUTOR', '<section id="wer" aria-labelledby="wer-titel" style="max-width:1100px;margin:22px auto 8px;padding:0 16px;"><div style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:16px 18px;color:#1f2933;line-height:1.6;">'
+    '<h2 id="wer-titel" style="color:#14532d;font-size:1.3rem;margin:0 0 6px;">👋 Wer schreibt hier?</h2><p style="margin:0 0 10px;">Ich bin Fatih, Kellner auf der Oberen Firstalm. Ich lebe und arbeite hier oben auf 1.375 Metern. Auf dieser Seite beantworte ich, was mich Gäste jeden Tag fragen. Sie ist mein privates Projekt und kein Angebot der Hütte.</p>'
+    '<a href="/about.html" style="display:inline-block;color:#14532d;font-weight:700;">Mehr über mich und die Seite →</a></div></section>', nach=None, vor='<section id="du-bist"')
+h = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")alpenexperte\.de: Keine Tourismus-Werbung[^"]*(")', r'\1Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter, geschrieben von einem, der auf der Oberen Firstalm lebt und arbeitet.\2', h)
+h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Erfahrung & Sicherheit für dein Bergerlebnis. Unabhängige Tests, Hütten-Guides, Alpinwissen.', 'Spitzingsee, Schliersee und Tegernsee aus erster Hand: Touren, Hütten, Wetter und Sterne, geschrieben auf der Oberen Firstalm.')
+n += S('index.html', h, h0)
+# 2) Heimweg-Hinweis auf passenden Seiten
+HW = ('<div style="background:#e0f2fe;border-left:5px solid #0369a1;border-radius:10px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>🚕 Abends heimkommen:</b> Der letzte Bus ab Spitzingsattel fährt Montag bis Freitag um 17:32 Uhr, am Wochenende und an Feiertagen um 18:02 Uhr. '
+      'Danach hilft nur ein Taxi. <a href="/content/heimweg/index.html">Taxi-Nummern und Tipps</a></div>')
+for f, anker in [('anreise.html', r'<h2[^>]*id="parken"'), ('content/uebernachten/index.html', r'<h2[^>]*>🎉 Feiern'), ('content/winter/firstalm-rodelbahn.html', r'<h2'), ('content/winter/rodeln-familie.html', r'<h2'), ('content/faq/index.html', r'<h2'), ('restaurants.html', r'<h2')]:
+    h0 = h = G(f); m = re.search(anker, h[h.index('<main'):] if '<main' in h else h); assert m, f
+    i = m.start() + (h.index('<main') if '<main' in h else 0)
+    if '<!--HEIMWEG-START-->' in h: h = block(h, 'HEIMWEG', HW, vor='x')
+    else: h = h[:i] + '<!--HEIMWEG-START-->' + HW + '<!--HEIMWEG-ENDE-->\n' + h[i:]
+    n += S(f, h, h0)
+# 3) Alle Seiten: Fußzeile
+for f in SEITEN:
+    h0 = h = G(f)
+    h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Seit 2025.', 'Aus erster Hand von der Oberen Firstalm. Seit 2025.').replace('Verifiziertes Voralpen- &amp; Alpinwissen. Seit 2025.', 'Aus erster Hand von der Oberen Firstalm. Seit 2025.')
+    if 'href="/about.html">Über mich' not in h: h = re.sub(r'(\n?[ \t]*)(<li><a href="/impressum\.html">Impressum</a></li>)', r'\1<li><a href="/about.html">Über mich</a></li>\1<li><a href="/content/status/index.html">Datenstatus</a></li>\1\2', h, count=1)
+    # 4) Tourenseiten: wer schreibt, worum geht es (schema.org)
+    if re.match(r'content/(wandern|gravel)/touren/', f):
+        d = html.unescape(re.search(r'<meta name="description"\s+content="([^"]*)"', h).group(1)); u = re.search(r'rel="canonical" href="([^"]+)"', h).group(1); t = html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S).group(1))).strip()
+        ld = json.dumps({'@context': 'https://schema.org', '@type': 'WebPage', 'url': u, 'name': t, 'description': d, 'inLanguage': 'de', 'author': {'@type': 'Person', 'name': 'Fatih Özhan', 'url': 'https://alpenexperte.de/about.html'}, 'mainEntity': {'@type': 'TouristTrip', 'name': t, 'description': d, 'touristType': 'Wandern' if '/wandern/' in f else 'Gravelbike'}}, ensure_ascii=False)
+        h = block(h, 'TOURDATEN', f'<script type="application/ld+json">{ld}</script>', vor='</head>')
+    n += S(f, h, h0)
+h0 = h = G('about.html')
+h = block(h, 'PERSON', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': 'https://alpenexperte.de/about.html', 'mainEntity': {'@type': 'Person', 'name': 'Fatih Özhan', 'jobTitle': 'Kellner', 'description': 'Lebt und arbeitet auf der Oberen Firstalm (1.375 m) über dem Spitzingsee und schreibt alpenexperte.de.', 'knowsAbout': ['Spitzingsee', 'Schliersee', 'Wandern', 'Gravelbike', 'Rodeln']}}, ensure_ascii=False) + '</script>', vor='</head>')
+n += S('about.html', h, h0)
+# 5) llms.txt
+h0 = h = G('llms.txt')
+w = len(glob.glob('content/wandern/touren/*.html'))
+h = re.sub(r'Wandern: \d+ Touren', 'Wandern: 36 Touren', h)
+if '/content/heimweg/' not in h: h = h.replace('- [Wetter, Webcams, Schneelage]', '- [Heimweg am Abend: letzter Bus und Taxi-Nummern](https://alpenexperte.de/content/heimweg/index.html)\n- [Wetter, Webcams, Schneelage]')
+if '## Daten' not in h: h = h.rstrip('\n') + '\n\n## Daten und Methoden\n- [Methoden, Prognosegüte, Stationsblätter, Spaltenerklärung, CSV-Dateien (CC BY 4.0)](https://alpenexperte.de/content/methodik/index.html)\n- [Klima am Spitzing: Messreihen seit 1951](https://alpenexperte.de/content/klima/index.html)\n- [Daten-Kompendium](https://alpenexperte.de/content/daten/index.html)\n- [Aufgaben für die Schule mit echten Messwerten](https://alpenexperte.de/content/schule/index.html)\n- [Datenstatus](https://alpenexperte.de/content/status/index.html)\nWettervorhersagen beruhen auf Modellen des Deutschen Wetterdienstes, Messwerte stammen vom Lawinenwarndienst Bayern, dem Landesamt für Umwelt und dem Deutschen Wetterdienst. Die Auswertungen sind nicht unabhängig geprüft.\n'
+n += S('llms.txt', h, h0)
+print('Dateien geändert:', n)
