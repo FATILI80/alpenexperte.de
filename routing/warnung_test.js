@@ -25,4 +25,12 @@ assert.deepEqual(ids(L(null, { vorhersage: V(60, 0.2, -5) })), []);
 assert.equal(L(null, { vorhersage: V(85, 0, 5), alarme: [alarm('STURMBÖEN', 'moderate')] }).length, 1); // amtlich geht vor
 assert.equal(W.lage(T + 9 * 3600e3, { vorhersage: { ...V(85, 2, -5) } }).length, 0); // nachts keine eigene Vorhersage
 assert.deepEqual(L(null, {}), []);
+const reg = (f) => [...Array(27)].map((_, i) => ({ t: iso(-10 + 5 * i), ...f(-10 + 5 * i) })), trocken = { mm: 0.01, umkreis: 0.02 };
+assert.equal(W.regen(T, reg(() => trocken)), null);
+assert.match(W.regen(T, reg((m) => (m >= 25 ? { mm: 0.2, umkreis: 0.3 } : trocken))).titel, /etwa 25 Minuten/);
+assert.match(W.regen(T, reg((m) => (m >= 25 ? { mm: 0, umkreis: 0.2 } : trocken))).titel, /etwa 25 Minuten/); // Schauer knapp daneben zählt mit
+assert.match(W.regen(T, reg(() => ({ mm: 0.5, umkreis: 0.5 }))).titel, /ist da/);
+assert.equal(W.regen(T, []), null);
+assert.equal(W.bisAbend(Date.parse('2027-07-10T08:00:00Z')), 12 * 3600); // 10 Uhr Sommerzeit bis 22 Uhr
+assert.equal(W.bisAbend(Date.parse('2027-01-10T08:00:00Z')), 13 * 3600); // 9 Uhr Winterzeit
 console.log('Auswertung in Ordnung');

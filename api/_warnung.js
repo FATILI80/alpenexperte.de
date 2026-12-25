@@ -64,6 +64,16 @@ function lage(jetzt, q) {
   return aus;
 }
 
+// Regen für die Terrasse (Idee einer Kollegin, 25.12.2026): nur wenn jemand „Terrasse steht“ angetippt hat. radar = [{t, mm, umkreis}] in mm je 5 Minuten
+function regen(jetzt, radar) {
+  const nass = (r) => r.mm >= 0.05 || r.umkreis >= 0.1, t = (r) => Date.parse(r.t);
+  const k = (radar || []).find((r) => t(r) > jetzt - 6e5 && t(r) <= jetzt + 6e6 && nass(r));
+  if (!k) return null;
+  const min = Math.round((t(k) - jetzt) / 6e4 / 5) * 5;
+  return { id: 'regen', sperre: 5400, eilig: true, titel: min <= 5 ? '🌧️ Regen ist da' : `🌧️ Regen in etwa ${min} Minuten`, text: 'Besteck, Felle und Menüs rein, dann die Polster.' };
+}
+const bisAbend = (jetzt) => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(jetzt)).split(':').map(Number), s = (22 * 60 - h * 60 - m) * 60; return s > 1800 ? s : 7200; }; // schaltet sich um 22 Uhr ab
+
 // ---------- Quellen ----------
 async function hole(url, art) { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return art === 'text' ? r.text() : r.json(); }
 async function konrad(jetzt) { // neueste Datei: alle 5 Minuten, erscheint rund 5 Minuten später
@@ -73,9 +83,13 @@ async function konrad(jetzt) { // neueste Datei: alle 5 Minuten, erscheint rund 
   }
   throw new Error('keine aktuelle Datei');
 }
-async function sammle(jetzt) {
+async function radar(jetzt) {
+  const j = await hole(`https://api.brightsky.dev/radar?lat=${ALM.lat}&lon=${ALM.lon}&distance=2000&format=plain&date=${new Date(Math.floor(jetzt / 3e5) * 3e5 - 9e5).toISOString()}&last_date=${new Date(jetzt + 72e5).toISOString()}`), m = j.latlon_position;
+  return (j.radar || []).map((r) => { const P = r.precipitation_5, y = m ? Math.min(P.length - 1, Math.max(0, Math.round(m.y))) : P.length >> 1, x = m ? Math.min(P[0].length - 1, Math.max(0, Math.round(m.x))) : P[0].length >> 1; return { t: r.timestamp, mm: P[y][x] / 100, umkreis: Math.max(...P.flat()) / 100 }; });
+}
+async function sammle(jetzt, terrasse) {
   const q = {}, fehler = {}, f = (n, p) => p.then((x) => { q[n] = x; }).catch((e) => { fehler[n] = String(e.message || e).slice(0, 80); });
-  await Promise.all([f('zellen', konrad(jetzt)), f('alarme', hole(`https://api.brightsky.dev/alerts?lat=${ALM.lat}&lon=${ALM.lon}`).then((j) => j.alerts || [])),
+  await Promise.all([terrasse ? f('radar', radar(jetzt)) : null, f('zellen', konrad(jetzt)), f('alarme', hole(`https://api.brightsky.dev/alerts?lat=${ALM.lat}&lon=${ALM.lon}`).then((j) => j.alerts || [])),
     f('vorhersage', wetter.daten().then((d) => { if (jetzt - Date.parse(d.erzeugt) > 12 * 3600e3) throw new Error('veraltet'); const p = d.punkte.firstalm; return { t0: d.t0, bo: p.bo, sn: p.sn, t: p.t }; }))]);
   return { q, fehler };
 }
@@ -126,6 +140,11 @@ async function handler(req, res) {
         return res.status(200).json({ ok: true });
       }
       if (b.aktion === 'aus') { await redis('HDEL', 'warn:abos', id); return res.status(200).json({ ok: true }); }
+      if (b.aktion === 'terrasse') {
+        if (!(await redis('HEXISTS', 'warn:abos', id))) return res.status(404).json({ fehler: 'Dieses Gerät ist nicht angemeldet.' });
+        if (b.an) { const s = bisAbend(Date.now()); await redis('SET', 'warn:terrasse', new Date(Date.now() + s * 1000).toISOString(), 'EX', s); await redis('DEL', 'warn:sperre:regen'); } else await redis('DEL', 'warn:terrasse');
+        return res.status(200).json({ ok: true });
+      }
       if (b.aktion === 'test') {
         const s = await redis('HGET', 'warn:abos', id); if (!s) return res.status(404).json({ fehler: 'Dieses Gerät ist nicht angemeldet.' });
         if (!(await redis('SET', 'warn:test:' + id, '1', 'NX', 'EX', 10))) return res.status(429).json({ fehler: 'Bitte kurz warten.' });
@@ -138,7 +157,7 @@ async function handler(req, res) {
     if (was === 'schluessel') return res.status(200).json({ schluessel: oeffentlich(await schluessel()) });
     if (was === 'pruefen') {
       if (!(await redis('SET', 'warn:takt', '1', 'NX', 'EX', 150))) return res.status(200).json({ ok: true, uebersprungen: true });
-      const jetzt = Date.now(), { q, fehler } = await sammle(jetzt), M = lage(jetzt, q), L = await abos(), neu = [];
+      const jetzt = Date.now(), terrasse = await redis('GET', 'warn:terrasse'), { q, fehler } = await sammle(jetzt, terrasse), nass = terrasse ? regen(jetzt, q.radar) : null, M = lage(jetzt, q).concat(nass || []), L = await abos(), neu = [];
       if (L.length) {
         const jwk = await schluessel();
         for (const m of M) {
@@ -155,8 +174,8 @@ async function handler(req, res) {
       return res.status(200).json({ ok: true, geraete: L.length, gesendet: neu, aktuell: M.length, fehler });
     }
     const s = await redis('GET', 'warn:stand'), log = (await redis('LRANGE', 'warn:log', 0, 19)) || [];
-    return res.status(200).json({ stand: s ? JSON.parse(s) : null, meldungen: log.map((x) => JSON.parse(x)) });
+    return res.status(200).json({ terrasse: await redis('GET', 'warn:terrasse'), stand: s ? JSON.parse(s) : null, meldungen: log.map((x) => JSON.parse(x)) });
   } catch (e) { return res.status(502).json({ fehler: 'Speicher nicht erreichbar' }); }
 }
 module.exports = handler;
-Object.assign(module.exports, { lage, zellen, ankunft, verschluesseln, vapid, oeffentlich });
+Object.assign(module.exports, { lage, regen, bisAbend, zellen, ankunft, verschluesseln, vapid, oeffentlich });

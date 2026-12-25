@@ -22,7 +22,7 @@ def ABEND(ohne=''):
         f'{bleiben}'
         '</ol>'
         '<div style="background:#fff;border-radius:10px;padding:10px 12px;border:1px solid #fde68a;">'
-        '<strong>🍽️ Mein Menü-Tipp für den Abend</strong> <small style="color:#6b7280;">(Fatih, arbeitet auf der Oberen Firstalm)</small>'
+        '<strong>🍽️ Mein Menü-Tipp für den Abend</strong> <small style="color:#6b7280;">(aus erster Hand)</small>'
         '<ul style="margin:6px 0 0;padding-left:18px;">'
         '<li><strong>Vorspeise:</strong> unsere legendären Brezenchips</li>'
         '<li><strong>Suppe:</strong> Gulaschsuppe – für mich die beste der Region</li>'

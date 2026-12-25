@@ -38,9 +38,12 @@
     a.href = 'https://wa.me/?text=' + encodeURIComponent('*' + m.titel + '*\n' + m.text + '\n\n(Automatischer Hinweis von alpenexperte.de, ohne Gewähr)'); a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'An WhatsApp senden';
     a.style.cssText = 'display:block;background:#14532d;color:#fff;text-align:center;font-weight:700;padding:11px;border-radius:8px;text-decoration:none;'; d.appendChild(p); d.appendChild(a); return d;
   }
+  var steht = false;
+  $('w-terrasse').addEventListener('click', function () { var an = !steht; abo().then(function (a) { return post({ aktion: 'terrasse', an: an, abo: { endpoint: a.endpoint } }); }).then(function () { sag(an ? 'Terrasse steht. Vor Regen bekommen alle angemeldeten Handys eine Nachricht.' : 'Regenwarnung für heute aus.', 'gut'); lade(); }).catch(function (e) { sag(e.message, 'schlecht'); }); });
+  function terrasse(bis) { steht = !!bis; var k = $('w-terrasse'); k.textContent = steht ? 'Terrasse ist abgeräumt' : 'Terrasse steht'; k.setAttribute('aria-pressed', steht); $('w-terrasse-text').textContent = steht ? 'Regenwarnung läuft bis ' + new Date(bis).toLocaleTimeString('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' }) + ' Uhr.' : 'Morgens antippen. Dann kommt vor Regen eine Nachricht, damit Besteck, Felle und Menüs trocken bleiben.'; }
   function lade() {
     fetch('/api/warnung').then(function (r) { return r.json(); }).then(function (j) {
-      var s = j.stand, st = $('w-stand'), min = s ? Math.round((Date.now() - new Date(s.zeit)) / 6e4) : null, N = { zellen: 'Gewitterradar', alarme: 'amtliche Warnungen', vorhersage: 'Vorhersage' }, f = s ? Object.keys(s.fehler || {}).map(function (k) { return N[k] || k; }) : [];
+      terrasse(j.terrasse); var s = j.stand, st = $('w-stand'), min = s ? Math.round((Date.now() - new Date(s.zeit)) / 6e4) : null, N = { zellen: 'Gewitterradar', alarme: 'amtliche Warnungen', vorhersage: 'Vorhersage', radar: 'Regenradar' }, f = s ? Object.keys(s.fehler || {}).map(function (k) { return N[k] || k; }) : [];
       st.textContent = !s ? 'Noch keine Prüfung gelaufen.' : min > 25 ? '🔴 Letzte Prüfung vor ' + (min > 120 ? Math.round(min / 60) + ' Stunden' : min + ' Minuten') + '. Im Moment kommen keine Warnungen.' : f.length ? '🟡 Geprüft vor ' + min + ' Min., aber nicht erreichbar: ' + f.join(', ') + '.' : '🟢 Läuft. Zuletzt geprüft vor ' + min + ' Min.';
       var A = $('w-jetzt'), L = $('w-log'); A.textContent = ''; L.textContent = '';
       if (s && min <= 25 && s.aktuell.length) s.aktuell.forEach(function (m) { A.appendChild(karte(m)); }); else A.textContent = s && min <= 25 && !f.length ? 'Keine Gefahr erkannt.' : 'Keine Angabe möglich.';
