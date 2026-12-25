@@ -36,7 +36,7 @@ def seite(slug, nr, titel, lead, body, quellen, ad_titel, ad_text, ad_url):
     html = f"""<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>{nr}. {titel} | MTB-Kompendium | alpenexperte.de</title>
 <meta name="description" content="{lead}">
-<link rel="canonical" href="https://www.alpenexperte.de/content/mtb/{slug}.html">
+<link rel="canonical" href="https://alpenexperte.de/content/mtb/{slug}.html">
 <link rel="stylesheet" href="/css/style.css?v=20261130a">
 {CSS}
 </head><body>
