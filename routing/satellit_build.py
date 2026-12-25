@@ -6,9 +6,11 @@ import sys
 sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL
 
-q = Q('Stand: 22. Dezember 2026.')
+q = Q('Stand: 25. Dezember 2026.')
 EV = ('EUMETSAT View – frei zugängliche Satellitenbilder (WMS-Dienst)', 'https://view.eumetsat.int/')
 MTG = ('EUMETSAT – Meteosat Third Generation (MTG): Imager und Lightning Imager', 'https://www.eumetsat.int/meteosat-third-generation')
+M12 = ('EUMETSAT – Meteosat-12 übernimmt den Dienst über dem Golf von Guinea', 'https://www.eumetsat.int/node/4375')
+GC = ('RGB Satellite Community – GeoColour: Farben bei Tag und Nacht', 'https://rgb-satellite-community.github.io/RGB-Composite-Recipes/latest/other-visualisations/')
 LI = ('EUMETSAT – Lightning Imager: Blitze vom geostationären Orbit', 'https://www.eumetsat.int/mtg-lightning-imager')
 
 KN = 'padding:8px 12px;border:1px solid #0c4a6e;border-radius:8px;background:#fff;color:#0c4a6e;font-size:.92rem;font-weight:700;cursor:pointer;min-height:40px;'
@@ -33,7 +35,7 @@ KARTE = (
 (function(){
 if(!window.L)return;
 var W='https://view.eumetsat.int/geoserver/ows';
-var EB={wolken:{l:'mtg_fd:rgb_geocolour',s:10,t:'Wolken: Tagsüber Echtfarben, nachts Infrarot (weiß = hohe, kalte Wolken). Neues Bild alle 10 Minuten.'},
+var EB={wolken:{l:'mtg_fd:rgb_geocolour',s:10,t:'Wolken: Tagsüber Echtfarben, nachts Wärmebild: hohe Wolken weißlich, tiefe Wolken und Nebel bläulich. Neues Bild alle 10 Minuten.'},
         nebel:{l:'mtg_fd:rgb_fog',s:10,t:'Nebel-Ansicht: Nebel und tiefe Wolken erscheinen nachts hell grünlich bis gelblich, hohe Wolken rot bis violett.'},
         blitze:{l:'mtg_fd:li_afa',s:10,t:'Blitze (Lightning Imager): farbige Flecken = Fläche, auf der in den letzten Minuten Blitze gezählt wurden. Darunter das Wolkenbild.'}};
 var m=L.map('sat-karte',{center:[47.4,11.6],zoom:7,minZoom:4,maxZoom:10});
@@ -86,7 +88,7 @@ document.querySelector('.sat-eb').click();
 </script>''')
 
 b = []
-b.append(BOX('<b>Kurz gesagt:</b> Der europäische Wettersatellit Meteosat steht in 36.000 km Höhe fest über Afrika und fotografiert Europa alle 10 Minuten – Tag und Nacht. '
+b.append(BOX('<b>Kurz gesagt:</b> Der europäische Wettersatellit Meteosat steht in 36.000 km Höhe fest über dem Äquator, vor der Küste Westafrikas, und fotografiert Europa alle 10 Minuten – Tag und Nacht. '
              'Hier siehst du, wo gerade Wolken, Nebel oder Gewitter sind, und wie sie sich in den letzten drei Stunden bewegt haben.', '#e0f2fe', '#0369a1'))
 b.append(H2('karte', '🛰️ Das Satellitenbild'))
 b.append(KARTE)
@@ -94,14 +96,14 @@ TD = 'padding:7px 8px;border-top:1px solid #e2e8f0;vertical-align:top;'
 def _zeile(*z):
     return '<tr>' + ''.join(f'<td style="{TD}">{x}</td>' for x in z) + '</tr>'
 SAT = [
-    ('<b>Meteosat MTG-I1</b><br><small>EUMETSAT</small>', 'Wolken, Nebel und Blitze über Europa, alle 10 Minuten', '<a href="#karte">Satellit live</a> (diese Seite)', 'nur Anzeige, wir speichern nichts'),
+    ('<b>Meteosat-12</b> (MTG-I1)<br><small>EUMETSAT</small>', 'Wolken, Nebel und Blitze über Europa, alle 10 Minuten', '<a href="#karte">Satellit live</a> (diese Seite)', 'nur Anzeige, wir speichern nichts'),
     ('<b>NOAA-20</b> und <b>Aqua</b><br><small>NOAA / NASA</small>', 'Schneebedeckung, einmal am Tag (Aqua bis 2017, NOAA-20 ab 2018)', '<a href="/content/winter/schneekarte.html">Schneekarte</a>, Vergleich bis 2003', 'nur Anzeige'),
     ('<b>Suomi NPP</b> (bis November 2026), danach <b>NOAA-20</b><br><small>NASA / NOAA</small>', 'nächtliche Helligkeit der Erde („Black Marble“)', '<a href="/content/sternenhimmel/index.html#satellit">Lichtverschmutzung</a> 2012 bis heute', 'Jahreswerte gespeichert, jedes Jahr im März ergänzt'),
     ('<b>Sentinel-2</b> (2A, 2B, 2C)<br><small>ESA / Copernicus</small>', 'Farb- und Infrarotbilder mit 10 bis 20 m Auflösung', '<a href="/content/natur/index.html#waldkrank">Wald von oben</a> (Grünwert seit 2018) und <a href="/content/limnologie/index.html#eis">Eis auf dem Spitzingsee</a> (seit 2016), <a href="/content/winter/schneekarte.html#schneegrenze">Schneegrenze</a>', 'Wald: einmal im Jahr; Seeeis: zweimal pro Woche; Schneegrenze: täglich geprüft, neue Werte bei klarem Himmel'),
     ('<b>Landsat 8</b> und <b>9</b><br><small>NASA / USGS</small>', 'Wärmestrahlung der Oberfläche', '<a href="/content/limnologie/index.html#seetemp">Wassertemperatur von Schliersee und Spitzingsee</a>', 'täglich geprüft, neue Werte bei klarem Himmel'),
     ('<b>Sentinel-1</b> (1C, 1D)<br><small>ESA / Copernicus</small>', 'Radar, sieht durch Wolken und bei Nacht', 'nasser Schnee an den Hängen um die Alm', 'täglich automatisch, <b>noch nicht veröffentlicht</b> (Prüfphase bis zur Schneeschmelze)'),
 ]
-b.append(H2('unsere-satelliten', '📡 Welche Satelliten wir nutzen', 'Daten von elf Satelliten aus sechs Missionen – alle frei zugänglich.'))
+b.append(H2('unsere-satelliten', '📡 Welche Satelliten wir nutzen', 'Daten von elf Satelliten, alle kostenlos zugänglich. Suomi NPP ist seit November 2026 außer Dienst.'))
 b.append(P('Alles, was auf alpenexperte.de vom Satelliten kommt, auf einen Blick: woher die Daten stammen, was wir damit machen und was wir dauerhaft aufzeichnen. '
            'Die Rohdaten gehören den Betreibern; wir werten sie für die Gegend um die Obere Firstalm aus und nennen bei jeder Grafik die Quelle. Was es sonst noch gibt und was die Daten zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>.'))
 b.append('<div style="overflow-x:auto;margin:8px 0 12px;"><table style="width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #cbd5e1;">'
@@ -111,27 +113,27 @@ b.append(P('<b>Dazu die Raumstation ISS:</b> Von ihr nutzen wir keine Messdaten.
 b.append(H2('aufzeichnungen', '🗂️ Was wir sonst noch aufzeichnen', 'Messwerte vom Boden – die Grundlage, um Modelle und Satelliten zu prüfen.'))
 b.append(UL([
     '<b>Stündlich:</b> Schnee, Temperatur und Wind der Messstationen Brecherspitz und Spitzingsee (Bayerisches Landesamt für Umwelt) neben der Wettermodell-Vorhersage; Niederschlag der DWD-Station an der Oberen Firstalm neben der DWD-Vorhersage; Temperatur unten am See und oben am Gipfel, um Inversionen zu erkennen.',
-    '<b>Täglich:</b> Lawinengefahrenstufe unserer Region und die Sonnenscheindauer laut Wettermodell, dazu Saharastaub laut Staubmodell des Deutschen Wetterdienstes.',
+    '<b>Täglich:</b> Lawinengefahrenstufe unserer Region und die Sonnenscheindauer laut Wettermodell, dazu Schneehöhe, Wasser im Schnee und Saharastaub laut Modellen des Deutschen Wetterdienstes.',
     '<b>Von Hand:</b> eigene Beobachtungen an der Alm – Nebel, Neuschnee, Zustand der Rodelbahn.',
-    'Wozu das alles? Nach einem ganzen Winter lässt sich schwarz auf weiß sagen, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erst dann kommen Auswertungen davon auf die Seite – vorher ziehen wir keine Schlüsse. Welche Fragen wir prüfen und wo du die Daten laden kannst, steht auf der <a href="/content/methodik/index.html">Methodenseite</a>.',
+    'Wozu das alles? Wir wollen wissen, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erste Zwischenstände zur Vorhersage stehen schon auf der Seite. Ein Urteil fällen wir erst nach einem ganzen Winter. Welche Fragen wir prüfen und wo du die Daten laden kannst, steht auf der <a href="/content/methodik/index.html">Methodenseite</a>.',
 ]))
 b.append(H2('lesen', '🔎 So nutzt du die Bilder'))
 b.append(UL([
     '<b>Sonne über dem Nebel?</b> Liegt im Tal von Schliersee und Miesbach eine graue Fläche, aber über den Bergen um den gelben Punkt ist es klar, dann hängt der Nebel unten – oben an der Alm scheint oft die Sonne. Ob es dazu oben wärmer ist, zeigt die <a href="/content/winter/index.html">Inversions-Messung im Winter-Guide</a>.',
     '<b>Nebel-Ansicht:</b> Sie ist für die Nacht und den frühen Morgen gemacht. Tagsüber sind die Farben schwerer zu deuten.',
-    '<b>Gewitter im Sommer:</b> Mit „Blitze“ siehst du, wo es gerade blitzt. Ziehen die Flecken in den letzten Bildern auf die Alpen zu, rechtzeitig absteigen. Für die Entfernung eines Gewitters, das du hörst, gibt es den <a href="/content/werkzeuge/index.html#wz-gewitter">Blitz-Donner-Rechner</a>.',
+    '<b>Gewitter im Sommer:</b> Mit „Blitze“ siehst du, wo es gerade blitzt. Das Bild ist aber schon mindestens eine halbe Stunde alt, ein Gewitter kann inzwischen viel näher sein. Warte unterwegs nicht auf das nächste Bild: Bei dunklen Wolken oder Donner sofort absteigen. Für die Entfernung eines Gewitters, das du hörst, gibt es den <a href="/content/werkzeuge/index.html#wz-gewitter">Blitz-Donner-Rechner</a>.',
     '<b>Abspielen:</b> Der Knopf zeigt die letzten drei Stunden in 10-Minuten-Schritten. So erkennst du, wohin Wolken und Gewitter ziehen.',
 ]))
 b.append(H2('wie', '🔬 Woher die Bilder kommen'))
 b.append(P('Die Bilder kommen von Meteosat der dritten Generation (MTG), dem neuen europäischen Wettersatelliten. Sein Kamera-Instrument liefert für Europa alle 10 Minuten ein Bild, '
-           'sein Lightning Imager zählt Blitze fast ohne Verzögerung.' + q(*MTG) + q(*LI)
+           'sein Lightning Imager erfasst Blitze.' + q(*MTG) + q(*LI) + q(*M12)
            + ' Wir zeigen die frei zugänglichen Bilder aus dem Kartendienst von EUMETSAT, ohne sie zu verändern.' + q(*EV)))
 b.append(H2('grenzen', '⚠️ Was die Bilder nicht können'))
 b.append(UL([
     'Ein Bildpunkt ist über den Alpen etwa 2 bis 3 km groß. Einzelne Hänge siehst du nicht, wohl aber, ob das Tal im Nebel liegt.',
-    'Nachts zeigt „Wolken“ ein Wärmebild: Hohe, kalte Wolken sind hell, tiefer Nebel ist darin kaum zu sehen – dafür ist die Nebel-Ansicht da.',
-    'Die Blitz-Ebene ist ein Hinweis, keine Unwetterwarnung. Amtliche Warnungen gibt der Deutsche Wetterdienst heraus.',
-    'Die Bilder erscheinen mit etwa 20 bis 30 Minuten Verzögerung.',
+    'Nachts zeigt „Wolken“ ein Wärmebild: Hohe Wolken sind weißlich, tiefe Wolken und Nebel bläulich. Die gelben Lichter der Städte sind eine feste Karte, kein Livebild.' + q(*GC) + ' Dünner Nebel fällt darin leicht durch, besser siehst du ihn in der Nebel-Ansicht.',
+    'Die Blitz-Ebene ist keine Unwetterwarnung. Amtliche Warnungen gibt der <a href="https://www.dwd.de/warnungen" target="_blank" rel="noopener">Deutsche Wetterdienst</a> heraus.',
+    'Das neueste Bild ist bei uns 30 bis 40 Minuten alt, denn so lange brauchen Aufnahme und Aufbereitung. Das gilt auch für die Blitze.',
 ]))
 b.append(H2('weiter', '🔗 Weiter'))
 b.append(UL(['<a href="/wetter-webcams.html">Wetter, Webcams & Lawinenlage</a>',
