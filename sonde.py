@@ -1,4 +1,14 @@
-import urllib.request as u,re
-t=u.urlopen(u.Request('https://www.gkd.bayern.de/de/meteo/wind/bayern/brecherspitz-42711000/messwerte/tabelle',headers={'User-Agent':'alpenexperte.de'}),timeout=60).read().decode('utf8','ignore')
-t=re.sub(r'<[^>]+>','|',re.sub(r'(?s)<(script|style).*?</\1>','',t));t=re.sub(r'[|\s]*\|[|\s]*',' | ',t)
-for m in list(re.finditer(r'km/h|m/s',t))[:5]: print('LIVE wind',t[max(0,m.start()-80):m.end()+90])
+import urllib.request as u,re,subprocess,os,urllib.parse as q
+H={'User-Agent':'Mozilla/5.0 (alpenexperte.de)'}
+def g(x): return u.urlopen(u.Request(x,headers=H),timeout=45).read()
+L=['https://efa.mvv-muenchen.de/ttb2/mvv_19362___H_s26_1.pdf','https://efa.mvv-muenchen.de/ttb2/mvv_19362___H_s27_1.pdf','https://efa.mvv-muenchen.de/ttb2/mvv_19362___H_s27.pdf','https://efa.mvv-muenchen.de/ttb2/mvv_19362___H_j27_1.pdf']
+try:
+    t=g('https://www.alpenbahnen-spitzingsee.de/de/anfahrt-kontakt.html').decode('utf8','ignore')
+    for m in re.findall(r'href="([^"]+)"[^>]*>(?:(?!</a>).)*?362',t,re.S)+re.findall(r'href="([^"]+\.pdf[^"]*)"',t): L.append(q.urljoin('https://www.alpenbahnen-spitzingsee.de/',m))
+except Exception as e: print('LIVE ab',e)
+os.makedirs('daten',exist_ok=True)
+for i,x in enumerate(dict.fromkeys(L)):
+    try:
+        b=g(x);print('LIVE OK',x,len(b),b[:5])
+        if b[:4]==b'%PDF': open(f'daten/b{i}.pdf','wb').write(b)
+    except Exception as e: print('LIVE NEIN',x,e)
