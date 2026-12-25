@@ -27,6 +27,9 @@ h = block(h, 'AUTOR', '<section id="wer" aria-labelledby="wer-titel" style="max-
     '<a href="/about.html" style="display:inline-block;color:#14532d;font-weight:700;">Mehr über mich und die Seite →</a></div></section>', nach=None, vor='<section id="du-bist"')
 h = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")alpenexperte\.de: Keine Tourismus-Werbung[^"]*(")', r'\1Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter, geschrieben von einem, der auf der Oberen Firstalm lebt und arbeitet.\2', h)
 h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Erfahrung & Sicherheit für dein Bergerlebnis. Unabhängige Tests, Hütten-Guides, Alpinwissen.', 'Spitzingsee, Schliersee und Tegernsee aus erster Hand: Touren, Hütten, Wetter und Sterne, geschrieben auf der Oberen Firstalm.')
+if 'Wege &amp; Speisekarte' not in h:
+    k = '<a href="/content/uebernachten/index.html#feiern" style="flex:0 0 auto;'; assert h.count(k) == 1
+    h = h.replace(k, '<a href="/content/obere-firstalm/index.html" style="flex:0 0 auto;background:#fff;color:#14532d;border:1px solid #14532d;padding:6px 11px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem;white-space:nowrap;">🥾 Wege &amp; Speisekarte</a> ' + k)
 n += S('index.html', h, h0)
 # 2) Heimweg-Hinweis auf passenden Seiten
 HW = ('<div style="background:#e0f2fe;border-left:5px solid #0369a1;border-radius:10px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>🚕 Abends heimkommen:</b> Der letzte Bus ab Spitzingsattel fährt Montag bis Freitag um 17:32 Uhr, am Wochenende und an Feiertagen um 18:02 Uhr. '
@@ -84,4 +87,19 @@ f = 'content/winter/wildschutzgebiete.html'; h0 = h = G(f)
 h = titel(h, 'Jägerkamp gesperrt? Wildschutzgebiete am Spitzingsee', 'Jägerkamp, Lämpersberg, Benzingspitz, Wildes Fräulein und Maroldschneid: Betretungsverbot vom 1. Dezember bis 14. Juli. Ausnahmen, Karte und Bußgeld, mit Quellen.')
 h = block(h, 'JAEGERKAMP', '<div style="background:#fff;border:2px solid #991b1b;border-radius:12px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>Ist der Jägerkamp gesperrt?</b> Ja, vom <b>1. Dezember bis 14. Juli</b>. Er liegt im Wildschutzgebiet. Ab 31. März gibt es zwei Ausnahmen: den Weg 642 von der Jägerbauernalm herauf und den Weg vom Gipfel nach Westen. <a href="#gebiete">Alle Gebiete und Quellen</a></div>', vor='<figure')
 n += S(f, h, h0)
+# 7) Parkplatz Spitzingsattel, Webcam-Titel, Hinweise auf die Firstalm-Seite
+f = 'anreise.html'; h0 = h = G(f)
+h = titel(h, 'Parkplatz Spitzingsattel: 8 € am Tag, Bus 362 und Anreise', 'Parken am Spitzingsattel kostet 8 € pro Tag. Dazu Ausweichparkplatz am Kurvenlift, Bus 362, Bahn RB 55, letzter Bus am Abend und Anfahrt zum Spitzingsee.')
+h = block(h, 'PARKPLATZ', '<div style="background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>Parkplatz Spitzingsattel:</b> 8 € pro Tag. An schönen Wochenenden ist es dort recht voll, meistens findet man aber noch einen Platz. Wenn nicht, nimm den Parkplatz am Kurvenlift, knapp einen Kilometer weiter. <a href="#parken">Mehr zum Parken</a></div>', vor='<nav class="sprung">')
+h = h.replace('Ausgangspunkt für die Obere Firstalm, die Aiplspitz und den Jägerkamp.</p>', 'Ausgangspunkt für die Obere Firstalm, die Aiplspitz und den Jägerkamp. Der Jägerkamp ist vom 1. Dezember bis 14. Juli <a href="/content/winter/wildschutzgebiete.html">als Wildschutzgebiet gesperrt</a>.</p>')
+n += S(f, h, h0)
+f = 'wetter-webcams.html'; h0 = h = G(f)
+h = titel(h, 'Webcam Obere Firstalm live, Wetter und Lawinenlage Spitzingsee', 'Webcams von der Oberen Firstalm und vom Spitzingsee, dazu Messwerte vom Berg, Regenradar, Neuschnee-Vorhersage und Lawinenlage auf einer Seite.')
+n += S(f, h, h0)
+FA = '<p style="background:#e8f5e9;border-left:5px solid #2e7d32;border-radius:10px;padding:11px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><a href="/content/obere-firstalm/index.html"><b>Zur Oberen Firstalm wandern</b></a>: fünf Wege hinauf, Öffnungszeiten und Speisekarte</p>'
+for f, anker in [('content/wandern/index.html', '<!--WZ-START-->'), ('content/uebernachten/index.html', '<h2 id="region"')]:
+    h0 = h = G(f)
+    if '<!--FIRSTALM-START-->' in h: h = block(h, 'FIRSTALM', FA, vor='x')
+    else: i = h.index(anker, h.index('<main')); h = h[:i] + '<!--FIRSTALM-START-->' + FA + '<!--FIRSTALM-ENDE-->\n' + h[i:]
+    n += S(f, h, h0)
 print('Dateien geändert:', n)

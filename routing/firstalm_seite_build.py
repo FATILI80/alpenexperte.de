@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+"""Obere Firstalm: Wege hinauf, Öffnungszeiten, Speisekarte (nur Link zur Alm), Touren ab der Alm -> content/obere-firstalm/index.html"""
+import sys, os, re, html
+sys.path.insert(0, 'routing')
+from kern import Q, seite, H2, P, BOX, UL, TAB, FIG
+q = Q('Stand: 25. Dezember 2026. Verbindlich sind die Angaben auf firstalm.de.')
+FA = ('Obere Firstalm – Speisen & Getränke, Öffnungszeiten', 'https://firstalm.de/speisen-getraenke')
+BW = ('bergwelten.com – Obere Firstalm: Gehzeiten und Höhenmeter', 'https://www.bergwelten.com/h/obere-firstalm')
+def dav(auf, ab, km):
+    v, h = auf / 300 + ab / 500, km / 4; t = max(v, h) + min(v, h) / 2; m = round(t * 12) * 5; return f'{m // 60}:{m % 60:02d} Std.'
+def tour(n):
+    h = open(f'content/wandern/touren/{n}.html', encoding='utf-8').read(); d = html.unescape(re.search(r'name="description"\s+content="([^"]*)"', h).group(1))
+    m = re.search(r': ([\d,]+) km, (.*?), ca\. ([\d:]+) Std', d); return m.group(1), m.group(2), m.group(3)
+def hinauf(n):  # Streckentour ab der Alm, umgekehrt gegangen
+    km, hm, _ = tour(n); a, b = re.search(r'↑ ([\d.]+) / ↓ ([\d.]+)', hm).groups(); return km, b, dav(float(b), float(a), float(km.replace(',', '.')))
+L = lambda n, t: f'<a href="/content/wandern/touren/{n}.html">{t}</a>'
+k33, h33, z33 = hinauf('w33'); k29, h29, z29 = hinauf('w29'); k35, h35, z35 = hinauf('w35')
+b = [FIG('obere-firstalm-terrasse.webp', 'Terrasse der Oberen Firstalm', 'Die Obere Firstalm auf 1.375 Metern.'),
+     BOX('<b>Der kürzeste Weg:</b> vom Spitzingsattel in rund 40 Minuten hinauf, 246 Höhenmeter.' + q(*BW) + ' Der Fahrweg ist für Autos gesperrt. Im Winter ist er zugleich die <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>: Bitte am Rand gehen.', '#e8f5e9', '#2e7d32'),
+     H2('wege', '🥾 Fünf Wege zur Oberen Firstalm'),
+     TAB(['Start', 'Dauer hinauf', 'Höhenmeter', 'Gut zu wissen'], [
+         ['<b>Spitzingsattel</b>', 'rund 40 Min.', '246', 'Am einfachsten, auch mit Kindern. <a href="/anreise.html">Bus 362 und Parkplatz</a> direkt am Sattel. Geht auch im Winter.'],
+         ['<b>Spitzingsee, Taubensteinbahn</b>', 'rund 1:30 Std.', '291', 'Am See entlang und über die Untere Firstalm.' + q(*BW)],
+         ['<b>Josefsthaler Wasserfälle</b>', 'rund ' + z33, h33, f'{k33} km über den Spitzingsattel. ' + L('w33', 'Karte und Höhenprofil')],
+         ['<b>Bahnhof Neuhaus</b>', 'rund ' + z29, h29, f'{k29} km über das Bodenschneidhaus. ' + L('w29', 'Karte und Höhenprofil')],
+         ['<b>Rottach-Egern</b>', 'rund ' + z35, h35, f'{k35} km über die Freudenreichalm. Nur im Sommer. ' + L('w35', 'Karte und Höhenprofil')]]),
+     P('<small>Die letzten drei Zeiten sind selbst gerechnet, nach der Formel des Alpenvereins und ohne Pausen. Karte und Höhenprofil zeigen die Touren in der Gegenrichtung, also von der Alm hinunter.</small>'),
+     H2('zeiten', '🕒 Öffnungszeiten'),
+     UL(['Täglich 8 bis 22 Uhr geöffnet, Küche bis 21 Uhr' + q(*FA), 'Frühstück 8 bis 10 Uhr', 'Tisch reservieren: <a href="tel:+4980267302">08026 7302</a> oder auf <a href="https://firstalm.de/tischreservierung" target="_blank" rel="noopener">firstalm.de</a>', 'Bis wann abends gerodelt wird und ob die Bahn heute offen ist: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>']),
+     H2('speisekarte', '🍽️ Speisekarte'),
+     P('Die aktuelle Speisekarte, die Getränkekarte und die Menüvorschläge für Gruppen stehen bei der Alm selbst. Preise schreiben wir hier nicht ab, damit nichts Veraltetes stehen bleibt.'),
+     '<p><a href="https://firstalm.de/speisen-getraenke" target="_blank" rel="noopener" style="display:inline-block;background:#14532d;color:#fff;padding:11px 16px;border-radius:8px;text-decoration:none;font-weight:700;">Speisekarte auf firstalm.de öffnen</a></p>',
+     P('Was ich selbst gern esse, steht als Menü-Tipp auf der <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn-Seite</a>.'),
+     H2('weiter', '⛰️ Wandern ab der Oberen Firstalm', 'Fünf kurze Runden für den Sommer, alle mit Start und Ziel an der Alm.'),
+     TAB(['Tour', 'Länge', 'Höhenmeter', 'Gehzeit'], [[L(n, t), tour(n)[0] + ' km', tour(n)[1], tour(n)[2] + ' Std.'] for n, t in [('w26', 'Stümpfling und Suttenstein'), ('w02', 'Bodenschneid (1.669 m)'), ('w01', 'Brecherspitz (1.683 m)'), ('w07', 'Untere Firstalm und Spitzingsee'), ('w05', 'Spitzingsee und Wurzhütte')]]),
+     P('Alle Routen mit Karte und GPX: <a href="/content/wandern/index.html">Wandern</a>. Für den Winter gibt es eigene Seiten: <a href="/content/winter/schneeschuh/firstalm.html">Schneeschuh zur Firstalm</a> und <a href="/content/winter/skitouren/index.html">Skitouren mit aktuellen Verhältnissen</a>.'),
+     P('Abends heim: <a href="/content/heimweg/index.html">letzter Bus und Taxi</a>. Oder bleib gleich oben: <a href="/content/uebernachten/index.html">Übernachten</a>.'),
+     P('<small>alpenexperte.de ist ein privates Projekt und kein Angebot der Hütte. Die Links zur Alm sind keine Werbelinks.</small>'), q.liste()]
+os.makedirs('content/obere-firstalm', exist_ok=True)
+seite('content/obere-firstalm/index.html', 'Obere Firstalm: Wanderung, Öffnungszeiten und Speisekarte', '🏡 Zur Oberen Firstalm wandern', 'Fünf Wege hinauf mit Dauer und Höhenmetern, dazu Öffnungszeiten, Speisekarte und kurze Touren ab der Alm.', '',
+      [('wege', 'Wege hinauf'), ('zeiten', 'Öffnungszeiten'), ('speisekarte', 'Speisekarte'), ('weiter', 'Touren ab der Alm'), ('quellen', 'Quellen')], ''.join(b),
+      'Wanderung zur Oberen Firstalm am Spitzingsee: fünf Wege mit Dauer und Höhenmetern, ab Spitzingsattel rund 40 Minuten. Dazu Öffnungszeiten und Link zur aktuellen Speisekarte.', 'Obere Firstalm', '← <a href="/content/wandern/index.html">Wandern</a> · <a href="/anreise.html">Anreise &amp; Parken</a>')
