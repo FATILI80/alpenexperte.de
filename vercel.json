@@ -2607,11 +2607,6 @@
       "permanent": true
     },
     {
-      "source": "/content/obere-firstalm(/|/index\\.html)?",
-      "destination": "/huetten.html#obere-firstalm",
-      "permanent": true
-    },
-    {
       "source": "/content/untere-firstalm(/|/index\\.html)?",
       "destination": "/huetten.html#untere-firstalm",
       "permanent": true

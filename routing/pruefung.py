@@ -25,6 +25,11 @@ for f in alle:
             if w not in hat: hat[w] = hashlib.sha256(w.encode()).hexdigest() in GESPERRT
             if hat[w]: melde('Name', f, 'gesperrter Name gefunden (' + w[0] + '…)')
 
+# Keine Seite darf von einer Weiterleitung verdeckt werden
+UM = [(re.compile(r['source']), r['destination']) for r in json.loads(lies('vercel.json'))['redirects'] if ':' not in r['source'] and not r.get('has')]
+for f in seiten:
+    for m, z in UM:
+        if m.fullmatch('/' + f): melde('Verdeckt', f, 'wird weitergeleitet nach ' + z)
 # Hauptadresse: immer ohne www und gleich der eigenen Adresse (sonst wertet Google die Seite als Duplikat)
 for f in seiten:
     m = re.search(r'rel="canonical" href="([^"]+)"', S[f])
