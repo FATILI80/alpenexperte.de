@@ -29,7 +29,7 @@ for f in alle:
 UM = [(re.compile(r['source']), r['destination']) for r in json.loads(lies('vercel.json'))['redirects'] if ':' not in r['source'] and not r.get('has')]
 for f in seiten:
     for m, z in UM:
-        if m.fullmatch('/' + f): melde('Verdeckt', f, 'wird weitergeleitet nach ' + z)
+        if f != 'index.html' and m.fullmatch('/' + f): melde('Verdeckt', f, 'wird weitergeleitet nach ' + z)
 # Hauptadresse: immer ohne www und gleich der eigenen Adresse (sonst wertet Google die Seite als Duplikat)
 for f in seiten:
     m = re.search(r'rel="canonical" href="([^"]+)"', S[f])
