@@ -55,7 +55,7 @@ LAW=('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:16px 
      '<a href="/content/winter/lawinenkunde-grundlagen.html">Lawinenkunde-Grundlagen</a> · <a href="/content/winter/wildschutzgebiete.html"><strong>Wildschutzgebiete: Betretungsverbot 1.12.–14.7.</strong></a></p></div>')
 
 SKIG=[('Höhe','983–1.570 m'),('Lifte','10 Bahnen und Lifte (manche Portale zählen 11)'),
-      ('Pisten','je nach Quelle 14–20 km (schneehoehen.de 14,2 km, planetoutdoor 14,7 km, wetteronline 20 km)'),
+      ('Pisten','rund 14 km (schneehoehen.de: 14,2 km); manche Portale nennen bis 20 km'),
       ('Bereiche','Spitzingsee/Firstalm, Stümpfling, Roßkopf, Sutten (Tegernseer Seite)'),
       ('Bahnen','zwei kuppelbare 4er-Sesselbahnen mit Wetterschutzhauben auf den Stümpfling – von Spitzingsee und vom Tegernseer Tal (Sutten)'),
       ('Taubenstein','Skibetrieb 2015 eingestellt, heute Tourengebiet'),
@@ -63,14 +63,13 @@ SKIG=[('Höhe','983–1.570 m'),('Lifte','10 Bahnen und Lifte (manche Portale z�
 tab='<table style="width:100%;border-collapse:collapse;font-size:.95rem;margin:8px 0;">'+''.join(
     f'<tr><th style="text-align:left;padding:7px 10px;border-bottom:1px solid #e5e7eb;width:28%;color:#14532d;vertical-align:top;">{E(k)}</th><td style="padding:7px 10px;border-bottom:1px solid #e5e7eb;color:#1f2933;">{E(v)}</td></tr>' for k,v in SKIG)+'</table>'
 
-QUELLEN=[('skiresort.info – Taubensteinbahn, geschlossen 2015','https://skiresort.info/ski-resort/spitzingsee-tegernsee/ski-lifts/l1847'),
+QUELLEN=[('DAV München & Oberland, alpinwelt 4/2015 – Taubensteinbahn stellt den Winterbetrieb ein (PDF)','https://www.alpenverein-muenchen-oberland.de/uploads/images/quXDtdW8KTYAmijoMd1CJQ/pistentouren_taubenstein.pdf'),
  ('muenchen.de – Skigebiet Spitzingsee: zehn Bahnen und Lifte','https://www.muenchen.de/freizeit/skigebiete/skigebiet-spitzingsee'),
  ('wetteronline.de – Spitzingsee-Tegernsee: 983–1.570 m, 10 Lifte, 20 km','https://www.wetteronline.de/schneehoehen-gebiet/deutschland/bayerische-voralpen-spitzingsee-tegernsee'),
  ('schneehoehen.de – Spitzingsee-Tegernsee: 14,2 km Pisten','https://www.schneehoehen.de/skigebiete/info/spitzingsee-stuempfling-taubenstein'),
- ('planetoutdoor.de – Pistenplan 14,7 km','https://planetoutdoor.de/wissen/winterwissen/skigebiet-spitzingsee-tegernsee'),
  ('destination.one / Alpenregion Tegernsee Schliersee – Valepper-Almen-Loipe 6,5 km','https://web.destination.one/en/tour/valepper-almen-trails'),
  ('skiresort.info – Langlauf an den Valepper Almen, Langlaufzentrum an der Albert-Link-Hütte','https://www.skiresort.info/ski-resort/spitzingsee-tegernsee/test-result/cross-country'),
- ('snowtrex – rund 33 km Loipen um Schliersee und Spitzingsee','https://snowtrex.co.uk/germany/schliersee/cross-country.html'),
+ ('muenchen.de – Loipen in Schliersee und am Spitzingsee, einzeln mit Länge','https://www.muenchen.de/freizeit/berge-uebersicht/skigebiete/tegernseer-tal.html'),
  ('hoehenrausch.de – Winterwandern und Rodeln an der Oberen Firstalm','https://www.hoehenrausch.de/wandern/kinder/obere-firstalm'),
  ('hoehenrausch.de – Rotwandhaus: Forstweg nicht als Rodelbahn präpariert','https://www.hoehenrausch.de/wandern/rodeln/rotwandhaus-spitzingsee'),
  ('alpinwelt 1/24 – Lagebericht täglich 18 Uhr (Lawinenwarndienst Bayern, PDF)','https://lawinenwarndienst.bayern.de/wp-content/uploads/2024/03/Beitrag_alpinwelt_01-24_Reisner.pdf'),
@@ -275,7 +274,7 @@ body.append(H2('rodeln','🛷 Rodeln')+P('Die bekannteste Rodelbahn am Spitzings
 body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skigebiet reicht vom Spitzingsee über die Firstalmen, Stümpfling und Roßkopf bis zum Sutten auf der Tegernseer Seite. Die Portale zählen unterschiedlich – deshalb hier die Spanne mit Quelle:')+tab+
             '<p><a href="/content/skigebiete/index.html">→ Skigebiet-Guide</a> · <a href="/content/skigebiete/index.html#umgebung">Weitere Skigebiete in der Umgebung →</a> · Saisonzeiten und Liftstatus tagesaktuell bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</p>')
 body.append(H2('langlauf','🎿 Langlauf')+P('Am Spitzingsee liegen die Loipen an den <strong>Valepper Almen</strong>: die Valepper-Almen-Loipe ist rund 6,5 km lang, startet am Roßkopfweg (ca. 1.100 m), ist klassisch und für Skating gespurt und läuft teils entlang der Roten Valepp. Das Langlaufzentrum liegt an der Albert-Link-Hütte. '
-            'Rund um Schliersee und Spitzingsee kommen je nach Portal etwa 22–33 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
+            'Rund um Schliersee und Spitzingsee kommen gut 20 km Loipen zusammen.')+'<p><a href="/content/winter/langlauf/index.html">→ Langlauf-Guide</a></p>')
 body.append(RUHE)
 body.append(ABENDPLAN)
 body.append(WISSEN_KACHEL)

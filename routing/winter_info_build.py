@@ -28,8 +28,8 @@ EXTRA={
  'Neureuth → Tegernsee':{'f':[('🔝','1.260 m'),('⬇️','bis ca. 900 m')]},
  'Aueralm (Bad Wiessee)':{'f':[('🔝','1.260 m'),('⛰️','475 Hm bergab')]},
  'Hirschberg (Kreuth)':{'f':[('🔝','Start 1.335 m'),('⛰️','573 Hm bergab'),('🥾','Aufstieg ca. 1:30 h ab Scharling'),('⚠️','nur für versierte Rodler')],'map':'hirschberg'},
- 'Wallberg (Rottach-Egern)':{'f':[('🔝','Start 1.620 m (Bergstation)'),('⛰️','ca. 825–840 Hm'),('🚡','Auffahrt mit der Wallbergbahn'),('🛷','Leihschlitten an der Bergstation')],'map':'wallberg'},
- 'Blomberg (Bad Tölz-Wackersberg)':{'f':[('📏','Familienabfahrt ca. 5,5 km'),('💡','Nachtrodeln meist samstags 19–22 Uhr')],'map':'blomberg'},
+ 'Wallberg (Rottach-Egern)':{'f':[('🔝','Start 1.620 m (Bergstation)'),('⛰️','825 Hm'),('🚡','Auffahrt mit der Wallbergbahn'),('🛷','Leihschlitten nur an der Talstation, 8:45–15:30 Uhr'),('⏱️','Bahn 9–16 Uhr offen, Abfahrt laut Betreiber ca. 30 min'),('🐕','Hunde auf der Bahn nicht erlaubt'),('⚠️','17–9 Uhr gesperrt: Dann fahren die Pistenraupen')],'map':'wallberg'},
+ 'Blomberg (Bad Tölz-Wackersberg)':{'f':[('🛷','Leihrodel an der Talstation'),('💡','Nachtrodeln bei genug Schnee in der Regel samstags; Stirnlampe mitnehmen'),('⚠️','Oberer Abschnitt gesperrt. Nicht auf der Rodelbahn gehen, dafür gibt es einen eigenen Winterwanderweg'),('👨‍👩‍👧','Für Kinder: Übungshang an der Talstation, Zielhanglift im Tal und Rodellift am Blomberghaus')]},
 }
 RODEL_ENDE = {'obere-firstalm': ('Obere Firstalm', 'Spitzingsattel')}
 def KNOPF3D(m, name):
@@ -62,7 +62,7 @@ MINIJS=('<link rel="stylesheet" href="/vendor/leaflet-1.9.4/leaflet.css"/>'
 RF={
  'Obere Firstalm':(2.5,1130,240,40,10,0,1,1),'Rotwandhaus':(4.5,1100,620,120,20,0,0,1),
  'Neureuth → Tegernsee':(2,900,360,60,15,0,0,1),'Riederstein':(1.9,780,280,45,10,0,0,1),'Aueralm (Bad Wiessee)':(4.2,830,470,90,25,0,0,1),
- 'Hirschberg (Kreuth)':(4.5,790,460,90,20,0,0,1),'Wallberg (Rottach-Egern)':(6.5,780,830,0,40,1,0,1),'Blomberg (Bad Tölz-Wackersberg)':(3.3,700,540,100,20,1,0,1),
+ 'Hirschberg (Kreuth)':(4.5,790,460,90,20,0,0,1),'Wallberg (Rottach-Egern)':(6.5,780,830,0,40,1,0,1),
  'Kala Alm (Thiersee)':(3.5,950,420,75,10,0,1,1),
  'Bodenschneidhaus (Neuhaus)':(3.8,855,490,90,20,0,0,1),'Schliersbergalm (Schliersee)':(2.2,830,250,45,5,1,0,1),'Huberspitz (Hausham)':(2.5,810,250,45,10,0,0,1),
  'Kesselalm (Fischbachau)':(2.8,850,430,70,15,0,0,1),'Alte Spitzingseestraße (Josefsthal)':(1.5,820,180,25,5,0,0,0),
@@ -93,6 +93,8 @@ NEU={'spitzing':['Bodenschneidhaus (Neuhaus)','Schliersbergalm (Schliersee)','Hu
 NEUR={k:[rf_neu(n) for n in v] for k,v in NEU.items()}
 # Söll: Daten vom Betreiber SkiWelt (nicht rodelfuehrer.de), Abfahrtszeit nicht angegeben; Satz von Fatih (15.12.2026)
 NEUR['tirol'][-1]=('Söll – Hexenritt (Wilder Kaiser)','ca. 3,8 km','mittel (laut Betreiber)','Präparierte Piste, Nachtrodeln. Hoch nur mit der Hexenwasser-Gondel, Aufstieg zu Fuß entlang der Bahn nicht erlaubt. Start Bergstation auf 1.140 m, 410 Hm bis Söll (725 m), beleuchtet und beschneit, Einkehr Stöcklalm. Daten: SkiWelt Wilder Kaiser – Brixental.')
+# Hocheck: Angaben des Betreibers (26.12.2026); Aufstieg auf der Bahn ist verboten
+NEUR['inntal'][1]=('Hocheck (Oberaudorf)','ca. 3 km','ohne Einstufung','Start am Berggasthof Hocheck, 300 Hm, Auffahrt mit der 4er-Sesselbahn. Zu Fuß nur über die geräumte Fahrstraße, auf der Rodelbahn ist Bergaufgehen verboten. Beschneit und beleuchtet, Verleih an der Talstation 11 €.')
 def bahnen(rows):
     h='<div class="rodel-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 16px;">'
     for name,laenge,anspruch,hinweis in rows:
@@ -165,9 +167,8 @@ LL = page('Langlauf', '🎿 Langlauf am Spitzingsee &amp; Schliersee',
  quellen([('destination.one / Alpenregion Tegernsee Schliersee – Valepper-Almen-Loipe 6,5 km','https://web.destination.one/en/tour/valepper-almen-trails'),
           ('destination.one – Fischhausen-Loipe 2,56 km','https://web.destination.one/en/tour/fischhausen-trail'),
           ('muenchen.de – Loipen in Schliersee und Spitzingsee (20 km)','https://www.muenchen.de/freizeit/berge-uebersicht/skigebiete/tegernseer-tal.html'),
-          ('skiresort.info – Langlauf Spitzingsee, Langlaufzentrum Albert-Link-Hütte','https://www.skiresort.info/ski-resort/spitzingsee-tegernsee/test-result/cross-country'),
-          ('DAV München & Oberland – Tourenbericht Loipe Valepper Almen (Blecksteinloipe)','https://www.alpenverein-muenchen-oberland.de/seniorenkreis/2025-tourenberichte2/12.02.2025-loipe-valepper-almen'),
-          ('snow-online – Loipen Schliersee–Spitzingsee','https://www.snow-online.com/cross-country/spitzingsee_trailmap.html')]))
+          ('skiresort.info – Langlaufzentrum mit Ski- und Wachsservice an der Albert-Link-Hütte','https://www.skiresort.info/ski-resort/spitzingsee-tegernsee/test-result/cross-country'),
+          ('DAV München & Oberland – Tourenbericht Loipe Valepper Almen (Blecksteinloipe)','https://www.alpenverein-muenchen-oberland.de/seniorenkreis/2025-tourenberichte2/12.02.2025-loipe-valepper-almen')]))
 
 RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
  'Die Familien-Rodelbahn am Spitzingsee: vom Spitzingsattel hinauf zur Oberen Firstalm (1.375 m), oben einkehren, auf rund 2,5 km wieder hinunter. Keine scharfen Kurven, keine Steilstücke – und abends beleuchtet. Die Alm ist unser Zuhause – Öffnungszeiten und Preise kommen direkt von der Hütte, die Streckendaten aus den unten genannten Quellen.',
@@ -207,15 +208,14 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  H2i('tegernsee','🌊 Tegernseer Tal')+bahnen([
    ('Neureuth → Tegernsee','ca. 2,1 km','für Fortgeschrittene','ab Berggasthof Neureuth (1.259 m), 363 Hm Abfahrt, steile Passagen und enge Kurven; Aufstieg ca. 1 h ab Parkplatz Neureuthstraße'),
    ('Neureuth → Gmund (Oberbuchberg)','ca. 3,7 km','nur für Geübte','schnelle Geraden, enge Kurven'),
-   ('Riederstein','ca. 1,7 km','mittel','Start auf 1.062 m, 264 Hm Abfahrt'),
-   ('Galaun (Tegernsee)','ca. 2 km','leicht bis mittel','Aufstieg gut 1 h'),
+   ('Riederstein','ca. 1,7 km','mittel','vom Berggasthof Galaun nach Tegernsee, Start auf 1.062 m, 264 Hm Abfahrt; kein Rodelverleih an der Strecke'),
    ('Aueralm (Bad Wiessee)','ca. 4,3–4,5 km','mittel','Aufstieg ca. 1,5 h'),
    ('Hirschberg (Kreuth)','ca. 4,5–5 km','anspruchsvoll','Start Ortsteil Scharling, für geübte Rodler'),
    ('Wallberg (Rottach-Egern)','ca. 6,5 km','sportlich','mit der Wallbergbahn auf 1.620 m, rund 825 Hm; nicht für Kleinkinder')]+NEUR['tegernsee'])+
  H2i('toelz','🏞️ Tölzer Land')+bahnen([
-   ('Blomberg (Bad Tölz-Wackersberg)','eine der längsten Naturrodelbahnen Deutschlands','mittel','rund 550 Hm; hinauf mit der Blombergbahn oder zu Fuß; Nachtrodeln in der Regel samstags; Bus 9612/9591 ab Bahnhof Bad Tölz bis „Blombergbahn“'),
+   ('Blomberg (Bad Tölz-Wackersberg)','gut 2 km','mittel, für Geübte','offen ist die Bahn von der Mittelstation ins Tal, rund 220 Hm. Der Betreiber nennt sie mittelschwer und keinen Anfängerhang. Hinauf mit der Seilbahn; Bus 9612/9591 ab Bahnhof Bad Tölz bis „Blombergbahn“'),
    ('Blomberg Blitz','Ganzjahres-Rodelbahn (Schienenbahn)','leicht','läuft auch im Winter – keine Naturrodelbahn')]+NEUR['toelz'])+
- P('Für die Naturrodelbahn am Blomberg nennen die Quellen keine einheitliche Länge; die Bergbahn meldet den aktuellen Zustand unter blombergbahn.de.')+
+ P('Viele Portale nennen für den Blomberg noch 5,5 km. Das war die ganze Strecke vom Berg; der obere Abschnitt ist gesperrt. Den aktuellen Zustand meldet die Bergbahn auf <a href="https://www.der-blomberg.de/winterrodeln" target="_blank" rel="noopener">der-blomberg.de</a>.')+
  H2i('inntal','⛰️ Inntal &amp; Wendelstein')+bahnen(NEUR['inntal'])+
  H2i('tirol','🇦🇹 Grenzgänger: Tirol')+bahnen([
    ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')]+NEUR['tirol'])+
@@ -239,7 +239,7 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
           ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
           ('in-muenchen.de – Firstalm: beleuchtet bis 22:30 Uhr, schneesicher','https://www.in-muenchen.de/stadtleben/schlittenfahren-rodeln.html'),
-          ('karwendel-urlaub.de – Neureuth, Galaun, Aueralm, Hirschberg','https://www.karwendel-urlaub.de/umgebung/tegernsee/rodeln/'),
+          ('hoehenrausch.de – Berggasthof Neureuth: Aufstieg 1 h ab Neureuth-Parkplatz, 360 Hm','https://www.hoehenrausch.de/huetten/berggasthof-neureuth'),
           ('bergwelten.com – Von der Neureuth nach Tegernsee: 2,1 km','https://www.bergwelten.com/t/r/7559'),
           ('bergwelten.com – Von der Neureuth nach Gmund: 3,7 km','https://www.bergwelten.com/t/r/7560'),
           ('bergwelten.com – Riederstein: 1,7 km','https://www.bergwelten.com/t/r/7562'),
@@ -249,9 +249,9 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('bergtour-online.de – Kala Alm: beleuchtete Abfahrt, Rodelverleih','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/kala-alm-rodel-kufstein/'),
           ('bergwelten.com – Vom Hirschberg nach Kreuth-Scharling: 4,5 km','https://www.bergwelten.com/t/r/7563'),
           ('DAV – Schlemmen und Rodeln (Rotwandhaus nicht präpariert)','https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8'),
-          ('karwendel-urlaub.de – Wallberg: 6,5 km, ca. 825 Hm','https://www.karwendel-urlaub.de/?p=2832'),
-          ('muenchen.de – Blomberg: eine der längsten Naturrodelbahnen Deutschlands, Bus 9612/9591','https://www.muenchen.de/freizeit/skigebiete/blombergbahn'),
-          ('bergtour-online.de – Rodelbahn am Blomberg: rund 550 Hm, Blombergbahn oder zu Fuß','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
+          ('Wallbergbahn – Die Rodelbahn: 6,5 km, 825 m, Start 1.620 m, Verleih an der Talstation, Regeln','https://www.wallbergbahn.de/de/die-rodelbahn.html'),
+          ('muenchen.de – Blomberg: Abschnitt Mitte bis Tal geöffnet, Bus 9612/9591','https://www.muenchen.de/freizeit/skigebiete/blombergbahn'),
+          ('Der Blomberg (Betreiber) – Winterrodeln: vier Bereiche, Mittelstation ins Tal für geübte Rodler','https://www.der-blomberg.de/winterrodeln'),
           ('rodelfuehrer.de – Übersicht „Rodelbahnen in Bayern und Oesterreich“: Länge, Talhöhe, Höhenmeter, Auf-/Abfahrtszeit, Lift, Beleuchtung, Hütte','https://www.rodelfuehrer.de/'),
           ('rodelfuehrer.de – Rodel-Tipps: Verhaltensregeln und Ausrüstung','https://www.rodelfuehrer.de/'),
           ('bergwelten.com – Hirschberg → Kreuth-Scharling: 4,5 km, höchster Punkt 1.335 m, 573 Hm, Aufstieg ca. 1:30 h','https://www.bergwelten.com/t/r/7563'),
@@ -260,18 +260,15 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('alpenverein.de – Obere Firstalm: beleuchtet Dez.–Mitte März bis 22:30, Verleih 7 €','https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8'),
           ('hoehenrausch.de – Rotwandhaus: Aufstieg 2:30 h, 660 Hm, 1.737 m, Forstweg nicht präpariert','https://www.hoehenrausch.de/wandern/rodeln/rotwandhaus-spitzingsee'),
           ('mux.de – Neureuth: höchster Punkt 1.260 m, niedrigster 900 m','https://www.mux.de/info/die-schoensten-rodelbahnen-im-muenchner-umland/'),
-          ('ADAC Maps – Wallberg: Start 1.620 m, Leihschlitten an der Bergstation','https://maps.adac.de/poi/naturrodelbahn-am-wallberg-rottach-egern'),
-          ('gps-tour.info – Wallberg: 6,4 km, 840 Hm','https://www.gps-tour.info/en/tracks/detail.95781.html'),
-          ('bergtour-online.de – Blomberg: Familienabfahrt ca. 5,5 km','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
-          ('karwendel-urlaub.de – Blomberg: Nachtrodeln samstags 19–22 Uhr','https://www.karwendel-urlaub.de/?p=2205'),
+          ('Der Blomberg (Betreiber) – Nachtrodeln: Winterrodelbahn über 2 km, 220 Hm; Blomberg-Blitz ganzjährig','https://www.der-blomberg.de/nachtrodeln'),
           ('OpenStreetMap (ODbL) – Streckenlinien der Rodelbahnen (piste:type=sled)','https://www.openstreetmap.org/copyright'),
           ('bergwelten.com – Wildkogel–Bramberg: 14 km, 1.350 Hm Abstieg, höchster Punkt 2.095 m','https://www.bergwelten.com/t/r/23027'),
           ('Bergbahnen Wildkogel (Ticketshop) – letzte Auffahrt 16:15, Fr bis 18:30, beleuchtet bis 22 Uhr, Abendauffahrt nur mit Rodelticket','https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522'),
           ('Bergbahnen Wildkogel – Faltblatt Winter 2026/2027 (gedruckt): Zeiten, Preise, Rodeltipps','https://www.bergbahnen-wildkogel.at'),
           ('SalzburgerLand – längste beleuchtete Rodelbahn der Welt, Smaragdbahn auf 2.100 m','https://www.salzburgerland.com/de/magazin/rodelvergnuegen-in-bramberg-am-wildkogel'),
           ('SalzburgerLand-Magazin – Rodelregeln: Sperre 22 Uhr, montags 18 Uhr','https://www.salzburgerland.com/de/magazin/?p=182119'),
-          ('mamilade.at – Fahrzeit 30–50 Min., Saison Mitte Dez. bis Mitte März','https://www.mamilade.at/sbg/zell-see/ausflugstipps/winter/14-km-lange-rodelbahn-der-wildkogel-arena'),
-          ('kindaling.de – Nachtrodeln am Blomberg meist samstags, Blomberg Blitz ganzjährig','https://www.kindaling.de/sonstiges-stadtleben-ausfluege/nachtrodeln-blombergbahn/wackersberg')]))
+          ('Wildkogel-Arena – Rodeln: 14 km, ca. 1.300 Hm, Zeiten und Preise','https://www.wildkogel-arena.at/de/aktivitaeten-erleben/rodeln.html'),
+          ('Hocheck Bergbahnen – Winterrodelbahn: 3 km, beschneit, Bergaufgehen verboten','https://www.hocheck.com/angebote/winter-angebote/winterrodelbahn/')]))
 
 EINSTEIGER = page('Skitouren für Einsteiger', '🎿 Skitouren für Einsteiger am Spitzingsee',
  'Wer sicher Parallelschwung fährt, kann am Spitzingsee mit kurzen, leichten Touren beginnen. Lawinenwissen und Notfallausrüstung gehören von Anfang an dazu – am besten lernt man beides in einem Kurs, etwa bei einer DAV-Sektion.',

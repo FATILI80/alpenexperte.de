@@ -37,7 +37,7 @@ TOUREN = {
          'Abfahrt wie Aufstieg über die alte Piste.'],
   hinweis='Die Taubensteinbahn fährt nur im Sommer. Wer die Strecke kombinieren will: Vom Taubensteinsattel lässt sich die Rotwand-Reibn anschließen.',
   aff=SKITOUR_AFF,
-  quellen=[('skiresort.info – Taubensteinbahn: „lift closed and not replaced“, Schließung 2015','https://skiresort.info/ski-resort/spitzingsee-tegernsee/ski-lifts/l1847'),
+  quellen=[('DAV München & Oberland, alpinwelt 4/2015 – Taubensteinbahn stellt den Winterbetrieb ein (PDF)','https://www.alpenverein-muenchen-oberland.de/uploads/images/quXDtdW8KTYAmijoMd1CJQ/pistentouren_taubenstein.pdf'),
            ('hoehenrausch.de – Taubenstein (1.692 m) ab Talstation Taubensteinbahn (1.100 m)','https://www.hoehenrausch.de/berge/taubenstein/talstation-taubensteinbahn/'),
            ('hoehenrausch.de – Rotwand-Reibn (Taubensteinsattel 1.592 m, Taubensteinhaus 1.567 m)','https://www.hoehenrausch.de/berge/rotwand/reibn-skitour/'),
            ('DAV München & Oberland – Pistentouren Taubenstein (PDF)','https://www.alpenverein-muenchen-oberland.de/uploads/images/quXDtdW8KTYAmijoMd1CJQ/pistentouren_taubenstein.pdf'),
