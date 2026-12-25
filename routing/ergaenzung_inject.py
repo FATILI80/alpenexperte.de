@@ -42,6 +42,8 @@ for f in SEITEN:
     h0 = h = G(f)
     h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Seit 2025.', 'Aus erster Hand von der Oberen Firstalm. Seit 2025.').replace('Verifiziertes Voralpen- &amp; Alpinwissen. Seit 2025.', 'Aus erster Hand von der Oberen Firstalm. Seit 2025.')
     if 'href="/about.html">Über mich' not in h: h = re.sub(r'(\n?[ \t]*)(<li><a href="/impressum\.html">Impressum</a></li>)', r'\1<li><a href="/about.html">Über mich</a></li>\1<li><a href="/content/status/index.html">Datenstatus</a></li>\1\2', h, count=1)
+    # 3b) Cookie-Hinweis: Besuche werden gezählt (Vercel Web Analytics, ohne Cookies), also nicht „keine Analyse“
+    h = re.sub(r'Kein\s+Tracking, keine Analyse\.', 'Besuche zählen wir anonym und ohne Cookies.', h)
     # 4) Tourenseiten: wer schreibt, worum geht es (schema.org)
     if re.match(r'content/(wandern|gravel)/touren/', f):
         d = html.unescape(re.search(r'<meta name="description"\s+content="([^"]*)"', h).group(1)); u = re.search(r'rel="canonical" href="([^"]+)"', h).group(1); t = html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S).group(1))).strip()
@@ -58,4 +60,28 @@ h = re.sub(r'Wandern: \d+ Touren', 'Wandern: 36 Touren', h)
 if '/content/heimweg/' not in h: h = h.replace('- [Wetter, Webcams, Schneelage]', '- [Heimweg am Abend: letzter Bus und Taxi-Nummern](https://alpenexperte.de/content/heimweg/index.html)\n- [Wetter, Webcams, Schneelage]')
 if '## Daten' not in h: h = h.rstrip('\n') + '\n\n## Daten und Methoden\n- [Methoden, Prognosegüte, Stationsblätter, Spaltenerklärung, CSV-Dateien (CC BY 4.0)](https://alpenexperte.de/content/methodik/index.html)\n- [Klima am Spitzing: Messreihen seit 1951](https://alpenexperte.de/content/klima/index.html)\n- [Daten-Kompendium](https://alpenexperte.de/content/daten/index.html)\n- [Aufgaben für die Schule mit echten Messwerten](https://alpenexperte.de/content/schule/index.html)\n- [Datenstatus](https://alpenexperte.de/content/status/index.html)\nWettervorhersagen beruhen auf Modellen des Deutschen Wetterdienstes, Messwerte stammen vom Lawinenwarndienst Bayern, dem Landesamt für Umwelt und dem Deutschen Wetterdienst. Die Auswertungen sind nicht unabhängig geprüft.\n'
 n += S('llms.txt', h, h0)
+# 6) Aktuelle Verhältnisse (Skitouren), Status (Rodelbahn), Antwort zum Jägerkamp (Wildschutz)
+def titel(h, t, d):
+    t, d = html.escape(t), html.escape(d)
+    h = re.sub(r'<title>.*?</title>', lambda m: f'<title>{t}</title>', h, count=1, flags=re.S)
+    for a in ('property="og:title"', 'name="twitter:title"'): h = re.sub(r'(<meta ' + a + r'\s+content=")[^"]*(")', lambda m: m[1] + t + m[2], h)
+    for a in ('name="description"', 'property="og:description"', 'name="twitter:description"'): h = re.sub(r'(<meta ' + a + r'\s+content=")[^"]*(")', lambda m: m[1] + d + m[2], h)
+    return h
+VH = '<script src="/js/verhaeltnisse.js?v=20261225" defer></script>'
+def wert(k, icon, name): return (f'<div id="vh-{k}" style="background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;color:#1f2933;line-height:1.4;"><div style="font-size:.9rem;">{icon} {name}</div><b style="font-size:1.25rem;color:#14532d;">…</b><small style="display:block;font-size:.82rem;color:#374151;">wird geladen</small></div>')
+f = 'content/winter/skitouren/index.html'; h0 = h = G(f)
+h = titel(h, 'Skitouren Spitzingsee: aktuelle Verhältnisse und vier Touren', 'Skitouren am Spitzingsee aktuell: Schneehöhe, Lawinenstufe, Wind und Temperatur vom Berg, dazu Rotwand, Taubenstein, Brecherspitz und Bodenschneid.')
+h = block(h, 'VERHAELTNISSE', '<section id="aktuell" aria-labelledby="aktuell-titel" style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:14px 16px;margin:0 0 20px;scroll-margin-top:140px;"><h2 id="aktuell-titel" style="color:#14532d;font-size:1.3rem;margin:0 0 10px;">Aktuelle Verhältnisse</h2>'
+    '<div id="vh-box" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;">' + wert('lawine', '⚠️', 'Lawinengefahr') + wert('schnee', '❄️', 'Schneehöhe') + wert('neu', '🌨️', 'Neuschnee-Vorhersage') + wert('wind', '💨', 'Wind') + wert('temp', '🌡️', 'Temperatur') + '</div>'
+    '<p style="margin:12px 0 0;color:#1f2933;line-height:1.6;"><b>Diese Werte sind keine Freigabe für eine Tour.</b> Gefahrenstellen, Höhenlagen und Hangrichtungen stehen nur im <a href="https://lawinenwarndienst.bayern.de/" target="_blank" rel="noopener">vollständigen Lawinenbericht</a>. Ein Blick auf die <a href="/wetter-webcams.html#webcams">Webcams</a> hilft bei Sicht und Schneelage.</p>'
+    '<p style="margin:8px 0 0;font-size:.82rem;color:#374151;">Messwerte und Lawinenbericht: Lawinenwarndienst Bayern, Bayerisches Landesamt für Umwelt (CC BY 4.0). Vorhersage: Deutscher Wetterdienst, eigene Auswertung. <a href="/content/status/index.html">Wie aktuell sind die Daten?</a></p></section>' + VH, vor='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">')
+n += S(f, h, h0)
+f = 'content/winter/firstalm-rodelbahn.html'; h0 = h = G(f)
+h = titel(h, 'Rodelbahn Obere Firstalm: heute geöffnet? Status, Zeiten, Preise', 'Ist die Rodelbahn an der Oberen Firstalm heute offen? Tagesaktueller Status, Mondscheinrodeln bis 22:30 Uhr, Schlittenverleih 7 €, ca. 2,5 km, Anreise und Heimweg.')
+h = block(h, 'BAHNSTATUS', '<div id="rb-status" aria-live="polite" style="background:#374151;color:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;line-height:1.55;">Ob die Bahn heute offen ist, steht auf <a href="https://www.mondscheinrodeln.de/" target="_blank" rel="noopener" style="color:#fff;font-weight:700;">mondscheinrodeln.de</a>.</div>' + VH, vor='<!--HEIMWEG-START-->')
+n += S(f, h, h0)
+f = 'content/winter/wildschutzgebiete.html'; h0 = h = G(f)
+h = titel(h, 'Jägerkamp gesperrt? Wildschutzgebiete am Spitzingsee', 'Jägerkamp, Lämpersberg, Benzingspitz, Wildes Fräulein und Maroldschneid: Betretungsverbot vom 1. Dezember bis 14. Juli. Ausnahmen, Karte und Bußgeld, mit Quellen.')
+h = block(h, 'JAEGERKAMP', '<div style="background:#fff;border:2px solid #991b1b;border-radius:12px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>Ist der Jägerkamp gesperrt?</b> Ja, vom <b>1. Dezember bis 14. Juli</b>. Er liegt im Wildschutzgebiet. Ab 31. März gibt es zwei Ausnahmen: den Weg 642 von der Jägerbauernalm herauf und den Weg vom Gipfel nach Westen. <a href="#gebiete">Alle Gebiete und Quellen</a></div>', vor='<figure')
+n += S(f, h, h0)
 print('Dateien geändert:', n)

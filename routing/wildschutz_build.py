@@ -54,7 +54,7 @@ b.append(UL([
 b.append(q.liste())
 
 seite('content/winter/wildschutzgebiete.html',
-      'Wildschutzgebiete am Spitzingsee: Betretungsverbot 1.12.–14.7.',
+      'Jägerkamp gesperrt? Wildschutzgebiete am Spitzingsee',
       '🐦 Wildschutzgebiete am Spitzingsee und an der Rotwand',
       'Ab 1. Dezember sind Lämpersberg, Jägerkamp, Benzingspitz, Wildes Fräulein und Maroldschneid gesperrt – bis 14. Juli. Was verboten ist, was freiwillig gilt und welche Wege offen bleiben, mit Quellen.',
       FIG('obere-firstalm-schnee-nov-2026.jpg', 'Winterlandschaft an der Oberen Firstalm', 'Winter an der Oberen Firstalm, November 2026.'),

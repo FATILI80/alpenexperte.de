@@ -30,7 +30,7 @@ def dateien():
 
 
 TITEL_FIX = {
- 'content/winter/skitouren/index.html': 'Skitouren am Spitzingsee – Taubenstein, Rotwand, Brecherspitz',
+ 'content/winter/skitouren/index.html': 'Skitouren Spitzingsee: aktuelle Verhältnisse und vier Touren',
  'content/kultur_geschichte/spitzing-chronik.html': 'Chronik Spitzingsee: Hütten, Valepp &amp; Geschichte | alpenexperte.de',
 }
 DESC_FIX = {
