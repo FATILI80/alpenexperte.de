@@ -32,7 +32,7 @@ SCHLIERSEE = [
       f=[('Adresse', 'Bahnhofstraße 2, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Aqua Bistro & Bar Schliersee'))]),
  dict(id='m1-schliersee', name='M1 food & drinks', kopf='Bar & Restaurant · Ortsmitte', text='Essen, Drinks und abends Barbetrieb.', tipp='Hier kann man schön essen, trinken und abends feiern.',
       f=[('Adresse', 'Rathausstraße 2, 83727 Schliersee'), ('Geöffnet', 'Di–Mi 17–23, Do–Fr 17–1, Sa 15–1 Uhr; Essen bis 22 Uhr. So und Mo geschlossen'), ('Reservierung', tel('+4915777691332', '0157 77691332') + ', täglich ab 15 Uhr')], q=[FA, ('M1 Schliersee', 'https://m1schliersee.de/')]),
- dict(id='schlierseer-gloeckerl', name='Schlierseer Glöckerl', kopf='Bayerisches Wirtshaus · Seestraße', bild='schlierseer-gloeckerl.jpg', text='Bayerisches Wirtshaus in der Seestraße mit klassischer Karte – Schnitzel, Braten, Glöckerlteller vom Grill.', tipp='Absolute Empfehlung!',
+ dict(id='schlierseer-gloeckerl', pause=True, name='Schlierseer Glöckerl', kopf='Bayerisches Wirtshaus · Seestraße', bild='schlierseer-gloeckerl.jpg', text='Bayerisches Wirtshaus in der Seestraße mit klassischer Karte – Schnitzel, Braten, Glöckerlteller vom Grill.', tipp='Absolute Empfehlung!',
       f=[('Adresse', 'Seestraße 11, 83727 Schliersee'), ('Geöffnet', 'Die Angaben im Netz widersprechen sich – bitte vorher prüfen')], q=[FA, ('Google Maps', MAPS('Schlierseer Glöckerl Seestraße 11 Schliersee'))]),
  dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', bild='ratskeller-schliersee-gaststube.jpg', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten, im Winter mit Eisstockbahn und Glühweinhütte.', tipp='Das Augustiner im Ratskeller ist mein Lieblingswirtshaus im Tal.',
       f=[('Adresse', 'Rathausstraße 1a, 83727 Schliersee'), ('Geöffnet', 'täglich 11–22 Uhr, warme Küche 11:30–21 Uhr; 31.12.2026 Gaststube bis 14, Biergarten bis 17 Uhr'), ('Kontakt', tel('+4980269205800', '08026 9205800') + ' · ratskeller-schliersee.de')],
@@ -111,6 +111,8 @@ LEITZACH = [
 SEK = [('schliersee', '🌊 Schliersee', SCHLIERSEE), ('neuhaus', '🥃 Neuhaus', NEUHAUS), ('spitzingsee', '🏔️ Spitzingsee', SPITZING),
        ('hausham', '🍷 Hausham & Miesbach', HAUSHAM), ('tegernsee', '🏞️ Tegernsee & Rottach-Egern', TEGERNSEE), ('leitzachtal', '🍰 Leitzachtal & Fischbachau', LEITZACH), ('bayrischzell', '⛰️ Bayrischzell', BAYRISCHZELL)]
 NAVX = [('einkaufen', '🛒 Einkaufen')]
+# pause=True: vorübergehend ausgeblendet (Glöckerl seit 26.12.2026: unklar, ob geöffnet; Fatih prüft vor Ort). Zum Zeigen pause=True entfernen.
+SEK = [(i, n, [r for r in l if not r.get('pause')]) for i, n, l in SEK]
 ALLE = [r for _, _, l in SEK for r in l]
 
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
