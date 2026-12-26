@@ -205,7 +205,7 @@ WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wette
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Luftdruck-Unterschied zwischen Bozen und Innsbruck (Modellprognose des Deutschen Wetterdienstes). Als Faustregel für Föhn am bayerischen Alpenrand gelten etwa 4 hPa, ab 8 hPa wird es heftig; schon ab 3–4 hPa kann es örtlich föhnig sein (DHV, Meteorologe Michael Sachweh).</p></div>'
  f'<div id="tw-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b45309;">💧 Tauwetter &amp; Dachlawinen</h3><div id="tw-out">Lade …</div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hinweis, wenn laut Modell an der Oberen Firstalm Schnee liegt und es über 2 °C warm wird, Regen auf Schnee fällt oder nach Tauwetter Nachtfrost folgt.</p></div>'
- '</div><script src="/js/winter-wetter2.js?v=20261226w" defer></script></section>')
+ '</div><script src="/js/winter-wetter2.js?v=20261226x" defer></script></section>')
 RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeiten-titel','🦊 Ruhezeiten für Wildtiere – heute')+
  f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Markiert sind dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (eigene Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')

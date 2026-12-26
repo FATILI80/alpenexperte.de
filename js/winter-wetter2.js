@@ -13,7 +13,7 @@
 
   /* ---------- Föhn-Check: Druckdifferenz Bozen – Innsbruck ---------- */
   if ($('fo-box')) hol(OM + 'latitude=46.4983,47.2692&longitude=11.3548,11.4041&hourly=pressure_msl&forecast_days=4&timezone=Europe%2FBerlin').then(function (j) {
-    var bz = j[0].hourly, ib = j[1].hourly, t = bz.time, d = t.map(function (_, i) { return bz.pressure_msl[i] - ib.pressure_msl[i]; });
+    var bo = j[0].hourly, ib = j[1].hourly, t = bo.time, d = t.map(function (_, i) { return bo.pressure_msl[i] - ib.pressure_msl[i]; });
     var jetzt = bz(new Date()), k = jetzt.getFullYear() + '-' + String(jetzt.getMonth() + 1).padStart(2, '0') + '-' + String(jetzt.getDate()).padStart(2, '0') + 'T' + String(jetzt.getHours()).padStart(2, '0') + ':00';
     var i0 = Math.max(0, t.indexOf(k)), dj = d[i0], mx = Math.max.apply(null, d.slice(i0)), imx = d.indexOf(mx, i0);
     var W = 420, H = 200, mn = Math.min(-4, Math.min.apply(null, d)), mxs = Math.max(10, mx + 1);
