@@ -5,6 +5,7 @@ sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL, TAB, FIG
 q = Q('Stand: 25. Dezember 2026. Verbindlich sind die Angaben auf firstalm.de.')
 FA = ('Obere Firstalm – Speisen & Getränke, Öffnungszeiten', 'https://firstalm.de/speisen-getraenke')
+FA = ('Obere Firstalm – Wegbeschreibung', 'https://firstalm.de/wegbeschreibung')
 BW = ('bergwelten.com – Obere Firstalm: Gehzeiten und Höhenmeter', 'https://www.bergwelten.com/h/obere-firstalm')
 def dav(auf, ab, km):
     v, h = auf / 300 + ab / 500, km / 4; t = max(v, h) + min(v, h) / 2; m = round(t * 12) * 5; return f'{m // 60}:{m % 60:02d} Std.'
@@ -16,10 +17,10 @@ def hinauf(n):  # Streckentour ab der Alm, umgekehrt gegangen
 L = lambda n, t: f'<a href="/content/wandern/touren/{n}.html">{t}</a>'
 k33, h33, z33 = hinauf('w33'); k29, h29, z29 = hinauf('w29'); k35, h35, z35 = hinauf('w35')
 b = [FIG('obere-firstalm-terrasse.webp', 'Terrasse der Oberen Firstalm', 'Die Obere Firstalm auf 1.375 Metern.'),
-     BOX('<b>Der kürzeste Weg:</b> vom Spitzingsattel in rund 40 Minuten hinauf, 246 Höhenmeter.' + q(*BW) + ' Der Fahrweg ist für Autos gesperrt. Im Winter ist er zugleich die <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>: Bitte am Rand gehen.', '#e8f5e9', '#2e7d32'),
+     BOX('<b>Der kürzeste Weg:</b> vom Spitzingsattel in rund 45 Minuten hinauf, 2,4 km und 246 Höhenmeter.' + q(*FA) + ' Der Fahrweg ist für Autos gesperrt. Im Winter ist er zugleich die <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>: Bitte am Rand gehen.', '#e8f5e9', '#2e7d32'),
      H2('wege', '🥾 Fünf Wege zur Oberen Firstalm'),
      TAB(['Start', 'Dauer hinauf', 'Höhenmeter', 'Gut zu wissen'], [
-         ['<b>Spitzingsattel</b>', 'rund 40 Min.', '246', 'Am einfachsten, auch mit Kindern. <a href="/anreise.html">Bus 362 und Parkplatz</a> direkt am Sattel. Geht auch im Winter.'],
+         ['<b>Spitzingsattel</b>', 'rund 45 Min.', '246', 'Am einfachsten, auch mit Kindern. <a href="/anreise.html">Bus 362 und Parkplatz</a> direkt am Sattel. Geht auch im Winter.'],
          ['<b>Spitzingsee, Taubensteinbahn</b>', 'rund 1:30 Std.', '291', 'Am See entlang und über die Untere Firstalm.' + q(*BW)],
          ['<b>Josefsthaler Wasserfälle</b>', 'rund ' + z33, h33, f'{k33} km über den Spitzingsattel. ' + L('w33', 'Karte und Höhenprofil')],
          ['<b>Bahnhof Neuhaus</b>', 'rund ' + z29, h29, f'{k29} km über das Bodenschneidhaus. ' + L('w29', 'Karte und Höhenprofil')],
@@ -39,4 +40,4 @@ b = [FIG('obere-firstalm-terrasse.webp', 'Terrasse der Oberen Firstalm', 'Die Ob
 os.makedirs('content/obere-firstalm', exist_ok=True)
 seite('content/obere-firstalm/index.html', 'Obere Firstalm: Wanderung, Öffnungszeiten und Speisekarte', '🏡 Zur Oberen Firstalm wandern', 'Fünf Wege hinauf mit Dauer und Höhenmetern, dazu Öffnungszeiten, Speisekarte und kurze Touren ab der Alm.', '',
       [('wege', 'Wege hinauf'), ('zeiten', 'Öffnungszeiten'), ('speisekarte', 'Speisekarte'), ('weiter', 'Touren ab der Alm'), ('quellen', 'Quellen')], ''.join(b),
-      'Wanderung zur Oberen Firstalm am Spitzingsee: fünf Wege mit Dauer und Höhenmetern, ab Spitzingsattel rund 40 Minuten. Dazu Öffnungszeiten und Link zur aktuellen Speisekarte.', 'Obere Firstalm', '← <a href="/content/wandern/index.html">Wandern</a> · <a href="/anreise.html">Anreise &amp; Parken</a>')
+      'Wanderung zur Oberen Firstalm am Spitzingsee: fünf Wege mit Dauer und Höhenmetern, ab Spitzingsattel rund 45 Minuten. Dazu Öffnungszeiten und Link zur aktuellen Speisekarte.', 'Obere Firstalm', '← <a href="/content/wandern/index.html">Wandern</a> · <a href="/anreise.html">Anreise &amp; Parken</a>')

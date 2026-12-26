@@ -160,7 +160,7 @@ TOUREN = {
   aff=SCHNEESCHUH_AFF,
   quellen=[('hoehenrausch.de – Rotwand als Winterwanderung: 800 Hm, 15 km, 2:45 h','https://www.hoehenrausch.de/berge/rotwand/winterwanderung/'),
            ('hoehenrausch.de – Rotwandhaus, Winterwandern und Rodeln: 660 Hm, 13,6 km','https://www.hoehenrausch.de/wandern/rodeln/rotwandhaus-spitzingsee'),
-           ('bergwelten.com – Rotwandhaus (1.737 m)','https://www.bergwelten.com/h/rotwandhaus')]),
+           ('Rotwandhaus – Seite der Hütte (1.737 m)','https://www.rotwandhaus.de/')]),
 }
 
 def esc(t): return html.escape(t, quote=False)

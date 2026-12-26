@@ -15,7 +15,7 @@ def ABEND(ohne=''):
         f'<li><strong>Wetter checken</strong>{rodel} – trocken und windstill ist ideal.</li>'
         '<li><strong>Tisch reservieren</strong> – an Winterabenden wird es voll: '
         '<a href="https://www.firstalm.de/" target="_blank" rel="noopener">firstalm.de</a> oder <a href="tel:+4980267302">08026 7302</a>.</li>'
-        '<li><strong>Aufsteigen</strong>: vom Spitzingsattel etwa 40 Minuten auf der beleuchteten Rodelbahn.</li>'
+        '<li><strong>Aufsteigen</strong>: vom Spitzingsattel etwa 45 Minuten auf der beleuchteten Rodelbahn.</li>'
         '<li><strong>Essen</strong> – die Küche hat bis 21 Uhr offen. Mein Menü-Tipp steht unten.</li>'
         '<li><strong>Abfahrt</strong> mit dem Schlitten – die Bahn ist von Dezember bis Mitte März bis 22:30 Uhr beleuchtet, Leihschlitten 7 €.</li>'
         f'<li>{sterne}</li>'

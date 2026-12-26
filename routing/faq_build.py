@@ -29,7 +29,7 @@ FRAGEN = [
   ' Den aktuellen Fahrplan gibt es beim MVV.' + Q('MVV-Fahrplan Linie 362', 'https://www.mvv-muenchen.de/fileadmin/mediapool/03-Plaene_Bahnhoefe/Minifahrplaene/2026/RegionalBus/362-s26-1-MFP_M.pdf') +
   ' Alles Weitere: <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('parken', 'Was kostet das Parken am Spitzingsee?',
-  'Am Spitzingsattel kostet der Tag 8 € (Stand November 2026, Angabe der Oberen Firstalm). Für die Parkplätze unten am See gilt der Preis am Automaten.' +
+  'Am Spitzingsattel kostet der Tag 8 € (Stand November 2026, Angabe der Oberen Firstalm). Für die Parkplätze unten im Ort nennt die Obere Firstalm 5 € am Tag.' + Q('Obere Firstalm', 'https://firstalm.de/wegbeschreibung') +
   ' Preise ändern sich – an schönen Wochenenden sind die Plätze oft früh voll. Mehr auf <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('voll', 'Wann ist am Spitzingsee viel los?',
   'An Wochenenden und bei schönem Wetter ist viel los – auf der Oberen Firstalm ist die Stimmung dann super, ruhiger wird es unter der Woche. Schlitten zum Leihen gibt es dort rund tausend, die gehen auch an vollen Tagen nicht aus (Angaben der Alm, Stand 1.12.2026). '

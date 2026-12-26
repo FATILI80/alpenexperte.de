@@ -7,7 +7,7 @@ from kern import Q, seite, H2, P, BOX, FIG, UL, TAB
 q = Q('Stand: 30. November 2026. Preise und Zeiten können sich ändern – verbindlich sind die Angaben auf firstalm.de.')
 FA = ('firstalm.de – Übernachtung, Preise, Hinweise (Stand 29.11.2026)', 'https://www.firstalm.de/')
 FW = ('Ferienwohnung Untere Firstalm – Inserat (holidu)', 'https://www.holidu.de/d/43089336')
-BW = ('bergwelten – Obere Firstalm (Zustieg)', 'https://www.bergwelten.com/h/obere-firstalm')
+BW = ('Obere Firstalm – Wegbeschreibung', 'https://firstalm.de/wegbeschreibung')
 BTN = lambda t, u: f'<a href="{u}" target="_blank" rel="noopener" style="display:inline-block;background:#14532d;color:#fff;font-weight:700;padding:11px 20px;border-radius:9px;text-decoration:none;margin:6px 8px 6px 0;">{t}</a>'
 
 b = []
@@ -46,11 +46,11 @@ b.append(TAB(['Anlass', 'Was die Firstalm anbietet'], [
     ('🪕 Hüttenabend', 'Mit zünftiger Musik; dazu Brotzeit, bayerische Buffets oder Spanferkel mit Krautsalat und hausgemachten Knödeln. Bier auf Wunsch aus dem Holzfass zum Selberzapfen.' + q(*FE)),
     ('🎂 Geburtstag & Familienfeier', 'Zu jeder Jahreszeit, mit passendem Angebot.' + q(*FE)),
 ]))
-b.append(BOX('<strong>Gut zu wissen für die Planung:</strong> Für Tagesgäste ist die Alm nicht mit dem Pkw erreichbar – vom Parkplatz Spitzingsattel sind es zu Fuß rund 40 Minuten. Übernachtungsgäste können von Mai bis Oktober bis zur Unteren Firstalm fahren. Im Winter führt der Weg über die Rodelbahn. Für Gruppen ab 10 Personen gibt es Menü- und Buffetvorschläge; Übernachtung in den Zimmern ist möglich (siehe oben). Junggesellenabschiede werden nicht aufgenommen.' + q(*FA), '#fff7ed', '#ef6c00'))
+b.append(BOX('<strong>Gut zu wissen für die Planung:</strong> Für Tagesgäste ist die Alm nicht mit dem Pkw erreichbar – vom Parkplatz Spitzingsattel sind es zu Fuß rund 45 Minuten. Übernachtungsgäste können von Mai bis Oktober bis zur Unteren Firstalm fahren. Im Winter führt der Weg über die Rodelbahn. Für Gruppen ab 10 Personen gibt es Menü- und Buffetvorschläge; Übernachtung in den Zimmern ist möglich (siehe oben). Junggesellenabschiede werden nicht aufgenommen.' + q(*FA), '#fff7ed', '#ef6c00'))
 b.append(P('Individuelles Angebot direkt bei der Firstalm anfragen: ' + BTN('Anfrage per E-Mail', 'mailto:info@firstalm.de?subject=Anfrage%20Veranstaltung') + BTN('Anrufen: 08026 7302', 'tel:+4980267302')))
 
 b.append(H2('anreise', '🚶 So kommst du hin'))
-b.append(UL(['Mit dem Auto bis zum Spitzingsattel (Parken ca. 8 € pro Tag), von dort zu Fuß ca. 40 Minuten und 246 Höhenmeter.' + q(*BW),
+b.append(UL(['Mit dem Auto bis zum Spitzingsattel (Parken ca. 8 € pro Tag), von dort zu Fuß ca. 45 Minuten und 246 Höhenmeter.' + q(*BW),
              'Ohne Auto: mit der BRB bis Schliersee oder Fischhausen-Neuhaus, weiter mit dem Bus 362 bis Spitzingsattel – Details auf <a href="/anreise.html">Anreise &amp; Parken</a>.',
              'Im Winter ist der Weg zugleich die Rodelbahn: Beim Aufstieg am Rand gehen.']))
 b.append(q.liste())

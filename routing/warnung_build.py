@@ -18,13 +18,13 @@ head = head.replace('</head>', '<meta name="robots" content="noindex, nofollow">
 K = 'display:block;width:100%;box-sizing:border-box;border-radius:10px;font-weight:800;font-size:1.05rem;padding:14px;min-height:48px;cursor:pointer;'
 H = 'color:#14532d;font-size:1.25rem;margin:26px 0 6px;'
 body = f'''<main id="main"><article class="container" style="max-width:640px;margin:0 auto;padding:24px 16px 48px;">
-<style>[hidden]{{display:none!important}}</style>
+<style>[hidden],#navi-knopf,#langPick{{display:none!important}}</style>
 <h1 style="color:#14532d;margin:0 0 8px;">⛈️ Alm-Warnung</h1>
 <p style="margin:0 0 12px;">Bei Hagel, Gewitter, Sturm oder viel Schnee an der Oberen Firstalm kommt eine Nachricht auf dieses Handy. Du leitest sie mit einem Tipp an WhatsApp weiter.</p>
 <label id="w-codefeld" style="display:block;font-weight:700;color:#14532d;margin:0 0 10px;">Code aus dem Einladungslink<input id="w-code" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" style="display:block;width:100%;box-sizing:border-box;margin-top:6px;padding:11px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:1rem;min-height:44px;"></label>
 <button id="w-an" type="button" style="{K}background:#14532d;color:#fff;border:0;">🔔 Warnungen erlauben</button>
 <div id="w-aktiv" hidden><p style="margin:0 0 10px;font-weight:700;color:#14532d;">✅ Dieses Handy bekommt die Warnungen.</p>
-<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:0 0 12px;color:#1f2933;"><h2 style="color:#14532d;font-size:1.15rem;margin:0 0 4px;">Regen auf der Terrasse</h2><p id="w-terrasse-text" style="margin:0 0 10px;">Wird geladen …</p><button id="w-terrasse" type="button" style="{K}background:#14532d;color:#fff;border:0;">Terrasse steht</button></div>
+<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px;margin:0 0 12px;color:#1f2933;"><p style="color:#14532d;font-size:1.15rem;font-weight:800;margin:0 0 4px;">Regenwarnung für die Terrasse</p><p id="w-terrasse-text" style="margin:0 0 10px;">Wird geladen …</p><button id="w-terrasse" type="button" style="{K}background:#14532d;color:#fff;border:0;">Terrasse steht</button></div>
 <button id="w-test" type="button" style="{K}background:#14532d;color:#fff;border:0;margin-bottom:10px;">Testnachricht schicken</button>
 <button id="w-aus" type="button" style="{K}background:#fff;color:#334155;border:1px solid #94a3b8;">Dieses Handy abmelden</button></div>
 <p id="w-msg" role="status" aria-live="polite" style="margin:10px 0;font-weight:600;"></p>
@@ -36,7 +36,7 @@ body = f'''<main id="main"><article class="container" style="max-width:640px;mar
 <p style="background:#fef9c3;border-left:5px solid #a16207;border-radius:10px;padding:12px 14px;margin:16px 0;color:#1f2933;">Das ist ein Probebetrieb. Es wird Fehlalarme geben, und eine Warnung kann zu spät oder gar nicht kommen. Verlass dich nicht allein darauf. Es gelten die <a href="https://www.dwd.de/warnungen" target="_blank" rel="noopener">amtlichen Warnungen des DWD</a>.</p>
 <details id="w-iphone" style="margin:10px 0;"><summary style="font-weight:700;color:#14532d;cursor:pointer;padding:8px 0;">So geht es auf dem iPhone</summary><ol style="line-height:1.6;padding-left:22px;"><li>Seite in Safari öffnen, unten auf „Teilen“ tippen.</li><li>„Zum Home-Bildschirm“ wählen.</li><li>Das neue Symbol „Alm-Warnung“ öffnen, den Code eintragen und auf „Warnungen erlauben“ tippen.</li></ol></details>
 <p style="font-size:.88rem;color:#475569;">Gespeichert wird nur die technische Push-Adresse dieses Browsers, kein Name und keine Telefonnummer. Mehr dazu im <a href="/datenschutz.html">Datenschutz</a>. Quellen: Deutscher Wetterdienst (KONRAD3D, Regenradar, Warnungen, ICON), CC BY 4.0; Warnungen und Radar über brightsky.dev.</p>
-</article></main><script src="/js/warnung.js?v=20261225b" defer></script>'''
+</article></main><script src="/js/warnung.js?v=20261226" defer></script>'''
 os.makedirs('content/warnung', exist_ok=True)
 open(F, 'w', encoding='utf-8').write(head + body + tail)
 print('ok', F)
