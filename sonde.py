@@ -1,6 +1,4 @@
-from playwright.sync_api import sync_playwright as P
-with P() as p:
-    b=p.chromium.launch()
-    for w in (360,1200):
-        g=b.new_context(viewport={'width':w,'height':800}).new_page(); er=[]; g.on('response',lambda r: er.append(f'{r.status} {r.url[:90]}') if r.status>=400 else None); g.goto('https://alpenexperte.de/'); g.wait_for_timeout(3000); print('LIVE',w,g.evaluate("[document.documentElement.dataset.modus,document.querySelector('.kopf picture[data-m=winter] img').currentSrc,document.querySelector('.kopf picture[data-m=winter] img').naturalWidth]"),er)
-    b.close()
+import requests
+B='https://alpenexperte.de'
+for u,j,n in [('/','aus 1.375 m Höhe am Spitzingsee','Extra-Service'),('/impressum.html','lebt und arbeitet auf der Oberen Firstalm','xxxx'),('/about.html','unabhängiges, privates Projekt','Extra-Service'),('/huetten.html','aus 1.375 m Höhe','Aus erster Hand von'),('/content/daten/index.html','nur für Forschung','Kurz gesagt'),('/content/wandern/mit-hund.html','Das gilt','Kurz gesagt'),('/content/satellit/index.html','Meteosat','Kurz gesagt')]:
+    r=requests.get(B+u); r.encoding='utf8'; print('LIVE',u,r.status_code,j in r.text,'alt weg:',n not in r.text)
