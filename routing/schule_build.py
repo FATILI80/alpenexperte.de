@@ -58,7 +58,7 @@ b += [H2('vorhersage', '🎯 Aufgabe 2: Wie gut war die Wettervorhersage?', 'Dif
           f'{z(sum(map(abs, D)))} : {len(D)} = rund {z(M(list(map(abs, D))))} °C.',
           f'Rund {"+" if M(D) > 0 else ""}{z(M(D))} °C. Die Vorhersage war an diesem Tag im Schnitt zu {"warm" if M(D) > 0 else "kalt"}.',
           f'Um {R[gr]["uhrzeit"]} mit {z(abs(D[gr]))} °C.',
-          'Nein. Ein Tag kann Zufall sein. Wir sammeln deshalb einen ganzen Winter lang, den <a href="/content/methodik/index.html#guete">aktuellen Stand</a> siehst du auf der Methodenseite.'])
+          'Nein. Ein Tag kann Zufall sein. Gesammelt wird deshalb einen ganzen Winter lang, den <a href="/content/methodik/index.html#guete">aktuellen Stand</a> siehst du auf der Methodenseite.'])
           + P('<small>Der Rechenpunkt der Vorhersage liegt auf 1.600 m, die Station auf 1.625 m. Das erklärt etwa 0,2 °C.</small>'))]
 
 # ---------- 3 Höhe ----------
@@ -75,7 +75,7 @@ b += [H2('hoehe', '🏔️ Aufgabe 3: Wie viel kälter ist es oben?', 'Proportio
           f'Ungefähr. Ohne die Inversion sind es im Schnitt {z(M(norm), 2)} °C je 100 m. Die Faustregel ist ein Durchschnitt; jeder Tag ist etwas anders.']))]
 b += [H2('mehr', '🔍 Selbst weiterforschen'),
       UL(['Alle Messreihen zum Herunterladen, mit Erklärung jeder Spalte: <a href="/content/methodik/index.html#spalten">Methodenseite</a>', 'Wo die Stationen stehen und was sich geändert hat: <a href="/content/methodik/index.html#stationen">Stationsblätter</a>', 'Fertige Grafiken über Jahrzehnte: <a href="/content/klima/index.html">Klima am Spitzing</a>']),
-      P('Fehler gefunden oder eine Idee für eine Aufgabe? Schreib mir: <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.'), q.liste()]
+      P('Fehler gefunden oder eine Idee für eine Aufgabe? Schreib an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.'), q.liste()]
 if __name__ == '__main__':
     os.makedirs('content/schule', exist_ok=True)
     seite('content/schule/index.html', 'Rechnen mit echten Bergdaten: drei Aufgaben für die Schule', '🎒 Rechnen mit echten Bergdaten', 'Drei Aufgaben für die Schule mit Messwerten vom Spitzingsee: Schnee, Wettervorhersage und Temperatur am Berg. Mit Lösungen.', '',

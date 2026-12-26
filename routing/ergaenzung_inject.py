@@ -47,7 +47,7 @@ for f in SEITEN:
     h = h.replace('<li><a href="/about.html">Über mich</a></li>', '<li><a href="/about.html">Über diese Seite</a></li>')
     if 'href="/about.html">Über diese Seite' not in h: h = re.sub(r'(\n?[ \t]*)(<li><a href="/impressum\.html">Impressum</a></li>)', r'\1<li><a href="/about.html">Über diese Seite</a></li>\1<li><a href="/content/status/index.html">Datenstatus</a></li>\1\2', h, count=1)
     # 3b) Cookie-Hinweis: Besuche werden gezählt (Vercel Web Analytics, ohne Cookies), also nicht „keine Analyse“
-    h = re.sub(r'Kein\s+Tracking, keine Analyse\.', 'Besuche zählen wir anonym und ohne Cookies.', h)
+    h = re.sub(r'Kein\s+Tracking, keine Analyse\.', 'Besuche werden anonym und ohne Cookies gezählt.', h)
     # 4) Tourenseiten: wer schreibt, worum geht es (schema.org)
     if re.match(r'content/(wandern|gravel)/touren/', f):
         d = html.unescape(re.search(r'<meta name="description"\s+content="([^"]*)"', h).group(1)); u = re.search(r'rel="canonical" href="([^"]+)"', h).group(1); t = html.unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', h, re.S).group(1))).strip()

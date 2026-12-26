@@ -5,23 +5,23 @@ import sys
 sys.path.insert(0, 'routing')
 from kern import seite, H2, P
 
-V = '20261224'
+V = '20261226w'
 GRUPPEN = [
     ('winter', '❄️ Winter am Spitzing', [
-        ('lawine', '🏔️ Lawinenlage heute', 'Gefahrenstufe und Lawinenprobleme für unsere Region – direkt vom Lawinenwarndienst Bayern, verständlich aufbereitet.', 'Lagebericht laden'),
+        ('lawine', '🏔️ Lawinenlage heute', 'Gefahrenstufe und Lawinenprobleme für die Region – direkt vom Lawinenwarndienst Bayern, verständlich aufbereitet.', 'Lagebericht laden'),
         ('regenschnee', '🌨️ Regen oder Schnee an der Alm?', 'Schneefallgrenze der nächsten 48 Stunden – abgeglichen mit der gemessenen Temperatur an der Brecherspitz.', 'Prüfen'),
-        ('mond', '🌕 Mondschein-Planer fürs Rodeln', 'An welchen Abenden steht der Mond wirklich über den Bergen der Oberen Firstalm? Gerechnet mit unserem eigenen Horizont.', 'Abende berechnen')]),
+        ('mond', '🌕 Mondschein-Planer fürs Rodeln', 'An welchen Abenden steht der Mond wirklich über den Bergen der Oberen Firstalm? Gerechnet mit dem echten Horizont der Alm.', 'Abende berechnen')]),
     ('wetter', '🌦️ Wetter & Messung', [
         ('niederschlag', '🌧️ Fällt gerade was an der Alm?', 'Gemessener Niederschlag der Wetterdienst-Station direkt an der Oberen Firstalm – alle 10 Minuten.', 'Messwerte laden'),
-        ('prognose', '📊 Wie gut war die Prognose?', 'Unsere stündliche Mitschrift: Wettermodell gegen Messung am Spitzingsee – ehrlich, mit allen Abweichungen.', 'Auswertung zeigen'),
+        ('prognose', '📊 Wie gut war die Prognose?', 'Stündliche Mitschrift: Wettermodell gegen Messung am Spitzingsee – ehrlich, mit allen Abweichungen.', 'Auswertung zeigen'),
         ('hoehenmesser', '🧭 Höhenmesser einstellen', 'Aktueller Luftdruck vom Deutschen Wetterdienst – und warum dein Höhenmesser bei Wetterumschwung danebenliegt.', 'Luftdruck laden'),
-        ('fernsicht', '🔭 Fernsicht heute', 'Gemessene Sichtweite – und welche Gipfel aus unserem Panorama damit in Reichweite liegen.', 'Sicht laden')]),
+        ('fernsicht', '🔭 Fernsicht heute', 'Gemessene Sichtweite – und welche Gipfel aus dem Panorama damit in Reichweite liegen.', 'Sicht laden')]),
     ('unterwegs', '🥾 Unterwegs', [
         ('gewitter', '⚡ Wie weit ist das Gewitter?', 'Sekunden zwischen Blitz und Donner zählen – Entfernung und was jetzt zu tun ist.', 'Öffnen'),
         ('uv', '😎 Sonnenbrand-Gefahr', 'UV-Index der nächsten Tage an der Alm, eingeordnet nach den Stufen der Weltgesundheitsorganisation.', 'UV-Index laden'),
         ('proviant', '🥤 Trinken & Essen für die Tour', 'Wie viel Flüssigkeit und Energie eine Tour braucht – nach Gewicht, Gehzeit und Temperatur.', 'Öffnen'),
         ('kompass', '🧲 Kompass-Abweichung', 'Wie weit die Kompassnadel am Spitzing von geografisch Nord abweicht – nach dem aktuellen Weltmagnetfeld-Modell.', 'Öffnen'),
-        ('gpx', '📈 Eigene GPX vergleichen', 'Deine Aufzeichnung neben eine unserer Touren legen: Länge, Höhenmeter, Profil. Die Datei bleibt auf deinem Gerät.', 'Öffnen')]),
+        ('gpx', '📈 Eigene GPX vergleichen', 'Deine Aufzeichnung neben eine Tour von hier legen: Länge, Höhenmeter, Profil. Die Datei bleibt auf deinem Gerät.', 'Öffnen')]),
     ('see-himmel', '🌊 See & Himmel', [
         ('seetemp', '🏊 Wassertemperatur Schliersee', 'Gemessene Wassertemperatur des Schliersees, alle 15 Minuten aktualisiert.', 'Temperatur laden'),
         ('iss', '🛰️ ISS über der Alm', 'Wann die Internationale Raumstation in den nächsten Tagen sichtbar über die Obere Firstalm zieht.', 'Überflüge berechnen')]),
@@ -38,7 +38,7 @@ JS = ('<script src="/js/wz/_basis.js?v=' + V + '"></script><script>document.quer
       'var n=b.getAttribute("data-wz"),o=b.parentNode.querySelector(".wz-o");b.disabled=true;b.textContent="lädt …";'
       'WZ.skript("/js/wz/"+n+".js?v=' + V + '").then(function(){b.style.display="none";WZ[n](o);}).catch(function(){b.disabled=false;b.textContent="Nochmal versuchen";});});});'
       'if(location.hash){var k=document.querySelector(location.hash+" .wz-b");if(k)k.click();}</script>')
-body = CSS + P('Rechner und Live-Daten rund um die Obere Firstalm. Messwerte haben bei uns Vorrang vor Modellen – und unter jedem Werkzeug steht, woher die Zahlen kommen und wie gerechnet wird. '
+body = CSS + P('Rechner und Live-Daten rund um die Obere Firstalm. Messwerte haben Vorrang vor Modellen – und unter jedem Werkzeug steht, woher die Zahlen kommen und wie gerechnet wird. '
                'Jedes Werkzeug lädt erst, wenn du es öffnest.')
 for gid, gname, tools in GRUPPEN:
     body += H2(gid, gname) + '<div class="wz-g">' + ''.join(karte(*t) for t in tools) + '</div>'

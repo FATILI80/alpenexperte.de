@@ -87,7 +87,7 @@ def satlinie(pfad='data/wald_ndvi.json'):
     s.append('</svg>')
     leg = ''.join(f'<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px;"><span style="width:14px;height:4px;border-radius:2px;background:{SAT_FARBEN.get(r["id"])};display:inline-block;"></span>{r["name"]}</span>' for r in reihen)
     return ('<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:14px 0;">'
-            '<h3 style="margin:0 0 4px;color:#14532d;font-size:1.05rem;">🛰️ Wie grün ist unser Wald im Sommer? Blick vom Satelliten</h3>'
+            '<h3 style="margin:0 0 4px;color:#14532d;font-size:1.05rem;">🛰️ Wie grün ist der Bergwald im Sommer? Blick vom Satelliten</h3>'
             '<p style="margin:0 0 8px;font-size:.9rem;color:#374151;">Grünwert (NDVI) der Waldflächen im Hochsommer, je Jahr. Höher = dichter und grüner belaubt. Die Achse beginnt bei 0,70, damit kleine Schwankungen nicht größer wirken, als sie sind. Tippe auf einen Punkt für den Wert.</p>'
             f'<div style="font-size:.85rem;color:#1f2933;margin:0 0 6px;">{leg}</div>' + ''.join(s)
             + f'<p style="margin:6px 0 0;font-size:.8rem;color:#4b5563;">{d["hinweis"]}</p></div>')

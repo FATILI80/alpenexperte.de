@@ -23,11 +23,11 @@ SEITEN = {
 }
 # Persönliche Ausrüstung (nur was Fatih selbst angegeben hat, Stand 1.12.2026)
 ERFAHRUNG = {
- 'content/ausruestung/index.html': ('before', r'<h2 id="rucksack"', 'Was ich selbst trage',
-   'Meine komplette Bergausrüstung ist von <strong>adidas Terrex</strong> – Schuhe, Jacken, Hosen. Bei Schuhen ist für mich eine <strong>Gore-Tex-Membran</strong> Pflicht. Auf der Alm sehe ich bei Gästen Terrex am häufigsten, dazu oft <strong>Patagonia</strong>. Das ist persönliche Erfahrung, kein Test: Welcher Schuh passt, entscheidet dein Fuß – anprobieren, am besten nachmittags und mit Wandersocken.',
+ 'content/ausruestung/index.html': ('before', r'<h2 id="rucksack"', 'Aus der Praxis an der Alm',
+   'Im Alltag bewährt: <strong>adidas Terrex</strong> – Schuhe, Jacken, Hosen. Bei Schuhen lohnt eine <strong>Gore-Tex-Membran</strong>. Bei den Gästen der Alm ist Terrex am häufigsten zu sehen, dazu oft <strong>Patagonia</strong>. Das ist persönliche Erfahrung, kein Test: Welcher Schuh passt, entscheidet dein Fuß – anprobieren, am besten nachmittags und mit Wandersocken.',
    [('Terrex Wanderschuhe Gore-Tex','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Jacken','adidas Terrex Jacke'),('Terrex Hosen','adidas Terrex Wanderhose'),('Patagonia','Patagonia Outdoor Jacke')]),
- 'content/layering/index.html': ('before', r'<h2 id="quellen"', 'Meine Schichten',
-   'Alle drei Schichten – Funktionsshirt, Fleece bzw. Isolationsjacke und Hardshell – trage ich von <strong>adidas Terrex</strong>. Bei den Gästen auf der Alm sehe ich außerdem oft <strong>Patagonia</strong>. Entscheidend ist nicht die Marke, sondern dass die Schichten zusammen funktionieren.',
+ 'content/layering/index.html': ('before', r'<h2 id="quellen"', 'Aus der Praxis an der Alm',
+   'Alle drei Schichten – Funktionsshirt, Fleece bzw. Isolationsjacke und Hardshell – haben sich hier von <strong>adidas Terrex</strong> bewährt. Bei den Gästen auf der Alm ist außerdem oft <strong>Patagonia</strong> zu sehen. Entscheidend ist nicht die Marke, sondern dass die Schichten zusammen funktionieren.',
    [('Terrex Funktionsshirt','adidas Terrex Funktionsshirt'),('Terrex Fleece','adidas Terrex Fleecejacke'),('Terrex Hardshell Gore-Tex','adidas Terrex Gore-Tex Jacke'),('Patagonia','Patagonia Fleece Jacke')]),
  'content/wandern/index.html': ('after', r'<!--ERF-ANKER-->', 'Womit ich unterwegs bin',
    'Auf all diesen Touren trage ich <strong>adidas Terrex</strong>, die Schuhe immer mit <strong>Gore-Tex</strong>. Bei Gästen sehe ich Terrex am häufigsten, dazu oft <strong>Patagonia</strong>.',
@@ -39,10 +39,10 @@ ERFAHRUNG = {
    'Im Winter trage ich <strong>adidas Terrex</strong> von Kopf bis Fuß, die Schuhe mit <strong>Gore-Tex</strong>. Bei <strong>Grödeln</strong> und <strong>Stirnlampen</strong> habe ich dagegen keine Lieblingsmarke und wechsle ständig: Die Grödel müssen auf dem vereisten Weg greifen, die Stirnlampe muss den Weg ausleuchten – mehr braucht es auf dem Weg zur Alm nicht. Für Skitouren und steiles Gelände gelten strengere Anforderungen.',
    [('Terrex Winterschuhe Gore-Tex','adidas Terrex Winterschuhe Gore-Tex'),('Terrex Winterjacke','adidas Terrex Winterjacke'),('Grödel','Grödel Schuhspikes'),('Stirnlampe','Stirnlampe')]),
  'content/winter/schneeschuh/index.html': ('before', r'</main>', 'Aus der Praxis an der Firstalm',
-   'Im Schnee trage ich <strong>adidas Terrex</strong> mit <strong>Gore-Tex</strong>-Schuhen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus.',
+   'Im Schnee bewährt: <strong>adidas Terrex</strong> mit <strong>Gore-Tex</strong>-Schuhen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus.',
    [('Terrex Winterschuhe Gore-Tex','adidas Terrex Winterschuhe Gore-Tex'),('Grödel','Grödel Schuhspikes')]),
- 'packlisten.html': ('before', r'<h2[^>]*>[^<]*Quellen', 'Aus meiner eigenen Ausrüstung',
-   'Kleidung und Schuhe: komplett <strong>adidas Terrex</strong>, Schuhe immer mit Gore-Tex. Gravel: 40-mm-Reifen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus. Bei Gästen auf der Alm sehe ich neben Terrex oft Patagonia.',
+ 'packlisten.html': ('before', r'<h2[^>]*>[^<]*Quellen', 'Aus der Praxis an der Alm',
+   'Kleidung und Schuhe: komplett <strong>adidas Terrex</strong>, Schuhe immer mit Gore-Tex. Gravel: 40-mm-Reifen. Grödel und Stirnlampe: keine feste Marke – Hauptsache, sie greifen bzw. leuchten den Weg aus. Bei Gästen auf der Alm ist neben Terrex oft Patagonia zu sehen.',
    [('Terrex Gore-Tex Schuhe','adidas Terrex Gore-Tex Wanderschuhe'),('Terrex Bekleidung','adidas Terrex Outdoor Bekleidung'),('Gravel-Reifen 40 mm','Gravel Reifen 40 mm'),('Patagonia','Patagonia Outdoor')]),
 }
 def erf_box(titel, text, links):
@@ -56,7 +56,7 @@ def box(titel, links):
             f'<div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;"><span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.72rem;font-weight:700;">Anzeige</span><strong style="color:#14532d;">🛒 {titel}</strong></div>'
             '<div style="display:flex;flex-wrap:wrap;gap:8px;">'
             + ''.join(f'<a href="{AMZ(q)}" target="_blank" rel="sponsored noopener" style="display:inline-block;padding:7px 12px;border-radius:999px;background:#fff;border:1px solid #f59e0b;color:#92400e;font-weight:600;font-size:.9rem;text-decoration:none;">{t} →</a>' for t,q in links)
-            + '</div><p style="font-size:.8rem;color:#4b5563;margin:8px 0 0;">Partnerlinks zu einer Amazon-Suche – keine bestimmte Marke. Kaufst du darüber, erhalten wir eine Provision; der Preis ändert sich nicht. <a href="/packlisten.html">Zu den Packlisten</a></p></aside><!--/AFF-->')
+            + '</div><p style="font-size:.8rem;color:#4b5563;margin:8px 0 0;">Partnerlinks zu einer Amazon-Suche – keine bestimmte Marke. Kaufst du darüber, erhält alpenexperte.de eine Provision; der Preis ändert sich nicht. <a href="/packlisten.html">Zu den Packlisten</a></p></aside><!--/AFF-->')
 def main():
     for rel,(titel,links) in SEITEN.items():
         p=os.path.join(ROOT,rel); s=open(p,encoding='utf-8').read()

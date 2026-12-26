@@ -35,13 +35,13 @@ b.append(GRID([
  CARD('leonhardi-fischhausen', 'Leonhardifahrt nach Fischhausen', 'Schliersee · St. Leonhard',
       'Auch am Schliersee gibt es eine Leonhardifahrt: Sie führt von Schliersee zur Wallfahrtskirche St. Leonhard in Fischhausen am Südufer.' + q(*LECH),
       [('Kirche', 'Filial- und Wallfahrtskirche, frühbarock; als Bauzeit werden 1646–1688 bzw. 1651/1668 angegeben' + q(*WV) + q(*GAC)),
-       ('Termin', 'Den genauen Termin veröffentlicht die Pfarrei bzw. der Markt Schliersee – eine verlässliche Online-Quelle haben wir nicht gefunden')], icon='⛪'),
+       ('Termin', 'Den genauen Termin veröffentlicht die Pfarrei bzw. der Markt Schliersee – eine verlässliche Online-Quelle wurde nicht gefunden')], icon='⛪'),
  CARD('kirchtag', 'Alt-Schlierseer Kirchtag', 'Anfang August · Schliersee',
       'Die Trachtengruppe „Die Historischen“ fährt mit Plätten und Ruderbooten von Fischhausen nach Schliersee; am 2. August 2026 war es die 40. Überfahrt.' + q(*MERK),
       [('Schliersee-Kalender', 'Kirchtag, Fronleichnamsprozession und Leonhardifahrt gelten als feste Termine im Schlierseer Jahr' + q(*LECH))], icon='🚣'),
  CARD('almabtrieb', 'Almabtrieb', 'September/Oktober',
       'In Oberbayern liegen die Almabtriebe meist zwischen Anfang September und Mitte Oktober.' + q(*SOB) + ' Den schönsten Schmuck bekommt die Leitkuh. Hat es im Sommer auf der Alm oder in der Familie ein Unglück gegeben, bleibt der Schmuck weg.' + q(*BGL),
-      [('Hier am Spitzing', 'Feste Almabtriebs-Feste mit Programm wie im Allgäu oder Berchtesgaden sind uns für den Spitzingsee nicht bekannt – die Almen treiben je nach Wetter ab')], icon='🐄'),
+      [('Hier am Spitzing', 'Feste Almabtriebs-Feste mit Programm wie im Allgäu oder Berchtesgaden sind für den Spitzingsee nicht bekannt – die Almen treiben je nach Wetter ab')], icon='🐄'),
 ]))
 
 b.append(H2('tracht', '👗 Tracht', 'Der Landkreis Miesbach ist die Wiege der Trachtenbewegung.'))
@@ -62,18 +62,18 @@ b.append(GRID([
       [('Sammelfahrten', 'Von seiner Wohnung in Bad Kreuth aus zog er in den 1920er Jahren durchs südliche Oberbayern und schrieb Lieder bei Hunderten Sängerinnen und Sängern auf' + q(*EBES)),
        ('Preissingen', 'Er organisierte ein Preissingen in Rottach-Egern – die Quellen nennen 1929 (Gasthaus Überfahrt) bzw. 1930' + q(*KPW) + q(*WUE))], icon='🎶'),
  CARD('bauerntheater', 'Schlierseer Bauerntheater', 'seit 1892',
-      'Eine der ältesten Volksbühnen Bayerns – Gründung und Geschichte stehen mit Quellen auf unserer <a href="/content/regional/index.html#schliersee">Region-Seite</a>.', [], icon='🎭'),
+      'Eine der ältesten Volksbühnen Bayerns – Gründung und Geschichte stehen mit Quellen auf der <a href="/content/regional/index.html#schliersee">Region-Seite</a>.', [], icon='🎭'),
 ]))
 
 b.append(H2('alm', '🧀 Auf der Alm', 'Almkultur heißt hier vor allem: Brotzeit, Milch und Käse dort, wo das Vieh im Sommer steht.'))
 b.append(FIG('valepper-almen-cc.jpg', 'Die Valepper Almen südlich vom Spitzingsee', 'Die Valepper Almen südlich vom Spitzingsee. Foto: Strubbl, CC BY-SA 4.0, Wikimedia Commons.'))
-b.append(P('Welche Almen rund um den Spitzingsee bewirtschaftet sind, was es dort gibt und wann sie offen haben, steht im <a href="/huetten.html">Hüttenführer</a> – jede Alm mit Quelle. Wie die Almwirtschaft selbst funktioniert, behandeln wir in der Kategorie <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.'))
+b.append(P('Welche Almen rund um den Spitzingsee bewirtschaftet sind, was es dort gibt und wann sie offen haben, steht im <a href="/huetten.html">Hüttenführer</a> – jede Alm mit Quelle. Wie die Almwirtschaft selbst funktioniert, steht in der Kategorie <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.'))
 b.append(BOX('<strong>Von der Oberen Firstalm aus:</strong> Die <a href="/huetten.html#ankelalm">Ankelalm</a> (1.311 m) im Kessel unter dem Brecherspitz ist eine der kleinen Brotzeitalmen, die im Sommer Käse und Milch von der eigenen Alm anbieten.'))
 b.append(q.liste())
 
 seite('content/almkultur/index.html', 'Almkultur & Brauchtum am Schliersee und Tegernsee',
       '🎺 Almkultur & Brauchtum',
-      'Leonhardifahrten, Kirchtag, Tracht und Volksmusik rund um Schliersee, Tegernsee und Leitzachtal – nur was wir belegen können, mit Quellen.',
+      'Leonhardifahrten, Kirchtag, Tracht und Volksmusik rund um Schliersee, Tegernsee und Leitzachtal – nur was belegt ist, mit Quellen.',
       FIG('ankelalm-front.jpg', 'Ankel-Alm mit Namensschild 1311 m', 'Ankel-Alm (1.311 m) unter dem Brecherspitz – eigenes Foto.'),
       [('jahreslauf', '📅 Jahreslauf'), ('tracht', '👗 Tracht'), ('musik', '🎻 Volksmusik'), ('alm', '🧀 Auf der Alm'), ('quellen', '📚 Quellen')],
       ''.join(b),

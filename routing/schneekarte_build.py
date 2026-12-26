@@ -96,13 +96,13 @@ S2 = ('Copernicus Sentinel-2 L2A, Szenenklassifikation (SCL) – über Earth Sea
 GLO = ('Copernicus DEM GLO-30 – Höhenmodell (ESA, AWS Open Data)', 'https://registry.opendata.aws/copernicus-dem/')
 _sg, _n = schneegrenze_grafik.grafik()
 b.append(H2('schneegrenze', '📉 Schneegrenze vom Satelliten'))
-b.append(P('Ab welcher Höhe ist es rund um die Alm weiß? Das rechnen wir aus jeder klaren Aufnahme der Sentinel-2-Satelliten aus – '
+b.append(P('Ab welcher Höhe ist es rund um die Alm weiß? Das wird aus jeder klaren Aufnahme der Sentinel-2-Satelliten berechnet – '
            'auf 20 Meter genau, für Brecherspitz, Bodenschneid, Rotwand und den Spitzingsee. Die gestrichelte Linie ist die Höhe der Oberen Firstalm.' + q(*S2)))
 b.append('<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:12px 14px;margin:8px 0 6px;">' + _sg + '</div>')
-b.append(BOX('<strong>So rechnen wir:</strong> Für jede 50-Meter-Höhenstufe zählen wir, welcher Anteil der Flächen als Schnee erkannt wird (Höhen aus dem Copernicus-Höhenmodell).'
+b.append(BOX('<strong>So wird gerechnet:</strong> Für jede 50-Meter-Höhenstufe wird gezählt, welcher Anteil der Flächen als Schnee erkannt wird (Höhen aus dem Copernicus-Höhenmodell).'
              ' Schneegrenze ist die unterste Stufe, ab der alle höheren Stufen zu mindestens der Hälfte weiß sind. Wald zählt nicht mit, weil der Satellit dort nur die Baumkronen sieht – nur Wiesen, Almen, Pisten und Fels.'
              ' Eine Aufnahme zählt nur, wenn mindestens 60 % dieser Flächen frei von Wolken und Schatten sind. Deshalb gibt es bei trübem Wetter oft tagelang keinen neuen Punkt.'
-             f' Bisher {_n} gültige Aufnahmen seit Herbst 2017; wir prüfen jeden Tag, ob eine neue dazukommt.' + q(*GLO)))
+             f' Bisher {_n} gültige Aufnahmen seit Herbst 2017; jeden Tag wird geprüft, ob eine neue dazukommt.' + q(*GLO)))
 b.append(H2('lesen', '🔎 So liest du die Karte'))
 b.append(UL([
     '<b>Gelb bis Rot</b> ist Schnee. Je röter, desto geschlossener die Schneedecke im Bildpunkt.' + q(*GIBS),

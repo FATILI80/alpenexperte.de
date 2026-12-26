@@ -96,26 +96,26 @@ TD = 'padding:7px 8px;border-top:1px solid #e2e8f0;vertical-align:top;'
 def _zeile(*z):
     return '<tr>' + ''.join(f'<td style="{TD}">{x}</td>' for x in z) + '</tr>'
 SAT = [
-    ('<b>Meteosat-12</b> (MTG-I1)<br><small>EUMETSAT</small>', 'Wolken, Nebel und Blitze über Europa, alle 10 Minuten', '<a href="#karte">Satellit live</a> (diese Seite)', 'nur Anzeige, wir speichern nichts'),
+    ('<b>Meteosat-12</b> (MTG-I1)<br><small>EUMETSAT</small>', 'Wolken, Nebel und Blitze über Europa, alle 10 Minuten', '<a href="#karte">Satellit live</a> (diese Seite)', 'nur Anzeige, nichts wird gespeichert'),
     ('<b>NOAA-20</b> und <b>Aqua</b><br><small>NOAA / NASA</small>', 'Schneebedeckung, einmal am Tag (Aqua bis 2017, NOAA-20 ab 2018)', '<a href="/content/winter/schneekarte.html">Schneekarte</a>, Vergleich bis 2003', 'nur Anzeige'),
     ('<b>Suomi NPP</b> (bis November 2026), danach <b>NOAA-20</b><br><small>NASA / NOAA</small>', 'nächtliche Helligkeit der Erde („Black Marble“)', '<a href="/content/sternenhimmel/index.html#satellit">Lichtverschmutzung</a> 2012 bis heute', 'Jahreswerte gespeichert, jedes Jahr im März ergänzt'),
     ('<b>Sentinel-2</b> (2A, 2B, 2C)<br><small>ESA / Copernicus</small>', 'Farb- und Infrarotbilder mit 10 bis 20 m Auflösung', '<a href="/content/natur/index.html#waldkrank">Wald von oben</a> (Grünwert seit 2018) und <a href="/content/limnologie/index.html#eis">Eis auf dem Spitzingsee</a> (seit 2016), <a href="/content/winter/schneekarte.html#schneegrenze">Schneegrenze</a>', 'Wald: einmal im Jahr; Seeeis: zweimal pro Woche; Schneegrenze: täglich geprüft, neue Werte bei klarem Himmel'),
     ('<b>Landsat 8</b> und <b>9</b><br><small>NASA / USGS</small>', 'Wärmestrahlung der Oberfläche', '<a href="/content/limnologie/index.html#seetemp">Wassertemperatur von Schliersee und Spitzingsee</a>', 'täglich geprüft, neue Werte bei klarem Himmel'),
     ('<b>Sentinel-1</b> (1C, 1D)<br><small>ESA / Copernicus</small>', 'Radar, sieht durch Wolken und bei Nacht', 'nasser Schnee an den Hängen um die Alm', 'täglich automatisch, <b>noch nicht veröffentlicht</b> (Prüfphase bis zur Schneeschmelze)'),
 ]
-b.append(H2('unsere-satelliten', '📡 Welche Satelliten wir nutzen', 'Daten von elf Satelliten, alle kostenlos zugänglich. Suomi NPP ist seit November 2026 außer Dienst.'))
-b.append(P('Alles, was auf alpenexperte.de vom Satelliten kommt, auf einen Blick: woher die Daten stammen, was wir damit machen und was wir dauerhaft aufzeichnen. '
-           'Die Rohdaten gehören den Betreibern; wir werten sie für die Gegend um die Obere Firstalm aus und nennen bei jeder Grafik die Quelle. Was es sonst noch gibt und was die Daten zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>.'))
+b.append(H2('unsere-satelliten', '📡 Welche Satelliten genutzt werden', 'Daten von elf Satelliten, alle kostenlos zugänglich. Suomi NPP ist seit November 2026 außer Dienst.'))
+b.append(P('Alles, was auf alpenexperte.de vom Satelliten kommt, auf einen Blick: woher die Daten stammen, wofür sie dienen und was dauerhaft aufgezeichnet wird. '
+           'Die Rohdaten gehören den Betreibern; ausgewertet werden sie hier für die Gegend um die Obere Firstalm, die Quelle steht bei jeder Grafik. Was es sonst noch gibt und was die Daten zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>.'))
 b.append('<div style="overflow-x:auto;margin:8px 0 12px;"><table style="width:100%;border-collapse:collapse;font-size:.9rem;background:#fff;border:1px solid #cbd5e1;">'
-         '<thead><tr style="background:#e0f2fe;text-align:left;"><th style="padding:7px 8px;">Satellit</th><th style="padding:7px 8px;">misst</th><th style="padding:7px 8px;">wofür bei uns</th><th style="padding:7px 8px;">aufgezeichnet?</th></tr></thead><tbody>'
+         '<thead><tr style="background:#e0f2fe;text-align:left;"><th style="padding:7px 8px;">Satellit</th><th style="padding:7px 8px;">misst</th><th style="padding:7px 8px;">wofür hier</th><th style="padding:7px 8px;">aufgezeichnet?</th></tr></thead><tbody>'
          + ''.join(_zeile(*z) for z in SAT) + '</tbody></table></div>')
-b.append(P('<b>Dazu die Raumstation ISS:</b> Von ihr nutzen wir keine Messdaten. Aus ihren öffentlichen Bahndaten berechnen wir, wann sie über der Alm zu sehen ist (<a href="/content/sternenhimmel/index.html#ueberfluege">ISS-Überflüge</a>). Genauso rechnen wir die hellsten anderen Satelliten und frisch gestartete Starlink-Ketten.'))
-b.append(H2('aufzeichnungen', '🗂️ Was wir sonst noch aufzeichnen', 'Messwerte vom Boden – die Grundlage, um Modelle und Satelliten zu prüfen.'))
+b.append(P('<b>Dazu die Raumstation ISS:</b> Messdaten von ihr werden nicht genutzt. Aus ihren öffentlichen Bahndaten wird berechnet, wann sie über der Alm zu sehen ist (<a href="/content/sternenhimmel/index.html#ueberfluege">ISS-Überflüge</a>). Genauso berechnet sind die hellsten anderen Satelliten und frisch gestartete Starlink-Ketten.'))
+b.append(H2('aufzeichnungen', '🗂️ Was sonst noch aufgezeichnet wird', 'Messwerte vom Boden – die Grundlage, um Modelle und Satelliten zu prüfen.'))
 b.append(UL([
     '<b>Stündlich:</b> Schnee, Temperatur und Wind der Messstationen Brecherspitz und Spitzingsee (Bayerisches Landesamt für Umwelt) neben der Wettermodell-Vorhersage; Niederschlag der DWD-Station an der Oberen Firstalm neben der DWD-Vorhersage; Temperatur unten am See und oben am Gipfel, um Inversionen zu erkennen.',
-    '<b>Täglich:</b> Lawinengefahrenstufe unserer Region und die Sonnenscheindauer laut Wettermodell, dazu Schneehöhe, Wasser im Schnee und Saharastaub laut Modellen des Deutschen Wetterdienstes.',
+    '<b>Täglich:</b> Lawinengefahrenstufe der Region und die Sonnenscheindauer laut Wettermodell, dazu Schneehöhe, Wasser im Schnee und Saharastaub laut Modellen des Deutschen Wetterdienstes.',
     '<b>Von Hand:</b> eigene Beobachtungen an der Alm – Nebel, Neuschnee, Zustand der Rodelbahn.',
-    'Wozu das alles? Wir wollen wissen, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erste Zwischenstände zur Vorhersage stehen schon auf der Seite. Ein Urteil fällen wir erst nach einem ganzen Winter. Welche Fragen wir prüfen und wo du die Daten laden kannst, steht auf der <a href="/content/methodik/index.html">Methodenseite</a>.',
+    'Wozu das alles? Die Frage ist, wie gut Vorhersagen und Satelliten hier oben wirklich treffen. Erste Zwischenstände zur Vorhersage stehen schon auf der Seite. Ein Urteil gibt es erst nach einem ganzen Winter. Welche Fragen geprüft werden und wo du die Daten laden kannst, steht auf der <a href="/content/methodik/index.html">Methodenseite</a>.',
 ]))
 b.append(H2('lesen', '🔎 So nutzt du die Bilder'))
 b.append(UL([
@@ -127,13 +127,13 @@ b.append(UL([
 b.append(H2('wie', '🔬 Woher die Bilder kommen'))
 b.append(P('Die Bilder kommen von Meteosat der dritten Generation (MTG), dem neuen europäischen Wettersatelliten. Sein Kamera-Instrument liefert für Europa alle 10 Minuten ein Bild, '
            'sein Lightning Imager erfasst Blitze.' + q(*MTG) + q(*LI) + q(*M12)
-           + ' Wir zeigen die frei zugänglichen Bilder aus dem Kartendienst von EUMETSAT, ohne sie zu verändern.' + q(*EV)))
+           + ' Zu sehen sind die frei zugänglichen Bilder aus dem Kartendienst von EUMETSAT, unverändert.' + q(*EV)))
 b.append(H2('grenzen', '⚠️ Was die Bilder nicht können'))
 b.append(UL([
     'Ein Bildpunkt ist über den Alpen etwa 2 bis 3 km groß. Einzelne Hänge siehst du nicht, wohl aber, ob das Tal im Nebel liegt.',
     'Nachts zeigt „Wolken“ ein Wärmebild: Hohe Wolken sind weißlich, tiefe Wolken und Nebel bläulich. Die gelben Lichter der Städte sind eine feste Karte, kein Livebild.' + q(*GC) + ' Dünner Nebel fällt darin leicht durch, besser siehst du ihn in der Nebel-Ansicht.',
     'Die Blitz-Ebene ist keine Unwetterwarnung. Amtliche Warnungen gibt der <a href="https://www.dwd.de/warnungen" target="_blank" rel="noopener">Deutsche Wetterdienst</a> heraus.',
-    'Das neueste Bild ist bei uns 30 bis 40 Minuten alt, denn so lange brauchen Aufnahme und Aufbereitung. Das gilt auch für die Blitze.',
+    'Das neueste Bild ist hier 30 bis 40 Minuten alt, denn so lange brauchen Aufnahme und Aufbereitung. Das gilt auch für die Blitze.',
 ]))
 b.append(H2('weiter', '🔗 Weiter'))
 b.append(UL(['<a href="/wetter-webcams.html">Wetter, Webcams & Lawinenlage</a>',
@@ -144,7 +144,7 @@ b.append(q.liste())
 seite('content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über Spitzingsee und Alpen',
       '🛰️ Satellit live: Wolken, Nebel, Blitze',
       'Das aktuelle Meteosat-Bild der Alpen alle 10 Minuten: Liegt Nebel im Tal und oben scheint die Sonne? Ziehen Gewitter heran? Mit Rückblick auf die letzten drei Stunden.',
-      '', [('karte', 'Karte'), ('unsere-satelliten', 'Unsere Satelliten'), ('aufzeichnungen', 'Aufzeichnungen'), ('lesen', 'Nutzen'), ('wie', 'Woher'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
+      '', [('karte', 'Karte'), ('unsere-satelliten', 'Die Satelliten'), ('aufzeichnungen', 'Aufzeichnungen'), ('lesen', 'Nutzen'), ('wie', 'Woher'), ('grenzen', 'Grenzen'), ('quellen', 'Quellen')],
       ''.join(b),
       'Live-Satellitenbild (Meteosat, alle 10 Minuten) für Spitzingsee, Schliersee und Tegernsee: Wolken, Nebel und Blitze, mit Rückblick auf drei Stunden. Daten: EUMETSAT.',
       '<a href="/wetter-webcams.html">Wetter</a> › Satellit live',

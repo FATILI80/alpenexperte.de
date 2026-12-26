@@ -33,14 +33,14 @@ for z in open('BILDNACHWEIS.md', encoding='utf-8'):
         q = E_(quelle)
     zeilen.append([E_(bild), q, lt])
 
-body = (P('Viele Fotos auf alpenexperte.de habe ich selbst aufgenommen. Die Nachthimmel-Fotos auf der Sternenseite stammen von Aysel Özhan. '
+body = (P('Viele Fotos auf alpenexperte.de sind eigene Aufnahmen. Die Nachthimmel-Fotos auf der Sternenseite stammen von Aysel Özhan. '
           'Einige Bilder stammen von Wikimedia Commons und stehen unter freien Lizenzen; hier stehen Urheber und Lizenz. '
           'Grafiken wie Logo und Icons sind teils mit KI erstellt.')
         + H2('fremdbilder', '📷 Alle Bilder dieser Website', 'Dateiname, Quelle bzw. Urheber und Lizenz.')
         + TAB(['Datei', 'Quelle / Urheber', 'Lizenz'], zeilen)
         + P('<small>Bilder mit CC-BY-SA-Lizenz wurden für diese Website zugeschnitten, verkleinert und ins WebP-Format umgewandelt. Diese bearbeiteten Fassungen stehen unter derselben Lizenz wie das Original. '
-            'Alle Bilder werden von unserem eigenen Server ausgeliefert; beim Ansehen werden keine Daten an Wikimedia übertragen. '
-            'Du hast ein Bild entdeckt, das hier fehlt oder falsch zugeordnet ist? Schreib mir an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.</small>'))
+            'Alle Bilder werden vom eigenen Server ausgeliefert; beim Ansehen werden keine Daten an Wikimedia übertragen. '
+            'Du hast ein Bild entdeckt, das hier fehlt oder falsch zugeordnet ist? Schreib an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.</small>'))
 
 seite('bildnachweis.html', 'Bildnachweis – Fotos, Urheber und Lizenzen', '📷 Bildnachweis',
       'Woher die Fotos auf alpenexperte.de stammen: eigene Aufnahmen, Bilder von Wikimedia Commons mit Urheber und Lizenz.',

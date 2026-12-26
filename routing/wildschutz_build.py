@@ -41,7 +41,7 @@ b.append('<button type="button" id="sg-laden" style="padding:10px 16px;border:0;
          '<div id="sg-karte" style="display:none;height:460px;border-radius:12px;border:1px solid #cbd5e1;margin:8px 0 18px;"></div>'
          '<script src="/js/schutzgebiete-karte.js?v=20261211" defer></script>')
 b.append(H2('neu', '📝 Neue Verordnung in Arbeit', 'Stand: Entwurf, noch nicht beschlossen.'))
-b.append(P(f'Das Landratsamt Miesbach arbeitet an einer neuen Verordnung.{SEK} Laut DAV sieht der Entwurf vor, die Wildschutzgebiete im Spitzingseegebiet zu erweitern; im Raum steht eine Sperrung des gesamten Aurachtals für den Wintersport, die Verordnung soll 15 Jahre gelten. Der DAV unterstützt den Birkhuhnschutz, hält die Sperrung des Aurachtals aber für unverhältnismäßig und kritisiert, dass im selben Tal eine Almerschließungsstraße geplant ist.{PM} Wir aktualisieren diese Seite, sobald die neue Verordnung gilt.'))
+b.append(P(f'Das Landratsamt Miesbach arbeitet an einer neuen Verordnung.{SEK} Laut DAV sieht der Entwurf vor, die Wildschutzgebiete im Spitzingseegebiet zu erweitern; im Raum steht eine Sperrung des gesamten Aurachtals für den Wintersport, die Verordnung soll 15 Jahre gelten. Der DAV unterstützt den Birkhuhnschutz, hält die Sperrung des Aurachtals aber für unverhältnismäßig und kritisiert, dass im selben Tal eine Almerschließungsstraße geplant ist.{PM} Diese Seite wird aktualisiert, sobald die neue Verordnung gilt.'))
 
 b.append(H2('planen', '🧭 So planst du deine Wintertour', 'Regeln mit Quelle, dazu zwei eigene Hinweise.'))
 b.append(UL([

@@ -77,7 +77,7 @@ seite("ley-lines-kraftorte", 1, "Kraftorte, Ley-Lines und Magnetfeld: Was davon 
 
 <h2>Kann der Mensch das spüren?</h2>
 <p>Ein Team um Connie Wang und Joseph Kirschvink (Caltech) hat 2019 im Fachjournal <em>eNeuro</em> gezeigt, dass das Gehirn messbar reagiert, wenn ein Magnetfeld in Erdstärke im Labor gedreht wird: Die Alpha-Wellen im EEG wurden schwächer. Das war eine Reaktion auf <em>Richtungsänderungen</em> des ganzen Feldes, keine bewusste Wahrnehmung. Die Autoren betonen selbst, dass die meisten Menschen geomagnetische Reize im Alltag nicht bewusst wahrnehmen.</p>
-<div class="merke"><strong>Einordnung:</strong> Die frühere Behauptung auf dieser Seite, magnetische Anomalien im Nanotesla-Bereich markierten „exakt“ alte Kultplätze und wirkten auf das vegetative Nervensystem, ist durch keine Quelle belegt. Wir haben sie gestrichen.</div>
+<div class="merke"><strong>Einordnung:</strong> Die frühere Behauptung auf dieser Seite, magnetische Anomalien im Nanotesla-Bereich markierten „exakt“ alte Kultplätze und wirkten auf das vegetative Nervensystem, ist durch keine Quelle belegt. Sie sind gestrichen.</div>
 
 <h2>Warum ein Ort trotzdem Kraft geben kann</h2>
 <p>Dass Menschen an Pässen, Gipfeln oder Quellen zur Ruhe kommen, braucht keine Magnetlinie. Weite Aussicht, Stille, Bewegung und Wald wirken messbar auf Stresswerte – mehr dazu in Teil 2 (Herz und Atmung) und Teil 5 (Waldbaden). Kult- und Wallfahrtsorte entstanden zudem oft an auffälligen Landmarken, Wegkreuzungen und Quellen – praktische Gründe, keine unsichtbaren Felder.</p>
@@ -106,7 +106,7 @@ seite("vagustonus-hrv", 2, "Herz, Atem, Nerven: Was Wandern mit der HRV macht",
 
 <h2>Natur und Stresswerte</h2>
 <p>In einer japanischen Versuchsreihe mit 420 Personen in 35 Wäldern zeigten Menschen, die in der Natur saßen, im Vergleich zur Stadt-Kontrollgruppe 12,4 % niedrigere Cortisolwerte, 7,0 % weniger Aktivität des Sympathikus, 1,4 % niedrigeren systolischen Blutdruck und 5,8 % niedrigeren Puls.</p>
-<div class="merke"><strong>Einordnung:</strong> Die frühere Behauptung, der Cortisolspiegel sinke „nach exakt 40 bis 45 Minuten drastisch“, haben wir gestrichen – dafür gibt es keinen Beleg. Auch „Goldstandard für Stressresistenz“ war übertrieben: HRV ist ein nützlicher Marker, aber stark abhängig von Alter, Schlaf, Messzeitpunkt und Gerät.</div>
+<div class="merke"><strong>Einordnung:</strong> Die frühere Behauptung, der Cortisolspiegel sinke „nach exakt 40 bis 45 Minuten drastisch“, ist gestrichen – dafür gibt es keinen Beleg. Auch „Goldstandard für Stressresistenz“ war übertrieben: HRV ist ein nützlicher Marker, aber stark abhängig von Alter, Schlaf, Messzeitpunkt und Gerät.</div>
 
 <div class="firstalm"><strong>Firstalm-Praxis:</strong> Auf dem flachen Stück zwischen Oberer und Unterer Firstalm lässt sich die langsame Atmung gut ausprobieren. Spätestens am Gegenanstieg übernimmt dein Körper wieder das Kommando.</div>
 """,
@@ -130,7 +130,7 @@ seite("topografie-klimawandel", 3, "Bröckelnde Riesen: Klimawandel in den Alpen
 
 <h2>Schnee und Steinschlag</h2>
 <p>Seit 1950 ist die Schneefallgrenze in den Alpen um mehr als 100 m gestiegen. Tauender Permafrost und schwindendes Eis führen laut DAV zu Steinschlag, Bergstürzen und Überschwemmungen. Manche Anstiege müssen deshalb neu angelegt oder während der Saison umverlegt werden – etwa der Normalweg auf den Großglockner von der Hochalpenstraße aus.</p>
-<div class="merke"><strong>Einordnung:</strong> Frühere Angaben auf dieser Seite („Nullgradgrenze in 40 Jahren über 300 m höher“, „DAV-Stützpunkte brauchen metertiefe Mikropfähle“) konnten wir nicht belegen. Sie sind gestrichen und durch belegte Zahlen ersetzt.</div>
+<div class="merke"><strong>Einordnung:</strong> Frühere Angaben auf dieser Seite („Nullgradgrenze in 40 Jahren über 300 m höher“, „DAV-Stützpunkte brauchen metertiefe Mikropfähle“) ließen sich nicht belegen. Sie sind gestrichen und durch belegte Zahlen ersetzt.</div>
 
 <div class="firstalm"><strong>Firstalm-Praxis:</strong> Am Spitzing gibt es keinen Gletscher und kaum Permafrost – und bei der Schneelage zeigen die 20 Messwinter am Spitzingsee bisher keinen klaren Trend, nur sehr starke Schwankungen (siehe <a href="/content/klima/index.html#langzeit-schnee">Wetter</a>). Wer im Spätherbst auf die Rotwand steigt, sollte trotzdem mit Steinschlag in den Rinnen rechnen.</div>
 """,
@@ -150,7 +150,7 @@ seite("solo-transalp", 4, "Allein über die Alpen: Kopf, Kohlenhydrate und Ersch
 """
 <h2>Ist Erschöpfung nur Kopfsache?</h2>
 <p>Der südafrikanische Sportwissenschaftler Tim Noakes hat das „Central Governor“-Modell geprägt: Das Gehirn bremse die Leistung vorausschauend, um den Körper vor Schaden zu schützen. Das Modell ist populär, aber umstritten. Ein Übersichtsartikel im <em>British Journal of Sports Medicine</em> (Weir et al. 2006) hält dagegen, dass viele periphere Faktoren in den Muskeln die Kraft begrenzen. Am besten passe ein Modell, in dem zentrale und periphere Ermüdung je nach Belastung unterschiedlich stark beitragen. Der kanadische Physiologe Roy Shephard fragte 2009 sogar, ob es Zeit sei, den „Central Governor“ in Rente zu schicken.</p>
-<div class="merke"><strong>Einordnung:</strong> Die frühere Aussage „Die Central Governor Theory beweist …“ war falsch. Das Modell ist eine Hypothese und kein Beweis. Auch die „200-km-Reportage“ war kein belegter Erfahrungsbericht – wir haben die Seite deshalb zu einem Sachartikel umgebaut.</div>
+<div class="merke"><strong>Einordnung:</strong> Die frühere Aussage „Die Central Governor Theory beweist …“ war falsch. Das Modell ist eine Hypothese und kein Beweis. Auch die „200-km-Reportage“ war kein belegter Erfahrungsbericht – die Seite ist deshalb jetzt ein Sachartikel.</div>
 
 <h2>Energie: Wie viel Kohlenhydrate pro Stunde?</h2>
 <p>Laut Asker Jeukendrup kann der Körper aus einer einzelnen Zuckerquelle (z. B. Glukose) bis etwa 60 g Kohlenhydrate pro Stunde verwerten; das ist die Empfehlung für Belastungen von 2–3 Stunden. Für Ultra-Ausdauer liegt die Empfehlung bei etwa 90 g pro Stunde. Bei 60–90 g pro Stunde sind Mischungen aus Glukose und Fruktose besser, weil sie schneller aufgenommen werden.</p>
@@ -166,7 +166,7 @@ seite("solo-transalp", 4, "Allein über die Alpen: Kopf, Kohlenhydrate und Ersch
 "Salomon Adv Skin 12", "Leichter Laufrucksack für lange Tage mit Verpflegung griffbereit.", AMZ.format("Salomon+Adv+Skin+12+Rucksack"))
 
 # ---------------------------------------------------------------- 5
-seite("shinrin-yoku", 5, "Waldbaden: Was Studien über den Wald und unsere Abwehr sagen",
+seite("shinrin-yoku", 5, "Waldbaden: Was Studien über den Wald und die Abwehrkräfte sagen",
 "Shinrin-Yoku zwischen Hype und Messdaten – Killerzellen, Cortisol und die Grenzen der Studien.",
 """
 <h2>Was ist Shinrin-Yoku?</h2>

@@ -71,7 +71,7 @@ function wahl(wx){var g=GR[st.zeit],L=[],gruende=[];
   L=L.slice(0,3).map(function(t){return{t:t.t,url:t.url,m:t.info,w:''}});
  }
  if(gew)gruende.push('⛈️ Laut Modell sind heute Gewitter möglich: früh los, Gipfel und Grate meiden, rechtzeitig zurück.');
- if(sturm)gruende.push('🌬️ Böen bis '+Math.round(wx.boe)+' km/h im Modell: ausgesetzte Grate und hohe Gipfel haben wir weggelassen.');
+ if(sturm)gruende.push('🌬️ Böen bis '+Math.round(wx.boe)+' km/h im Modell: ausgesetzte Grate und hohe Gipfel sind weggelassen.');
  if(nass)gruende.push('🌧️ Viel Niederschlag angesagt: lieber kürzer – und eine Einkehr einplanen (<a href="/huetten.html">Hüttenführer</a>).');
  if(st.z==='winter')gruende.push('❄️ Abseits präparierter Wege vor jeder Tour den <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht</a> lesen. Vom 1.12. bis 14.7. gilt in den Wildschutzgebieten im Rotwandgebiet Betretungsverbot.');
  if(st.hund==='ja')gruende.push(st.z==='winter'?'🐕 Mit Hund: Wild im Winter in Ruhe lassen und den Hund an die Leine nehmen – mehr in der <a href="/content/natur/index.html#waldkrank">Natur</a>.':'🐕 Mit Hund: an Weiden kurz anleinen und Abstand zu Mutterkühen halten – mehr in der <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.');
@@ -81,7 +81,7 @@ function zeig(wx){var r=wahl(wx),o='';
  if(!r.L.length)o+='<div class="hw-k"><h4>Heute passt nichts genau</h4><div class="m">Probier eine andere Zeit – oder geh gemütlich einkehren: <a href="/huetten.html">Hüttenführer</a>.</div></div>';
  r.L.forEach(function(t,i){o+='<div class="hw-k"><h4>'+(i+1)+'. <a data-u="1" hr'+'ef="'+t.url+'">'+esc(t.t)+'</a></h4><div class="m">'+esc(t.m)+'</div>'+(t.w?'<div class="w">'+esc(t.w)+'</div>':'')+'</div>'});
  if(r.g.length)o+='<div class="hw-h">'+r.g.join('<br>')+'</div>';
- o+='<p style="font-size:.85rem;color:#4b5563;">Gehzeiten nach DAV-Formel aus unseren Tourenseiten; Wetter sind Modellwerte, keine Messung. Vor Ort zählt dein eigener Blick.</p>';
+ o+='<p style="font-size:.85rem;color:#4b5563;">Gehzeiten nach DAV-Formel aus den Tourenseiten; Wetter sind Modellwerte, keine Messung. Vor Ort zählt dein eigener Blick.</p>';
  var el=document.getElementById('hw-out');el.innerHTML=o;el.scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('hw-go').addEventListener('click',function(){
  if(!document.getElementById('hw-wetter').checked){zeig(null);return}
@@ -91,9 +91,9 @@ document.getElementById('hw-go').addEventListener('click',function(){
 
 body = (H2('fragen', '🤔 Vier kurze Fragen') + CSS + UI + JS
         + H2('so', 'ℹ️ So entstehen die Vorschläge')
-        + P('Die Vorschläge kommen aus unseren eigenen Seiten: 36 Wanderungen ab der Oberen Firstalm mit Länge, Höhenmetern und Gehzeit nach DAV-Formel, '
-            'dazu im Winter Rodelbahn, Winterwanderungen, Langlauf, Skitouren und das Skigebiet. Mit Kindern zeigen wir nur Touren bis 450 Hm ohne anspruchsvolle Abschnitte. '
-            'Bei Sturm oder Gewitter im Modell lassen wir ausgesetzte Grate und Gipfel ab 1.700 m weg.')
+        + P('Die Vorschläge kommen aus den Seiten von alpenexperte.de: 36 Wanderungen ab der Oberen Firstalm mit Länge, Höhenmetern und Gehzeit nach DAV-Formel, '
+            'dazu im Winter Rodelbahn, Winterwanderungen, Langlauf, Skitouren und das Skigebiet. Mit Kindern erscheinen nur Touren bis 450 Hm ohne anspruchsvolle Abschnitte. '
+            'Bei Sturm oder Gewitter im Modell fallen ausgesetzte Grate und Gipfel ab 1.700 m weg.')
         + P('Das Wetter holt die Seite erst, wenn du auf „Zeig mir Vorschläge“ tippst – aus dem Modell des Deutschen Wetterdienstes, für die Höhe der Alm. Ohne Häkchen wird nichts geladen.'))
 
 seite('content/heute/index.html', 'Was machen wir heute? Tour-Vorschläge ab der Oberen Firstalm', '🤔 Was machen wir heute?',

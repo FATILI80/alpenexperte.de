@@ -81,7 +81,7 @@ Ein doppelt so hoher Beiwert kostet bei gleichem Tempo also rund 20 W mehr – d
 <h2>Schotter ist keine Trommel: Impedanz und Breakpoint</h2>
 <p>Auf rauem Untergrund kommt ein zweiter Verlust dazu, den der Hersteller SILCA <strong>Impedanz</strong> nennt: Ein zu harter Reifen schluckt Unebenheiten nicht mehr, das ganze System aus Rad und Fahrer wird angehoben und durchgeschüttelt – Energie, die im Körper verpufft. SILCA beschreibt den Gesamtverlust als Summe aus Karkassenverlust (Trommelwert) und Impedanz. Daraus ergibt sich ein <strong>Breakpoint-Druck</strong>: Unterhalb davon dominieren die Karkassenverluste, darüber die Impedanz. Je rauer der Untergrund und je schmaler der Reifen, desto niedriger liegt dieser Punkt.</p>
 <p>Die Asymmetrie ist der eigentliche Knaller: In SILCAs Messungen auf neuem Asphalt kostete ein Druck 10 psi (≈ 0,7 bar) <em>unter</em> dem Breakpoint nur etwa 1 W, 10 psi <em>darüber</em> dagegen etwa 9 W.</p>
-<div class="merke"><strong>Merke:</strong> Lieber etwas zu weich als zu hart. Ein konkreter „richtiger“ Druck hängt von Gesamtgewicht, Reifenbreite, Felge und Untergrund ab – deshalb nennen wir hier bewusst keine Pauschalzahl. Rechner wie der von SILCA schätzen den Breakpoint aus diesen Angaben.</div>
+<div class="merke"><strong>Merke:</strong> Lieber etwas zu weich als zu hart. Ein konkreter „richtiger“ Druck hängt von Gesamtgewicht, Reifenbreite, Felge und Untergrund ab – deshalb steht hier bewusst keine Pauschalzahl. Rechner wie der von SILCA schätzen den Breakpoint aus diesen Angaben.</div>
 
 <h2>Schlauch, Latex oder Tubeless?</h2>
 <p>Ein Butylschlauch reibt bei jeder Verformung an der Karkasse und kostet messbar Leistung – besonders bei niedrigem Druck, also genau dort, wo Gravel gefahren wird:</p>

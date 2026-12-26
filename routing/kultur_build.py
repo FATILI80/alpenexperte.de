@@ -66,12 +66,12 @@ WSP = ('Wikipedia – Spitzingsee (alte Namen „Stump See“ und „Stümpfsee�
 GRZ = ('Archivportal-D – Grenzstreitigkeiten zwischen Tirol und Bayern wegen Almen des Klosters Tegernsee (BayHStA)', 'https://www.archivportal-d.de/item/PXEXXMLPIC2CLC65KABHPYBLEFTFERSU')
 b = []
 b.append(H2('vorzeit', '📜 Von der Steinzeit bis zur ersten Landkarte', 'Was man wirklich weiß – mit Fundberichten, Handschriften, Archivakten und der Landtafel von 1568.'))
-b.append(P('Eines vorweg: Der Landkreis Miesbach gilt als archäologisch wenig erforscht' + q(*UWI) + ', und unsere Berge lagen meist am Rand der großen Geschichte. Umso spannender sind die Spuren, die es gibt.'))
+b.append(P('Eines vorweg: Der Landkreis Miesbach gilt als archäologisch wenig erforscht' + q(*UWI) + ', und die Berge am Spitzingsee lagen meist am Rand der großen Geschichte. Umso spannender sind die Spuren, die es gibt.'))
 b.append(GRID([
  CARD('steinzeit', 'Steinzeit-Jäger an der Rotwand', 'frühe Mittelsteinzeit',
       'Am Sattel zwischen Tanzeck und Rauhkopf und am Soinsee fanden sich drei Steingeräte aus der ältesten Phase der Mittelsteinzeit. Mehr in der <a href="/content/kultur_geschichte/spitzing-chronik.html#zeitleiste">Spitzing-Chronik</a>.', [], icon='🪨'),
  CARD('kupfer', 'Kupfer aus dem Inntal', 'ab etwa 2200 v. Chr.',
-      'Gleich hinter unseren Bergen, bei Brixlegg und Schwaz, wurde schon in der frühen Bronzezeit Kupfer abgebaut; die erste Blütezeit lag zwischen 1200 und 700 v. Chr.' + q(*KUP1)
+      'Gleich hinter den Bergen, bei Brixlegg und Schwaz, wurde schon in der frühen Bronzezeit Kupfer abgebaut; die erste Blütezeit lag zwischen 1200 und 700 v. Chr.' + q(*KUP1)
       + ' Archäologen der Uni Innsbruck sprechen von einem regelrechten „Industriegebiet“, manche Gruben sind bis heute erhalten.' + q(*KUP2), [], icon='⛏️'),
  CARD('kelten', 'Eine Keltenstadt im Landkreis', 'Fentbach-Schanze bei Weyarn',
       'Zwischen Mangfall und Moosbach liegt ein keltisches Oppidum. Als Bodendenkmal ist es als „Oppidum der Spätlatènezeit sowie Siedlung der Bronzezeit“ eingetragen.' + q(*FEN) + q(*FEN2)
@@ -113,7 +113,7 @@ LEG = [(1, '„Schlierſee“ – der Schliersee; der Ort selbst heißt auf der 
 b.append('<h3 id="apian" style="color:#14532d;margin:26px 0 6px;scroll-margin-top:140px;">🗺️ 1568: Die erste genaue Karte</h3>')
 b.append(P('Von 1554 bis 1561 zog Philipp Apian im Auftrag von Herzog Albrecht V. sieben Sommer lang durch Bayern und vermaß das Land. Daraus entstanden die 24 „Bairischen Landtafeln“, 1568 als Holzschnitte im Maßstab von etwa 1:144.000 veröffentlicht.' + q(*APL)
            + ' Bis weit ins 18. Jahrhundert blieben sie das genaueste Kartenwerk Bayerns.' + q(*APS)
-           + ' Auf Tafel 22 ist unser Gebiet zu sehen – und dort heißt der See noch nicht Spitzingsee.'))
+           + ' Auf Tafel 22 ist das Gebiet zu sehen – und dort heißt der See noch nicht Spitzingsee.'))
 b.append('<figure style="margin:12px 0 6px;">'
          '<a href="/images/apian-1568-tafel22-spitzing.jpg" style="display:block;position:relative;line-height:0;border-radius:12px;overflow:hidden;border:1px solid #d6c7a1;">'
          '<img src="/images/apian-1568-tafel22-spitzing.jpg" alt="Ausschnitt aus Philipp Apians Bairischer Landtafel 22 von 1568: Schliersee mit Insel, darunter der Berg Spitzing, der Stümpfsee (heute Spitzingsee) und die Rotwand, handkoloriert" width="1300" height="1000" loading="lazy" style="width:100%;height:auto;display:block;">'
@@ -160,22 +160,22 @@ b.append(GRID([
 ]))
 b.append(P('Zu den Leonhardifahrten in Kreuth und Fischhausen siehe <a href="/content/almkultur/index.html#jahreslauf">Almkultur & Brauchtum</a>.'))
 
-b.append(H2('ortsrundgang', '🏛️ Rathaus und Post – ein kurzer Gang durch Schliersee', 'Was man im Ortskern an Inschriften findet – fotografiert von uns im Dezember 2026.'))
+b.append(H2('ortsrundgang', '🏛️ Rathaus und Post – ein kurzer Gang durch Schliersee', 'Was man im Ortskern an Inschriften findet – eigene Fotos vom Dezember 2026.'))
 b.append(GRID([
  CARD('rathaus', 'Rathaus – das alte Richterhaus', 'Rathausstraße 1 · Baudenkmal',
       'Das Rathaus ist das ehemalige Richterhaus. Die Denkmalliste datiert den Kern per Holzaltersbestimmung auf 1460–1484, den Dachstuhl auf 1564–1570 und die heutige Gestalt auf einen Umbau 1919/20 durch Carl Wegele.' + q(*DLS) + ' Im selben Jahr 1919 wurde Schliersee zum Markt erhoben.' + q(*WVS),
       [('In der Halle', 'Eine gemalte Inschrift nennt als Baujahr 1477 – das passt in den Zeitraum der Denkmalliste.'),
-       ('Bauinschrift außen', '„Umbau des Richterhauses zu einem Rathaus durch Carl Wegele, Architekt, Miesbach, Anno Domini 1919–1920“. Das Zeichen in der Mitte deuten wir als Zirkel, Winkel und Lot – die Werkzeuge der Baumeister.'),
+       ('Bauinschrift außen', '„Umbau des Richterhauses zu einem Rathaus durch Carl Wegele, Architekt, Miesbach, Anno Domini 1919–1920“. Das Zeichen in der Mitte ist vermutlich Zirkel, Winkel und Lot – die Werkzeuge der Baumeister.'),
        ('Foto', 'Fatih Özhan, Dezember 2026')],
       img='schliersee-rathaus-bauinschrift.jpg', alt='Bauinschrift am Rathaus Schliersee: Umbau des Richterhauses zu einem Rathaus durch Carl Wegele, Architekt, Miesbach, 1919–1920', icon='🏛️'),
  CARD('wappenstein', 'Alter Wappenstein am Rathaus', 'gotische Inschrift',
       'In die Wand ist eine Steinplatte aus rotem Marmor eingelassen: oben mehrere Zeilen in gotischer Schrift, darunter ein Wappenschild mit einem schreitenden Tier.',
-      [('Was steht drauf?', 'Die stark verwitterte Inschrift konnten wir bisher nicht sicher lesen. Wer weiß, wen der Stein nennt, schreibt uns gern – wir ergänzen es mit Quelle.'),
+      [('Was steht drauf?', 'Die stark verwitterte Inschrift ist bisher nicht sicher zu lesen. Wer weiß, wen der Stein nennt, kann gern schreiben – es wird mit Quelle ergänzt.'),
        ('Foto', 'Fatih Özhan, Dezember 2026')],
       img='schliersee-rathaus-wappenstein.jpg', alt='Rote Marmorplatte mit gotischer Inschrift und Wappen mit schreitendem Tier am Rathaus Schliersee', icon='🪨'),
  CARD('post-festsaal', 'Post-Festsaal mit Lüftlmalerei', 'Ortsmitte Schliersee',
       'Über dem Eingang zum Festsaal: ein Mann und eine Frau in Tracht, dazwischen das bayerische Rautenwappen mit Posthorn.',
-      [('Inschrift links', '„Oberer Tafernwirt 1495, später Partenhauser, Fischerliesl ‚Zur Post‘“ – so steht es an der Fassade; eine zweite Quelle für 1495 haben wir noch nicht.'),
+      [('Inschrift links', '„Oberer Tafernwirt 1495, später Partenhauser, Fischerliesl ‚Zur Post‘“ – so steht es an der Fassade; eine zweite Quelle für 1495 fehlt noch.'),
        ('Inschrift rechts', 'Renovierung und Neubau 1978, Architekt F. Wegmann'),
        ('Foto', 'Fatih Özhan, Dezember 2026 – von der Straße aus')],
       img='schliersee-post-festsaal-fassade.jpg', alt='Fassade des Post-Festsaals in Schliersee mit Lüftlmalerei: Mann und Frau in Tracht, Rautenwappen mit Posthorn', icon='📯'),
@@ -184,7 +184,7 @@ b.append(GRID([
       [('40 Jahre', 'Im Mai 2026 feierte Barberino Tavarnelle das 40-jährige Jubiläum der Partnerschaft.' + q(*ITA)),
        ('Heute', 'Barberino Val d’Elsa gehört seit 2019 zur Gemeinde Barberino Tavarnelle.' + q(*ITB))], icon='🤝'),
 ]))
-b.append(P('<small style="color:#4b5563;">Nicht gezeigt: die Gemälde im Rathaus (Richterhaus, Seebild mit Kühen, Porträts) und die handgeschriebene Ortschronik – die Rechte der Maler bzw. von Text und Schrift liegen nicht bei uns. Die Fakten oben stammen aus den genannten Quellen oder sind als Inschrift gekennzeichnet.</small>'))
+b.append(P('<small style="color:#4b5563;">Nicht gezeigt: die Gemälde im Rathaus (Richterhaus, Seebild mit Kühen, Porträts) und die handgeschriebene Ortschronik – die Rechte der Maler bzw. von Text und Schrift liegen nicht bei alpenexperte.de. Die Fakten oben stammen aus den genannten Quellen oder sind als Inschrift gekennzeichnet.</small>'))
 
 b.append(H2('bergbau', '⛏️ Bergbau in Hausham', 'Über hundert Jahre prägte die Pechkohle das Tal zwischen Miesbach und Schliersee.'))
 b.append(GRID([
@@ -218,8 +218,8 @@ b.append(GRID([
       [('Im Kurpark', 'Bronzegruppe von Ganghofer (1855–1920) und Thoma (1867–1921)' + q(*LPG))], icon='📚'),
 ]))
 
-b.append(H2('personen', '👤 Köpfe der Region', 'Weitere Persönlichkeiten haben wir dort beschrieben, wo sie hingehören:'))
-b.append(P('Wildschütz <a href="/content/regional/index.html#jennerwein">Georg Jennerwein</a>, Alpenvereinsgründer <a href="/content/regional/index.html#trautwein">Theodor Trautwein</a> (mit unserem Foto der Gedenktafel), Olympiasieger <a href="/content/regional/index.html#wasmeier">Markus Wasmeier</a>, Volksliedsammler <a href="/content/almkultur/index.html#kiem-pauli">Kiem Pauli</a> und der Gründer des ersten Trachtenvereins <a href="/content/almkultur/index.html#trachtenverein">Josef Vogl</a>.'))
+b.append(H2('personen', '👤 Köpfe der Region', 'Weitere Persönlichkeiten stehen dort, wo sie hingehören:'))
+b.append(P('Wildschütz <a href="/content/regional/index.html#jennerwein">Georg Jennerwein</a>, Alpenvereinsgründer <a href="/content/regional/index.html#trautwein">Theodor Trautwein</a> (mit Foto der Gedenktafel), Olympiasieger <a href="/content/regional/index.html#wasmeier">Markus Wasmeier</a>, Volksliedsammler <a href="/content/almkultur/index.html#kiem-pauli">Kiem Pauli</a> und der Gründer des ersten Trachtenvereins <a href="/content/almkultur/index.html#trachtenverein">Josef Vogl</a>.'))
 b.append(q.liste())
 
 seite('content/kultur_geschichte/index.html', 'Kultur & Geschichte rund um Schliersee und Tegernsee',

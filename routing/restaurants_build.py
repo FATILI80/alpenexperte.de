@@ -13,7 +13,7 @@ def kv(rows):
             + ''.join(f'<tr><th style="text-align:left;padding:6px 9px;border-bottom:1px solid #e5e7eb;color:#14532d;width:30%;vertical-align:top;">{E(k)}</th><td {TD}>{v}</td></tr>' for k, v in rows) + '</table>')
 from urllib.parse import quote
 MAPS = lambda q: 'https://www.google.com/maps/search/?api=1&amp;query=' + quote(q)
-FA = ('Mein eigener Tipp (Obere Firstalm), Stand 1.12.2026', '/about.html')
+FA = ('Eigener Tipp (Obere Firstalm), Stand 1.12.2026', '/about.html')
 def karte(r):
     q = ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(n)}</a>' for n, u in r['q'])
     img = (f'<img src="/images/{r["bild"]}" alt="{E(r.get("bildalt", r["name"]))}" loading="lazy" style="width:100%;height:150px;object-fit:cover;display:block;">' if r.get('bild') else '')
@@ -21,20 +21,20 @@ def karte(r):
             f'<div style="padding:11px 13px;"><div style="font-size:.78rem;color:#1d4ed8;font-weight:700;">{E(r["kopf"])}</div>'
             f'<h3 style="margin:3px 0 6px;color:#14532d;font-size:1.04rem;">{E(r["name"])}</h3>'
             f'<p style="margin:0 0 8px;font-size:.9rem;line-height:1.45;color:#0f2942;">{r["text"]}</p>'
-            + (f'<p style="margin:0 0 8px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:6px;padding:6px 9px;font-size:.88rem;color:#7c2d12;">⭐ <b>Mein Tipp:</b> {r["tipp"]}</p>' if r.get('tipp') else '')
+            + (f'<p style="margin:0 0 8px;background:#fff7ed;border-left:4px solid #ea580c;border-radius:6px;padding:6px 9px;font-size:.88rem;color:#7c2d12;">⭐ <b>Tipp:</b> {r["tipp"]}</p>' if r.get('tipp') else '')
             + f''
             '<details style="background:#f8fafc;padding:7px 9px;border-radius:6px;cursor:pointer;"><summary style="color:#14532d;font-weight:600;font-size:.85rem;">🍽️ Adresse, Zeiten &amp; Quellen</summary>'
             + kv(r['f']) + f'<p style="margin:4px 0 0;font-size:.76rem;color:#4b5563;">Quellen: {q}</p></details></div></article>')
 GRID = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;">'
 
 SCHLIERSEE = [
- dict(id='aqua-bistro', name='Aqua Bistro & Bar', kopf='Bistro · Pizza · Schliersee', text='Bistro und Bar nahe dem Bahnhof Schliersee.', tipp='Gute Pizza – eine meiner Empfehlungen in Schliersee.',
+ dict(id='aqua-bistro', name='Aqua Bistro & Bar', kopf='Bistro · Pizza · Schliersee', text='Bistro und Bar nahe dem Bahnhof Schliersee.', tipp='Gute Pizza – eine Empfehlung in Schliersee.',
       f=[('Adresse', 'Bahnhofstraße 2, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Aqua Bistro & Bar Schliersee'))]),
  dict(id='m1-schliersee', name='M1 food & drinks', kopf='Bar & Restaurant · Ortsmitte', text='Essen, Drinks und abends Barbetrieb.', tipp='Hier kann man schön essen, trinken und abends feiern.',
       f=[('Adresse', 'Rathausstraße 2, 83727 Schliersee'), ('Geöffnet', 'Di–Mi 17–23, Do–Fr 17–1, Sa 15–1 Uhr; Essen bis 22 Uhr. So und Mo geschlossen'), ('Reservierung', tel('+4915777691332', '0157 77691332') + ', täglich ab 15 Uhr')], q=[FA, ('M1 Schliersee', 'https://m1schliersee.de/')]),
  dict(id='schlierseer-gloeckerl', pause=True, name='Schlierseer Glöckerl', kopf='Bayerisches Wirtshaus · Seestraße', bild='schlierseer-gloeckerl.jpg', text='Bayerisches Wirtshaus in der Seestraße mit klassischer Karte – Schnitzel, Braten, Glöckerlteller vom Grill.', tipp='Absolute Empfehlung!',
       f=[('Adresse', 'Seestraße 11, 83727 Schliersee'), ('Geöffnet', 'Die Angaben im Netz widersprechen sich – bitte vorher prüfen')], q=[FA, ('Google Maps', MAPS('Schlierseer Glöckerl Seestraße 11 Schliersee'))]),
- dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', bild='ratskeller-schliersee-gaststube.jpg', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten, im Winter mit Eisstockbahn und Glühweinhütte.', tipp='Das Augustiner im Ratskeller ist mein Lieblingswirtshaus im Tal.',
+ dict(id='ratskeller-schliersee', name='Ratskeller Schliersee', kopf='Bayerisches Wirtshaus · Ortsmitte', bild='ratskeller-schliersee-gaststube.jpg', text='Rustikales Wirtshaus am Rathaus mit großem Biergarten, im Winter mit Eisstockbahn und Glühweinhütte.', tipp='Das Augustiner im Ratskeller ist ein Lieblingswirtshaus im Tal.',
       f=[('Adresse', 'Rathausstraße 1a, 83727 Schliersee'), ('Geöffnet', 'täglich 11–22 Uhr, warme Küche 11:30–21 Uhr; 31.12.2026 Gaststube bis 14, Biergarten bis 17 Uhr'), ('Kontakt', tel('+4980269205800', '08026 9205800') + ' · ratskeller-schliersee.de')],
       q=[FA, ('Ratskeller Schliersee', 'https://www.ratskeller-schliersee.de/')]),
  dict(id='xaver-terofal', name='Xaver Restaurant + Bar im Terofal', kopf='Bayerisch-modern · am Bauerntheater', text='Im Haus von Xaver Terofal, der 1892 mit Konrad Dreher das Schlierseer Bauerntheater gründete. Bayerische Küche neu interpretiert, Stuben, Terrasse und Biergarten unter einer alten Kastanie.',
@@ -51,7 +51,7 @@ NEUHAUS = [
  dict(id='baeckerei-gritscher', name='Bäckerei Gritscher', kopf='Traditionsbäckerei · Josefsthal & Neuhaus', text='Familienbäckerei in dritter Generation, geführt von Jakob Gritscher junior. Laden an der Backstube im Josefsthal (dort auch das Gästehaus Gritscher) und Filiale in Neuhaus.', tipp='Einfach mega! Der beste Käsekuchen – und vor allem der Mandarinen-Schmand-Kuchen. Hmmm!',
       f=[('Stammhaus & Gästehaus', 'Josefstaler Straße 24, 83727 Schliersee (Josefsthal)'), ('Filiale Neuhaus', 'Josefstaler Straße 2, 83727 Schliersee'), ('Kontakt', tel('+49802671152', '08026 71152'))],
       q=[FA, ('Schliersee Magazin – Bäckerei Gritscher', 'https://magazin.schliersee.de/baeckerei-gritscher-schlierseer-baeckerei-mit-tradition-und-leidenschaft/'), ('Bäckerei Jakob Gritscher', 'http://www.baeckerei-gritscher.de/index.html'), ('Deutsches Brotinstitut', 'https://www.brotinstitut.de/baeckerfinder/baecker/7003-baeckerei-gritscher')]),
- dict(id='sapori-italiani', name='Sapori Italiani', kopf='Pizzeria · Neuhaus/Fischhausen', text='Italienische Pizzeria an der Neuhauser Straße.', tipp='Meine Pizzeria in Neuhaus/Fischhausen.',
+ dict(id='sapori-italiani', name='Sapori Italiani', kopf='Pizzeria · Neuhaus/Fischhausen', text='Italienische Pizzeria an der Neuhauser Straße.', tipp='Die Pizzeria in Neuhaus/Fischhausen.',
       f=[('Adresse', 'Neuhauser Straße 44, 83727 Schliersee')], q=[FA, ('Google Maps', MAPS('Sapori Italiani Neuhauser Str. 44 Schliersee'))]),
  dict(id='zum-wofen', name='Wirtshaus „Zum Wofen“ im Wasmeier-Museum', kopf='Altbayerisches Wirtshaus · Neuhaus', bild='schliersee-see.jpg', bildalt='Schliersee (Symbolbild)', text='Bauernhof, dessen Geschichte bis 1732 zurückreicht, im Markus Wasmeier Freilichtmuseum, heute Wirtshaus mit hauseigener Schöpfbrauerei und großem Biergarten. Bayerische Klassiker und Fisch aus dem See.',
       f=[('Adresse', 'Brunnbichl 5, 83727 Schliersee'), ('Geöffnet', 'nur in der Museumssaison: 26. März bis 7. November 2027, Di–So und feiertags 10–17 Uhr. Im Winter geschlossen'), ('Kontakt', tel('+498026929220', '08026 929220'))],
@@ -89,7 +89,7 @@ TEGERNSEE = [
       f=[('Adresse', 'Ellingerstraße 10, 83684 Tegernsee'), ('Geöffnet', 'Di–So und feiertags 12–22 Uhr, Montag Ruhetag'), ('Kontakt', tel('+498022188090', '08022 188090'))], q=[('Leeberghof', 'https://www.leeberghof.de/_html/kontakt.html')]),
 ]
 BAYRISCHZELL = [
- dict(id='klosterhof-zur-post', name='Klosterhof zur Post', kopf='Hotel & Gasthof · Bayrischzell', bild='klosterhof-zur-post-spareribs.jpg', text='Gasthof mit Hotel in der Ortsmitte von Bayrischzell.', tipp='Mein Lieblingsladen in Bayrischzell – die besten Spareribs. Ich liebe es da!',
+ dict(id='klosterhof-zur-post', name='Klosterhof zur Post', kopf='Hotel & Gasthof · Bayrischzell', bild='klosterhof-zur-post-spareribs.jpg', text='Gasthof mit Hotel in der Ortsmitte von Bayrischzell.', tipp='Ein Lieblingsladen in Bayrischzell – mit den besten Spareribs.',
       f=[('Adresse', 'Schulstraße 3, 83735 Bayrischzell'), ('Kontakt', tel('+498023819710', '08023 819710'))], q=[FA, ('Google Maps', MAPS('Klosterhof zur Post Schulstraße 3 Bayrischzell'))]),
 ]
 HAUSHAM = [
@@ -101,7 +101,7 @@ HAUSHAM = [
       f=[('Lage', 'Miesbach, Innenstadt – ' + f'<a href="{MAPS("Miesbacher Obst&Gemüse&Feinkost Miesbach")}" target="_blank" rel="noopener">auf Google Maps</a>')], q=[FA]),
 ]
 LEITZACH = [
- dict(id='klosterstueberl-fischbachau', name='Klosterstüberl Fischbachau', kopf='Bayerisches Wirtshaus · Augustiner · Fischbachau', text='Augustiner-Wirtshaus unterm Breitenstein: drinnen sitzt man unter alten Gewölbedecken, draußen im Schatten der Bäume mit Blick auf die Berge.', tipp='Einer meiner Lieblingsläden – hier kann man richtig toll essen.',
+ dict(id='klosterstueberl-fischbachau', name='Klosterstüberl Fischbachau', kopf='Bayerisches Wirtshaus · Augustiner · Fischbachau', text='Augustiner-Wirtshaus unterm Breitenstein: drinnen sitzt man unter alten Gewölbedecken, draußen im Schatten der Bäume mit Blick auf die Berge.', tipp='Ein Lieblingsladen – hier kann man richtig toll essen.',
       f=[('Adresse', 'Kirchplatz 9, 83730 Fischbachau'), ('Geöffnet', 'Do–Mo 10–22 Uhr, warme Küche 11:30–20:30 Uhr, Di/Mi Ruhetag; vom 25.12.2026 bis 10.01.2027 täglich'), ('Kontakt', tel('+498028909411', '08028 909411') + ' · klosterstueberl.com')],
       q=[FA, ('Klosterstüberl Fischbachau', 'https://klosterstueberl.com/'), ('bavaria.travel', 'https://bavaria.travel/accessible-holidays/klosterstueberl-fischbachau')]),
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Dazu eine Sammlung von über 900 Kaffeemühlen, Terrasse und Kinderspielplatz.',
@@ -118,7 +118,7 @@ ALLE = [r for _, _, l in SEK for r in l]
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Restaurants im Tal</span></nav>',
      f'<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🍽️ Restaurants &amp; Cafés im Tal</h1>'
-     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee, im Leitzachtal und in Bayrischzell – belegt mit Quelle oder als gekennzeichneter persönlicher Tipp von mir. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
+     f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Lokale in Schliersee, Neuhaus, am Spitzingsee, in Hausham und Miesbach, am Tegernsee, im Leitzachtal und in Bayrischzell – belegt mit Quelle oder als gekennzeichneter eigener Tipp. Hütten und Almen am Berg stehen im <a href="/huetten.html">Hüttenführer</a>. Öffnungszeiten ändern sich: vorher beim Lokal prüfen.</p></header>',
      '<img src="/images/Schliersee.jpg" alt="Schliersee" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px;">',
      '<nav class="kat-nav" aria-label="Orte" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t, _ in SEK) + ''.join(f'<a href="#{i}" style="background:#ea580c;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in NAVX) + '</nav>']
@@ -129,9 +129,9 @@ b.append(H2('einkaufen', '🛒 Einkaufen') + '<ul style="line-height:1.8;color:#
             ('REWE', 'Supermarkt in Neuhaus', 'REWE Neuhaus Schliersee'),
             ('EDEKA', 'Supermarkt in Schliersee', 'EDEKA Schliersee'),
             ('Netto', 'Discounter in Schliersee', 'Netto Schliersee'),
-            ('Intersport', 'Sportgeschäft in Schliersee – finde ich richtig cool, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
+            ('Intersport', 'Sportgeschäft in Schliersee – richtig gut sortiert, praktisch für vergessene Ausrüstung', 'Intersport Schliersee')])
          + '<li>Dazu kleine <b>Obst- und Gemüseläden</b> im Tal – frisch für die Brotzeit, etwa der <a href="#miesbacher-obst-gemuese">Miesbacher Obst- und Gemüseladen</a>.</li></ul>')
-b.append(H2('hinweis', 'ℹ️ Wie wir auswählen') + P('Hier steht nur, was belegt ist: mit der Seite des Hauses oder einer anderen Quelle, oder als persönlicher, gekennzeichneter Tipp. Für keinen Eintrag wird bezahlt. Die Zeiten sind am 26. Dezember 2026 mit den Seiten der Lokale abgeglichen, soweit sie dort stehen.')
+b.append(H2('hinweis', 'ℹ️ So wird ausgewählt') + P('Hier steht nur, was belegt ist: mit der Seite des Hauses oder einer anderen Quelle, oder als persönlicher, gekennzeichneter Tipp. Für keinen Eintrag wird bezahlt. Die Zeiten sind am 26. Dezember 2026 mit den Seiten der Lokale abgeglichen, soweit sie dort stehen.')
          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 26. Dezember 2026. Alle Angaben ohne Gewähr.</p></article></main>')
 
 s = open(F, encoding='utf-8').read()

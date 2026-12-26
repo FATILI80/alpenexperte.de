@@ -17,7 +17,7 @@ class Q:
         return f'<sup><a href="#q{n}" style="color:#1d4ed8;text-decoration:none;">[{n}]</a></sup>'
     def liste(s): return (H2('quellen', '📚 Quellen') + '<ol style="line-height:1.7;font-size:.92rem;">'
                           + ''.join(f'<li id="q{i}"><a href="{u}" target="_blank" rel="noopener">{E(t)}</a></li>' for i, (t, u) in enumerate(s.l, 1)) + '</ol>'
-                          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Genaue Fundorte seltener Arten nennen wir bewusst nicht – auch die amtlichen Managementpläne schwärzen sie.</p>')
+                          + '<p style="font-size:.82rem;color:#4b5563;">Stand: 28. November 2026. Genaue Fundorte seltener Arten stehen hier bewusst nicht – auch die amtlichen Managementpläne schwärzen sie.</p>')
 
 def CARD(cid, name, latin, text, rows, img=None, alt='', icon='🐾'):
     top = (f'<img src="/images/{img}" alt="{E(alt or name)}" loading="lazy" style="width:100%;height:170px;object-fit:cover;display:block;">' if img
@@ -67,7 +67,7 @@ b.append(H2('schutzgebiet', '🗺️ Ein Schutzgebiet direkt vor der Firstalm')
  + P('Laut Verordnung ist das Ziel die Erhaltung oder Wiederherstellung der Bestände von Birkhuhn, Auerhuhn, Haselhuhn, Waldschnepfe, Alpenschneehuhn, Steinadler, Wanderfalke, Wespenbussard, Raufußkauz, Sperlingskauz, Uhu und Hohltaube sowie weiterer Arten' + q(*SPA_VO)
      + '. Die Wälder sind zudem Lebensraum für Weißrücken-, Dreizehen-, Schwarz- und Grauspecht' + q(*MPL_HANDOUT) + '.')
  + BOX('Im Managementplan zum FFH-Gebiet sind Fundort- und Nachweisdaten seltener Arten geschwärzt' + q('LfU – Managementplan FFH-Gebiet 8336-371 Mangfallgebirge, Fachgrundlagen (2024)', 'https://lfu.bayern.de/natur/natura2000_managementplaene/8027_8672/doc/8336_371/texte/de8336371_t_fg_ffin_nfin.pdf')
-       + '. Wir halten es genauso: Auf dieser Seite stehen keine Horst-, Balz- oder Fundplätze.', '#fff7ed', '#c2410c'))
+       + '. Hier gilt dasselbe: Auf dieser Seite stehen keine Horst-, Balz- oder Fundplätze.', '#fff7ed', '#c2410c'))
 
 b.append(H2('raufusshuehner', '🐓 Raufußhühner', 'Die Sorgenkinder des Gebiets – auf der bayerischen Roten Liste stehen Auer- und Birkhuhn in der höchsten Gefährdungsstufe, das Alpenschneehuhn eine Stufe darunter („stark gefährdet“).' + q(*LFU_RAUFUSS)) + GRID([
  CARD('birkhuhn', 'Birkhuhn', 'Lyrurus tetrix (Syn. Tetrao tetrix)', 'Im Schönfeldkessel an der Rotwand leben laut Gebietsbetreuung noch etwa 20 Tiere – Platz wäre für hundert.' + q('alpinwelt 1/2024 – Interview Gebietsbetreuung Mangfallgebirge', 'https://www.alpenverein-muenchen-oberland.de/alpinwelt/archiv/2024/alpinwelt-1-2024-bergmagazin-alpenverein-muenchen-oberland/alle-gehen-nur-dem-roten-punkt-nach-interview-schwerpunkt-tatort-berg'),
@@ -112,7 +112,7 @@ b.append(H2('saeugetiere', '🦌 Säugetiere') + GRID([
  CARD('fuchs', 'Rotfuchs, Reh & Co.', 'Vulpes vulpes · Capreolus capreolus', 'Fuchs, Reh, Dachs und Marder sind im Bergwald verbreitet, aber scheu. Der Fuchs ist Hauptwirt des Fuchsbandwurms – mehr dazu bei den Sammelregeln.' + q('ÖKO-TEST – Fuchsbandwurm', 'https://www.oekotest.de/gesundheit-medikamente/Baerlauch-Walderdbeeren-Pilze-So-gefaehrlich-ist-der-Bandwurm-wirklich_12737_1.html'),
       [('Weiter', '<a href="/content/botanik/index.html#sammeln">Beeren, Pilze &amp; Fuchsbandwurm</a>')], img='tier-fuchs-firstalm.jpg', alt='Rotfuchs nachts im Schnee an der Oberen Firstalm, eigene Aufnahme'),
  CARD('murmeltier', 'Murmeltier – eher nicht hier', 'Marmota marmota', 'Murmeltiere leben in Deutschland vor allem in den Kalkhochalpen: Berchtesgadener Alpen, Karwendel, Wetterstein und Allgäuer Alpen.' + q('DAV – Das Murmeltier', DAV + 'das-murmeltier_f9a8c3e1-564a-4ef5-b3f7-f1e515cfe005')
-      + ' In den Voralpen kommen sie mitunter ab 1.100 m vor' + q('DAV – Das Murmeltier (Kurzführer)', 'https://www.alpenverein.de/natur/naturschutzverband/tiere-der-alpen/das-murmeltier_aid_31841.html') + ' – in der Fachliteratur haben wir für das Mangfallgebirge keinen Beleg gefunden. <strong>Eigene Beobachtung:</strong> An der Oberen Firstalm hören wir und unsere Gäste morgens immer wieder die Warnpfiffe von Murmeltieren, offenbar aus der Gegend der Unteren Firstalm; Kollegen haben die Tiere dort auch gesehen.',
+      + ' In den Voralpen kommen sie mitunter ab 1.100 m vor' + q('DAV – Das Murmeltier (Kurzführer)', 'https://www.alpenverein.de/natur/naturschutzverband/tiere-der-alpen/das-murmeltier_aid_31841.html') + ' – in der Fachliteratur fand sich für das Mangfallgebirge kein Beleg. <strong>Eigene Beobachtung:</strong> An der Oberen Firstalm sind morgens immer wieder die Warnpfiffe von Murmeltieren zu hören, offenbar aus der Gegend der Unteren Firstalm; dort wurden die Tiere auch gesehen.',
       [('Status Bayern', 'nicht gefährdet, unterliegt dem Jagdrecht ohne Jagdzeit' + q('DAV – Das Murmeltier', DAV + 'das-murmeltier_f9a8c3e1-564a-4ef5-b3f7-f1e515cfe005')), ('Hinweis', 'Wer eines sieht: gern melden, z. B. bei Projekten wie Wildes Bayern' + q('DAV – Das Murmeltier (Kurzführer)', 'https://www.alpenverein.de/natur/naturschutzverband/tiere-der-alpen/das-murmeltier_aid_31841.html'))], icon='❓')]))
 
 b.append(H2('reptilien', '🦎 Reptilien & Amphibien') + GRID([
@@ -145,7 +145,7 @@ tab = ('<div style="overflow-x:auto;"><table style="width:100%;border-collapse:c
        + ''.join(f'<tr><td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;font-weight:600;">{a}</td><td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;">{w}</td><td style="padding:8px;border-bottom:1px solid #e5e7eb;vertical-align:top;overflow-wrap:anywhere;">{d}</td></tr>' for a, w, d in zeilen)
        + '</table></div>')
 b.append(H2('kalender', '📅 Naturkalender: Wann was passiert', 'Für Beobachtung mit Abstand – und um zu wissen, wann die Tiere besonders empfindlich sind.') + tab
- + BOX('<strong>Beobachten ohne zu stören:</strong> Fernglas statt Annäherung, auf Wegen bleiben, keine Touren in der Dämmerung durch Raufußhuhn-Lebensräume. Genaue Balz- oder Brutplätze nennen wir hier bewusst nicht.'))
+ + BOX('<strong>Beobachten ohne zu stören:</strong> Fernglas statt Annäherung, auf Wegen bleiben, keine Touren in der Dämmerung durch Raufußhuhn-Lebensräume. Genaue Balz- oder Brutplätze stehen hier bewusst nicht.'))
 
 b.append(H2('verhalten', '🤫 Rücksicht unterwegs')
  + UL(['<strong>Wildschutzgebiete einhalten:</strong> Im Landkreis Miesbach gilt dort ein Betretungsverbot vom 1. Dezember bis 14. Juli – im Winter und während Balz, Brut und Aufzucht.' + q('Alpenverein München & Oberland – Wildschutzgebiet Rotwandgebiet', 'https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/wildschutzgebiet-rotwandgebiet') + ' Die Gebiete sind in der App alpenvereinaktiv eingezeichnet.' + q('Alpenverein München & Oberland – Was ist ein Wildschutzgebiet?', 'https://www.alpenverein-muenchen-oberland.de/obacht-geben/wald-wild-schongebiete-und-schutzgebiete-in-den-bergen-erkennen/was-ist-ein-wildschutzgebiet'),
@@ -165,7 +165,7 @@ q = Q(); b = []
 b.append(H2('bergwald', '🌲 Bergwald, Latschen & Höhenstufen')
  + P('Fast der gesamte Bergwald in Bayerns Alpen wächst in der montanen Stufe, also grob zwischen Tal und Latschengürtel. Von Natur aus wächst dort Bergmischwald aus Fichte, Buche und Tanne, dazu Bergahorn und Lärche.' + q('Bayerische Staatsforsten – Grundsätze Bergwald (PDF)', 'https://www.baysf.de/sites/default/files/doc/grunds-2.PDF')
      + ' Im Gebirge wachsen Tannen heute nur noch auf etwa 7 % der Waldfläche.' + q('LWF Wissen 49 – Bergwald im Hochgebirge (PDF)', 'https://www.lwf.bayern.de/mam/cms04/service/dateien/w49_bergwald_im_hochgebirge_gesch.pdf'))
- + BOX('<strong>Rekord aus unserem Gebirge:</strong> Die höchste in der Vegetationsdatenbank der bayerischen Alpen gefundene baumförmige Buche steht im Mangfallgebirge – auf 1.530 m.' + q('LWF aktuell 71 – Wo der Wald an Grenzen stößt (PDF)', 'https://lwg.bayern.de/mam/cms04/boden-klima/dateien/a71-wo-der-wald-an-grenzen-stoesst.pdf'))
+ + BOX('<strong>Rekord aus dem Mangfallgebirge:</strong> Die höchste in der Vegetationsdatenbank der bayerischen Alpen gefundene baumförmige Buche steht im Mangfallgebirge – auf 1.530 m.' + q('LWF aktuell 71 – Wo der Wald an Grenzen stößt (PDF)', 'https://lwg.bayern.de/mam/cms04/boden-klima/dateien/a71-wo-der-wald-an-grenzen-stoesst.pdf'))
  + P('Über dem Wald folgen Latschen- und Alpenrosengebüsche (Latsche mit Bewimperter Alpenrose). Sie sind im FFH-Gebiet Mangfallgebirge ein eigener, prioritärer Lebensraumtyp (4070*).' + q('LfU – Erhaltungsziele FFH-Gebiet 8336-371 Mangfallgebirge (PDF)', 'https://www.lfu.bayern.de/natur/natura_2000_vollzugshinweise_erhaltungsziele/8027_8672/doc/8336_371.pdf')))
 
 b.append(H2('wiesen', '🌼 Almwiesen & Rasen')
@@ -188,7 +188,7 @@ b.append(H2('arten', '🌸 Typische Arten') + GRID([
  CARD('orchideen', 'Orchideen & Frauenschuh', 'Orchidaceae · Cypripedium calceolus', 'Sämtliche wild wachsenden Orchideen sind besonders geschützt.' + q('NABU – Pflücken verboten?', 'https://www.nabu.de/tiere-und-pflanzen/pflanzen/pflanzen-schuetzen/blumen-pfluecken.html')
       + ' Der Frauenschuh ist im FFH-Gebiet Mangfallgebirge als Art des Anhangs II erfasst – sein Fundort wird wegen besonderer Gefährdung nicht dargestellt.' + q('Regierung von Oberbayern – Managementplan FFH 8336-371, Karte 2 Bestand (PDF)', 'https://regierung.oberbayern.bayern.de/mam/dokumente/bereich5/sg51/natura2000/mpl-entwuerfe/8336-371_karte2_4_a1.pdf'),
       [('Bitte', 'auch nicht für ein Foto vom Weg abgehen und niemandem Fundorte weitergeben')], icon='🌺'),
- CARD('edelweiss', 'Edelweiß', 'Leontopodium nivale subsp. alpinum', 'Das Symbol der Alpen ist in den Kalkalpen sehr selten – wer eines entdeckt, hat laut DAV großes Glück.' + q('DAV – Typisch … Edelweiß', DAV + 'das-alpen-edelweiss_249617f9-e31c-4f8c-98bd-f9f4b81c9dcf') + ' Ein Vorkommen im Mangfallgebirge haben wir nicht belegt gefunden.',
+ CARD('edelweiss', 'Edelweiß', 'Leontopodium nivale subsp. alpinum', 'Das Symbol der Alpen ist in den Kalkalpen sehr selten – wer eines entdeckt, hat laut DAV großes Glück.' + q('DAV – Typisch … Edelweiß', DAV + 'das-alpen-edelweiss_249617f9-e31c-4f8c-98bd-f9f4b81c9dcf') + ' Ein Vorkommen im Mangfallgebirge ist nicht belegt.',
       [('Name', 'botanisch Leontopodium nivale subsp. alpinum (oft L. alpinum)' + q('hoehenrausch.de – Edelweiß', 'https://www.hoehenrausch.de/alpenblumen/edelweiss/'))], icon='⭐')]))
 
 b.append(H2('sammeln', '🧺 Sammeln: was erlaubt ist')

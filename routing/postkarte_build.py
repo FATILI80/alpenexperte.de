@@ -33,7 +33,7 @@ UI = ('<div class="pk-w"><div><canvas id="pk-c" width="1080" height="1350" aria-
       '<div class="pk-g" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;">' + ''.join(f'<button type="button" class="pk-gc" style="border:1px solid #f9a8d4;background:#fdf2f8;color:#9d174d;border-radius:999px;padding:7px 11px;font:600 .85rem system-ui,sans-serif;min-height:38px;cursor:pointer">{g}</button>' for g in GRUESSE) + '</div>'
       '<label class="t" for="pk-name">3. Von (optional)</label><input type="text" id="pk-name" maxlength="30" placeholder="z. B. Familie Huber">'
       '<div class="pk-a"><button type="button" id="pk-teilen">📤 Teilen</button><button type="button" id="pk-laden">⬇️ Speichern</button></div>'
-      '<p style="font-size:.85rem;color:#4b5563;margin-top:10px;">Die Karte entsteht nur auf deinem Handy. Wir laden kein Foto hoch und speichern nichts.</p>'
+      '<p style="font-size:.85rem;color:#4b5563;margin-top:10px;">Die Karte entsteht nur auf deinem Handy. Es wird kein Foto hochgeladen und nichts gespeichert.</p>'
       '</div></div>')
 JS = r'''<script>(function(){var c=document.getElementById('pk-c'),x=c.getContext('2d'),img=new Image(),eigen=false;
 function datum(){return new Date().toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})}

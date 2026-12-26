@@ -52,7 +52,7 @@ pz = lambda v, n=0: Z(v, n) + ' %'
 b = [CSS]
 n_an = sum(k[1] == 'an' for k in KAT); n_neu = sum(k[1] == 'neu' for k in KAT); n_ko = sum(k[1] == 'konto' for k in KAT); n_ne = sum(k[1] == 'nein' for k in KAT); n_of = sum(k[1] == 'offen' for k in KAT)
 b.append(BOX(f'<b>Kurz gesagt:</b> Welche öffentlichen Daten gibt es für die Gegend um die Obere Firstalm, und was sagen sie? {len(KAT)} Quellen stehen im Verzeichnis. '
-             f'<b>{n_an}</b> nutzen wir schon, <b>{n_neu}</b> haben wir neu getestet und für brauchbar befunden. Zuerst kommen die Ergebnisse, danach das ganze Verzeichnis.', '#e0f2fe', '#0369a1'))
+             f'<b>{n_an}</b> sind schon im Einsatz, <b>{n_neu}</b> wurden neu getestet und sind brauchbar. Zuerst kommen die Ergebnisse, danach das ganze Verzeichnis.', '#e0f2fe', '#0369a1'))
 
 # ---------------- Sterne
 b.append(H2('sterne', '⭐ Sterne: Wann lohnt sich die Nacht?'))
@@ -69,7 +69,7 @@ NL = D['nachtlicht']
 b.append(liegend([(n, v, Z(v), i == 'firstalm') for i, n, v in NL['npp2025']], '#4338ca', 70, 'Nächtliche Helligkeit 2025 vom Satelliten: München 68,0, Holzkirchen 10,6, Miesbach 7,9, Tegernsee 6,9, Schliersee 3,6, Spitzingsee 0,7, Obere Firstalm 0,0', 'Helligkeit von oben im Jahr 2025, in nW/cm²/sr.',
                 tab(['Ort', 'Suomi NPP 2025', 'NOAA-20 2025'], [[n, Z(v), Z(NL['noaa2025'][i])] for i, n, v in NL['npp2025']])))
 b.append(P('Die NASA misst, wie hell die Erde nachts von oben ist. Über der Alm steht in allen 14 Jahren von 2012 bis 2025 der Wert <b>0,0</b>.' + q(*BM) + ' Das heißt: so dunkel, dass der Satellit nichts erkennt. Einzelne Lampen sieht er nicht. '
-           'Der bisherige Satellit Suomi NPP ist seit November 2026 aus. Wir haben den Nachfolger NOAA-20 für 2018 bis 2025 danebengelegt: Er zeigt im Mittel 7 % weniger, der Verlauf ist fast gleich, und auch er misst über der Alm 0,0. Die Reihe kann also weitergehen.'))
+           'Der bisherige Satellit Suomi NPP ist seit November 2026 aus. Zum Vergleich der Nachfolger NOAA-20 für 2018 bis 2025: Er zeigt im Mittel 7 % weniger, der Verlauf ist fast gleich, und auch er misst über der Alm 0,0. Die Reihe kann also weitergehen.'))
 b.append(H3('3.028 Sternschnuppen über der Alm im Jahr 2026'))
 M = [137, 45, 112, 162, 119, 143, 199, 818, 314, 396, 174, 409]
 assert sum(M) == 3028
@@ -128,7 +128,7 @@ if D.get('modis_text'): b.append(P(D['modis_text']))
 # ---------------- Gravel
 b.append(H2('gravel', '🚵 Gravel: Meist war kein Auto im Spiel'))
 b.append('<div class="kz"><div><b>574</b>Radunfälle mit Verletzten im Umkreis von 10 km um die Alm, 2016 bis 2025</div><div><b>63 %</b>davon nur mit Fahrrädern, ohne Auto, Motorrad oder Fußgänger</div><div><b>148</b>endeten mit schweren Verletzungen, einer tödlich</div></div>')
-b.append(P('Gezählt sind Unfälle, die die Polizei aufgenommen hat.' + q(*UNF) + ' Bei „nur mit Fahrrädern“ sind Stürze ohne Gegner und Zusammenstöße zweier Räder zusammengezählt; die Statistik trennt das nicht. Viele Stürze werden nie gemeldet. An diesen Stellen gab es auf oder nahe unseren Gravel-Touren mehrere Unfälle:'))
+b.append(P('Gezählt sind Unfälle, die die Polizei aufgenommen hat.' + q(*UNF) + ' Bei „nur mit Fahrrädern“ sind Stürze ohne Gegner und Zusammenstöße zweier Räder zusammengezählt; die Statistik trennt das nicht. Viele Stürze werden nie gemeldet. An diesen Stellen gab es auf oder nahe den Gravel-Touren mehrere Unfälle:'))
 b.append('<ul class="kl">' + ''.join(f'<li><b>{n}</b><br>{t}</li>' for n, t in [
     ('Suttenstraße bei Enterrottach', '7 Unfälle, davon 5 schwer. Kein einziges Auto war beteiligt.'),
     ('Spitzingstraße (St 2077), Nordseite', '5 Unfälle, davon 4 schwer. Dreimal war ein Auto beteiligt.'),
@@ -171,21 +171,21 @@ o += f'<line x1="{x0}" x2="{x0 + 18}" y1="14" y2="14" stroke="#0369a1" stroke-wi
 b.append(rahmen(210, o, 'Wasserstand des Schliersees: Pegel als Linie, Satellitenmessungen als Punkte', 'Tippe auf einen Punkt für den Vergleich.',
                 tab(['Datum', 'Satellit', 'Pegel'], [[f'{d[8:]}.{d[5:7]}.{d[:4]}', Z(v, 2), Z(p, 2)] for d, v, p in SW])))
 b.append(P('SWOT fliegt in rund 890 km Höhe und misst mit Radar, wie hoch das Wasser steht. Am Schliersee liegt er bei 37 Messungen im Mittel 3 cm neben dem amtlichen Pegel, am Tegernsee bei 44 Messungen 2 cm.' + q(*SWOT) + q(*LFU)
-           + ' Für den kleinen Spitzingsee reicht es nicht: Dort schwanken die Werte um rund 26 cm. Damit der Vergleich gerecht ist, haben wir den festen Höhenunterschied zwischen beiden Messsystemen abgezogen.'))
+           + ' Für den kleinen Spitzingsee reicht es nicht: Dort schwanken die Werte um rund 26 cm. Damit der Vergleich gerecht ist, ist der feste Höhenunterschied zwischen beiden Messsystemen abgezogen.'))
 b.append(P('Fund am Rande: Der Pegel Tegernsee reicht bis 1895 zurück. Der höchste Tageswert steht bei <b>727,84 m am 14. September 1899</b>, 46 cm höher als beim Hochwasser im Juni 2013.'))
 
 # ---------------- Wald
 b.append(H2('wald', '🌲 Wald: Zwei Satelliten-Kataloge, zwei Antworten'))
 b.append(P('Der Atlas der TU München zählt im Umkreis von 10 km (deutsche Seite), wo Wald durch Sturm, Borkenkäfer oder Holzernte aufgelichtet wurde: 1985 bis 2024 traf es mindestens einmal rund 9 % der Fläche.' + q(*EFDA)
            + ' Ein zweiter Katalog aus den USA kommt in einzelnen Jahren auf ganz andere Zahlen: 2014 sind es 17 statt 377 Hektar.' + q(*HAN) + ' Beide werten Bilder der Landsat-Satelliten aus. Einig sind sie sich beim Jahr 2003 als großem Schadensjahr (234 und 154 Hektar). '
-           'Eine Jahreskurve zeigen wir deshalb nicht.'))
+           'Eine Jahreskurve gibt es deshalb nicht.'))
 
 # ---------------- Satelliten
-b.append(H2('satelliten', '🛰️ Welche Satelliten es gibt und was sie uns bringen'))
+b.append(H2('satelliten', '🛰️ Welche Satelliten es gibt und was sie bringen'))
 SAT = [('an', 'Meteosat MTG-I1', 'Wolken, Nebel und Blitze alle 10 Minuten. Zu sehen unter <a href="/content/satellit/index.html">Satellit live</a>.'),
        ('an', 'Sentinel-2A, 2B, 2C', 'Farbbilder mit 10 m Auflösung für Schneegrenze, See-Eis und Wald. Neu daraus: ab wann die Wege schneefrei sind.'),
        ('an', 'Sentinel-1C, 1D', 'Radar, auch bei Nacht und durch Wolken. Sucht nassen Schnee; Probelauf bis zum Frühjahr.'),
-       ('an', 'Landsat 8 und 9', 'Wärme der Oberfläche, bei uns die Temperatur der Seen.'),
+       ('an', 'Landsat 8 und 9', 'Wärme der Oberfläche, hier die Temperatur der Seen.'),
        ('an', 'NOAA-20 und Aqua', 'Tägliche Schneekarte. Aqua soll noch bis September 2027 messen.' + q(*AQUA)),
        ('neu', 'SWOT', 'Höhe von Seen. Passt für Schliersee und Tegernsee.'),
        ('neu', 'Gaia', 'Ort und Helligkeit der Sterne. Der vierte Katalog ist am 2. Dezember 2026 erschienen.' + q(*GAIA)),
@@ -212,11 +212,11 @@ for t, name in THEMEN:
     b.append(f'<details class="kk" id="k-{t}"><summary>{name} (<span class="kn">{len(X_)}</span>)</summary><ul>{li}</ul></details>')
 
 # ---------------- Methode
-b.append(H2('methode', '🔬 So haben wir geprüft'))
-b.append(UL(['<b>Wirklich abgerufen, nicht nur gelesen:</b> Jede Quelle mit „neu getestet“ haben wir für die Gegend der Alm (47,670° N, 11,854° O) abgefragt und die Werte angesehen. Was wir nur gefunden haben, heißt „noch nicht ausgewertet“.',
+b.append(H2('methode', '🔬 So wurde geprüft'))
+b.append(UL(['<b>Wirklich abgerufen, nicht nur gelesen:</b> Jede Quelle mit „neu getestet“ wurde für die Gegend der Alm (47,670° N, 11,854° O) abgefragt, die Werte wurden angesehen. Was nur gefunden wurde, heißt „noch nicht ausgewertet“.',
              '<b>Gegen eine Messung gehalten,</b> wo es eine gibt: SWOT gegen den Pegel, SNOWRAS gegen die Schneestation, das Radar gegen den Blick aus dem Fenster.',
              '<b>Nur freie Daten</b> ohne Kosten. Was ein Konto braucht, steht dabei und ist nicht getestet.',
-             '<b>Auch Fehlschläge stehen hier.</b> Zwei eigene Fehler haben wir dabei gefunden, sie stehen im <a href="/content/methodik/index.html#fehler">Fehlerbuch</a>.']))
+             '<b>Auch Fehlschläge stehen hier.</b> Zwei eigene Fehler kamen dabei ans Licht, sie stehen im <a href="/content/methodik/index.html#fehler">Fehlerbuch</a>.']))
 b.append(BOX('Das ist ein privates Projekt, keine begutachtete Forschung. Für die Sicherheit am Berg zählen die amtlichen Warnungen und der Lawinenlagebericht. Wer nachrechnen will: Alle Zahlen dieser Seite gibt es als <a href="/data/kompendium.json" download>Datei zum Herunterladen</a> (CC BY 4.0, bitte „alpenexperte.de“ und die Quelle nennen).', '#fef9c3', '#a16207'))
 b.append(q.liste())
 b.append('''<script>
@@ -227,8 +227,8 @@ document.querySelectorAll('.kk').forEach(function(d){var n=0;d.querySelectorAll(
 })();
 </script>''')
 os.makedirs('content/daten', exist_ok=True)
-seite('content/daten/index.html', 'Daten-Kompendium: Satelliten und Messstationen rund um den Spitzingsee', '🛰️ Daten-Kompendium: Was Satelliten und Messstationen über unsere Berge verraten',
+seite('content/daten/index.html', 'Daten-Kompendium: Satelliten und Messstationen rund um den Spitzingsee', '🛰️ Daten-Kompendium: Was Satelliten und Messstationen über die Berge am Spitzingsee verraten',
       'Wann ist der Himmel klar, wann bleibt es trocken, ab wann sind die Wege schneefrei? Antworten aus öffentlichen Daten für die Gegend um die Obere Firstalm.', '',
       [('sterne', 'Sterne'), ('wandern', 'Wandern'), ('gravel', 'Gravel'), ('klima', 'Klima'), ('wasser', 'Seen'), ('wald', 'Wald'), ('satelliten', 'Satelliten'), ('katalog', 'Verzeichnis'), ('methode', 'Methode'), ('quellen', 'Quellen')],
       ''.join(b), 'Daten-Kompendium für Spitzingsee, Schliersee und Tegernsee: klare Nächte, Regenuhr, Gewitteruhr, schneefreie Wege, Radunfälle und ein Verzeichnis freier Satelliten- und Messdaten.',
-      'Daten-Kompendium', '← <a href="/content/methodik/index.html">So messen und rechnen wir</a> · <a href="/content/satellit/index.html">Satellit live</a> · <a href="/content/klima/index.html">Klima am Spitzing</a>')
+      'Daten-Kompendium', '← <a href="/content/methodik/index.html">So wird gemessen und gerechnet</a> · <a href="/content/satellit/index.html">Satellit live</a> · <a href="/content/klima/index.html">Klima am Spitzing</a>')

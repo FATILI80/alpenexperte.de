@@ -127,7 +127,7 @@ TOUREN = {
   title='Obere Firstalm im Winter – Schneeschuh- und Winterwanderung',
   desc='Winterwanderung zur Oberen Firstalm (1.375 m): ca. 250 Hm, 45 Minuten vom Spitzingsattel. Verlängerung zum Brecherspitz-Westgipfel. Daten mit Quellen.',
   crumb=('Schneeschuh','/content/winter/schneeschuh/index.html'), name='Obere Firstalm', icon='🏡',
-  lead='Die Obere Firstalm ist das Ziel der bekanntesten Rodelbahn am Spitzingsee – und unser Zuhause. Hinauf geht es in einer Dreiviertelstunde; mit Schneeschuhen lässt sich die Tour bis zum Brecherspitz-Westgipfel verlängern.',
+  lead='Die Obere Firstalm ist das Ziel der bekanntesten Rodelbahn am Spitzingsee. Hinauf geht es in einer Dreiviertelstunde; mit Schneeschuhen lässt sich die Tour bis zum Brecherspitz-Westgipfel verlängern.',
   fakten=[('Ziel','Obere Firstalm 1.375 m'),('Start','Spitzingsattel (1.127 m, Bus 362) oder Parkplatz Kurvenlift'),
           ('Höhenmeter','ca. 250 Hm'),('Zeit','ca. 45 min Aufstieg'),('Schwierigkeit','leicht'),
           ('Verlängerung','Brecherspitz-Westgipfel ca. 1.630 m: weitere ca. 255 Hm, auch mit Schneeschuhen'),

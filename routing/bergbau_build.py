@@ -48,7 +48,7 @@ b.append(UL([
     '<b>Hunt an der B 307</b> – ein museal aufgestellter Förderwagen am Straßenrand.' + q(*WIKI),
     '<b>Bergehalde und Direktionsgebäude</b> – beide sind noch vorhanden; im Direktionsgebäude ist heute die Landfrauenschule.' + q(*WIKI),
 ]))
-b.append(BOX('Mit dem Rad hin: Unsere Gravel-Tour <a href="/content/gravel/touren/f18.html">Miesbach &amp; Hausham</a> führt von der Oberen Firstalm nach Hausham.'))
+b.append(BOX('Mit dem Rad hin: Die Gravel-Tour <a href="/content/gravel/touren/f18.html">Miesbach &amp; Hausham</a> führt von der Oberen Firstalm nach Hausham.'))
 
 b.append(H2('weiter', '🔗 Weiterlesen'))
 b.append(UL(['Ausführliche Ortsgeschichte: Chronik Hausham, Band 1 – Ortsgeschichte und Bergwerksgeschichte (Gemeinde Hausham 2002, S. 181–373).' + q(*WIKI),

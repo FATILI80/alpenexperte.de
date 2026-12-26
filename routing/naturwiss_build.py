@@ -88,7 +88,7 @@ def _eis_tabelle():
             f'<tbody>{zeilen}</tbody></table></div>'
             '<p style="font-size:.8rem;color:#4b5563;margin:4px 0 0;">„Weiß“ = mindestens 90 % der Seefläche als Eis oder Schnee erkannt; „wieder offen“ = höchstens 10 %. * wenige klare Aufnahmen in diesem Winter (2017/18 flog erst ein Teil der Satelliten).</p>')
 b.append(H2('eis', '❄️ Wann der Spitzingsee zufriert – vom Satelliten', 'Neun Winter, ausgewertet aus allen klaren Satellitenbildern.'))
-b.append(P('Für jede wolkenfreie Aufnahme des Satelliten Sentinel-2 seit 2017 haben wir auswerten lassen, welcher Anteil der Seefläche als Eis oder Schnee erkannt wird und welcher als offenes Wasser. Die Seefläche selbst stammt aus den klaren Sommerbildern.' + q2(*S2E) + q2(*ESE)))
+b.append(P('Für jede wolkenfreie Aufnahme des Satelliten Sentinel-2 seit 2017 ist ausgewertet, welcher Anteil der Seefläche als Eis oder Schnee erkannt wird und welcher als offenes Wasser. Die Seefläche selbst stammt aus den klaren Sommerbildern.' + q2(*S2E) + q2(*ESE)))
 b.append('<div id="eis-jetzt" style="background:#f0f9ff;border:1px solid #7dd3fc;border-radius:10px;padding:10px 14px;margin:8px 0 12px;font-size:.95rem;">Aktueller Winter: lade die letzte klare Aufnahme …</div>'
          '<script>fetch("/api/messlog?reihe=seeeis").then(function(r){return r.text()}).then(function(t){'
          'var z=t.trim().split("\\n").slice(1).map(function(l){return l.split(",")}).filter(function(c){return (c[6]||"").trim()==="1"});var l=z[z.length-1];if(!l)throw 0;'
@@ -106,13 +106,13 @@ _st_html, _st_n = _stg.grafik()
 LANDSAT = ('USGS – Landsat Collection 2, Oberflächentemperatur (Level 2, ST_B10)', 'https://www.usgs.gov/landsat-missions/landsat-collection-2-surface-temperature')
 PCL = ('Microsoft Planetary Computer – Landsat Collection 2 Level 2', 'https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2')
 b.append(H2('seetemp', '🌡️ Wie warm die Seen sind – vom Satelliten', 'Landsat 8 und 9 messen die Wärme der Wasseroberfläche – seit 2013.'))
-b.append(P('Die Landsat-Satelliten haben eine Wärmekamera an Bord. Aus jeder klaren Aufnahme rechnen wir die Temperatur der Wasseroberfläche von Schliersee und Spitzingsee aus – '
+b.append(P('Die Landsat-Satelliten haben eine Wärmekamera an Bord. Aus jeder klaren Aufnahme wird die Temperatur der Wasseroberfläche von Schliersee und Spitzingsee berechnet – '
            'nur aus der Seemitte, damit das Ufer nicht mitzählt. Jeder Punkt ist ein Vormittag gegen 11 Uhr.' + q(*LANDSAT) + q(*PCL)))
 b.append(_st_html)
 b.append(UL(['<b>Gemessen wird die oberste Wasserhaut.</b> An sonnigen Sommertagen ist sie oft wärmer als das Wasser einen Meter tiefer, wo die Messstationen messen; in klaren Nächten kühlt sie stärker ab.',
              '<b>Der Spitzingsee ist für die Wärmekamera klein.</b> Sie löst nur etwa 100 Meter auf – über dem See bleiben wenige Bildpunkte. Die Werte sind deshalb gröber als am Schliersee.',
              '<b>Werte um 0 °C und darunter im Winter</b> zeigen meist Eis oder Schnee auf dem See, nicht Wasser.',
-             f'<b>Jeden Tag prüfen wir, ob eine neue Aufnahme da ist.</b> Ein Satellit kommt alle 8 Tage vorbei, mit Landsat 8 und 9 im Wechsel alle 4 Tage – aber nur bei klarem Himmel gibt es einen Wert. Bisher {_st_n} Werte.']))
+             f'<b>Neue Aufnahmen werden täglich geprüft.</b> Ein Satellit kommt alle 8 Tage vorbei, mit Landsat 8 und 9 im Wechsel alle 4 Tage – aber nur bei klarem Himmel gibt es einen Wert. Bisher {_st_n} Werte.']))
 GS_SEE = ('Markt Schliersee – Unsere Seen', 'https://www.schliersee.de/sommer/schliersee-erleben/unsere-seen/')
 MUC_SP = ('muenchen.de – Spitzingsee', 'https://www.muenchen.de/freizeit/seen/spitzingsee')
 MT_SL = ('muenchen.travel – Schliersee', 'https://www.muenchen.travel/pois/berge-seen/schliersee')
@@ -209,19 +209,19 @@ b.append(P('<b>Heute</b> stehen die anderen Punkte der Tafel vorne: Trockenheit,
 b.append(wald_daten.KRONEN)
 b.append(P('Beim <b>Borkenkäfer</b> war 2023 ein Katastrophenjahr mit rund 6,3 Millionen Festmetern Schadholz in Bayern; 2025 waren es um die 1,9 Millionen.' + q4(*BKD)
            + ' Die LWF beobachtet aber, dass sich die Hauptschadgebiete nach Süden verlagern.' + q4(*BKS)))
-b.append(P('<b>Bei uns im Landkreis Miesbach</b> kommt ein zweites Problem hinzu: Wild frisst die jungen Bäume. Im Gebiet der Hochwild-Hegegemeinschaft Miesbach sind rund 62 % des Waldes Schutzwald. Damit er seine Aufgabe erfüllt, braucht es einen Bergmischwald aus Fichte, Tanne, Buche und Bergahorn. Das Forstliche Gutachten 2024 stuft den Verbiss als „zu hoch“ ein und empfiehlt, deutlich mehr zu schießen.' + q4(*FGM)
+b.append(P('<b>Im Landkreis Miesbach</b> kommt ein zweites Problem hinzu: Wild frisst die jungen Bäume. Im Gebiet der Hochwild-Hegegemeinschaft Miesbach sind rund 62 % des Waldes Schutzwald. Damit er seine Aufgabe erfüllt, braucht es einen Bergmischwald aus Fichte, Tanne, Buche und Bergahorn. Das Forstliche Gutachten 2024 stuft den Verbiss als „zu hoch“ ein und empfiehlt, deutlich mehr zu schießen.' + q4(*FGM)
            + ' Auch die Forstministerin nannte den Bergwald bei der Vorstellung der Gutachten ein Sorgenkind.' + q4(*FGP)))
 b.append(wald_daten.VERBISS)
 S2 = ('Copernicus – Sentinel-2 (ESA), Erdbeobachtung mit 10 m Auflösung', 'https://sentiwiki.copernicus.eu/web/sentinel-2')
 ES = ('Element 84 – Earth Search: frei abrufbarer Sentinel-2-Katalog', 'https://element84.com/earth-search/')
 OSMW = ('OpenStreetMap – eingetragene Waldflächen (© OpenStreetMap-Mitwirkende, ODbL)', 'https://www.openstreetmap.org/copyright')
-b.append(P('<b>Und von oben?</b> Für vier Waldgebiete rund um uns – Brecherspitz, Bodenschneid, das Josefstal mit den Wasserfällen bis Neuhaus und die Hänge zwischen Rottach-Egern und Wallberg – habe ich alle wolkenfreien Sommeraufnahmen des Satelliten Sentinel-2 von 2018 bis 2026 auswerten lassen. '
+b.append(P('<b>Und von oben?</b> Für vier Waldgebiete in der Umgebung – Brecherspitz, Bodenschneid, das Josefstal mit den Wasserfällen bis Neuhaus und die Hänge zwischen Rottach-Egern und Wallberg – sind alle wolkenfreien Sommeraufnahmen des Satelliten Sentinel-2 von 2018 bis 2026 ausgewertet. '
            'Gemessen wird der Grünwert NDVI: Gesunde, dicht benadelte oder belaubte Kronen werfen viel nahes Infrarot zurück und schlucken rotes Licht, der Wert ist dann hoch. Braune, kahle oder abgestorbene Kronen drücken ihn nach unten.' + q4(*S2) + q4(*ES)
            + ' Als Wald zählen nur Flächen, die in OpenStreetMap als Wald eingetragen sind; Almwiesen, Felsen und Wege fallen heraus.' + q4(*OSMW)))
 b.append(wald_daten.satlinie())
 b.append(P('<b>Was die Kurven zeigen:</b> In allen vier Gebieten liegt der Sommerwert zwischen 0,84 und 0,89, und das von 2018 bis 2026 ohne klaren Abwärtstrend. Die Schwankungen von Jahr zu Jahr sind klein, ähnlich groß wie das, was schon Aufnahmetag, Sonnenstand und Wetter ausmachen.'))
 b.append(BOX('<b>Heißt das: alles gesund?</b> Nein. Der Satellit sieht ein Gebiet von mehreren Quadratkilometern als Mittelwert. Ein Käfernest mit ein paar Dutzend Fichten geht darin unter, und in dichtem Wald steigt der Grünwert ab einem Punkt kaum noch weiter („Sättigung“). '
-             'Die Kurven sagen also: Großflächig ist unser Bergwald von oben bisher nicht sichtbar braun geworden. Wie es den einzelnen Bäumen geht, zeigen die Erhebungen am Boden weiter oben.', '#f1f5f9', '#64748b'))
+             'Die Kurven sagen also: Großflächig ist der Bergwald von oben bisher nicht sichtbar braun geworden. Wie es den einzelnen Bäumen geht, zeigen die Erhebungen am Boden weiter oben.', '#f1f5f9', '#64748b'))
 b.append(BOX('<b>Was du tun kannst</b><br>'
              '• Auf den Wegen bleiben und eingezäunte Pflanzflächen nicht betreten – dort wächst der Schutzwald von morgen.<br>'
              '• Wild in Ruhe lassen, vor allem im Winter, und Hunde an die Leine nehmen. Mehr dazu in der <a href="/content/fauna/index.html">Tierwelt</a>.<br>'

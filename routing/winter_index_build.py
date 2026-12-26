@@ -36,7 +36,7 @@ ski=[card('rotwand-ausblick-im-winter.jpg','Rotwand im Winter','1.884 m · ca. 8
      card('AusblickWinterunterfirst.jpg','Verschneite Hänge am Taubenstein','1.692 m · ca. 600 Hm · leicht','Taubenstein',
           'Auf der stillgelegten Taubenstein-Piste zum Sattel; der Gipfel ist ein kurzer Felsaufbau.','/content/winter/skitouren/taubenstein.html'),
      card('AusblickWinterunterfirst.jpg','Winterblick von der Unteren Firstalm','ca. 1.630 m Westgipfel · ca. 500 Hm · leicht','Brecherspitz-Westgipfel',
-          'Die kurze Tour über Untere und Obere Firstalm – ab unserer Alm nur rund 255 Hm.','/content/winter/skitouren/brecherspitz.html'),
+          'Die kurze Tour über Untere und Obere Firstalm – ab der Oberen Firstalm nur rund 255 Hm.','/content/winter/skitouren/brecherspitz.html'),
      card('winter-1.jpeg','Winterwald','1.669 m · 560–810 Hm · mittel bis steil','Bodenschneid',
           'Klassisch von Neuhaus übers Bodenschneidhaus oder steil über Firstalm und Bital.','/content/winter/skitouren/bodenschneid.html')]
 schuh=[card('rotwand-ausblick-im-winter.jpg','Schneeschuhwanderer','ca. 3 km · 20–30 Hm · 1 h · leicht','Spitzingsee-Runde',
@@ -84,7 +84,7 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<div id="winter-heute" style="margin-top:12px;">'
  '<p id="wh-status" style="font-size:.85rem;color:#475569;margin:0 0 10px;">Lade Modelldaten …</p>'
  '<h3 style="color:#0c4a6e;margin:6px 0 8px;">📡 Gemessen jetzt – Brecherspitz (1.625 m) und Spitzingsee (1.100 m)</h3><div id="wh-mess"><p style="font-size:.9rem;">Lade Messwerte …</p></div>'
- '<h3 style="color:#0c4a6e;margin:22px 0 4px;">🚦 Einschätzung für heute</h3><p style="font-size:.85rem;color:#475569;margin:0 0 8px;">Aus Wettermodell, Messwerten und unseren Faustregeln – keine Garantie.</p>'
+ '<h3 style="color:#0c4a6e;margin:22px 0 4px;">🚦 Einschätzung für heute</h3><p style="font-size:.85rem;color:#475569;margin:0 0 8px;">Aus Wettermodell, Messwerten und eigenen Faustregeln – keine Garantie.</p>'
  '<div id="wh-ampel" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;"></div>'
   '<h3 style="color:#0c4a6e;margin:20px 0 8px;">📅 Heute, morgen oder übermorgen?</h3><div id="wh-drei"></div>'
  '<h3 style="color:#0c4a6e;margin:22px 0 8px;">🌨️ Schnee oder Regen? Die Schneefallgrenze heute</h3><div id="wh-grenze"></div>'
@@ -97,10 +97,10 @@ HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<li><strong>Rodeln:</strong> rot unter 10 cm Schnee an der Firstalm, gelb unter 20 cm, bei Regen ab 1 mm, ab 5 °C oder Böen ab 60 km/h.</li>'
  '<li><strong>Winterwandern &amp; Schneeschuh:</strong> gelb bei Böen ab 50 km/h, Regen ab 3 mm, ab 15 cm Neuschnee oder gefühlt −15 °C; rot bei Böen ab 70 km/h.</li>'
  '<li><strong>Skitour:</strong> Schnee und Wind am Rotwandgipfel; rot unter 30 cm Schnee oder bei Böen ab 70 km/h. Nie grün – über Lawinengefahr entscheidet allein der <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenwarndienst Bayern</a>.</li>'
- '<li>Schneehöhen kommen aus dem Wettermodell. Zeigt das Modell weniger Schnee, als an der Messstation Spitzingsee (1.100 m) gemessen wird, heben wir die Werte um diesen Unterschied an – an der höher gelegenen Alm liegt eher mehr Schnee. Ob die Bahn präpariert und der Lift offen ist, steht bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</li>'
- '<li>Schneefallgrenze: wenn das Modell keine liefert, schätzen wir sie 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
+ '<li>Schneehöhen kommen aus dem Wettermodell. Zeigt das Modell weniger Schnee, als an der Messstation Spitzingsee (1.100 m) gemessen wird, werden die Werte um diesen Unterschied angehoben – an der höher gelegenen Alm liegt eher mehr Schnee. Ob die Bahn präpariert und der Lift offen ist, steht bei den <a href="https://www.alpenbahnen-spitzingsee.de" target="_blank" rel="noopener">Alpenbahnen Spitzingsee</a>.</li>'
+ '<li>Schneefallgrenze: wenn das Modell keine liefert, ist sie geschätzt: 250 m unter der Nullgradgrenze – Wetterdienste nennen dafür meist 200 bis 300 m, bei trockener Luft auch mehr.</li>'
  '<li>Inversion: „Normal“ heißt rund 0,65 °C Abkühlung je 100 Höhenmeter.</li>'
- '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind unsere eigenen Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
+ '</ul><p style="font-size:.82rem;color:#475569;margin:6px 0 0;">Die Grenzwerte sind eigene Faustregeln aus dem Alltag an der Alm, keine amtliche Einstufung.</p></details>'
  '</div><script src="/js/winter-heute.js?v=20261225" defer></script></section>')
 
 import json as _json, winter_huetten_daten as _whd
@@ -130,7 +130,7 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  f'<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px;"><div><label style="{LBL}" for="a-tempo">Tempo</label><select id="a-tempo" style="{FELD}"><option value="0.8">gemütlich</option><option value="1" selected>normal (Richtwert)</option><option value="1.33">sportlich</option></select></div>'
  f'<div><label style="{LBL}" for="a-neu">Spur</label><select id="a-neu" style="{FELD}"><option value="0">gespurt</option><option value="1">etwas Neuschnee</option><option value="2">selbst spuren</option></select></div></div>'
  '<div id="a-out" style="margin-top:12px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Richtwerte: 300 Hm pro Stunde bergauf, dazu 4 km/h mit Ski oder 3 km/h mit Schneeschuhen; der kleinere Zeitwert zählt halb. Abfahrt mit Ski etwa ein Drittel der Aufstiegszeit, Abstieg zu Fuß 500 Hm pro Stunde. Pausen: 15 Minuten alle zwei Stunden plus 30 Minuten am Gipfel. Der Neuschnee-Zuschlag ist unsere eigene Schätzung.</p></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Richtwerte: 300 Hm pro Stunde bergauf, dazu 4 km/h mit Ski oder 3 km/h mit Schneeschuhen; der kleinere Zeitwert zählt halb. Abfahrt mit Ski etwa ein Drittel der Aufstiegszeit, Abstieg zu Fuß 500 Hm pro Stunde. Pausen: 15 Minuten alle zwei Stunden plus 30 Minuten am Gipfel. Der Neuschnee-Zuschlag ist eine eigene Schätzung.</p></div>'
  # Umkehrzeit
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">⏱️ Umkehrzeit-Rechner</h3>'
  '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;"><div>'+feld('u-datum','Datum','date')+'</div><div>'+feld('u-ab','Rückweg (Minuten)',wert='60',extra='min="0" step="5"')+'</div></div>'
@@ -153,13 +153,13 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  f'<div style="display:flex;flex-wrap:wrap;gap:10px;"><input type="date" id="h-datum" style="{FELD}width:auto;"><select id="h-bereich" style="{FELD}width:auto;"></select></div>'
  '<p id="h-stand" style="font-weight:700;color:#14532d;margin:10px 0 6px;"></p>'
  '<div id="h-liste" style="display:grid;gap:6px;max-height:460px;overflow-y:auto;padding-right:4px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Alle Hütten aus unserem <a href="/huetten.html">Hüttenführer</a>, die auch im Winter offen haben. Grundlage sind die dort genannten Ruhetage – Feiertage, Betriebsurlaub und Wetter kann der Rechner nicht kennen. Vorher anrufen.</p></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Alle Hütten aus dem <a href="/huetten.html">Hüttenführer</a>, die auch im Winter offen haben. Grundlage sind die dort genannten Ruhetage – Feiertage, Betriebsurlaub und Wetter kann der Rechner nicht kennen. Vorher anrufen.</p></div>'
  # Rodelwetter
  f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#1e3a8a;">🌙 Rodelwetter heute Abend an der Firstalm</h3>'
  '<div id="rodelwetter" style="line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div></div>'
  '<p style="font-size:.85rem;margin:8px 0 0;">Mehr zur Bahn: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · Wildtiere: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete und offizielle Karten</a></p></div>'
  '<script>window.WINTER_HUETTEN='+_HD+';</script>'
- '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261225" defer></script>'
+ '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261226w" defer></script>'
  '</section>')
 
 import ast as _ast
@@ -195,7 +195,7 @@ ALLTAG=('<section id="alltag" style="scroll-margin-top:140px;">'+H2('alltag-tite
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mittlere Dichten nach der Anleitung des Lawinenwarndienstes Bayern zum Abschätzen der Schneelast: Neuschnee etwa 100 kg/m³, gesetzter Altschnee 300, stark durchnässter Schnee 500. 1 kg pro m² entspricht 1 mm Wasser. Für die Statik eines Daches zählt nur der Fachmann.</p></div>'
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">📱 Hält der Handy-Akku?</h3>'+regler('ak-t','Temperatur am Handy',-25,20,1,-10)+regler('ak-pro','Akkustand jetzt',5,100,5,80)+
  '<div style="margin-top:6px;">'+feld('ak-std','Laufzeit bei voller Ladung im Warmen (Stunden)',wert='10',extra='min="1" step="1"')+'</div><div id="ak-out" style="margin-top:10px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Grobe Näherung: Laut Battery University (Cadex) liefert ein Lithium-Ionen-Akku bei −18 °C nur noch etwa die Hälfte; dazwischen rechnen wir linear. Hersteller wie Apple nennen 0–35 °C als Betriebsbereich. Echte Werte hängen von Handy und Akku-Alter ab.</p></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Grobe Näherung: Laut Battery University (Cadex) liefert ein Lithium-Ionen-Akku bei −18 °C nur noch etwa die Hälfte; dazwischen ist linear gerechnet. Hersteller wie Apple nennen 0–35 °C als Betriebsbereich. Echte Werte hängen von Handy und Akku-Alter ab.</p></div>'
  f'<div style="{KASTEN}"><h3 style="margin:0 0 10px;color:#1e3a8a;">🎿 Welches Wachs?</h3>'+regler('wx-t','Lufttemperatur',-25,8,1,-5)+'<label style="display:flex;gap:8px;align-items:center;margin-top:6px;"><input type="checkbox" id="wx-neu"> frischer Neuschnee</label><div id="wx-out" style="margin-top:10px;"></div>''<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Wachse sind nach Schneetemperatur eingeteilt – meist warm/nass, mittel (etwa 0 bis −8 °C) und kalt (ab etwa −10 °C). Die Farben unterscheiden sich je nach Hersteller; maßgeblich ist die Angabe auf der Packung.</p></div>'
  '</div></section>')
 
@@ -205,10 +205,10 @@ WETTER2=('<section id="wetter-plus" style="scroll-margin-top:140px;">'+H2('wette
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Luftdruck-Unterschied zwischen Bozen und Innsbruck (Modellprognose des Deutschen Wetterdienstes). Als Faustregel für Föhn am bayerischen Alpenrand gelten etwa 4 hPa, ab 8 hPa wird es heftig; schon ab 3–4 hPa kann es örtlich föhnig sein (DHV, Meteorologe Michael Sachweh).</p></div>'
  f'<div id="tw-box" style="{KASTEN}"><h3 style="margin:0 0 10px;color:#b45309;">💧 Tauwetter &amp; Dachlawinen</h3><div id="tw-out">Lade …</div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Hinweis, wenn laut Modell an der Oberen Firstalm Schnee liegt und es über 2 °C warm wird, Regen auf Schnee fällt oder nach Tauwetter Nachtfrost folgt.</p></div>'
- '</div><script src="/js/winter-wetter2.js?v=20261225" defer></script></section>')
+ '</div><script src="/js/winter-wetter2.js?v=20261226w" defer></script></section>')
 RUHE=('<section id="ruhezeiten" style="scroll-margin-top:140px;">'+H2('ruhezeiten-titel','🦊 Ruhezeiten für Wildtiere – heute')+
  f'<div id="wr-box" style="{KASTEN}"><div id="wr-grafik"></div><p id="wr-out" style="margin:8px 0 0;"></p>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Wir markieren dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (unsere Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Die Kampagne „Natürlich auf Tour“ des Alpenvereins rät, die Dämmerungsstunden zu meiden. Markiert sind dafür je 90 Minuten vor und nach Sonnenauf- und -untergang an der Oberen Firstalm (eigene Festlegung). Mehr: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.</p></div></section>')
 
 LAWWISSEN=('<section id="lawinenwissen" style="scroll-margin-top:140px;">'+H2('lawinenwissen-titel','📐 Lawinenwissen zum Anschauen: Hangneigung und Schneedecke')+
  P('<strong>Zum Verstehen, nicht zum Entscheiden:</strong> Ob ein Hang an einem Tag gefährlich ist, steht im Lawinenlagebericht und lernt man in einem Kurs.')+
@@ -246,7 +246,7 @@ ABENDPLAN=('<section id="abendplan" style="scroll-margin-top:140px;">'+H2('abend
  f'<div style="{KASTEN}"><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;">'
  '<div>'+f'<label style="{LBL}" for="wa-an">Start am Spitzingsattel</label><select id="wa-an" style="{FELD}"><option>14:00</option><option>14:15</option><option>14:30</option><option>14:45</option><option>15:00</option><option>15:15</option><option>15:30</option><option>15:45</option><option>16:00</option><option>16:15</option><option>16:30</option><option>16:45</option><option>17:00</option><option>17:15</option><option>17:30</option><option>17:45</option><option selected>18:00</option><option>18:15</option><option>18:30</option><option>18:45</option><option>19:00</option><option>19:15</option><option>19:30</option><option>19:45</option><option>20:00</option><option>20:15</option><option>20:30</option><option>20:45</option><option>21:00</option></select>'+'</div><div>'+feld('wa-pers','Personen',wert='4',extra='min="1" step="1"')+'</div><div>'+feld('wa-leih','Leihschlitten',wert='2',extra='min="0" step="1"')+'</div></div>'
  '<div id="wa-grafik" style="margin-top:10px;"></div><div id="wa-out" style="margin-top:8px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Mit unseren eigenen Angaben: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen rechnen wir 90 Minuten. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Angaben der Alm: Aufstieg rund 45 Minuten, Küche bis 21 Uhr, Bahn bis 22:30 Uhr beleuchtet, Schlitten 7 €, Parken am Spitzingsattel 8 € pro Tag (Stand Winter 2026/27). Fürs Essen sind 90 Minuten gerechnet. Menü-Tipp: <a href="/content/winter/firstalm-rodelbahn.html#abend">Winterabend-Box</a>.</p></div>'
  '<script src="/js/winter-paket4.js?v=20261225" defer></script></section>')
 
 WISSEN_KACHEL=('<section id="winter-wissen" style="scroll-margin-top:140px;">'+H2('winter-wissen-titel','🔬 Winter-Wissen: Spuren, Fotolicht, Alltag und Labor')+'<a href="/content/winter/wissen.html" style="display:block;background:#fff;border:2px solid #14532d;border-radius:12px;padding:14px 16px;text-decoration:none;color:#1f2933;">''<strong style="color:#14532d;font-size:1.05rem;">Zum Winter-Wissen →</strong><br><span style="font-size:.92rem;">Spuren im Schnee bestimmen, goldene und blaue Stunde, Schneelast aufs Dach, Handy-Akku und Wachs, dazu das Winter-Labor mit Schneekristall, Rodel- und Carving-Physik.</span></a></section>')
@@ -316,7 +316,7 @@ WERB=('<div style="background:linear-gradient(135deg,#0c4a6e,#1e3a8a);border-rad
  '<span style="background:rgba(255,255,255,0.15);color:#fff;padding:3px 10px;border-radius:12px;font-size:.75rem;font-weight:700;">Anzeige / Affiliate</span></div>'
  '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;">'+''.join(
  f'<a href="https://www.amazon.de/s?k={q}&amp;linkCode=ll2&amp;tag=bb8ozi-21" target="_blank" rel="sponsored noopener nofollow" style="background:rgba(255,255,255,0.08);padding:14px;border-radius:10px;text-decoration:none;color:#fff;display:block;border:1px solid rgba(255,255,255,0.12);"><strong>{t}</strong><br><span style="font-size:.78rem;color:rgba(255,255,255,0.75);display:block;margin:4px 0 8px;">{d}</span><span style="color:#fde68a;font-weight:700;font-size:.85rem;">Bei Amazon ansehen →</span></a>' for t,d,q in _items)+
- '</div><p style="margin:12px 0 0;font-size:.8rem;color:rgba(255,255,255,0.75);">Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Für dich ändert sich der Preis nicht.</p></div>\n')
+ '</div><p style="margin:12px 0 0;font-size:.8rem;color:rgba(255,255,255,0.75);">Als Amazon-Partner verdient alpenexperte.de an qualifizierten Verkäufen. Für dich ändert sich der Preis nicht.</p></div>\n')
 tail=re.sub(r'<div style="background:linear-gradient\(135deg,#1c2826,#283835\).*?(?=<footer)',lambda m:WERB,tail,count=1,flags=re.S)
 head=re.sub(r'(<meta name="description"\s+content=")[^"]*(")',lambda m:m.group(1)+'Winter am Spitzingsee: Skitouren, Schneeschuh- und Winterwanderungen, Rodeln, Skigebiet und Loipen – Tourdaten mit Quellen, geschrieben von der Oberen Firstalm.'+m.group(2),head,count=1)
 _moved=set(re.findall(r'\bid="([^"]+)"',SPUREN+FOTO+ALLTAG+LABOR))|{'k-alltag','k-labor'}

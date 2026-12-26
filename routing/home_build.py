@@ -67,7 +67,7 @@ teile.append('<div class="modus-block" data-m="winter">' + f'<section aria-label
              + bildkarte('/content/winter/schneeschuh/index.html', 'rotwand-ausblick-im-winter.jpg', 'Schneeschuhwanderer im Wald', '🥾 Schneeschuh ab der Firstalm',
                          'Ruhige Wintertouren abseits der Pisten – mit Routen und Ausrüstungstipps.')
              + bildkarte('/huetten.html#lyra-alm', 'lyra-alm-terrasse.jpg', 'Terrasse der Lyra Alm Schirmbar', '☂️ Lyra Alm Schirmbar',
-                         'Gehört zur Oberen Firstalm: direkt am Pistenende am Lyralift, nur im Winter – Pizza, Germknödel und unser Chili con carne.')
+                         'Gehört zur Oberen Firstalm: direkt am Pistenende am Lyralift, nur im Winter – Pizza, Germknödel und Chili con carne.')
              + '</div></section></div>')
 teile.append('<div class="modus-block" data-m="sommer">' + f'<section aria-labelledby="saison-sommer" style="{W}">' + H2('saison-sommer', '🥾 Sommer am Spitzing', 'Touren ab der Oberen Firstalm – mit Karte und GPX.')
              + f'<div style="{GRID}">'
@@ -75,10 +75,10 @@ teile.append('<div class="modus-block" data-m="sommer">' + f'<section aria-label
              + bildkarte('/gravel.html', 'gravel-biking-wald.jpg', 'Gravelbike im Wald', '🚴 Gravel', 'Eigene Runden rund um Schliersee und Spitzing.')
              + bildkarte('/huetten.html', 'obere-firstalm-terrasse.jpg', 'Terrasse der Oberen Firstalm', '🏠 Hütten &amp; Almen', 'Wo es was gibt, und wann offen ist.')
              + '</div></section></div>')
-teile.append('<div class="modus-block" data-m="nacht">' + f'<section aria-labelledby="saison-nacht" style="{W}">' + H2('saison-nacht', '🌌 Nacht am Spitzing', 'Was am Himmel los ist – und was wir selbst gesehen haben.')
+teile.append('<div class="modus-block" data-m="nacht">' + f'<section aria-labelledby="saison-nacht" style="{W}">' + H2('saison-nacht', '🌌 Nacht am Spitzing', 'Was am Himmel los ist – und was hier selbst gesehen wurde.')
              + f'<div style="{GRID}">'
              + bildkarte('/content/sternenhimmel/index.html#heute', 'sternenhimmel-eigen-2026-12-13-1.jpg', 'Sternenhimmel über der Oberen Firstalm', '🔭 Heute am Himmel', 'Mond, Planeten, Sternschnuppen – berechnet für die Alm.')
-             + bildkarte('/content/sternenhimmel/index.html#unsere-naechte', 'sternenhimmel-eigen-2026-12-13-3.jpg', 'Eigene Nachtaufnahme von der Oberen Firstalm', '📷 Unsere Nächte', 'Eigene Aufnahmen von der Oberen Firstalm.', 'Aus erster Hand')
+             + bildkarte('/content/sternenhimmel/index.html#unsere-naechte', 'sternenhimmel-eigen-2026-12-13-3.jpg', 'Eigene Nachtaufnahme von der Oberen Firstalm', '📷 Nächte an der Alm', 'Eigene Aufnahmen von der Oberen Firstalm.', 'Aus erster Hand')
              + bildkarte('/content/winter/firstalm-rodelbahn.html', 'rodelpiste.jpg', 'Rodelbahn im Winter', '🛷 Mondscheinrodeln', 'Rodeln am Abend – mit Öffnungszeiten.')
              + '</div></section></div>')
 
@@ -103,7 +103,7 @@ teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-h
                          'Vom Augustiner im Ratskeller über Döner mit echtem Kalbfleisch bis zum besten Käsekuchen – 27 Tipps mit Adresse.')
              + bildkarte('/content/kultur_geschichte/firstalm-geschichte.html', 'firstalmen.jpg', 'Obere und Untere Firstalm', '📜 Geschichte der Firstalm',
                          'Unterkunftshaus Ehrensberger, alte Ansichtskarten, der berühmte Skifasching und die Sanierung 2018.')
-             + bildkarte('/content/ausruestung/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zur Brecherspitz', '🎒 Was ich selbst trage',
+             + bildkarte('/content/ausruestung/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zur Brecherspitz', '🎒 Aus der Praxis an der Alm',
                          'Meine Ausrüstung für Sommer und Winter – und worauf es auf den Wegen hier wirklich ankommt.')
              + '</div></section>')
 
@@ -128,24 +128,24 @@ NEU = [('25.12.2026', '/content/winter/schneeschuh/index.html#guide', 'Schneesch
        ('25.12.2026', '/content/heimweg/index.html', 'So kommst du abends heim: letzter Bus ab Spitzingsattel und Taxi-Nummern zum Antippen'),
        ('25.12.2026', '/content/schule/index.html', 'Für Schulen: drei Rechenaufgaben mit echten Messwerten vom Spitzingsee, mit Lösungen'),
        ('25.12.2026', '/content/methodik/index.html#guete', 'Wie gut ist die Wettervorhersage? Laufende Auswertung, Stationsblätter und Erklärung aller Datenspalten'),
-       ('25.12.2026', '/content/status/index.html', 'Datenstatus: Sind unsere Messwerte und Vorhersagen gerade aktuell?'),
+       ('25.12.2026', '/content/status/index.html', 'Datenstatus: Sind die Messwerte und Vorhersagen gerade aktuell?'),
        ('24.12.2026', '/content/sternenhimmel/index.html#ausblick', 'Sternatlas für die Obere Firstalm: 53 Sternbilder und über 800 Sterne mit Helligkeit und Entfernung, dazu ein Handy-Modus'),
        ('24.12.2026', '/content/wandern/index.html#tagesuhr', 'Wandern und Gravel: Welche Tageszeit ist im Sommer am besten? Regen und Gewitter nach Uhrzeit'),
-       ('24.12.2026', '/content/daten/index.html', 'Daten-Kompendium: Regenuhr, Gewitteruhr, klarste Sternenabende, schneefreie Wege und 70 freie Datenquellen für unsere Berge'),
-       ('24.12.2026', '/content/wandern/touren/w35.html', 'Neue Wandertour: von der Oberen Firstalm über die Freudenreichalm hinunter nach Rottach-Egern – meine Lieblingswanderung für den Sommer'),
-       ('23.12.2026', '/content/methodik/index.html', 'So messen und rechnen wir: Methoden, Fehlerbuch, fünf feste Fragen für den Winter und alle Messreihen zum Herunterladen'),
+       ('24.12.2026', '/content/daten/index.html', 'Daten-Kompendium: Regenuhr, Gewitteruhr, klarste Sternenabende, schneefreie Wege und 70 freie Datenquellen für die Berge'),
+       ('24.12.2026', '/content/wandern/touren/w35.html', 'Neue Wandertour: von der Oberen Firstalm über die Freudenreichalm hinunter nach Rottach-Egern – eine Lieblingswanderung für den Sommer'),
+       ('23.12.2026', '/content/methodik/index.html', 'So wird gemessen und gerechnet: Methoden, Fehlerbuch, fünf feste Fragen für den Winter und alle Messreihen zum Herunterladen'),
        ('23.12.2026', '/wetter-webcams.html#spanne', 'Neuschnee mit Spanne: 20 Vorhersagen nebeneinander zeigen, wie sicher die Prognose ist'),
        ('23.12.2026', '/wetter-webcams.html#jetzt', 'Jetzt an der Alm: Regenradar für die nächsten 2 Stunden, amtliche Warnungen und Saharastaub'),
        ('23.12.2026', '/content/winter/schneekarte.html#schneegrenze', 'Schneegrenze vom Satelliten: wie weit der Schnee rund um die Firstalm hinunterreicht – mit früheren Wintern'),
        ('23.12.2026', '/content/limnologie/index.html#seetemp', 'Wie warm sind Schliersee und Spitzingsee? Wassertemperatur vom Satelliten'),
        ('23.12.2026', '/content/sternenhimmel/index.html#ueberfluege', 'Helle Satelliten und Starlink-Ketten: wann sie heute Nacht über die Alm ziehen'),
-       ('23.12.2026', '/wetter-webcams.html#live', 'Eigene Wettervorhersage: Wir rechnen jetzt direkt mit den Modelldaten des Deutschen Wetterdienstes – mit einem Rechenpunkt 100 m neben der Alm'),
+       ('23.12.2026', '/wetter-webcams.html#live', 'Eigene Wettervorhersage: Die Vorhersage rechnet jetzt direkt mit den Modelldaten des Deutschen Wetterdienstes – mit einem Rechenpunkt 100 m neben der Alm'),
        ('23.12.2026', '/wetter-webcams.html#webcams', 'Mehr Farbe: jede Rubrik hat ihre eigene Farbe – Wetter blau, Lawinen und Sicherheit orange-rot, Winter eisblau, Nacht indigo'),
        ('23.12.2026', '/content/winter/index.html#alm-notiz', 'An der Alm beobachtet: Mondnacht mit Nebel über dem Spitzingsee und Blick zum Sonnwendjoch (22.12.)'),
        ('22.12.2026', '/#highlights', 'Startseite: „Handy hochhalten“ – Sternkarte und Rundumblick ganz oben, mit eigenen Fotos von der Alm'),
        ('22.12.2026', '/content/gravel/touren/f09.html#flug3d', 'Touren in 3D (Gravel, Wandern, MTB, Nordic Walking, Klettern, Rodeln): Strecke über dem echten Gelände, blau bergauf, orange bergab – mit Tourenflug'),
        ('22.12.2026', '/content/limnologie/index.html#eis', 'Eis auf dem Spitzingsee vom Satelliten: wann der See in den letzten neun Wintern zugefroren war – mit aktuellem Stand'),
-       ('22.12.2026', '/content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über den Alpen alle 10 Minuten – plus Übersicht aller Satelliten, die wir nutzen'),
+       ('22.12.2026', '/content/satellit/index.html', 'Satellit live: Wolken, Nebel und Blitze über den Alpen alle 10 Minuten – plus Übersicht aller genutzten Satelliten'),
        ('22.12.2026', '/content/sternenhimmel/index.html#ueberfluege', 'Sternenhimmel: ISS-Überflüge über der Oberen Firstalm für die nächsten 5 Tage'),
        ('22.12.2026', '/content/sternenhimmel/index.html#satellit', 'Lichtverschmutzung vom Satelliten: NASA-Nachtlicht 2012 bis 2025 für Alm, Schliersee, Miesbach und München'),
        ('22.12.2026', '/suche.html', 'Neue Navigation „🧭 Wohin?“ auf jeder Seite: Suche über alle Abschnitte, Vorschläge passend zu Tageszeit und Jahreszeit'),
@@ -170,7 +170,7 @@ NEU = [('25.12.2026', '/content/winter/schneeschuh/index.html#guide', 'Schneesch
        ('11.12.2026', '/content/winter/index.html#rechner', 'Winter-Rechner: Kälte, Aufstieg, Umkehrzeit, Packliste, welche Hütte heute offen hat'),
        ('11.12.2026', '/content/winter/index.html#labor', 'Winter-Labor: Schneekristall, 28 Rodelbahnen im Vergleich'),
        ('11.12.2026', '/content/winter/wildschutzgebiete.html#karte', 'Karte der amtlichen Schutzgebiete am Spitzingsee'),
-       ('10.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel neu gegliedert: 7 Kapitel, die Nacht Stunde für Stunde, heute/morgen/übermorgen im Vergleich, Satellitendaten, gutes Außenlicht, unser Projektstand'),
+       ('10.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel neu gegliedert: 7 Kapitel, die Nacht Stunde für Stunde, heute/morgen/übermorgen im Vergleich, Satellitendaten, gutes Außenlicht, Projektstand'),
        ('10.12.2026', '/content/winter/firstalm-rodelbahn.html#abend', 'Winterabend an der Oberen Firstalm planen – mit Menü-Tipp'),
        ('10.12.2026', '/suche.html', 'Suche über alle Seiten'),
        ('10.12.2026', '/gravel.html#werkzeuge', 'Gravel: Tour-Finder, Wetter-Ampel, Karte aller Touren und Fahrzeit bis Sonnenuntergang'),
@@ -230,7 +230,7 @@ MODI = [
     ('sommer', 'Sommer', '<img class="modus-bild" data-m="sommer" loading="lazy" src="/images/spitzingsee-luft-cc.webp" srcset="/images/spitzingsee-luft-cc-400.webp 400w, /images/spitzingsee-luft-cc-800.webp 800w, /images/spitzingsee-luft-cc.webp 1400w" sizes="(max-width: 820px) 100vw, 1000px" alt="Der Spitzingsee aus der Luft">',
      '🥾 Sommer am Spitzing', 'Wandern, Gravel und Hütten – alle Touren ab der Oberen Firstalm, mit Karte.', [('/content/wandern/index.html', 'Wanderrouten', 'primary'), ('/gravel.html', 'Gravel-Touren', 'secondary')]),
     ('nacht', 'Nacht', '<img class="modus-bild" data-m="nacht" loading="lazy" src="/images/sternenhimmel-eigen-2026-12-13-2.webp" srcset="/images/sternenhimmel-eigen-2026-12-13-2-400.webp 400w, /images/sternenhimmel-eigen-2026-12-13-2.webp 738w" sizes="(max-width: 820px) 100vw, 1000px" alt="Sternenhimmel über der Oberen Firstalm, eigene Aufnahme">',
-     '🌌 Nacht am Spitzing', 'Sternenhimmel über der Oberen Firstalm – was heute zu sehen ist, und warum Dunkelheit schützenswert ist.', [('/content/sternenhimmel/index.html#heute', 'Heute am Himmel', 'primary'), ('/content/sternenhimmel/index.html#unsere-naechte', 'Unsere Nächte', 'secondary')]),
+     '🌌 Nacht am Spitzing', 'Sternenhimmel über der Oberen Firstalm – was heute zu sehen ist, und warum Dunkelheit schützenswert ist.', [('/content/sternenhimmel/index.html#heute', 'Heute am Himmel', 'primary'), ('/content/sternenhimmel/index.html#unsere-naechte', 'Nächte an der Alm', 'secondary')]),
 ]
 HERO_CSS = ('<style>.modus-schalter{display:none;gap:4px;background:rgba(15,23,42,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:999px;padding:4px;margin:0 0 14px}'
             '.modus-an .modus-schalter{display:inline-flex}'

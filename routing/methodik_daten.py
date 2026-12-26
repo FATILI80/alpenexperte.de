@@ -14,12 +14,12 @@ def fachleute():
 
 def guete():
     return (H2('guete', '🎯 Wie gut ist die Vorhersage bisher?', 'Temperatur an der Brecherspitz (1.625 m): vorhergesagt gegen gemessen. Rechnet sich mit jeder neuen Stunde selbst neu.')
-            + '<div id="guete-box"><p>Lade unsere Messreihen …</p></div><script src="/js/guete.js?v=20261225" defer></script>'
+            + '<div id="guete-box"><p>Messreihen werden geladen …</p></div><script src="/js/guete.js?v=20261225" defer></script>'
             + KLAPP('Was bedeuten die Zahlen?', UL(['<b>Mittlerer Fehler (MAE):</b> So viele Grad lag die Vorhersage im Schnitt daneben, egal in welche Richtung.',
                 '<b>RMSE:</b> Wie der mittlere Fehler, aber große Ausreißer zählen stärker. Liegt der RMSE deutlich höher, gab es einzelne grobe Fehler.',
                 '<b>Tendenz (Bias):</b> Plus heißt im Schnitt zu warm vorhergesagt, minus zu kalt.',
                 '<b>Faustregel „wie gestern“:</b> Man nimmt einfach die Temperatur von gestern um dieselbe Zeit. Eine Vorhersage lohnt sich nur, wenn sie besser ist.']))
-            + P('<small>ICON-D2 rechnen wir auf 1.625 m um. MOSMIX rechnet der DWD für einen Punkt auf 1.600 m; die 25 m machen etwa 0,2 °C aus. Eine Zeile erscheint ab 72 Stundenpaaren. Als belastbar gilt das Ergebnis erst ab 1.500, mit Unsicherheitsbereich im Winterbericht.</small>'))
+            + P('<small>ICON-D2 ist auf 1.625 m umgerechnet. MOSMIX rechnet der DWD für einen Punkt auf 1.600 m; die 25 m machen etwa 0,2 °C aus. Eine Zeile erscheint ab 72 Stundenpaaren. Als belastbar gilt das Ergebnis erst ab 1.500, mit Unsicherheitsbereich im Winterbericht.</small>'))
 
 def stationen(q, DWD, LFU):
     return (H2('stationen', '📍 Stationsblätter', 'Wo gemessen wird, seit wann und was sich geändert hat. Wer lange Reihen vergleicht, muss die Brüche kennen.')
@@ -30,13 +30,13 @@ def stationen(q, DWD, LFU):
             ('Tageswerte seit', 'Niederschlag 1951, Schneehöhe 1961'),
             ('Geräte', 'Niederschlag: bis 2006 von Hand (Hellmann), danach elektronisch (Pluvio), seit Juni 2019 mit Waage (rain[e]). Schneehöhe: durchgehend von Hand am Schneepegel.'),
             ('Größte Lücken', 'Oktober 1999 bis Mai 2000 und April bis Juni 2004'),
-            ('Bekannte Brüche', '<b>2006:</b> Umzug an einen anderen Berg, neues Messgerät. <b>Seit dem Winter 2018/19</b> passen die Schneehöhen nicht mehr zu den Nachbarstationen, die Ursache kennen wir nicht. <b>2022:</b> kleiner Umzug an der Alm.')]))
+            ('Bekannte Brüche', '<b>2006:</b> Umzug an einen anderen Berg, neues Messgerät. <b>Seit dem Winter 2018/19</b> passen die Schneehöhen nicht mehr zu den Nachbarstationen, die Ursache ist nicht bekannt. <b>2022:</b> kleiner Umzug an der Alm.')]))
         + KLAPP('Spitzingsee Freiland 1 (42712000)', ZEILEN([
             ('Betreiber', 'Lawinenwarndienst Bayern, Daten über das Landesamt für Umwelt' + q(*LFU)),
             ('Misst', 'Schneehöhe und Lufttemperatur, automatisch'),
             ('Ort und Höhe', '1.100 m, UTM 32: 717020 / 5282781'),
             ('Tageswerte seit', 'April 2005 (Schneehöhe)'),
-            ('Bekannte Fehler', 'Der Schneesensor springt manchmal für einen Tag. Sieben solche Tage haben wir entfernt. Einige Winter sind lückenhaft, zum Beispiel 2007/08.')]))
+            ('Bekannte Fehler', 'Der Schneesensor springt manchmal für einen Tag. Sieben solche Tage sind entfernt. Einige Winter sind lückenhaft, zum Beispiel 2007/08.')]))
         + KLAPP('Brecherspitz (42711000)', ZEILEN([
             ('Betreiber', 'Lawinenwarndienst Bayern, Daten über das Landesamt für Umwelt' + q(*LFU)),
             ('Misst', 'Lufttemperatur, Luftfeuchte und Wind, automatisch'),
@@ -45,7 +45,7 @@ def stationen(q, DWD, LFU):
             ('Bekannte Fehler', 'Der Windmesser kann vereisen und zeigt dann 0. Sonne auf dem Fühler kann die Temperatur erhöhen.')]))
         + KLAPP('Wendelstein (DWD 05467), geschlossen', ZEILEN([
             ('Betreiber', 'Deutscher Wetterdienst' + q(*DWD)), ('Ort und Höhe', '1.832 m, 12 km östlich der Alm'),
-            ('Reihe', 'Wir nutzen Jahresmittel der Temperatur von 1964 bis 2011. Vorher wurde die Station mehrmals versetzt.'),
+            ('Reihe', 'Verwendet werden Jahresmittel der Temperatur von 1964 bis 2011. Vorher wurde die Station mehrmals versetzt.'),
             ('Bekannte Brüche', '1990 elektronischer Fühler statt Thermometer. September 2012 geschlossen.')])))
 
 SP = [

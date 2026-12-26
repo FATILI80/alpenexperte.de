@@ -21,7 +21,7 @@
     else { stufe = 'Erfrierung in 2–5 Minuten oder schneller'; farbe = '#7f1d1d'; rat = 'Draußen gefährlich – drinnen bleiben.'; }
     out.innerHTML = '<div style="font-size:2.2rem;font-weight:800;color:' + farbe + ';">' + z(W, 1) + ' °C</div>' +
       '<div style="font-weight:700;color:' + farbe + ';">' + stufe + '</div><p style="margin:6px 0 0;">' + rat + '</p>' +
-      (T > 10 || V < 4.8 ? '<p style="font-size:.85rem;color:#64748b;margin:4px 0 0;">Die Formel gilt erst ab 4,8 km/h Wind und bis 10 °C – hier zeigen wir die Lufttemperatur.</p>' : '') +
+      (T > 10 || V < 4.8 ? '<p style="font-size:.85rem;color:#64748b;margin:4px 0 0;">Die Formel gilt erst ab 4,8 km/h Wind und bis 10 °C – hier steht die Lufttemperatur.</p>' : '') +
       (T > 0 ? '<p style="font-size:.85rem;color:#64748b;margin:4px 0 0;">Über 0 °C droht keine Erfrierung, aber nasse Kleidung und Wind kühlen trotzdem aus.</p>' : '');
     // Skala -55..+10
     var p = Math.max(0, Math.min(1, (W + 55) / 65)) * 100;
@@ -55,7 +55,7 @@
       '<p style="margin:4px 0 0;">spätestens umdrehen, damit du bei Tageslicht zurück bist.</p>' +
       '<ul style="margin:8px 0 0;padding-left:18px;line-height:1.6;font-size:.92rem;">' +
       '<li>Sonnenuntergang (freier Horizont): <strong>' + uhr(su.date) + ' Uhr</strong></li>' +
-      (berg ? '<li>Berge verschatten früher: wir rechnen mit Sonne weg um ' + uhr(ziel) + ' Uhr</li>' : '') +
+      (berg ? '<li>Berge verschatten früher: gerechnet mit Sonne weg um ' + uhr(ziel) + ' Uhr</li>' : '') +
       '<li>Bürgerliche Dämmerung endet: ' + uhr(dam.date) + ' Uhr – danach ohne Stirnlampe kaum noch etwas zu sehen</li>' +
       '<li>Abstieg ' + hm(ab) + ' + Puffer ' + hm(puffer || 0) + '</li></ul>';
   }
@@ -81,7 +81,7 @@
     $('a-out').innerHTML = '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;">' +
       [['⬆️ Aufstieg', hm(auf)], [art === 'ski' ? '⛷️ Abfahrt' : '⬇️ Abstieg', hm(ab)], ['☕ Pausen', hm(pause)], ['🕐 Gesamt', hm(auf + ab + pause)]]
         .map(function (x) { return '<div style="background:#f1f5f9;border-radius:10px;padding:10px;text-align:center;"><div style="font-size:.8rem;color:#475569;">' + x[0] + '</div><div style="font-size:1.3rem;font-weight:800;color:#0f172a;">' + x[1] + '</div></div>'; }).join('') + '</div>' +
-      (zus ? '<p style="font-size:.85rem;color:#64748b;margin:6px 0 0;">Inklusive +' + Math.round(zus * 100) + ' % für Spuren im Neuschnee (unsere Faustregel).</p>' : '');
+      (zus ? '<p style="font-size:.85rem;color:#64748b;margin:6px 0 0;">Inklusive +' + Math.round(zus * 100) + ' % für Spuren im Neuschnee (eigene Faustregel).</p>' : '');
     if ($('u-ab') && !$('u-ab').dataset.selbst) { $('u-ab').value = Math.round(ab); umkehr(); }
   }
   ['a-hm', 'a-km', 'a-art', 'a-tempo', 'a-neu'].forEach(function (i) { var e = $(i); if (e) { e.addEventListener('input', aufstieg); e.addEventListener('change', aufstieg); } });

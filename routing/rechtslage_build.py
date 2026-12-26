@@ -49,18 +49,18 @@ BSZ = q('Bayerische Staatszeitung: Schlammschlacht im Alpenidyll (Stand des Verf
 b.append(H2('miesbach', '⚠️ Landkreis Miesbach: 1,5-Meter-Regel ab April 2027 möglich', 'Betrifft auch den Spitzingsee – Stand der Quellen siehe unten.'))
 b.append(P(f'Der Landkreis Miesbach fasst sechs Landschaftsschutzgebiete neu, darunter „Spitzingsee und Umgebung“, „Schliersee und Umgebung“, „Tegernsee und Umgebung“ und das Weißachtal.{SN} Parallel soll der Kreistag eine <strong>Zonierung</strong> beschließen: Bereiche, in denen Wege unter 1,5 m Breite nicht mehr mit dem Rad befahren werden dürfen. Beschließt er keine Zonierung, tritt ab <strong>1. April 2027</strong> ein flächendeckendes Verbot für Wege unter 1,5 m in Kraft. Ausgenommen sind Strecken des beschilderten Mountainbike-Netzes der Regionalentwicklung Oberland und bereits legale Trails.{LKM}'))
 b.append(P(f'Laut DAV muss das Zonierungskonzept bis Ende 2026 beschlossen werden.{DAVLSG} Im Frühjahr 2026 stand fest, dass der damalige Kreistag in seiner Amtszeit nicht mehr entscheidet.{BSZ} DAV und DIMB lehnen eine pauschale Mindestbreite ab, weil sie kein geeignetes Schutzkriterium sei und sich im Gelände kaum erkennen lasse.{SN}'))
-b.append(BOX('<strong>Was das für unsere Touren heißt:</strong> Die Gravel-Touren dieser Seite laufen fast durchweg auf Forststraßen, Almwegen und Radwegen, die breiter als 1,5 m sind. Betroffen wären vor allem schmale Pfade und Trails – etwa die Schiebe- und Tragepassage über den Freudenreichsattel auf dem Rückweg von Rosenheim. Wir aktualisieren das, sobald der Kreistag entschieden hat.', '#fff7ed', '#ef6c00'))
+b.append(BOX('<strong>Was das für die Touren hier heißt:</strong> Die Gravel-Touren dieser Seite laufen fast durchweg auf Forststraßen, Almwegen und Radwegen, die breiter als 1,5 m sind. Betroffen wären vor allem schmale Pfade und Trails – etwa die Schiebe- und Tragepassage über den Freudenreichsattel auf dem Rückweg von Rosenheim. Das wird aktualisiert, sobald der Kreistag entschieden hat.', '#fff7ed', '#ef6c00'))
 
 b.append(H2('tirol', '🇦🇹 Tirol: Verbot mit Freigabe per Vertrag'))
 b.append(P(f'Zu Fuß ist der Wald in Österreich für alle zur Erholung offen – mit dem Rad aber nicht: Wer im Wald oder auf einer Forststraße fahren will, braucht das Okay des Eigentümers oder dessen, der die Straße erhält.{BML} Wer auf einer erkennbar gesperrten Forststraße fährt, handelt unbefugt.{OEGV}'))
 b.append(P(f'Tirol löst das mit dem <strong>Tiroler Mountainbike-Modell</strong>: Grundeigentümer bzw. Wegerhalter geben eine Forststraße oder einen Singletrail per Nutzungsübereinkommen mit der Gemeinde oder dem Tourismusverband frei. Das Land zahlt dafür eine Abgeltung und hat eine subsidiäre Wegerhalter-Haftpflichtversicherung abgeschlossen. Was freigegeben ist, erkennst du an den einheitlichen Tiroler MTB-Schildern.{TIR}'))
 b.append(BOX(f'<strong>Winter:</strong> Die freigegebenen Tiroler Routen gelten vom 1. April bis 31. Oktober.{TIRP} Von November bis März ist eine Grenzgänger-Tour auf Tiroler Forststraßen deshalb in der Regel nicht legal – auch wenn kein Schnee liegt.{STD}', '#fdecea', '#c62828'))
 
-b.append(H2('touren', '🚴 Was das für unsere Grenzgänger-Touren heißt'))
+b.append(H2('touren', '🚴 Was das für die Grenzgänger-Touren heißt'))
 b.append(UL([
-    'Auf bayerischer Seite – Firstalm, Spitzingsee, Valepp – fahren unsere Touren auf Forststraßen und Radwegen. Einschränkungen durch Schilder oder Schutzgebiete vor Ort gehen vor.',
+    'Auf bayerischer Seite – Firstalm, Spitzingsee, Valepp – führen die Touren über Forststraßen und Radwege. Einschränkungen durch Schilder oder Schutzgebiete vor Ort gehen vor.',
     f'Ab der Grenze zählen nur freigegebene Routen. Vor jeder Tour auf <a href="https://radrouting.tirol/" target="_blank" rel="noopener">radrouting.tirol</a> prüfen, ob die Strecke im offiziellen Netz liegt.{RR}',
-    'Unsere 11 Tirol-Touren sind für die Saison April bis Oktober gedacht.',
+    'Die 11 Tirol-Touren sind für die Saison April bis Oktober gedacht.',
     'Forststraßen sind Arbeitsflächen: Holz auf der Fahrbahn, Forstfahrzeuge und Weidevieh sind normal – auf Sicht fahren.' + BML,
 ]))
 A342 = q('Alpbachtal Tourismus: MTB-Route 342 Erzherzog-Johann-Tour (Anschluss an Route 325 Richtung Ackernalm/Valepp)', 'https://www.alpbachtal.at/en/search-and-book/tours/Erzherzog-Johann-route-342_tour_10446')
@@ -70,7 +70,7 @@ b.append(BOX(f'<strong>Beispiel GG-AT-01 (Firstalm – Innsbruck):</strong> Auf 
 b.append(H2('checkliste', '✅ Checkliste vor der Grenzgänger-Tour', 'Eigene Empfehlung, kein Gesetzestext.'))
 b.append(UL([
     'Datum prüfen: zwischen 1. April und 31. Oktober?',
-    'Strecke auf radrouting.tirol gegenprüfen; GPX unserer Touren ist mit BRouter berechnet und kennt keine Freigaben.',
+    'Strecke auf radrouting.tirol gegenprüfen; die GPX-Dateien sind mit BRouter berechnet und kennen keine Freigaben.',
     'Pedelec: nur Klasse bis 25 km/h und 250 W – S-Pedelecs gehören in Bayern nicht auf Forstwege.',
     'Weidegatter schließen, Fußgängern Vorrang geben, nicht in der Dämmerung durchs Wild fahren.',
     'Rückweg planen: Bahn ab Innsbruck, Kufstein oder Jenbach statt Nachtfahrt über den Pass.',
@@ -82,7 +82,7 @@ seite('content/gravel/rechtslage-bayern-tirol.html',
       '⚖️ Radfahren auf Forststraßen: Bayern und Tirol im Vergleich',
       'In Bayern ist Radfahren auf geeigneten Wegen erlaubt, in Tirol auf Forststraßen grundsätzlich verboten – außer auf freigegebenen Routen. Was das für Touren über die Grenze heißt, mit Gesetzesquellen.',
       FIG('oebf-malerschlag-valeppstrasse.jpg', 'Forststraße der Österreichischen Bundesforste bei der Valepp', 'Schranken an der Malerschlag-Valeppstraße der Österreichischen Bundesforste: „Forststraße – gilt nicht für Radfahrer“. Das Fahrverbot gilt hier also nicht fürs Rad (eigenes Foto, Juli 2026).'),
-      [('kurz', '⚖️ Kurz gesagt'), ('bayern', '🇩🇪 Bayern'), ('miesbach', '⚠️ 1,5-m-Regel'), ('tirol', '🇦🇹 Tirol'), ('touren', '🚴 Unsere Touren'), ('checkliste', '✅ Checkliste'), ('quellen', '📚 Quellen')],
+      [('kurz', '⚖️ Kurz gesagt'), ('bayern', '🇩🇪 Bayern'), ('miesbach', '⚠️ 1,5-m-Regel'), ('tirol', '🇦🇹 Tirol'), ('touren', '🚴 Die Touren'), ('checkliste', '✅ Checkliste'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Gravel und Mountainbike auf Forststraßen: Bayern (Art. 28, 30 BayNatSchG) und Tirol (Forstgesetz, Tiroler MTB-Modell, Saison 1.4.–31.10.) im Vergleich – mit Quellen.',
       'Rechtslage Gravel Bayern/Tirol', 'Weiter: <a href="/gravel.html">Gravel ab der Firstalm</a> · <a href="/content/mtb/index.html">Mountainbike</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')

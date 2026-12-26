@@ -41,7 +41,7 @@ b.append(P(f'<strong>Events:</strong> a renovated meeting room for up to 25 peop
 b.append(P('<a href="https://www.firstalm.de/" target="_blank" rel="noopener"><strong>Book on firstalm.de</strong></a> · phone +49 8026 7302 · info@firstalm.de'))
 
 b.append(H2('hiking', '🥾 Hiking'))
-b.append(P('Our hiking page lists 35 round trips from the Firstalm, each with a map and a <strong>GPX download</strong>. Walking times follow the German Alpine Club formula (4 km/h, 300 m/h up, 500 m/h down, no breaks) – deliberately cautious. Tracks are calculated with BRouter, not recorded with GPS. <a href="/content/wandern/index.html">To the hiking tours (German) →</a>'))
+b.append(P('The hiking page lists 35 round trips from the Firstalm, each with a map and a <strong>GPX download</strong>. Walking times follow the German Alpine Club formula (4 km/h, 300 m/h up, 500 m/h down, no breaks) – deliberately cautious. Tracks are calculated with BRouter, not recorded with GPS. <a href="/content/wandern/index.html">To the hiking tours (German) →</a>'))
 
 b.append(P('<strong>Five classics straight from the door</strong> (times without breaks):'))
 b.append(TAB(['Tour', 'Distance', 'Ascent', 'Time'], [
@@ -79,7 +79,7 @@ b.append(P(f'Mother cows defend their calves and see dogs as predators. Keep you
 
 b.append(P('Dogs are welcome at the Obere Firstalm – there is always water and a treat for them.'))
 
-b.append(H2('food', '🍽 Eating in the valley – my tips'))
+b.append(H2('food', '🍽 Eating in the valley – tips'))
 b.append(UL([
     '<strong>Ratskeller Schliersee</strong> (Augustiner beer) – my favourite inn in the valley.',
     '<strong>Bräustüberl Tegernsee</strong> – the best potato salad and roast chicken far and wide, worth the trip.',

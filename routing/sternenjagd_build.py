@@ -19,7 +19,7 @@ b.append(aufgabe(2, 'Finde einen Stern, der nicht funkelt', 'Sterne funkeln, Pla
 b.append(aufgabe(3, 'Finde den Großen Wagen und den Polarstern', 'Der Wagen hat sieben helle Sterne. Verlängere die hintere Kante des Kastens etwa fünfmal: Dort steht der Polarstern, immer im Norden.'))
 b.append(aufgabe(4, 'Finde das große „W“', 'Die Kassiopeia ist ein „W“ aus fünf hellen Sternen, auf der anderen Seite des Polarsterns vom Großen Wagen aus gesehen.'))
 b.append(aufgabe(5, 'Winter: Orion. Sommer: Sommerdreieck', 'Im Winter: Drei Sterne in einer Reihe, der Gürtel des Orion. Im Sommer: Wega, Deneb und Atair bilden ein großes Dreieck.'))
-b.append(aufgabe(6, 'Zähle Sternschnuppen', 'Zähle 10 Minuten lang. Mach für jede Sternschnuppe ein Kreuz. Unter dunklem Himmel sehen wir meistens mindestens eine in 10 Minuten.', f'<div>{strich}</div>'))
+b.append(aufgabe(6, 'Zähle Sternschnuppen', 'Zähle 10 Minuten lang. Mach für jede Sternschnuppe ein Kreuz. Unter dunklem Himmel ist meistens mindestens eine in 10 Minuten zu sehen.', f'<div>{strich}</div>'))
 b.append(aufgabe(7, 'Ein Licht, das wandert', 'Siehst du einen Punkt, der gleichmäßig über den Himmel zieht und nicht blinkt? Das ist ein Satellit oder die Raumstation ISS. Flugzeuge haben blinkende Lichter.'))
 b.append(aufgabe(8, 'Finde das helle Band', 'In einer Nacht ohne Mond zieht die Milchstraße als schwach leuchtendes Band über den Himmel. Sie sieht aus wie ein feiner Nebel.'))
 b.append(aufgabe(9, 'Zeichne den Mond', 'Wenn der Mond zu sehen ist: Male in den Kreis, welcher Teil hell ist.', f'<div>{mond}</div>'))

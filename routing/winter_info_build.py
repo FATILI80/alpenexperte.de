@@ -107,7 +107,7 @@ def bahnen(rows):
             f'<p style="margin:0;color:#1f2933;font-size:.93rem;line-height:1.55;">{E(hinweis)}</p>'+_details(name)+'</div>')
     return h+'</div>'
 _chip='display:inline-block;padding:7px 12px;border-radius:999px;background:#e8f5e9;color:#14532d;font-weight:600;font-size:.9rem;text-decoration:none;border:1px solid #bbf7d0;'
-RNAV=('<p style="font-size:.88rem;color:#4b5563;margin:0 0 10px;">Längen, Höhenmeter und Gehzeiten in den Details stammen überwiegend aus der Übersicht von <a href="https://www.rodelfuehrer.de/" target="_blank" rel="noopener">rodelfuehrer.de</a>, dort gibt es auch aktuelle Zustandsmeldungen. Grau markierte Bahnen haben bei uns <b>keine eigene Schwierigkeitseinstufung</b> – Länge und Höhenmeter geben einen Anhaltspunkt.</p>'
+RNAV=('<p style="font-size:.88rem;color:#4b5563;margin:0 0 10px;">Längen, Höhenmeter und Gehzeiten in den Details stammen überwiegend aus der Übersicht von <a href="https://www.rodelfuehrer.de/" target="_blank" rel="noopener">rodelfuehrer.de</a>, dort gibt es auch aktuelle Zustandsmeldungen. Grau markierte Bahnen haben hier <b>keine eigene Schwierigkeitseinstufung</b> – Länge und Höhenmeter geben einen Anhaltspunkt.</p>'
  '<nav aria-label="Regionen" style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;">'
  +''.join(f'<a href="#{i}" style="{_chip}">{t}</a>' for i,t in [('spitzing','🏔️ Spitzingsee'),('tegernsee','🌊 Tegernsee'),('toelz','🏞️ Tölzer Land'),('inntal','⛰️ Inntal'),('tirol','🇦🇹 Tirol'),('wildkogel','🏆 Wildkogel')])+'</nav>'
  '<div id="rodelFilter" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;"><span style="font-weight:700;color:#14532d;">Anspruch:</span>'
@@ -123,7 +123,7 @@ def page(crumb, h1, lead, inner):
             + LAW + inner + '<p style="margin-top:20px;"><a href="/content/winter/index.html">← Zurück zum Winter-Guide</a></p></article></main>')
 
 SKI = page('Skigebiet', '⛷️ Skigebiet Spitzingsee-Tegernsee',
- 'Kleines, übersichtliches Familienskigebiet zwischen Spitzingsee und Tegernseer Tal – vom Spitzingsee über die Firstalmen, Stümpfling und Roßkopf bis zum Sutten. Die Portale zählen Lifte und Pistenkilometer unterschiedlich; wir nennen deshalb die Spanne mit Quelle.',
+ 'Kleines, übersichtliches Familienskigebiet zwischen Spitzingsee und Tegernseer Tal – vom Spitzingsee über die Firstalmen, Stümpfling und Roßkopf bis zum Sutten. Die Portale zählen Lifte und Pistenkilometer unterschiedlich; angegeben ist deshalb die Spanne mit Quelle.',
  H2('📊 Kennzahlen')+tab([
    ('Höhe','983–1.570 m'),('Lifte','10 Bahnen und Lifte (muenchen.de, wetteronline); schneehoehen.de zählt 11, davon 3 Sessellifte und 6 Schlepplifte'),
    ('Pisten','14–20 km je nach Quelle; schneehoehen.de: 1,7 km leicht, 8,2 km mittel, 4,3 km schwer'),
@@ -171,7 +171,7 @@ LL = page('Langlauf', '🎿 Langlauf am Spitzingsee &amp; Schliersee',
           ('DAV München & Oberland – Tourenbericht Loipe Valepper Almen (Blecksteinloipe)','https://www.alpenverein-muenchen-oberland.de/seniorenkreis/2025-tourenberichte2/12.02.2025-loipe-valepper-almen')]))
 
 RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
- 'Die Familien-Rodelbahn am Spitzingsee: vom Spitzingsattel hinauf zur Oberen Firstalm (1.375 m), oben einkehren, auf rund 2,5 km wieder hinunter. Keine scharfen Kurven, keine Steilstücke – und abends beleuchtet. Die Alm ist unser Zuhause – Öffnungszeiten und Preise kommen direkt von der Hütte, die Streckendaten aus den unten genannten Quellen.',
+ 'Die Familien-Rodelbahn am Spitzingsee: vom Spitzingsattel hinauf zur Oberen Firstalm (1.375 m), oben einkehren, auf rund 2,5 km wieder hinunter. Keine scharfen Kurven, keine Steilstücke – und abends beleuchtet. Öffnungszeiten und Preise kommen direkt von der Hütte, die Streckendaten aus den unten genannten Quellen.',
  H2('📋 Eckdaten')+tab([
    ('Länge','ca. 2,5–2,6 km'),('Höhe','Spitzingsattel ca. 1.130 m → Obere Firstalm 1.375 m (ca. 250 Hm)'),
    ('Aufstieg','ca. 40–45 min zu Fuß auf der Bahn (für Autos gesperrter Fahrweg)'),
@@ -195,14 +195,14 @@ RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
 RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  'Die Familien-Rodelbahn am Spitzingsee ist die an der Oberen Firstalm – leicht, schneesicher und abends beleuchtet. Darunter alle weiteren belegten Bahnen der Region, von kurzen Familienbahnen bis zur 6,5 km langen Wallberg-Bahn.',
  '<div style="background:linear-gradient(135deg,#14532d,#2d8a56);color:#fff;border-radius:14px;padding:20px 22px;margin:0 0 22px;">'
- '<div style="font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;">Unsere Hausbahn · Familien-Tipp</div>'
+ '<div style="font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;">Hausbahn der Oberen Firstalm · Familien-Tipp</div>'
  '<h2 style="color:#fff;margin:6px 0 8px;">⭐ Rodelbahn Obere Firstalm</h2>'
  '<ul style="margin:0 0 12px 18px;line-height:1.7;"><li>ca. 2,5 km, leicht – auch mit kleinen Kindern</li><li>Aufstieg ca. 40–45 min vom Spitzingsattel, rund 250 Hm</li>'
  '<li>Mondscheinrodeln: Dezember bis Mitte März bis 22:30 Uhr beleuchtet</li><li>Schlitten-Verleih an der Alm: 7 €</li>'
  '<li>Hütte täglich 8–22 Uhr, Küche bis 21 Uhr, Frühstück 8–10 Uhr (18,50 € p. P.)</li><li>Aktueller Bahnstatus: <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;">mondscheinrodeln.de</a></li><li>Bus 362 bis Spitzingsattel · Parken am Sattel 8 €</li></ul>'
  '<a href="/content/winter/firstalm-rodelbahn.html" style="display:inline-block;background:#fff;color:#14532d;font-weight:700;padding:9px 16px;border-radius:8px;text-decoration:none;">Alle Infos zur Firstalm-Rodelbahn →</a></div>'+
  RNAV+MINIJS+H2i('spitzing','🏔️ Weitere Bahnen am Spitzingsee &amp; Schliersee')+bahnen([
-   ('Obere Firstalm','ca. 2,5 km','leicht','Unsere Hausbahn vom Berggasthof Obere Firstalm zum Spitzingsattel – präpariert und abends beleuchtet.'),
+   ('Obere Firstalm','ca. 2,5 km','leicht','Die Hausbahn vom Berggasthof Obere Firstalm zum Spitzingsattel – präpariert und abends beleuchtet.'),
    ('Rotwandhaus','ca. 4,5 km','mittel','keine offizielle Rodelbahn, Forststraße nicht präpariert, kein Verleih – nur mit eigenem Schlitten bei guter Schneelage')]+NEUR['spitzing'])+
  '<div style="background:#fff7ed;border-left:5px solid #ea580c;border-radius:10px;padding:12px 16px;margin:4px 0 18px;color:#1f2933;line-height:1.6;">⚠️ <strong>Richtigstellung Untere Firstalm:</strong> Manche Rodelführer und Tourenportale nennen eine Rodelbahn von der Unteren Firstalm Richtung Spitzingsee. Das stimmt nicht – von der Unteren Firstalm wird nicht gerodelt, und es ist von den Wirtsleuten auch nicht gewünscht. Die Rodelbahn ist die der <a href="/content/winter/firstalm-rodelbahn.html">Oberen Firstalm</a> zum Spitzingsattel; die Untere Firstalm ist eine Einkehr am Weg.</div>'+
  H2i('tegernsee','🌊 Tegernseer Tal')+bahnen([
@@ -219,14 +219,14 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  H2i('inntal','⛰️ Inntal &amp; Wendelstein')+bahnen(NEUR['inntal'])+
  H2i('tirol','🇦🇹 Grenzgänger: Tirol')+bahnen([
    ('Kala Alm (Thiersee)','ca. 3 km','leicht bis mittel','ab Alpengasthof Schneeberg, Aufstieg rund 390–424 Hm in ca. 1–1¼ h auf der Bahn; beleuchtet, Rodelverleih an der Alm (1.426 m) – Details im Hüttenführer')]+NEUR['tirol'])+
- P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird uns von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
+ P('Die <a href="/huetten.html#kala-alm">Kala Alm</a> wird von Gästen der Oberen Firstalm immer wieder empfohlen. Anfahrt mit dem Auto über Kufstein und Thiersee; im Sommer erreichst du Thiersee ab der Firstalm auch mit dem Gravelbike über die <a href="/gravel.html#sec-tirol">Grenzgänger-Touren</a>.')+
  H2i('wildkogel','🏆 Ausflugstipp: Wildkogel – längste beleuchtete Rodelbahn der Welt')+bahnen([
    ('Wildkogel → Bramberg (Salzburger Pinzgau)','14 km','mittel, lang','Start auf rund 2.100 m an der Bergstation der Smaragdbahn (Bramberg), ca. 1.300 Hm bergab, Fahrzeit laut Bergbahnen etwa 30–50 Min.; bis 22 Uhr beleuchtet (montags bis 18 Uhr)')])+
  '<figure style="margin:8px 0 12px;max-width:420px;"><img src="/images/rodel-wildkogel-2026-12-18.jpg" alt="Präparierte Rodelbahn am Wildkogel zwischen Lärchen, im Hintergrund verschneite Berge des Pinzgaus" width="1080" height="1350" loading="lazy" style="width:100%;height:auto;display:block;border-radius:12px;">'
  '<figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Auf der Rodelbahn A5 am 18.12.2026 (Standbild aus einem eigenen Video). Foto: Fatih Özhan.</figcaption></figure>'
  '<div style="background:#e8f5e9;border-left:5px solid #2e7d32;padding:12px 16px;border-radius:10px;margin:8px 0 12px;color:#1f2933;line-height:1.6;">'
- '<b>Selbst gefahren am 18.12.2026:</b> Die Bahn war hervorragend, nur zum Ende hin stellenweise aper und sulzig. Bei mittlerem Tempo haben wir etwa 30 Minuten gebraucht. '
- 'Den Schlitten haben wir unten für 10 € (ganzer Tag) geliehen, die Bergfahrt kostete 24 € pro Person. '
+ '<b>Selbst gefahren am 18.12.2026:</b> Die Bahn war hervorragend, nur zum Ende hin stellenweise aper und sulzig. Bei mittlerem Tempo dauert die Abfahrt etwa 30 Minuten. '
+ 'Der Schlitten kostete unten 10 € für den ganzen Tag, die Bergfahrt 24 € pro Person. '
  'Mit dem Auto von der Oberen Firstalm: etwa 2,5 Stunden über Landstraße, mit einer Pause.</div>'
  '<ul style="line-height:1.7;color:#1f2933;">'
  '<li><b>Auffahrt:</b> Smaragdbahn in Bramberg; alternativ Wildkogelbahn in Neukirchen, von deren Bergstation sind es rund 15 Minuten zum Start der Rodelbahn.</li>'
@@ -234,7 +234,7 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  '<li><b>Saison:</b> Die Bergbahnen sind vom 11.12.2026 bis 04.04.2027 in Betrieb; Rodeln wird laut Flyer bis nach Ostern garantiert. Abendauffahrten sind in der Rodel-Tageskarte enthalten, nicht im Skipass.</li>'
  '<li><b>Preise 2026/27 (Flyer):</b> Einzelfahrt Rodeln 24 € (Kind 12 €), Tageskarte Rodeln 58 € (Kind 29 €), Hund 7 €. Aktuell im <a href="https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522" target="_blank" rel="noopener">Ticketshop der Bergbahnen Wildkogel</a>.</li>'
  '<li><b>Zurück:</b> Am Ende der Rodelbahn fährt laut Flyer um 17:15 Uhr ein Gratis-Skibus zurück; Leihrodel kann man unten in Schlüsselkästchen absperren. Rodel-Hotline der Bergbahnen: +43 6565 39800.</li></ul>'+
- P('Zur Einordnung: Der Wildkogel liegt nicht am Spitzingsee, sondern im Salzburger Pinzgau (Anfahrt z.\u00a0B. über Kufstein, Kitzbühel und den Pass Thurn) – das ist eher ein Ausflug mit Übernachtung als eine Feierabend-Runde. Für den Abend direkt bei uns: das <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln an der Oberen Firstalm</a>.')+
+ P('Zur Einordnung: Der Wildkogel liegt nicht am Spitzingsee, sondern im Salzburger Pinzgau (Anfahrt z.\u00a0B. über Kufstein, Kitzbühel und den Pass Thurn) – das ist eher ein Ausflug mit Übernachtung als eine Feierabend-Runde. Für den Abend direkt am Spitzingsee: das <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln an der Oberen Firstalm</a>.')+
  H2('⚠️ Sicher rodeln')+'<ul style="line-height:1.7;color:#1f2933;"><li><b>Tempo unterschätzt:</b> Auf hartem Schnee oder Eis erreicht ein Rodel schnell 50–60 km/h – nur so schnell fahren, dass du jederzeit bremsen kannst.</li><li><b>Aufstieg:</b> am Rand und in der Innenkurve gehen, an unübersichtlichen Stellen hintereinander; den Schlitten nicht mitten über die Bahn ziehen. Beim Hochgehen die Bahn anschauen – Eisplatten in Kurven merkst du dir so für die Abfahrt.</li><li><b>Nicht in der Außenkurve stehen:</b> Wer zuschauen will, geht neben die Bahn oder auf einen erhöhten Schneehaufen.</li><li><b>Sturz:</b> die Bahn sofort freimachen, auch wenn es wehtut – und nie dicht hintereinander fahren.</li><li><b>Gegenverkehr:</b> Viele Rodelbahnen sind zugleich Zufahrt zu den Hütten – mit Fahrzeugen rechnen.</li><li><b>Hund:</b> nur mit, wenn er zuverlässig folgt, lieber auf ruhigen Bahnen und nicht bei Eis. Bei der Abfahrt nicht an die Leine nehmen – sonst fährst du ihm über die Pfoten oder er reißt dich mit.</li><li><b>Nachts auf unbeleuchteten Bahnen:</b> Stirnlampe, fest am Kopf, schon beim Aufstieg einschalten, damit dich Abfahrende sehen. Ersatzbatterien mitnehmen.</li><li><b>Ausrüstung:</b> Helm (vor allem für Kinder), feste Winterschuhe – keine Skischuhe –, stabile Ski- oder Snowboardhandschuhe statt Wolle, bei Schneefall eine Skibrille.</li><li><b>Kein Alkohol vor der Abfahrt</b> – du gefährdest nicht nur dich.</li><li>Zustand der Bahn vorab beim Betreiber, bei der Hütte oder bei <a href="https://www.rodelfuehrer.de/" target="_blank" rel="noopener">rodelfuehrer.de</a> (Meldungen von Rodlern) prüfen.</li></ul>'+
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
           ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),

@@ -41,7 +41,7 @@ def grafik(pfad='data/nachtlicht.json'):
     mu = [W('muenchen', j) for j in jahre]
     zeilen = ' · '.join(f'{namen[o]} {k(W(o, a))} → {k(W(o, z))}' for o in ['firstalm', 'spitzingsee', 'schliersee', 'tegernsee', 'miesbach', 'holzkirchen', 'muenchen'])
     return ('<div style="background:#fff;border:1px solid #cbd5e1;border-radius:12px;padding:14px 16px;margin:14px 0;">'
-            '<h3 style="margin:0 0 4px;color:#1e1b4b;font-size:1.05rem;">🛰️ Wie hell leuchten unsere Orte ins All? 2012 bis ' + z + '</h3>'
+            '<h3 style="margin:0 0 4px;color:#1e1b4b;font-size:1.05rem;">🛰️ Wie hell leuchten die Orte ins All? 2012 bis ' + z + '</h3>'
             '<p style="margin:0 0 8px;font-size:.9rem;color:#374151;">Jahreswert der Satelliten-Helligkeit in nW/cm²/sr, je Ort ein Bereich von rund 1,4 km. Tippe auf einen Punkt für den Wert. '
             f'München liegt mit {k(min(mu), 0)} bis {k(max(mu), 0)} weit über dem Rand der Grafik.</p>'
             f'<div style="font-size:.85rem;color:#1f2933;margin:0 0 6px;">{leg}</div>' + ''.join(s)

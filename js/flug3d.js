@@ -240,7 +240,7 @@
       box.innerHTML = '<div style="border:2px dashed #94a3b8;border-radius:14px;padding:22px 16px;text-align:center;background:linear-gradient(180deg,#eef2f7,#dfe5ec)">' +
         '<div style="font-size:2rem">🏔️</div><div style="font:800 1.05rem system-ui,sans-serif;color:#0f172a;margin:4px 0">' + titel + ' in 3D</div>' +
         '<button type="button" style="background:#14532d;color:#fff;border:0;border-radius:9px;padding:11px 18px;font:800 1rem system-ui,sans-serif;cursor:pointer;margin:8px 0">3D-Ansicht laden</button>' +
-        '<div style="font-size:.8rem;color:#475569;max-width:440px;margin:4px auto 0;line-height:1.45">Lädt ca. 1 MB Kartenprogramm von uns und Geländedaten von <b>mapterhorn.com</b> (dabei wird deine IP-Adresse an diesen Server übertragen). Braucht WebGL.</div></div>';
+        '<div style="font-size:.8rem;color:#475569;max-width:440px;margin:4px auto 0;line-height:1.45">Lädt ca. 1 MB Kartenprogramm von alpenexperte.de und Geländedaten von <b>mapterhorn.com</b> (dabei wird deine IP-Adresse an diesen Server übertragen). Braucht WebGL.</div></div>';
       box.querySelector('button').onclick = function () { baue(box); };
     });
   }

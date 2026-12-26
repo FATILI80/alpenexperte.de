@@ -38,7 +38,7 @@ b.append(H2('zeitleiste', '🕰️ Zeitleiste', 'Hütten, Almen und Bahnen rund 
 b.append(TAB(['Jahr', 'Was geschah', 'Quelle'], [
     ['Mittelsteinzeit', 'Nördlich der Rotwand (Sattel zwischen Tanzeck und Rauhkopf) und östlich des Soinsees werden drei Steingeräte aus Radiolarit und Feuerstein gefunden. Sie stammen aus der ältesten Phase der Mittelsteinzeit – Jäger und Sammler waren also schon damals hier oben unterwegs, vermutlich im Sommer. Bitte dort nichts suchen oder graben: Bodenfunde sind geschützt.', WRO],
     ['1078–1080', 'Eine Grenzbeschreibung des Hochstifts Freising nennt einen „mons Spizzinch“, den Berg Spitzing – gemeint ist die heutige Brecherspitz. Erst später ging der Name auf Sattel, Alm und See über.', WBS + GAM],
-    ['1568', 'Auf Philipp Apians „Bairischer Landtafel“ 22 steht „Spitzing“ noch an einem Berg, der See darunter heißt „Stümpfsee“. Den Kartenausschnitt zeigen wir unter <a href="/content/kultur_geschichte/index.html#apian">Kultur &amp; Geschichte</a>.', APC + WSP],
+    ['1568', 'Auf Philipp Apians „Bairischer Landtafel“ 22 steht „Spitzing“ noch an einem Berg, der See darunter heißt „Stümpfsee“. Den Kartenausschnitt gibt es unter <a href="/content/kultur_geschichte/index.html#apian">Kultur &amp; Geschichte</a>.', APC + WSP],
     ['1841', 'Unter König Max II. entsteht das Forsthaus Valepp, wo Rote und Weiße Valepp zusammenfließen. Es ist heute denkmalgeschützt.', FV + ADAC],
     ['1872', 'In München gründet sich der Alpenklub „Turner-Alpen-Kränzchen“ – später Bauherr des Rotwandhauses.', TAK],
     ['1882', 'Die Kranzler bauen an der Rotwand ihre erste Schutzhütte, die „Böcklein-Hütte“.', KR],

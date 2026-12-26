@@ -67,7 +67,7 @@ b.append(UL([
     'Nach Sonnenuntergang bleibt rund eine halbe Stunde bürgerliche Dämmerung – im Wald und in Nordhängen deutlich weniger.',
     'Im Dezember wird es an der Firstalm schon gegen 17 Uhr dunkel (siehe Tabelle). Wer um 13 Uhr noch am Gipfel steht, sollte den Abstieg nicht trödeln.',
     'Rodeln am Abend: Ohne Beleuchtung ist die Bahn nach „Dunkel ab“ nicht sicher – Stirnlampe mitnehmen.',
-    'Unsere Gehzeiten sind ohne Pausen gerechnet. Pausen dazurechnen und mit „Dunkel ab“ vergleichen.',
+    'Die Gehzeiten sind ohne Pausen gerechnet. Pausen dazurechnen und mit „Dunkel ab“ vergleichen.',
 ]))
 
 b.append(H2('gluehen', '🌄 Alpenglühen: wann und warum', 'Rote Gipfel, wenn die Sonne schon weg ist.'))

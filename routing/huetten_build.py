@@ -55,7 +55,7 @@ GRID = '<div class="hgrid" style="display:grid;grid-template-columns:repeat(auto
 
 # ---------------- Daten ----------------
 FIRSTALM = [
- dict(id='obere-firstalm', top=True, name='Obere Firstalm', hoehe='1.375 m', kopf='⭐ Unsere Alm · Berggasthof · Spitzingsee', bild='obere-firstalm-terrasse.jpg', tags='euwb',
+ dict(id='obere-firstalm', top=True, name='Obere Firstalm', hoehe='1.375 m', kopf='⭐ Berggasthof · Spitzingsee', bild='obere-firstalm-terrasse.jpg', tags='euwb',
       text='Der Berggasthof oberhalb des Spitzingsees, direkt an der beleuchteten 2,5-km-Rodelbahn. Bayerische Küche; für Gruppen gibt es auf Vorbestellung Reindl, Käsefondue und heißen Stein (Angabe der Alm, 12/2026). Übernachtung in Doppel- und Familienzimmern oder in der Ferienwohnung, im Winter Mondscheinrodeln bis 22:30 Uhr. <a href="/content/kultur_geschichte/firstalm-geschichte.html">Zur Geschichte der Firstalm →</a>',
       f=[('Geöffnet', 'täglich 8–22 Uhr (Frühstück 8–10 Uhr), ab 22 Uhr Hüttenruhe; Küche bis 21 Uhr'), ('Frühstück', '8–10 Uhr, 18,50 € pro Person; bei Übernachtung im Zimmerpreis enthalten'),
          ('Doppelzimmer', '159 € pro Nacht inkl. Frühstück; 30 % Ermäßigung als Einzelzimmer'),
@@ -300,10 +300,10 @@ WEITERE = [
       f=[('Geöffnet', 'Ende April bis Ende Oktober. Im Winter 2026/27 geschlossen, wieder ab Ende April 2027'), ('Zustieg', 'ca. 2:30 h ab Benediktbeuern (Gschwend)')],
       q=[('Tutzinger Hütte', 'https://tutzinger-huette.de/'), ('bergwelten', 'https://www.bergwelten.com/a/8-huetten-in-den-bayerischen-voralpen-und-chiemgauer-alpen')]),
 ]
-SEKTIONEN = [('firstalm', '⭐ Unsere Alm', FIRSTALM), ('spitzingsee', '🏔️ Spitzingsee & Valepp', SPITZING), ('schliersee', '🌊 Schliersee & Hausham', SCHLIERSEE),
+SEKTIONEN = [('firstalm', '⭐ Obere Firstalm', FIRSTALM), ('spitzingsee', '🏔️ Spitzingsee & Valepp', SPITZING), ('schliersee', '🌊 Schliersee & Hausham', SCHLIERSEE),
              ('bayrischzell', '⛰️ Wendelstein & Sudelfeld', BAYRISCHZELL), ('tegernsee', '🏞️ Tegernsee & Kreuth', TEGERNSEE), ('lenggries', '🌲 Lenggries & Isarwinkel', LENGGRIES),
              ('tirol', '🇦🇹 Grenzgänger Tirol', TIROL), ('weitere', '🧭 Weiter weg', WEITERE)]
-INTRO = {'firstalm': 'Unsere Alm über dem Spitzingsee – und die Schirmbar am Pistenende, die dazugehört.',
+INTRO = {'firstalm': 'Die Alm über dem Spitzingsee – und die Schirmbar am Pistenende, die dazugehört.',
          'spitzingsee': 'Alles, was rund um den Spitzingsee und hinunter in die Valepp einkehren lässt.',
          'schliersee': 'Almen und Berggasthäuser zwischen Schliersee, Hausham und dem Brecherspitz.',
          'bayrischzell': 'Rund um Wendelstein und Sudelfeld.',

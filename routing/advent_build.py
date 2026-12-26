@@ -23,7 +23,7 @@ def GRID(*k):
 
 
 b = []
-b.append(BOX('<b style="font-size:1.12rem;">Die Märkte 2026 sind vorbei.</b><br>Die Termine für 2027 tragen wir ein, sobald die Veranstalter sie nennen. Hier siehst du bis dahin, welche Märkte es gibt und wo sie sind.'))
+b.append(BOX('<b style="font-size:1.12rem;">Die Märkte 2026 sind vorbei.</b><br>Die Termine für 2027 folgen, sobald die Veranstalter sie nennen. Hier siehst du bis dahin, welche Märkte es gibt und wo sie sind.'))
 
 b.append(H2('tegernsee', '🎄 Tegernsee: drei Märkte am Wasser'))
 b.append(GRID(
@@ -45,7 +45,7 @@ b.append(GRID(
           'Markt im Advent, zuletzt an einem Wochenende' + q(*MVV) + '. Danach lohnt die <a href="/content/freizeit/index.html#kultur">Klosterkirche St. Martin</a> nebenan – und das <a href="/restaurants.html">Klosterstüberl</a>.'),
 ))
 
-b.append('<figure style="margin:12px 0 16px;max-width:420px;"><img src="/images/schliersee-rathaus-christbaum.jpg" alt="Geschmückter Christbaum mit Strohsternen und roten Kugeln in der gewölbten Halle des Rathauses Schliersee" width="1450" height="1670" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Christbaum in der Halle des Rathauses Schliersee, Dezember 2026. Foto: Fatih Özhan. Die Gemälde an der Wand haben wir unkenntlich gemacht, weil die Rechte der Maler nicht bei uns liegen. Mehr zum Haus: <a href="/content/kultur_geschichte/index.html#rathaus">das alte Richterhaus</a>.</figcaption></figure>')
+b.append('<figure style="margin:12px 0 16px;max-width:420px;"><img src="/images/schliersee-rathaus-christbaum.jpg" alt="Geschmückter Christbaum mit Strohsternen und roten Kugeln in der gewölbten Halle des Rathauses Schliersee" width="1450" height="1670" loading="lazy" style="width:100%;height:auto;border-radius:12px;display:block;"><figcaption style="font-size:.84rem;color:#4b5563;margin-top:5px;">Christbaum in der Halle des Rathauses Schliersee, Dezember 2026. Foto: Fatih Özhan. Die Gemälde an der Wand sind unkenntlich gemacht, weil die Rechte bei den Malern liegen. Mehr zum Haus: <a href="/content/kultur_geschichte/index.html#rathaus">das alte Richterhaus</a>.</figcaption></figure>')
 
 b.append(H2('tipps', '🚆 Gut zu wissen'))
 b.append(UL([
@@ -58,7 +58,7 @@ b.append(q.liste())
 
 seite('content/advent/index.html', 'Weihnachtsmärkte am Tegernsee, Schliersee & in Fischbachau',
       '🎄 Weihnachtsmärkte rund um Tegernsee &amp; Schliersee',
-      'Diese Märkte gibt es bei uns im Advent: Rottacher Advent, Schlossmarkt Tegernsee, Seeadvent Bad Wiessee, Wasmeiers Weihnachtsmarktl und der Fischbachauer Christkindlmarkt – mit Quellen.',
+      'Diese Märkte gibt es in der Region im Advent: Rottacher Advent, Schlossmarkt Tegernsee, Seeadvent Bad Wiessee, Wasmeiers Weihnachtsmarktl und der Fischbachauer Christkindlmarkt – mit Quellen.',
       FIG('obere-firstalm-schnee-nov-2026.jpg', 'Obere Firstalm im Schnee, November 2026', 'Advent am Spitzing: die Obere Firstalm im ersten Schnee.'),
       [('tegernsee', '🎄 Tegernsee'), ('schliersee', '🕯️ Schliersee'), ('tipps', '🚆 Tipps'), ('quellen', '📚 Quellen')],
       ''.join(b),

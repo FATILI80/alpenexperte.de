@@ -24,7 +24,7 @@ def liste(titel, zeilen, quelle=''):
             f'<table style="width:100%;border-collapse:collapse;font-size:.95rem;color:#1f2933;table-layout:fixed;"><colgroup><col><col style="width:92px"></colgroup>{tr}</table></div>')
 
 b = []
-b.append(BOX('<span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.75rem;font-weight:700;">Anzeige</span> Die „Amazon →“-Links sind Partnerlinks zu einer Suche in der jeweiligen Kategorie. Kaufst du darüber, erhalten wir eine Provision; der Preis ändert sich nicht. Wir empfehlen keine bestimmten Marken – die Listen selbst stammen vom Alpenverein oder aus eigener Erfahrung, das steht jeweils dabei. Zum Abhaken einfach die Kästchen antippen.', '#f8fafc', '#94a3b8'))
+b.append(BOX('<span style="background:#6c757d;color:#fff;padding:2px 7px;border-radius:4px;font-size:.75rem;font-weight:700;">Anzeige</span> Die „Amazon →“-Links sind Partnerlinks zu einer Suche in der jeweiligen Kategorie. Kaufst du darüber, erhält alpenexperte.de eine Provision; der Preis ändert sich nicht. Bestimmte Marken werden hier nicht empfohlen – die Listen selbst stammen vom Alpenverein oder aus eigener Erfahrung, das steht jeweils dabei. Zum Abhaken einfach die Kästchen antippen.', '#f8fafc', '#94a3b8'))
 
 b.append(H2('tagestour', '🥾 Tageswanderung', 'Die Grundausstattung für jede Bergwanderung – auch für die „kurze“ Runde zur Firstalm.'))
 b.append(liste('Ausrüstung', [

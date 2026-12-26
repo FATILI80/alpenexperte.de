@@ -28,7 +28,7 @@
     $('fo-grafik').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:auto;display:block;background:#f8fafc;border-radius:10px;" role="img" aria-label="Druckdifferenz Bozen – Innsbruck">' + bander + tage +
       '<line x1="30" x2="' + (W - 10) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="#94a3b8"/><path d="' + linie + '" fill="none" stroke="#7c3aed" stroke-width="2.5"/>' +
       '<circle cx="' + x(i0) + '" cy="' + y(dj) + '" r="5" fill="#7c3aed"/><text x="4" y="' + (y(0) + 4) + '" font-size="10" fill="#475569">0</text></svg>';
-    var st = dj >= 8 ? ['🔴 Kräftiger Föhn wahrscheinlich', '#b91c1c'] : dj >= 4 ? ['🟠 Föhn möglich', '#c2410c'] : dj >= 2 ? ['🟡 Leicht föhnig', '#a16207'] : dj <= -2 ? ['🔵 Nordstau – oft trüb und Niederschlag auf unserer Seite', '#1d4ed8'] : ['🟢 Kein Föhn', '#15803d'];
+    var st = dj >= 8 ? ['🔴 Kräftiger Föhn wahrscheinlich', '#b91c1c'] : dj >= 4 ? ['🟠 Föhn möglich', '#c2410c'] : dj >= 2 ? ['🟡 Leicht föhnig', '#a16207'] : dj <= -2 ? ['🔵 Nordstau – oft trüb und Niederschlag auf der Nordseite', '#1d4ed8'] : ['🟢 Kein Föhn', '#15803d'];
     $('fo-out').innerHTML = '<div style="font-size:1.3rem;font-weight:800;color:' + st[1] + ';">' + st[0] + '</div><p style="margin:4px 0 0;">Bozen liegt gerade ' + z(Math.abs(dj), 1) + ' hPa ' + (dj >= 0 ? 'über' : 'unter') + ' Innsbruck. ' +
       (mx >= 4 && imx > i0 ? 'Höchstwert der nächsten Tage: ' + z(mx, 1) + ' hPa am ' + tag(t[imx].slice(0, 10)) + ' um ' + t[imx].slice(11) + ' Uhr. ' : '') +
       'Bei Föhn: warm, trocken, sehr klare Sicht – aber Sturmböen am Grat und schneller Schneeumbau.</p>';

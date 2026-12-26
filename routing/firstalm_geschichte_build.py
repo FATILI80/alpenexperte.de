@@ -56,7 +56,7 @@ b.append(P('„First“ ist der Dachfirst. Das Gebiet hat seinen Namen von der d
 
 b.append(H2('unterkunftshaus', '📮 Das Unterkunftshaus Obere Firstalm'))
 b.append(P('Wann das erste Gasthaus auf der Oberen Firstalm entstand, ist nicht sauber belegt. Im Buchungsportal der Alpenregion Tegernsee Schliersee steht als Baujahr 1850.' + q(*BUCH)
-           + ' Eine unabhängige Quelle dafür habe ich bisher nicht gefunden.'))
+           + ' Eine unabhängige Quelle dafür ist bisher nicht bekannt.'))
 b.append(P('Gut belegt ist die Zeit ab den 1930er-Jahren, und zwar durch alte Ansichtskarten. Viele stammen vom Schlierseer Photographen und Verleger Georg Eitzenberger; auf der Bildseite steht klein sein Monogramm „GE“.' + q(*KARTEN) + q(*HSA)
            + ' Was die Rückseiten verraten:'))
 b.append(UL([
@@ -73,8 +73,8 @@ b.append(P('Auch die Höhe hat sich auf dem Papier verändert: Auf den alten Kar
            + ' Heute gelten 1.375 m.' + q(*HR_O)
 ))
 b.append(FIG('obere-firstalm-1941.jpg', 'Die Obere Firstalm im Jahr 1941, Holzhaus mit Balkon und Schindelfassade', 'Die Obere Firstalm 1941. Foto: Rudolf Reinhard, Deutsche Fotothek (Public Domain Mark 1.0)' + q(*FOTO41)))
-b.append(BOX('<b>Hast du alte Karten oder Fotos von den Firstalmen?</b> Ich sammle die Geschichte des Hauses. '
-             'Schreib mir an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>. Veröffentlicht wird nur, was du selbst fotografiert hast oder wofür du die Rechte hast.', '#fff7ed', '#ea580c'))
+b.append(BOX('<b>Hast du alte Karten oder Fotos von den Firstalmen?</b> Hier wird die Geschichte des Hauses gesammelt. '
+             'Schreib an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>. Veröffentlicht wird nur, was du selbst fotografiert hast oder wofür du die Rechte hast.', '#fff7ed', '#ea580c'))
 
 b.append(H2('fasching', '🎭 Der Firstalm-Skifasching'))
 b.append(P('Der Skifasching an den Firstalmen gilt als einer der ältesten in Oberbayern.' + q(*WIKI)
@@ -111,7 +111,7 @@ b.append(H2('heute', '📍 Heute'))
 b.append(UL([
     'Die <b>Obere Firstalm</b> ist ganzjährig geöffnet, mit Zimmern und Platz für Feiern. Aktuelle Infos: <a href="https://www.firstalm.de" target="_blank" rel="noopener">firstalm.de</a>.',
     'Die <b>Untere Firstalm</b> wird heute von der Oberen Firstalm mitbewirtschaftet: ein Berggasthof im Talboden, im Winter mitten im Skibetrieb.' + q(*HR_U) + q(*ALM),
-    'Wie ich die Alm im Alltag erlebe, steht im <a href="/huetten.html#obere-firstalm">Hüttenführer</a> und auf der Seite zur <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>.',
+    'Mehr zur Alm heute steht im <a href="/huetten.html#obere-firstalm">Hüttenführer</a> und auf der Seite zur <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>.',
 ]))
 b.append(H2('weiter', '🔗 Weiterlesen'))
 b.append(UL(['<a href="/content/kultur_geschichte/spitzing-chronik.html">Chronik Spitzingsee</a> – vom Saumweg zum Skigebiet.',

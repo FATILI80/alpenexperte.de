@@ -13,7 +13,7 @@
     ['Wettervorhersage', 'Modell', 'Deutscher Wetterdienst, eigene Auswertung', W, function (d) { return UTC(d.laeufe && d.laeufe.icon_d2); }, 12],
     ['Neuschnee mit Spanne', 'Modell', 'Deutscher Wetterdienst, eigene Auswertung', '/api/wetter?spanne=1', function (d) { return UTC(d.eps && d.eps.lauf); }, 24],
     ['Lawinenlagebericht', 'Bericht', 'Lawinenwarndienst Bayern', '/api/lawine', function (d) { var a = (d.berichte || []).map(function (b) { return Date.parse(b.publicationTime); }).filter(function (x) { return x; }); return a.length ? Math.max.apply(null, a) : NaN; }, 30],
-    ['Unsere Mitschrift', 'Messung und Modell', 'alpenexperte.de', '/api/messlog', function (d) { var t = d.temp || []; return t.length ? UTC(t[t.length - 1].t) : NaN; }, 4]
+    ['Eigene Mitschrift', 'Messung und Modell', 'alpenexperte.de', '/api/messlog', function (d) { var t = d.temp || []; return t.length ? UTC(t[t.length - 1].t) : NaN; }, 4]
   ];
   var F = { ok: ['aktuell', '#166534', '#dcfce7'], alt: ['verzögert', '#92400e', '#fef3c7'], weg: ['nicht erreichbar', '#991b1b', '#fee2e2'], leer: ['kein Wert', '#374151', '#e5e7eb'] };
   function vor(ms) { var m = Math.max(0, Math.round(ms / 6e4)); return m < 90 ? 'vor ' + m + ' Minuten' : m < 2880 ? 'vor ' + Math.round(m / 60) + ' Stunden' : 'vor ' + Math.round(m / 1440) + ' Tagen'; }

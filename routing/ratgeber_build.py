@@ -66,7 +66,7 @@ b.append(H2('schuhe', '🥾 Schuhe: die Kategorien A bis D')
      ['D', 'Hochtouren-/Expeditionsstiefel', 'maximal steif', 'Eis, Firn, Hochtouren', 'voll']])
  + P('Zusammengefasst nach Meindl und Alpenverein' + q('Meindl – Einsatzbereiche A bis D (Hersteller, seit 1976)', 'https://meindl.de/service/type-of-use/?lang=en') + q('DAV – Materialkunde Leichtbergstiefel (Kategorien A bis D)', DAV + 'materialkunde-leichtbergstiefel_772fd56e-8269-4b7d-82ae-8da671438226')
      + '. Steigeisen gehen erst ab B/C, und auch dort nur biegsame.')
- + BOX('<strong>Für unsere Touren ab der Oberen Firstalm</strong> (Brecherspitz, Bodenschneid, Rotwand, Taubenstein): Das sind Bergwege mit Wurzeln, Geröll und steilen Passagen – dafür ist ein knöchelhoher Schuh der Kategorie B die passende Wahl. Für die Forststraßen zur Unteren Firstalm oder zum Spitzingsee reicht ein Schuh der Kategorie A/B.'))
+ + BOX('<strong>Für Touren ab der Oberen Firstalm</strong> (Brecherspitz, Bodenschneid, Rotwand, Taubenstein): Das sind Bergwege mit Wurzeln, Geröll und steilen Passagen – dafür ist ein knöchelhoher Schuh der Kategorie B die passende Wahl. Für die Forststraßen zur Unteren Firstalm oder zum Spitzingsee reicht ein Schuh der Kategorie A/B.'))
 b.append(H2('rucksack', '🎒 Rucksack &amp; Packliste')
  + P('Für Tagestouren reicht in der Regel ein Rucksack mit 25 bis 30 Litern' + q('DAV – Ausrüstung beim Bergwandern', DAV + 'ausruestung-beim-bergwandern_54393172-b5e7-42fa-b84e-1525920a0ba0')
      + '. Wichtig sind eine anatomische Form, gepolsterte Schultergurte und eine Rückenbelüftung' + q('DAV – Der richtig gepackte Wanderrucksack', DAV + 'das-ist-der-richtig-gepackte-wanderrucksack_633664a0-ba50-4eb1-8251-470355129173') + '.')
@@ -124,7 +124,7 @@ b.append(H2('shell', '🌧️ Shell: Wassersäule und Atmungsaktivität')
      ['Empfehlung Regenjacke', 'Eidgenössische Materialprüfanstalt, St. Gallen', 'mindestens 4.000 mm' + q('DAV – Wetterschutzbekleidung', DAV + 'wie-klappt-das-wetterschutzbekleidung_92524e64-3fc4-4f8d-aee3-d3c3b140dcfb')],
      ['RET', 'Widerstand gegen Wasserdampf (je niedriger, desto atmungsaktiver)', 'unter RET 6 sehr gut, Top-Materialien unter 0,5' + q('DAV – Wetterschutzbekleidung', DAV + 'wie-klappt-das-wetterschutzbekleidung_92524e64-3fc4-4f8d-aee3-d3c3b140dcfb') + '; gemessen nach ISO 11092 („Hohenstein-Test“)' + q('Hohenstein – Factsheet Atmungsaktivität (PDF)', 'https://www.hohenstein.com/fileadmin/user_upload/Downloads/Factsheets/Factsheet_Atmungsaktivitaet_DE.pdf')]])
  + P('Höhere Zahlen auf dem Etikett sind nicht automatisch besser: Händler werben oft mit 10.000 oder 20.000 mm, das ist mehr, als die Prüfer verlangen. Druck entsteht vor allem beim Sitzen, Knien und unter Rucksackträgern. Und keine Membran hilft, wenn der Schweiß schon Tropfen bildet: Dann bleibt er innen' + q('DAV – Wetterschutzbekleidung', DAV + 'wie-klappt-das-wetterschutzbekleidung_92524e64-3fc4-4f8d-aee3-d3c3b140dcfb') + '.'))
-b.append(H2('praxis', '🏔️ Kombinationen für unsere Region')
+b.append(H2('praxis', '🏔️ Kombinationen für die Region')
  + TAB(['Situation', 'Base', 'Mid', 'Shell'], [
      ['Sommer, Brecherspitz ab Firstalm', 'kurzes Synthetik- oder Merino-Shirt', 'dünnes Fleece im Rucksack', 'leichte Regenjacke'],
      ['Herbst, Rotwand-Runde', 'langärmelig', 'Fleece; Isojacke für den Gipfel', 'Regenjacke, Mütze, Handschuhe'],
@@ -206,7 +206,7 @@ b.append(H2('spitzing', '📍 Am Spitzing: Wer kommt – und wo es heikel wird')
  + UL(['<strong>Brecherspitz:</strong> Der Anstieg führt über einen steilen Grashang zum Vorgipfel' + q('DAV – Bergerlebnis Spitzing (PDF)', 'https://magazin.alpenverein.de/files/broschueren/bergerlebnis-spitzing_19322.pdf')
        + '. Am steilen Südhang beim Abstieg Richtung Obere Firstalm ist es schon zu einem tödlichen Absturz gekommen' + q('Pressebericht nach Angaben der Polizei Rosenheim (englische Fassung): Absturz am Brecherspitz', 'https://aussiedlerbote.de/en/a-hiker-trips-and-falls-500-feet')
        + '. Der unmarkierte Ostgrat ist nur etwas für trittsichere, schwindelfreie Bergwanderer mit alpiner Erfahrung' + q('tourentipp.com – Brecherspitz Ostgrat (PDF)', 'https://tourentipp.com/portal/touren/735/pdf/get') + '.',
-       '<strong>Lawinen:</strong> Auch an unseren Voralpenbergen gehen Lawinen ab – etwa südlich der Brecherspitz' + q('Abendzeitung – Lawine am Spitzing', 'https://www.abendzeitung-muenchen.de/bayern/brecherspitz-lawine-am-spitzing-heli-im-einsatz-art-273719')
+       '<strong>Lawinen:</strong> Auch an den Voralpenbergen gehen Lawinen ab – etwa südlich der Brecherspitz' + q('Abendzeitung – Lawine am Spitzing', 'https://www.abendzeitung-muenchen.de/bayern/brecherspitz-lawine-am-spitzing-heli-im-einsatz-art-273719')
        + '. Lagebericht vor jeder Wintertour: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>; Wildschutzgebiete beachten: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a>.',
        '<strong>Eis auf dem Spitzingsee:</strong> Früh zugefroren heißt nicht tragfähig – Details auf <a href="/content/limnologie/index.html">Seen &amp; Baden</a>.',
        '<strong>Rodelbahn Obere Firstalm:</strong> nur zu den Öffnungszeiten befahren, abends mit Licht – <a href="/content/winter/firstalm-rodelbahn.html">Infos zur Rodelbahn</a>.',

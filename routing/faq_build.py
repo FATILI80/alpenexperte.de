@@ -35,7 +35,7 @@ FRAGEN = [
   'An Wochenenden und bei schönem Wetter ist viel los – auf der Oberen Firstalm ist die Stimmung dann super, ruhiger wird es unter der Woche. Schlitten zum Leihen gibt es dort rund tausend, die gehen auch an vollen Tagen nicht aus (Angaben der Alm, Stand 1.12.2026). '
   'Wie voll es typischerweise zu welcher Uhrzeit ist, zeigt Google Maps beim jeweiligen Ort unter „Stoßzeiten“. Tipp: früh anreisen oder mit Bahn und Bus 362 kommen – siehe <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('eis', 'Kann man im Winter auf den zugefrorenen Spitzingsee?',
-  'Eine offizielle Freigabe der Eisfläche, auf die wir verweisen könnten, haben wir nicht gefunden. Das Betreten ist auf eigene Gefahr – niemand prüft für dich, ob das Eis trägt. '
+  'Eine offizielle Freigabe der Eisfläche ist nicht bekannt. Das Betreten ist auf eigene Gefahr – niemand prüft für dich, ob das Eis trägt. '
   'Bei geschlossener, tragfähiger Eisdecke werden zusätzliche Langlaufloipen auf dem See gespurt.' + Q('Wikivoyage', 'https://en.wikivoyage.org/wiki/Schliersee') +
   ' Loipen und Langlauf: <a href="/content/winter/langlauf/index.html">Langlauf</a>.'),
  ('rodeln', 'Wo kann man am Spitzingsee rodeln – auch abends?',
@@ -58,12 +58,12 @@ for i, frage, antwort in FRAGEN:
     body += (f'<section id="{i}" style="scroll-margin-top:120px;border-bottom:1px solid #e5e7eb;padding:4px 0 14px;">'
              f'<h2 style="color:#14532d;font-size:1.2rem;margin:20px 0 8px;">{frage}</h2>'
              f'<p style="color:#1f2933;line-height:1.65;margin:0;">{antwort}</p></section>')
-body += '<p style="margin-top:18px;color:#4b5563;font-size:.9rem;">Stand: 1. Dezember 2026. Fehlt eine Frage? Schreib uns über die <a href="/kontakt.html">Kontaktseite</a>.</p>'
+body += '<p style="margin-top:18px;color:#4b5563;font-size:.9rem;">Stand: 1. Dezember 2026. Fehlt eine Frage? Schreib über die <a href="/kontakt.html">Kontaktseite</a>.</p>'
 
 pfad = 'content/faq/index.html'
 seite(pfad, 'Spitzingsee: Häufige Fragen – Baden, Parken, Bus, Rodeln',
       '❓ Spitzingsee – häufige Fragen',
-      'Kurze Antworten auf das, was Gäste uns auf der Oberen Firstalm am häufigsten fragen – jede mit Quelle oder Link zur ausführlichen Seite.',
+      'Kurze Antworten auf das, was Gäste auf der Oberen Firstalm am häufigsten fragen – jede mit Quelle oder Link zur ausführlichen Seite.',
       FIG('spitzingsee-perfekt.jpg', 'Blick über den Spitzingsee', 'Der Spitzingsee – Foto: Fatih, alpenexperte.de'),
       [(i, f.split(' ')[0] + ' …' if False else {'lage': 'Lage', 'gemeinde': 'Gemeinde', 'baden': 'Baden', 'rundweg': 'Rundweg', 'oepnv': 'Bus & Bahn', 'parken': 'Parken',
         'voll': 'Wann voll?', 'eis': 'Eis', 'rodeln': 'Rodeln', 'wild': 'Wildschutz', 'rad': 'Rad', 'hund': 'Hund', 'uebernachten': 'Übernachten'}[i]) for i, f, _ in FRAGEN],

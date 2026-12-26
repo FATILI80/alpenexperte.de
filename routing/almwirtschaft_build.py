@@ -3,7 +3,7 @@
 import sys; sys.path.insert(0, 'routing')
 from kern import Q, CARD, seite, H2, P, BOX, GRID, FIG, UL, TAB
 
-q = Q('Stand: 28. November 2026. Zahlen zur Almwirtschaft schwanken von Jahr zu Jahr; wir nennen jeweils das Bezugsjahr der Quelle.')
+q = Q('Stand: 28. November 2026. Zahlen zur Almwirtschaft schwanken von Jahr zu Jahr; angegeben ist jeweils das Bezugsjahr der Quelle.')
 AELF = ('AELF Holzkirchen – Statistik Landwirtschaft Landkreis Miesbach 2024 (PDF)', 'https://oekomodellregionen.bayern/file/58445051-5382-4a3b-b9cc-d6fff8da8afa.pdf/statistik-aelf-holzkirchen-landwirtschaft-landkreis-miesbach-2024')
 BN = ('Bund Naturschutz – Almwirtschaft und Naturschutz (2024, PDF)', 'https://bund-naturschutz.de/fileadmin/Bilder_und_Dokumente/Themen/Alpen/Almwirtschaft/BN-Informiert-Almwirtschaft-und-Naturschutz_2024-10-18.pdf')
 STM = ('bayern.de – Pressemitteilung Almsommer (StMELF)', 'https://www.bayern.de/pdf/printpdf.php?id=34444')
@@ -34,7 +34,7 @@ b.append(GRID([
  CARD('eigentum', 'Eigentumsalmen', 'typisch für Miesbach',
       'Im Landkreis Miesbach gehören die meisten Almen ihren Bauern selbst – ähnlich in Rosenheim und Teilen des Tölzer Lands. Weiter westlich und im Süden, etwa um Garmisch und Berchtesgaden, überwiegen dagegen Almen mit Nutzungsrechten auf fremdem Grund.' + q(*HIN),
       [('Höhenlage', 'Die oberbayerischen Almen liegen zwischen 600 und 2.000 m' + q(*HIN))], icon='🏡'),
- CARD('firstalm', 'Unsere Nachbarschaft', 'Obere Firstalm, 1.375 m',
+ CARD('firstalm', 'Die Nachbarschaft', 'Obere Firstalm, 1.375 m',
       'Am Spitzingsattel liegen Almen dicht beieinander – viele mit Ausschank für Wanderer. Welche Almen bewirtschaftet sind und wann sie offen haben, steht mit Quellen im <a href="/huetten.html">Hüttenführer</a>.', [], icon='🐄'),
 ]))
 

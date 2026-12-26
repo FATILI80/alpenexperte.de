@@ -42,30 +42,30 @@ BTN = (f'<p style="margin:16px 0;"><a href="{HREF}" style="display:inline-block;
 body = (
  H2('so', '🧭 So läuft es ab') +
  '<ol style="line-height:1.8;color:#1f2933;">'
- '<li><b>Du schickst</b> uns deine Tour per E-Mail: GPX-Datei, ein paar Eckdaten, gern eigene Fotos.</li>'
- '<li><b>Wir prüfen</b> sie: Ist der Verlauf plausibel, sind die Wege fürs Rad erlaubt, beginnt sie an der Oberen Firstalm?</li>'
- '<li><b>Wir veröffentlichen</b> sie auf der <a href="/gravel.html">Gravel-Seite</a> – mit Karte, GPX-Download und dem Vermerk „Eingereicht von …“.</li>'
- '<li>Passt etwas nicht, melden wir uns bei dir. Ein Anspruch auf Veröffentlichung besteht nicht.</li></ol>' +
+ '<li><b>Du schickst</b> deine Tour per E-Mail: GPX-Datei, ein paar Eckdaten, gern eigene Fotos.</li>'
+ '<li><b>Prüfung:</b> Ist der Verlauf plausibel, sind die Wege fürs Rad erlaubt, beginnt sie an der Oberen Firstalm?</li>'
+ '<li><b>Veröffentlichung</b> auf der <a href="/gravel.html">Gravel-Seite</a> – mit Karte, GPX-Download und dem Vermerk „Eingereicht von …“.</li>'
+ '<li>Passt etwas nicht, bekommst du eine Antwort. Ein Anspruch auf Veröffentlichung besteht nicht.</li></ol>' +
  BTN +
  H2('voraussetzungen', '✅ Voraussetzungen') +
  UL(['<b>Selbst gefahren</b> – keine am Schreibtisch geplanten Routen. Bitte Monat und Jahr angeben.',
      '<b>GPX-Datei</b> der gefahrenen Strecke (Export aus Komoot, Strava, Garmin, Wahoo o. Ä.). Ein Link allein reicht nicht.',
-     f'<b>Nur erlaubte Wege.</b> In Bayern dürfen Radfahrer nur auf dafür geeigneten Wegen fahren; in Tirol nur auf freigegebenen Mountainbike-Routen. Details auf unserer Seite zur <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage</a>.',
+     f'<b>Nur erlaubte Wege.</b> In Bayern dürfen Radfahrer nur auf dafür geeigneten Wegen fahren; in Tirol nur auf freigegebenen Mountainbike-Routen. Details auf der Seite zur <a href="/content/gravel/rechtslage-bayern-tirol.html">Rechtslage</a>.',
      f'<b>Keine Schutzgebiete in der Sperrzeit</b> – z. B. die <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete</a> im Rotwandgebiet.',
      '<b>Start an der Oberen Firstalm:</b> Jede eingereichte Tour muss an der <a href="https://www.firstalm.de" target="_blank" rel="noopener">Oberen Firstalm</a> (1.375 m, oberhalb des Spitzingsattels) beginnen.',
      '<b>Ehrliche Angaben</b> zu Länge, Höhenmetern, Schotteranteil und schwierigen Stellen (Schiebepassagen, Steilstücke, Furten).']) +
  H2('profil', '🚴 Deine Profilseite') +
- P('Jede veröffentlichte Tour steht auf der Gravel-Seite im Block „Von euch gefahren“ und hat eine eigene Seite mit Karte, Höhenprofil und GPX. Mit deinem Namen bekommst du eine Profilseite mit allen deinen Touren. Besucher können dir „folgen“: Ihr Browser merkt sich das und markiert deine neuen Touren beim nächsten Besuch, außerdem gibt es einen RSS-Feed. Für Touren gibt es einen ❤️-Zähler. Dabei speichern wir keine Daten über die Besucher.') +
+ P('Jede veröffentlichte Tour steht auf der Gravel-Seite im Block „Von euch gefahren“ und hat eine eigene Seite mit Karte, Höhenprofil und GPX. Mit deinem Namen bekommst du eine Profilseite mit allen deinen Touren. Besucher können dir „folgen“: Ihr Browser merkt sich das und markiert deine neuen Touren beim nächsten Besuch, außerdem gibt es einen RSS-Feed. Für Touren gibt es einen ❤️-Zähler. Dabei werden keine Daten über die Besucher gespeichert.') +
  H2('fotos', '📷 Fotos') +
- P('Gern – aber nur Bilder, die du selbst aufgenommen hast. Mit dem Einreichen erlaubst du uns, sie zusammen mit der Tour auf alpenexperte.de zu zeigen; wir nennen dich als Fotograf. Bitte keine Fotos, auf denen fremde Personen erkennbar sind, und keine Kennzeichen.') +
+ P('Gern – aber nur Bilder, die du selbst aufgenommen hast. Mit dem Einreichen erlaubst du, sie zusammen mit der Tour auf alpenexperte.de zu zeigen; du wirst als Fotograf genannt. Bitte keine Fotos, auf denen fremde Personen erkennbar sind, und keine Kennzeichen.') +
  H2('komoot', '🔗 Komoot & Strava') +
- P('Einen Link zu deiner Tour auf Komoot oder Strava kannst du gern mitschicken; wir setzen ihn als normalen Link unter die Tour. Die Karte auf unserer Seite erstellen wir selbst aus deiner GPX-Datei – so werden beim Aufruf keine Daten an Komoot oder Strava übertragen.') +
+ P('Einen Link zu deiner Tour auf Komoot oder Strava kannst du gern mitschicken; er kommt als normaler Link unter die Tour. Die Karte entsteht hier direkt aus deiner GPX-Datei – so werden beim Aufruf keine Daten an Komoot oder Strava übertragen.') +
  H2('daten', '🔒 Deine Daten') +
- P('Wir verwenden deine E-Mail nur, um die Tour zu prüfen und dich bei Rückfragen zu erreichen. Veröffentlicht wird nur, was du dafür freigibst: Tour, Fotos und die Nennung, die du wählst – nie deine E-Mail-Adresse. Du kannst die Löschung jederzeit per E-Mail verlangen; dann nehmen wir die Tour von der Seite. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a>.') +
- BOX('Kurz gesagt: Start an der Oberen Firstalm · selbst gefahren · GPX dabei · nur erlaubte Wege · eigene Fotos. Dann freuen wir uns auf deine Tour!') + BTN
+ P('Deine E-Mail wird nur verwendet, um die Tour zu prüfen und dich bei Rückfragen zu erreichen. Veröffentlicht wird nur, was du dafür freigibst: Tour, Fotos und die Nennung, die du wählst – nie deine E-Mail-Adresse. Du kannst die Löschung jederzeit per E-Mail verlangen; dann kommt die Tour von der Seite. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a>.') +
+ BOX('Kurz gesagt: Start an der Oberen Firstalm · selbst gefahren · GPX dabei · nur erlaubte Wege · eigene Fotos. Dann schick deine Tour!') + BTN
 )
 seite('content/gravel/tour-einreichen.html', 'Gravel-Tour einreichen', '✉️ Deine Gravel-Tour einreichen',
-      'Du bist selbst eine Gravel-Tour ab der Oberen Firstalm gefahren? Schick sie uns – nach Prüfung zeigen wir sie auf der Gravel-Seite mit Karte, GPX-Download und deinem Namen.',
+      'Du bist selbst eine Gravel-Tour ab der Oberen Firstalm gefahren? Schick sie ein – nach Prüfung erscheint sie auf der Gravel-Seite mit Karte, GPX-Download und deinem Namen.',
       FIG('Gravel Pause.jpg', 'Gravelbike bei einer Pause am Wegrand in den Bayerischen Voralpen', 'Pause auf Schotter – Foto: Fatih, alpenexperte.de'),
       [('so', 'Ablauf'), ('voraussetzungen', 'Voraussetzungen'), ('fotos', 'Fotos'), ('komoot', 'Komoot & Strava'), ('daten', 'Datenschutz')],
       body,
