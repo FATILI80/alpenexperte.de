@@ -1,6 +1,6 @@
-import urllib.request,re,html
-def tx(u):
-    h=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) Chrome/130','Accept-Language':'de'}),timeout=25).read().decode('utf8','ignore'); return h,re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>',' ',h,flags=re.S))))
-for u,k,n in [('https://www.forsthausvalepp.de/oeffnungszeiten.html','31.',1100),('https://www.forsthausvalepp.de/oeffnungszeiten.html','ffnungszeiten |',900),('https://www.forsthausvalepp.de/kontakt.html','jedes Wochenende',900),('https://www.winklstueberl.de/','Hier finden Sie uns',800),('https://www.klosterhof-bayrischzell.com/','Uhr',500),('https://www.monte-mare.de/de/tegernsee.html','ffnungszeiten',900),('https://www.lantenhammer.de/erlebnisdestillerie/','Uhr',700),('https://www.lantenhammer.de/','Uhr',500)]:
-    try: h,t=tx(u); i=max(0,t.find(k)-300); print('LIVE §',u,'::',t[i:i+n])
-    except Exception as e: print('LIVE §',u,repr(e)[:80])
+import urllib.request
+def g(u): return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0'}),timeout=30).read().decode('utf8','ignore')
+B='https://alpenexperte.de'
+t=g(B+'/huetten.html'); print('LIVE huetten','30. April geschlossen' in t,'schlemmer' in t); t=g(B+'/restaurants.html'); print('LIVE rest','GenussVerweilerei' in t,'swipein' in t,'wanderlog' in t); print('LIVE schlecht','365 Tage' in g(B+'/content/schlechtwetter/index.html'))
+try: print('LIVE dav','2026/2027' in g('https://www.alpenverein.de/artikel/geoeffnete-hutten-im-winter_3d09094b-2404-40fb-86d5-13368d4da39a'))
+except Exception as e: print('LIVE dav',e)
