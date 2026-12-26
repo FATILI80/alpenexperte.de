@@ -1,7 +1,13 @@
-import requests,json
-B='https://alpenexperte.de/api/'
-r=requests.get(B+'wetter?latitude=46.4983,47.2692&longitude=11.3548,11.4041&hourly=pressure_msl&forecast_days=4&timezone=Europe%2FBerlin').json()
-for x in (r if isinstance(r,list) else [r]): h=x.get('hourly',{}); print('LIVE',x.get('ort'),x.get('laeufe'),len(h.get('time',[])),h.get('time',[])[:2],h.get('pressure_msl',[])[:80])
-r=requests.get(B+'firstalm').json(); print('LIVE FA',{k:(v if not isinstance(v,list) else (len(v),v[-3:])) for k,v in r.items()})
-u='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/now/'
-t=requests.get(u).text; import re; L=re.findall(r'href="([^"]*_(\d{5})_now[^"]*)".*?(\d\d-\w{3}-\d{4} \d\d:\d\d)',t); print('LIVE DWD now',len(L),L[:1])
+import requests,zipfile,io
+B='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/'
+for f in ['now/10minutenwerte_nieder_04617_now.zip','recent/10minutenwerte_nieder_04617_akt.zip']:
+    r=requests.get(B+f); print('LIVE',f,r.status_code,r.headers.get('last-modified')); 
+    if r.ok:
+        z=zipfile.ZipFile(io.BytesIO(r.content)); n=[x for x in z.namelist() if x.startswith('produkt')][0]; L=z.read(n).decode('latin1').strip().split('\n'); print('LIVE',L[0]); print('LIVE',L[1]); print('LIVE',L[-1]); g=[x for x in L[1:] if not x.split(';')[4].strip().startswith('-999')]; print('LIVE gueltig',len(g),'von',len(L)-1,g[-1:] )
+from playwright.sync_api import sync_playwright as P
+with P() as p:
+    b=p.chromium.launch(); g=b.new_context(viewport={'width':360,'height':800}).new_page()
+    g.route('**/js/winter-wetter2.js*',lambda r:(lambda f:r.fulfill(response=f,body=f.text().replace(".catch(function () { $('fo-out')",".catch(function (e) { console.log('FOE '+e.stack); $('fo-out')")))(r.fetch())); g.on('console',lambda m:print('LIVE K',m.text[:500]) if 'FOE' in m.text else None)
+    g.goto('https://alpenexperte.de/content/winter/index.html'); 
+    for y in range(20): g.mouse.wheel(0,1500); g.wait_for_timeout(200)
+    g.wait_for_timeout(5000); b.close()
