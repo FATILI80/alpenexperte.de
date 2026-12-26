@@ -6,4 +6,6 @@ with P() as p:
     for m in ('sommer','nacht','winter'):
         g.click(f'button[data-modus={m}]'); g.evaluate("document.querySelector('.raus:not([hidden])').parentElement.lastElementChild.scrollIntoView()"); g.wait_for_timeout(1500)
         print('LIVE',m,g.evaluate("[...document.querySelectorAll('.raus')].filter(n=>n.offsetParent).map(n=>[...n.querySelectorAll('a')].map(a=>a.querySelector('b').textContent+' '+a.pathname+(a.querySelector('img').naturalWidth?'':' BILD FEHLT')))"),er); g.evaluate('scrollTo(0,0)')
+    print('LIVE Grat',g.evaluate("getComputedStyle(document.querySelector('.kopf>div[aria-hidden]')).clipPath.length"))
+    g.goto('https://alpenexperte.de/huetten.html'); g.wait_for_timeout(2000); print('LIVE Hütten',g.evaluate("[document.documentElement.className,document.querySelector('link[href*=neu.css]').href]"),er)
     b.close()
