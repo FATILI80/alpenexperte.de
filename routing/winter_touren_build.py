@@ -120,7 +120,7 @@ TOUREN = {
   hinweis='Eine offizielle Freigabe der Eisfläche gibt es nicht – wer den zugefrorenen See betritt, tut das auf eigene Gefahr. Mehr unter <a href="/content/sicherheit/index.html#spitzing">Sicherheit am Spitzing</a>.',
   aff=SCHNEESCHUH_AFF, lawine=False,
   quellen=[('hoehenrausch.de – Wanderung rund um den Spitzingsee: 2,8 km, 28 Hm','https://www.hoehenrausch.de/wandern/kinder/spitzingsee/wanderbuch.php'),
-           ('phototravellers.de – Spitzingsee Winterwanderung: 3 km, 20 Hm, 1 h','https://phototravellers.de/wanderung-spitzingsee/'),
+           ('servus-schliersee.de – Spitzingsee-Rundweg, auch im Winter','https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/'),
            ('ich-geh-wandern.de – Umfang des Spitzingsees 3,33 km','https://www.ich-geh-wandern.de/runde-um-den-spitzingsee-und-zur-albert-link-h%C3%BCtte'),
            ('bergwelten.com – Runde um den Spitzingsee und zur Albert-Link-Hütte: 4 km, 60 Hm','https://www.bergwelten.com/t/w/6241')]),
  'content/winter/schneeschuh/firstalm.html': dict(

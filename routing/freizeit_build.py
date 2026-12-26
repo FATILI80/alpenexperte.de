@@ -13,7 +13,7 @@ MUC_S = ('muenchen.de – Bayerische Seenschifffahrt', 'https://www.muenchen.de/
 SCHL_SEE = ('Bayerische Schlösserverwaltung – Schliersee', 'https://www.schloss.bayern.de/englisch/lakes/objects/schliers.htm')
 WARMBAD = ('servus-tegernsee – Badestellen am Tegernsee', 'https://servus-tegernsee.de/?p=1439')
 WARMBAD2 = ('Tegernseer Tal Tourismus – See- und Warmbad Rottach-Egern', 'https://tegernsee.com/en/a-lake-and-warm-bath-in-rottach-egern')
-KREUTH = ('tourispo – Warmfreibad Kreuth', 'https://tourispo.de/schwimmbad/warmfreibad-kreuth_preise-und-oeffnungszeiten.html')
+KREUTH = ('Tegernseer Tal Tourismus – Warmfreibad Kreuth, Öffnungszeiten', 'https://www.tegernsee.com/pois/warmfreibad-kreuth')
 KREUTH2 = ('Tegernseer Tal Tourismus – Warmfreibad Kreuth', 'https://tegernsee.com/en/a-warm-outdoor-pool-kreuth')
 WALL = ('Wallbergbahn (über Urban Sports Club)', 'https://urbansportsclub.com/de/venues/wallbergbahn-1')
 PARA = ('checkyeti – Tandemflug Wallberg & Brauneck', 'https://www.checkyeti.com/de/d/938/6746')
@@ -73,7 +73,7 @@ b.append(KARTEN([
     ('See- und Warmbad Rottach-Egern', 'sonne', 'Nördliche Hauptstraße 35, Rottach-Egern',
      'Bad direkt am Tegernsee-Ufer mit Sandstrand und Wassertemperaturen bis 33 °C' + q(*WARMBAD2) + ', laut Servus Tegernsee ein besonders kinderfreundliches Freibad mit Wiese, Kiosk und Duschen' + q(*WARMBAD) + '.'),
     ('Warmfreibad Kreuth', 'sonne', 'Nördliche Hauptstraße 3, Kreuth',
-     'Von Mitte Mai bis Mitte September geöffnet – aber nur bei schönem Wetter: Bei Regen oder unter 20 Grad bleibt es zu' + q(*KREUTH) + '. Sommerbad für die ganze Familie' + q(*KREUTH2) + '.'),
+     'Von Mitte Mai bis Mitte September geöffnet – aber nur bei schönem Wetter: Bei Regen oder unter 20 Grad bleibt es zu' + q(*KREUTH) + '. Mai bis August 9–19 Uhr, im September bis 18 Uhr.'),
 ]))
 
 b.append(H2('natur', '🌊 Wasserfälle &amp; Bergseen'))

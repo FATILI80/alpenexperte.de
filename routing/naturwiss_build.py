@@ -113,25 +113,24 @@ b.append(UL(['<b>Gemessen wird die oberste Wasserhaut.</b> An sonnigen Sommertag
              '<b>Der Spitzingsee ist für die Wärmekamera klein.</b> Sie löst nur etwa 100 Meter auf – über dem See bleiben wenige Bildpunkte. Die Werte sind deshalb gröber als am Schliersee.',
              '<b>Werte um 0 °C und darunter im Winter</b> zeigen meist Eis oder Schnee auf dem See, nicht Wasser.',
              f'<b>Jeden Tag prüfen wir, ob eine neue Aufnahme da ist.</b> Ein Satellit kommt alle 8 Tage vorbei, mit Landsat 8 und 9 im Wechsel alle 4 Tage – aber nur bei klarem Himmel gibt es einen Wert. Bisher {_st_n} Werte.']))
-TP_SP = ('tourispo – Badesee Spitzingsee', 'https://tourispo.de/badesee/spitzingsee.html')
+GS_SEE = ('Markt Schliersee – Unsere Seen', 'https://www.schliersee.de/sommer/schliersee-erleben/unsere-seen/')
 MUC_SP = ('muenchen.de – Spitzingsee', 'https://www.muenchen.de/freizeit/seen/spitzingsee')
-TP_W = ('tourispo – wärmste Seen der Alpenregion Tegernsee Schliersee', 'https://tourispo.de/waermste_seen/alpenregion-tegernsee-schliersee')
 MT_SL = ('muenchen.travel – Schliersee', 'https://www.muenchen.travel/pois/berge-seen/schliersee')
-TP_TE = ('tourispo – Badesee Tegernsee', 'https://tourispo.de/badesee/tegernsee.html')
-MUC_TE = ('muenchen.de – Tegernsee', 'https://www.muenchen.de/en/culture-leisure/lakes/tegernsee')
+HU_TE = ('Tegernseer Tal Tourismus – Hundestrände', 'https://www.tegernsee.com/familie/praktische-infos/urlaub-mit-hund/hundestraende')
+MUC_TE = ('muenchen.de – Tegernsee', 'https://www.muenchen.de/freizeit/seen/tegernsee')
 SV_TE = ('Servus Tegernsee – Badeplätze am Tegernsee', 'https://servus-tegernsee.de/en/magazine/12-spots-for-bathing-and-swimming-around-lake-tegernsee')
 LGL = ('LGL Bayern – Linkliste der EU-Badegewässer', 'https://www.lgl.bayern.de/gesundheit/hygiene/wasserhygiene/badeseen/eu_badestellen_bayern_links.htm')
 LGL2 = ('LGL Bayern – Badegewässerqualität und Hochwasser', 'https://www.lgl.bayern.de/gesundheit/hygiene/wasserhygiene/badeseen/badwasserqualitaet_hochwasser.htm')
 LRA_MB = ('Landratsamt Miesbach – Schutzzonen an Tegernsee, Schliersee, Spitzingsee (PDF)', 'https://www.landkreis-miesbach.de/media/custom/221_590_1.PDF')
 b.append(H2('baden', '🏊 Baden: Wo, wie warm, wie sauber', 'Im Sommer die häufigste Frage der Gäste auf der Alm.'))
 b.append(TAB(['See', 'Kennzahlen', 'Baden'], [
-    ('<b>Spitzingsee</b>', '950 m lang, 300 m breit, bis 16,3 m tief' + q2(*TP_SP), 'wird im Sommer bis zu etwa 18 °C warm' + q2(*MUC_SP) + ' – kühler als der Schliersee, weil er fast 300 m höher liegt' + q2(*TP_SP) + '. Liegeflächen, Tret- und Ruderbootverleih' + q2(*TP_SP) + '.'),
+    ('<b>Spitzingsee</b>', '950 m lang, 300 m breit, bis 16,3 m tief' + q2(*MUC_SP), 'wird im Sommer bis zu etwa 18 °C warm' + q2(*MUC_SP) + ' – kühler als der Schliersee, weil er rund 300 m höher liegt. Badeplatz am Ostufer beim Alpenhotel, dazu Bootsverleih' + q2(*GS_SEE) + '.'),
     ('<b>Schliersee</b>', '2,2 km², an der tiefsten Stelle knapp 40 m' + q2('Statistisches Jahrbuch für die Bundesrepublik Deutschland 1989 – Seen (Uni Mannheim, PDF)', 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1989/pdf/514402342_0013.pdf'), 'Parkstrandbad mit Nichtschwimmerbereich und Badeaufsicht, Aquapark, Sprungturm und Spielplatz' + q2(*MT_SL) + '. Offizielle EU-Badestellen: Strandbad, Fischhausen und Westerberg' + q2(*LGL) + '.'),
-    ('<b>Tegernsee</b>', '8,93 km², bis 73 m tief' + q2(*TP_W), 'Gmund, Bad Wiessee und Rottach-Egern haben eigene Strandbäder; an der Point gibt es einen feinen Sandstrand' + q2(*TP_TE) + '. Familienfreundlich, weil flach: Seeglas und Kaltenbrunn in Gmund' + q2(*MUC_TE) + '.'),
+    ('<b>Tegernsee</b>', '8,9 km², bis 72 m tief' + q2('Statistisches Jahrbuch für die Bundesrepublik Deutschland 1989 – Seen (Uni Mannheim, PDF)', 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1989/pdf/514402342_0013.pdf'), 'Strandbäder in Gmund, Bad Wiessee und Rottach-Egern, Sandstrand an der Point in Tegernsee. Familienfreundlich, weil flach: Seeglas und Kaltenbrunn in Gmund' + q2(*MUC_TE) + '.'),
 ]))
 b.append(UL([
     '<b>Wasserqualität:</b> Die offiziellen EU-Badestellen werden in der Badesaison vom 15. Mai bis 15. September einmal im Monat bakteriologisch untersucht' + q2(*LGL2) + '. Die aktuellen Ergebnisse je Badestelle findest du über die Linkliste des LGL' + q2(*LGL) + '.',
-    '<b>Mit Hund:</b> Hunde dürfen am Tegernsee nur an zwei Stellen ins Wasser: an einem kleinen Strand unter Gut Kaltenbrunn und auf einer weitläufigen Hundewiese in Rottach – die übrigen Strandbäder bleiben für sie tabu' + q2(*TP_TE) + '.',
+    '<b>Mit Hund:</b> Am Tegernsee gibt es mehrere Hundestrände: an der Mangfallbrücke in Gmund, in Abwinkl (Bad Wiessee) neben dem Medical Park, an der Weissachmündung am Ringsee und an der Badewiese in Rottach-Egern. Auf vielen anderen Liegewiesen sind Hunde nicht erlaubt' + q2(*HU_TE) + '. Am Badeplatz am Spitzingsee sind Hunde willkommen' + q2(*GS_SEE) + '.',
     '<b>Gelbe Bojen:</b> An Tegernsee, Schliersee und Spitzingsee sind Teile von Wasserfläche und Ufer als Schutzzonen ausgewiesen und mit gelben Bojen markiert' + q2(*LRA_MB) + ' – dort nicht baden oder anlanden.',
     '<b>Kostenlos baden am Tegernsee:</b> mehrere freie Badeplätze, z. B. an der Point (Überfahrtweg 1) oder der Badeplatz Seerose in Bad Wiessee' + q2(*SV_TE) + '.',
 ]))

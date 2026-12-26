@@ -6,9 +6,7 @@ from kern import Q, seite, H2, P, BOX, UL, FIG
 
 q = Q('Stand: 3. Dezember 2026. Termine können sich kurzfristig ändern – bitte vor dem Besuch beim Veranstalter prüfen.')
 MVV = ('MVV – Christkindlmarkttour 2026', 'https://mvv-muenchen.de/christkindlmarkttour')
-TT = ('Tegernseer Tal Tourismus – The Markets', 'https://www.tegernsee.com/en/the-markets')
 MV = ('Mit Vergnügen München – Weihnachtsmärkte im Umland 2026', 'https://muenchen.mitvergnuegen.com/2026/weihnachtsmaerkte-muenchner-umland/')
-PT = ('phototravellers – Weihnachtsmärkte Oberbayern', 'https://phototravellers.de/schonste-weihnachtsmarkte-oberbayern/')
 ADAC = ('ADAC Maps – Weihnachtsmarkt Tegernsee', 'https://maps.adac.de/poi/weihnachtsmarkt-tegernsee-bad-wiessee')
 
 
@@ -30,13 +28,13 @@ b.append(BOX('<b style="font-size:1.12rem;">Die Märkte 2026 sind vorbei.</b><br
 b.append(H2('tegernsee', '🎄 Tegernsee: drei Märkte am Wasser'))
 b.append(GRID(
     KARTE('Rottacher Advent', 'Kurpark an der Seestraße, Rottach-Egern', 'Termine 2027 noch offen',
-          'Beleuchtete Hütten und Wege im Kurpark am Südufer' + q(*TT) + '. Zuletzt an allen vier Adventswochenenden, samstags und sonntags' + q(*MVV) + '.'),
+          'Hütten im Kurpark am Südufer' + q(*MV) + '. Zuletzt an allen vier Adventswochenenden, samstags und sonntags' + q(*MVV) + '.'),
     KARTE('Weihnachtlicher Schlossmarkt', 'Schlossplatz vor dem Bräustüberl, Tegernsee', 'Termine 2027 noch offen',
           'Die Märkte am See laufen gemeinsam als „Tegernseer Adventszauber“, zuletzt bei freiem Eintritt' + q(*MV) + '.'),
     KARTE('Seeadvent Bad Wiessee', 'Seepromenade, Bad Wiessee', 'Termine 2027 noch offen',
           'Der dritte der Märkte am See – mit Rottach-Egern und Tegernsee zuletzt an denselben Wochenenden geöffnet' + q(*ADAC) + '.'),
 ))
-b.append(P('Zwischen den drei Märkten fuhren zuletzt die Schiffe der Tegernsee-Schifffahrt im Pendelbetrieb von 14 bis 19 Uhr alle 20 bis 30 Minuten; das Ticket galt auch für den Pendelbus' + q(*PT)
+b.append(P('Zwischen den drei Märkten fuhren zuletzt die Schiffe der Tegernsee-Schifffahrt im Pendelbetrieb' + q(*MV)
            + '. Den aktuellen Fahrplan findest du bei der <a href="https://www.seenschifffahrt.de/" rel="noopener" target="_blank">Bayerischen Seenschifffahrt</a>.'))
 
 b.append(H2('schliersee', '🕯️ Schliersee &amp; Leitzachtal'))

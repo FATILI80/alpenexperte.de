@@ -123,21 +123,21 @@ b.append(H2('reptilien', '🦎 Reptilien & Amphibien') + GRID([
        ('Wann sehen', 'meist erst bei Regenwetter' + q('LWF – Merkblatt 49 Amphibien (PDF)', 'https://www.lwf.bayern.de/mam/cms04/service/dateien/mb49_amphibien_rz_web_bf.pdf'))], icon='🦎'),
  CARD('waldeidechse', 'Waldeidechse', 'Zootoca vivipara', 'Bei der LfU-Kartierung im Landkreis Miesbach die am häufigsten beobachtete Eidechse – im ganzen Landkreis verbreitet.' + q('LfU – Pressemitteilung Naturschutzfachkartierung Landkreis Miesbach (2024)', 'https://www.lfu.bayern.de/pressemitteilungen/c/2021871/'), [], icon='☀️')]))
 
-BZ = q('Bergzeit Magazin: Schutzzonen und Wildtiere – mit Florian Bossert, Gebietsbetreuer Mangfallgebirge', 'https://www.bergzeit.de/magazin/schutzzonen-wandern-wildtiere/')
+BZ = q('Alpenverein München & Oberland – Das Jahr des Birkhuhns', 'https://www.alpenverein-muenchen-oberland.de/obacht-geben/birkhuhn-comic')
 NTT = q('Naturschutz Tirol / zobodat: Brut- und Balzzeiten alpiner Vogelarten (PDF)', 'https://www.zobodat.at/pdf/Naturschutz-Tirol_24_0001-0016.pdf')
 WW = q('waldwissen.net: Der Alpensalamander (Aktivität bei Gewitterregen)', 'https://www.waldwissen.net/de/lebensraum-wald/tiere-im-wald/reptilien-amphibien/der-alpensalamander')
 DGHT = q('DGHT: Alpensalamander – Lurch des Jahres 2026 (Poster, PDF)', 'https://dght.de/wp-content/uploads/2026/06/2026-Alpensalamander-Poster.pdf')
 LWFS = q('LWF aktuell: Der Alpensalamander – Fundorte beim LBV melden (PDF)', 'https://www.waldwissen.net/assets/wald/tiere/reptilien_amphibien_fische/lwf_alpensalamander/a158_S24-25_schmidt.pdf')
-AG = q('alpen-guide.de: Hirschbrunft – in den Alpen je nach Höhenlage ab September, Schwerpunkt Oktober', 'https://www.alpen-guide.de/artikel/hirschbrunft-mittelgebirge-alpen')
+AG = q('Wildtierportal Bayern – Rotwild', 'https://www.wildtierportal.bayern.de/wildtiere_bayern/087879/')
 GB = q('Tips.at: Gamsbrunft im Nationalpark Kalkalpen (November bis Anfang Dezember)', 'https://www.tips.at/nachrichten/kirchdorf/land-leute/551202-im-sengsengebirge-werben-die-gamsboecke-um-ihre-zukuenftigen')
 JZ = q('§ 19 AVBayJG – Jagdzeiten in Bayern (Gamswild 1.8.–15.12., Hirsche ab 1.9.)', 'https://www.gesetze-bayern.de/Content/Document/BayAVJG-19')
 WSGQ = q('Alpenverein München & Oberland – Wildschutzgebiet Rotwandgebiet', 'https://www.alpenverein-muenchen-oberland.de/umwelt/naturvertraeglicher-bergsport-im-winter/wildschutzgebiet-rotwandgebiet')
 zeilen = [
  ('Dezember – März', '❄️ Winterruhe', 'Raufußhühner und Schalenwild leben von ihren Reserven. Ab 1. Dezember gilt in den Wildschutzgebieten im Rotwandgebiet Betretungsverbot (bis 14. Juli).' + WSGQ),
- ('Mitte/Ende März – Juni', '🐓 Balz und Brut', 'Das Auerhuhn beginnt ab Ende März zu balzen, das Alpenschneehuhn ab Anfang April.' + NTT + ' Balz- und Brutzeiten dauern bis Mitte Juni; Touren zum Sonnenaufgang sind dann für die Tiere besonders kritisch.' + BZ),
- ('Ende Mai – Juni', '🥚 Birkhuhn-Gelege', 'Das Birkhuhn legt ab Ende Mai sieben bis zehn Eier in ein verstecktes Nest im Unterholz – auf den Wegen bleiben.' + BZ),
+ ('Mitte/Ende März – Juni', '🐓 Balz und Brut', 'Das Auerhuhn beginnt ab Ende März zu balzen, das Alpenschneehuhn ab Anfang April.' + NTT + ' Das Birkhuhn balzt ab April, vor allem um den Sonnenaufgang. Wird es dabei gestört, kann der Nachwuchs für ein ganzes Jahr ausfallen.' + BZ),
+ ('Mitte Mai – Juni', '🥚 Birkhuhn-Gelege', 'Das Birkhuhn legt ab der zweiten Maihälfte sieben bis zehn Eier in eine Mulde am Boden – auf den Wegen bleiben.' + BZ),
  ('Mai – Oktober', '🦎 Alpensalamander', 'Nur in dieser Zeit aktiv, vor allem nachts und bei Regen.' + DGHT + ' Die meisten Tiere sieht man während eines Gewitterregens.' + WW + ' Funde kann man beim LBV melden.' + LWFS),
- ('September – Oktober', '🦌 Hirschbrunft', 'In den Alpen je nach Höhenlage ab September, Schwerpunkt im Oktober.' + AG + ' Ab 1. September ist auch Jagdzeit für Hirsche.' + JZ),
+ ('September – Oktober', '🦌 Hirschbrunft', 'Ende September und Anfang Oktober röhren die Hirsche.' + AG + ' Ab 1. September ist auch Jagdzeit für Hirsche.' + JZ),
  ('November – Anfang Dezember', '🐐 Gamsbrunft', 'Die Böcke treiben die Geißen und vertreiben Rivalen – in den Kalkalpen von November bis Anfang Dezember.' + GB + ' Die Jagdzeit auf Gams endet in Bayern am 15. Dezember.' + JZ),
 ]
 tab = ('<div style="overflow-x:auto;"><table style="width:100%;border-collapse:collapse;font-size:.95rem;color:#1f2933;table-layout:fixed;"><colgroup><col style="width:30%"><col style="width:22%"><col></colgroup>'

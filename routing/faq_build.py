@@ -17,19 +17,19 @@ FRAGEN = [
   ' Der See selbst gehört – wie Tegernsee und Schliersee – dem Freistaat Bayern und wird von der Bayerischen Schlösserverwaltung betreut.' + Q('Landratsamt Miesbach', 'https://www.landkreis-miesbach.de/media/custom/221_590_1.PDF')),
  ('baden', 'Darf man im Spitzingsee baden?',
   'Ja. Baden in öffentlichen Gewässern ist in Bayern im Rahmen des Gemeingebrauchs erlaubt (Art. 18 Bayerisches Wassergesetz). Eine Badeaufsicht gibt es nicht. '
-  'Rechne mit kühlem Wasser: Der Spitzingsee liegt fast 300 m höher als der Schliersee und ist entsprechend kälter.' + Q('tourispo.de', 'https://tourispo.de/badesee/spitzingsee.html') +
+  'Rechne mit kühlem Wasser: Der Spitzingsee liegt rund 300 m höher als der Schliersee und ist immer kälter.' + Q('Markt Schliersee', 'https://www.schliersee.de/sommer/schliersee-erleben/unsere-seen/') +
   ' Teile der Wasser- und Uferflächen sind Schutzzonen und mit gelben Bojen markiert – dort bitte nicht hinein.' + Q('Landratsamt Miesbach', 'https://www.landkreis-miesbach.de/media/custom/221_590_1.PDF')),
  ('rundweg', 'Wie lang ist der Rundweg um den Spitzingsee – und geht er mit Kinderwagen?',
   'Die Runde ist knapp 3 km lang, ohne nennenswerte Steigungen und kinderwagentauglich.' + Q('hoehenrausch.de', 'https://www.hoehenrausch.de/wandern/kinder/spitzingsee/') +
   ' Plane knapp eine Stunde ein.' + Q('servus-schliersee.de', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/') +
-  ' Im Winter wird der Rundweg von der Gemeinde geräumt.' + Q('phototravellers.de', 'https://phototravellers.de/wanderung-spitzingsee/') +
-  ' Unsere Beschreibung: <a href="/content/winter/schneeschuh/spitzingsee-runde.html">Spitzingsee-Runde im Winter</a>.'),
+  ' Im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt.' + Q('servus-schliersee.de', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/') +
+  ' Mehr dazu: <a href="/content/winter/schneeschuh/spitzingsee-runde.html">Spitzingsee-Runde im Winter</a>.'),
  ('oepnv', 'Wie komme ich ohne Auto zum Spitzingsee?',
   'Mit der Bahn (RB 55) bis Schliersee oder Fischhausen-Neuhaus, dann mit dem MVV-Regionalbus 362 zum Spitzingsattel, zur Taubensteinbahn oder zur Kirche Spitzingsee.' + Q('DAV', 'https://www.alpenverein.de/artikel/linie-9562-zum-spitzingsee_3d7a35c7-cb46-4106-9e2f-6d5ac5aedd6b') +
   ' Den aktuellen Fahrplan gibt es beim MVV.' + Q('MVV-Fahrplan Linie 362', 'https://www.mvv-muenchen.de/fileadmin/mediapool/03-Plaene_Bahnhoefe/Minifahrplaene/2026/RegionalBus/362-s26-1-MFP_M.pdf') +
   ' Alles Weitere: <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('parken', 'Was kostet das Parken am Spitzingsee?',
-  'Am Spitzingsattel kostet der Tag 8 € (Stand November 2026, Angabe der Oberen Firstalm). Für die Parkplätze am Ostufer an der Taubensteinbahn nennt ein Reiseblog 5 €.' + Q('phototravellers.de', 'https://phototravellers.de/wanderung-spitzingsee/') +
+  'Am Spitzingsattel kostet der Tag 8 € (Stand November 2026, Angabe der Oberen Firstalm). Für die Parkplätze unten am See gilt der Preis am Automaten.' +
   ' Preise ändern sich – an schönen Wochenenden sind die Plätze oft früh voll. Mehr auf <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('voll', 'Wann ist am Spitzingsee viel los?',
   'An Wochenenden und bei schönem Wetter ist viel los – auf der Oberen Firstalm ist die Stimmung dann super, ruhiger wird es unter der Woche. Schlitten zum Leihen gibt es dort rund tausend, die gehen auch an vollen Tagen nicht aus (Angaben der Alm, Stand 1.12.2026). '

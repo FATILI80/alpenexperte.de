@@ -12,7 +12,7 @@ WZ = ('Wikipedia – Johann Baptist Zimmermann', 'https://en.wikipedia.org/wiki/
 WS = ('Wikipedia – Schliersee', 'https://wikipedia.com/wiki/Schliersee')
 GACS = ('Google Arts & Culture / ZI – Schliersee, St. Sixtus (Caspar Glasl, 1712/1714)', 'https://artsandculture.google.com/asset/schliersee-catholic-parish-church-st-sixtus-caspar-glasl/1gHRBS2ftEfqBw')
 ADS = ('ADAC – St.-Sixtus-Kirche Schliersee', 'https://maps.adac.de/poi/st-sixtus-kirche-gemeinde-schliersee')
-TBI = ('tourispo – Wallfahrtskapelle Birkenstein', 'https://tourispo.de/sehenswuerdigkeit/wallfahrtskapelle-maria-himmelfahrt.html')
+TBI = ('Gemeinde Fischbachau – Wallfahrtskapelle Birkenstein', 'https://www.fischbachau.de/wallfahrtskapelle-birkenstein-trachtenwallfahrt')
 WAR = ('Warburg Institute – Birkenstein, Geschichte der Wallfahrt', 'https://iconographic.warburg.sas.ac.uk/object-wpc-wid-ebbo')
 IGW = ('ich-geh-wandern – Birkenstein (Weihe 1786)', 'https://www.ich-geh-wandern.de/breitensteiner-fensterl-runde-ueber-kesselalm-und-schwaigeralm')
 RE = ('dewiki – Rottach-Egern', 'https://dewiki.de/Lexikon/Rottach-Egern')
@@ -151,7 +151,7 @@ b.append(GRID([
       [('Ausstattung', 'Gnadenstuhl von Erasmus Grasser, Werke von Jan Polack' + q(*WS)),
        ('Bei Schliersee', 'Gotische Kapelle St. Georg auf dem Weinberg aus dem 14. Jahrhundert mit Barockaltar von 1624' + q(*WS))], icon='⛪'),
  CARD('birkenstein', 'Wallfahrt Birkenstein', 'Fischbachau · 1710',
-      'Die Wallfahrtskapelle ist eine Nachbildung des „Heiligen Hauses“ von Nazareth bzw. Loreto und wurde 1710 erbaut; seit 1673 wird hier eine spätmittelalterliche Marienstatue verehrt.' + q(*TBI),
+      'Die Wallfahrtskapelle ist eine Nachbildung des „Heiligen Hauses“ von Loreto und wurde 1710 erbaut; schon seit 1673 wird hier eine Marienstatue aus dem 15. Jahrhundert verehrt.' + q(*TBI),
       [('Grundstein', '1710 durch den Propst von Fischbachau' + q(*WAR)),
        ('Weihe', '1786 durch Fürstbischof Ludwig Joseph von Welden' + q(*IGW))], icon='🕯️'),
  CARD('laurentius', 'St. Laurentius, Egern', 'Rottach-Egern · 1466',
