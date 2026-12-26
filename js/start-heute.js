@@ -10,6 +10,10 @@
   function alt(t) { return (Date.parse(new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Berlin' }).replace(' ', 'T') + 'Z') - Date.parse(t + ':00Z')) / 36e5; }
   function uhr() { $('jetzt').textContent = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(' um ', ', ') + ' Uhr'; }
   uhr(); setInterval(uhr, 2e4);
+  // Umschalter Winter/Sommer/Nacht (Vorgabe nach Monat setzt der Kopf der Seite)
+  var R = document.documentElement, K = document.querySelectorAll('.modus button');
+  function modus(m) { R.dataset.modus = m; K.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.modus === m); }); }
+  K.forEach(function (b) { b.addEventListener('click', function () { modus(b.dataset.modus); }); }); modus(R.dataset.modus || 'winter');
   var W = { 0: 'klar', 1: 'meist klar', 2: 'wechselnd bewölkt', 3: 'bedeckt', 45: 'Nebel', 48: 'Nebel mit Reif', 51: 'leichter Niesel', 53: 'Niesel', 55: 'starker Niesel', 61: 'leichter Regen', 63: 'Regen', 65: 'starker Regen', 71: 'leichter Schneefall', 73: 'Schneefall', 75: 'starker Schneefall', 77: 'Schneegriesel', 80: 'Regenschauer', 81: 'Regenschauer', 82: 'kräftige Schauer', 85: 'Schneeschauer', 86: 'kräftige Schneeschauer', 95: 'Gewitter', 96: 'Gewitter mit Hagel', 99: 'Gewitter mit Hagel' };
   hole('/api/jetzt').then(function (d) {
     var L = (d.warnungen || []).slice().sort(function (a, b) { return Date.parse(a.bis) - Date.parse(b.bis); }), w = L[L.length - 1];
