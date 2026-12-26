@@ -10,6 +10,7 @@
     var frei = j.wt === 'Sat' || j.wt === 'Sun' || FEIER.indexOf(j.tag) >= 0, L = frei ? FREI : WERK;
     return { frei: frei, letzter: L[L.length - 1], offen: L.filter(function (s) { return min(s) > j.min; }), min: j.min, sonder: /-12-(24|31)$/.test(j.tag) };
   }
+  window.LETZTER_BUS = bus;
   function in_(s, m) { var d = min(s) - m, h = Math.floor(d / 60), r = d % 60, a = []; if (h) a.push(h + (h > 1 ? ' Stunden' : ' Stunde')); if (r) a.push(r + (r > 1 ? ' Minuten' : ' Minute')); return 'in ' + a.join(' und '); }
   var hw = document.getElementById('hw-jetzt');
   if (hw) {

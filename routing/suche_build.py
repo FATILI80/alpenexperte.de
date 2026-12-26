@@ -4,7 +4,7 @@ import html, json, re, subprocess, sys
 sys.path.insert(0, 'routing')
 from kern import seite
 files = [f for f in subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
-         if not f.startswith(('_', 'docs/', 'templates/', 'content/en/', 'routing/', 'content/beobachtung/', 'content/warnung/')) and f not in ('offline.html', 'suche.html')]
+         if not f.startswith(('_', 'docs/', 'templates/', 'content/en/', 'routing/', 'content/beobachtung/', 'content/warnung/', 'content/vorschau/')) and f not in ('offline.html', 'suche.html')]
 idx = []
 for f in sorted(files):
     s = open(f, encoding='utf-8', errors='ignore').read()

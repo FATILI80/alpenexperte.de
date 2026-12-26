@@ -5,7 +5,7 @@ from datetime import date
 os.chdir(os.path.join(os.path.dirname(__file__), '..'))
 BASIS = 'https://alpenexperte.de/'
 AUS = ('_', 'docs/', 'templates/', 'routing/')
-AUS_DATEI = {'offline.html', 'produktvergleich.html', 'content/beobachtung/index.html', 'content/warnung/index.html'}
+AUS_DATEI = {'offline.html', 'produktvergleich.html', 'content/beobachtung/index.html', 'content/warnung/index.html', 'content/vorschau/heute.html'}
 files = [f for f in subprocess.run(['git', 'ls-files', '*.html'], capture_output=True, text=True).stdout.split()
          if not f.startswith(AUS) and f not in AUS_DATEI]
 heute = date.today().isoformat()
