@@ -1,12 +1,7 @@
-from playwright.sync_api import sync_playwright as P
-import requests,re,json,csv,io,collections,datetime
-B='https://alpenexperte.de'
-with P() as p:
-    b=p.chromium.launch(); g=b.new_context(viewport={'width':360,'height':800}).new_page(); R=[]; g.on('response',lambda r: R.append((r.status,r.url[:230])) if '/api/' in r.url or 'open-meteo' in r.url else None); g.on('requestfailed',lambda r:R.append(('FAIL',r.url[:200],r.failure))); C=[]; g.on('console',lambda m:C.append(m.text[:200]) if m.type in('error','warning') else None)
-    for u in ['/content/winter/index.html','/content/winter/index.html','/content/sternenhimmel/index.html','/content/status/index.html']:
-        R.clear();C.clear(); g.goto(B+u); 
-        for y in range(0,20): g.mouse.wheel(0,1500); g.wait_for_timeout(300)
-        g.wait_for_timeout(6000); print('LIVE ##',u); 
-        for x in R: print('LIVE  ',x)
-        print('LIVE  C',C[:6]); print('LIVE  X',g.evaluate("[...document.querySelectorAll('main *')].filter(e=>e.children.length<3&&/nicht erreichbar|Wird geladen/.test(e.textContent)).map(e=>e.tagName+'#'+(e.id||e.closest('[id]')?.id)+' sichtbar:'+!!e.offsetParent+' '+e.textContent.trim().slice(0,90))"))
-    b.close()
+import requests,json
+B='https://alpenexperte.de/api/'
+r=requests.get(B+'wetter?latitude=46.4983,47.2692&longitude=11.3548,11.4041&hourly=pressure_msl&forecast_days=4&timezone=Europe%2FBerlin').json()
+for x in (r if isinstance(r,list) else [r]): h=x.get('hourly',{}); print('LIVE',x.get('ort'),x.get('laeufe'),len(h.get('time',[])),h.get('time',[])[:2],h.get('pressure_msl',[])[:80])
+r=requests.get(B+'firstalm').json(); print('LIVE FA',{k:(v if not isinstance(v,list) else (len(v),v[-3:])) for k,v in r.items()})
+u='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/now/'
+t=requests.get(u).text; import re; L=re.findall(r'href="([^"]*_(\d{5})_now[^"]*)".*?(\d\d-\w{3}-\d{4} \d\d:\d\d)',t); print('LIVE DWD now',len(L),L[:1])
