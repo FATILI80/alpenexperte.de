@@ -1,4 +1,7 @@
-import requests,json
+import requests,json,datetime as d
 B='https://alpenexperte.de/'
-for u in ['api/dwd','api/warnungen','api/lawine','api/rodel','api/messlog','api/blick','api/jetzt','api/schnee']:
-    r=requests.get(B+u,timeout=40); print('LIVE',u,r.status_code,len(r.text),r.text[:1500].replace('\n',' '))
+j=requests.get(B+'api/messlog',timeout=40).json(); print('LIVE',{k:(v[-6:] if isinstance(v,list) else v) for k,v in j.items() if k!='schnee'})
+r=requests.get(B+'api/wetter',timeout=40); print('LIVE wetter',r.status_code,r.text[:2500])
+r=requests.get(B+'api/rodelstatus',timeout=40); print('LIVE rodel',r.status_code,r.text[:900])
+r=requests.get(B+'api/firstalm',timeout=40); print('LIVE firstalm',r.status_code,r.text[:900])
+r=requests.get(B+'api/brecherspitz',timeout=40); print('LIVE brech',r.status_code,r.text[:900])
