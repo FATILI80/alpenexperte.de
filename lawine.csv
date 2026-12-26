@@ -20,3 +20,4 @@ datum,stufe_max,stufe_min,probleme,veroeffentlicht
 2026-12-22,1,1,gliding_snow,2026-12-21T16:00:00+00:00
 2026-12-23,1,1,wind_slab,2026-12-22T17:05:28+00:00
 2026-12-24,2,2,wet_snow wind_slab,2026-12-23T16:00:00+00:00
+2026-12-25,3,3,new_snow wet_snow,2026-12-24T16:00:00+00:00
