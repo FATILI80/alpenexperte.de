@@ -205,7 +205,7 @@ seite("vertikale-architektur", 5, "Felsästhetik: Warum der Kalk hier so kletter
 <div class="firstalm"><strong>Hausfels:</strong> Die Krettenburg ist südseitig ausgerichtet – sie trocknet schnell und ist oft bis in den Herbst kletterbar. <a href="/content/klettern/index.html#krettenburg">Zur Krettenburg</a></div>
 """,
 [("summitpost – Buchstein: Riffkalk von Leonhardstein bis Brünnstein", "https://Summitpost.Org/buchstein/1074211"),
- ("Rotwand (Bayern) – Gestein", "https://wikiwand.com/de/articles/Rotwand_(Bayern)"),
+ ("Rotwand (Bayern) – Gestein", "https://de.wikipedia.org/wiki/Rotwand_(Bayern)"),
  ("Spektrum Lexikon der Geowissenschaften – Karren", "https://www.spektrum.de/lexikon/geowissenschaften/karren/8093"),
  ("via-ferrata.de – Blankenstein Normalweg (abgespeckt)", "https://www.via-ferrata.de/gipfeldatenbank/bergtour/blankenstein?tab=reviews"),
  ("tourentipp.com – Ross- und Buchstein (abgespeckte Rinne, PDF)", "https://tourentipp.com/portal/touren/32/pdf/get"),

@@ -19,7 +19,7 @@ q = Q(); b = []
 WV_SP = ('Wikivoyage – Spitzingsee', 'https://de.wikivoyage.org/wiki/Spitzingsee')
 WP_SP = ('Wikipedia – Spitzingsee', 'https://en.wikipedia.org/wiki/Spitzingsee')
 STAT = ('Statistisches Jahrbuch – Seen (Alpen), Ausgabe 1989 (PDF)', 'https://digi.bib.uni-mannheim.de/fileadmin/statjahrb/514402342_1989/pdf/514402342_0013.pdf')
-WP_TEG = ('Wikipedia – Tegernsee (See)', 'https://wikipedia.com/wiki/Lake_Tegernsee')
+WP_TEG = ('Wikipedia – Tegernsee (See)', 'https://en.wikipedia.org/wiki/Lake_Tegernsee')
 HDBG = ('Haus der Bayerischen Geschichte – Kollegiatstift St. Sixtus Schliersee', 'https://hdbg.eu/kloster/index.php/detail/geschichte?id=KS0369')
 WV_TEG = ('Wikivoyage – Tegernsee', 'https://de.wikivoyage.org/wiki/Tegernsee')
 DENKMAL = ('BLfD – Denkmalliste Markt Schliersee (PDF)', 'https://www.geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_182131.pdf')
@@ -61,7 +61,7 @@ b.append(H2('orte', '📍 Die Orte') + GRID([
 
 b.append(H2('geschichte', '📜 Geschichte & Geschichten') + GRID([
  CARD('jennerwein', 'Georg Jennerwein', 'Wildschütz · 1848–1877', 'Geboren in Haid bei Holzkirchen, Holzknecht und Wilderer im Grenzgebiet zwischen Bayern und Tirol. Er wurde am 6. November 1877 erschossen, seine Leiche am 15. November am Peißenberg nördlich der Bodenschneid gefunden.' + q('muenchenwiki – Georg Jennerwein', 'https://www.muenchenwiki.de/wiki/Georg_Jennerwein'),
-      [('Geburt', 'meist mit 1848 angegeben' + q('Literaturportal Bayern – Georg Jennerwein', 'https://www.literaturportal-bayern.de/themen?task=lpbtheme.default&id=610') + '; laut Taufregister Osterwarngau am 19. April 1849' + q('Wikipedia (via Wikiwand) – Georg Jennerwein', 'https://www.wikiwand.com/de/articles/Georg_Jennerwein')),
+      [('Geburt', 'meist mit 1848 angegeben' + q('Literaturportal Bayern – Georg Jennerwein', 'https://www.literaturportal-bayern.de/themen?task=lpbtheme.default&id=610') + '; laut Taufregister Osterwarngau am 19. April 1849' + q('Wikipedia – Georg Jennerwein', 'https://de.wikipedia.org/wiki/Georg_Jennerwein')),
        ('Schütze', 'als Täter gilt der Jagdgehilfe Johann Josef Pföderl, ein Kriegskamerad von 1870/71' + q('Literaturportal Bayern – Georg Jennerwein', 'https://www.literaturportal-bayern.de/themen?task=lpbtheme.default&id=610')),
        ('Grab', 'Friedhof Westenhofen (Schliersee)' + q('muenchenwiki – Georg Jennerwein', 'https://www.muenchenwiki.de/wiki/Georg_Jennerwein'))], icon='🎯'),
  CARD('bockerlbahn', 'Neuhauser Bockerlbahn', 'Waldbahn · ab 1919/20', 'Föhnstürme 1919 warfen im Tal der Valepp und um den Spitzingsee Hunderttausende Festmeter Holz. Zum Abtransport baute man eine Schmalspurbahn vom Bahnhof Fischhausen-Neuhaus über den Spitzingsattel bis zur Waitzinger-Alm.' + q(*BOCK) + q('Infotafel 12 „Waldbahn, Bockerlbahn, BB-Trail“ (Markt Schliersee) am Bahnhof Spitzingsattel – eigenes Foto, Nov. 2026', '/images/bockerlbahn-tafel-spitzingsattel.jpg'),
@@ -76,7 +76,7 @@ b.append(H2('geschichte', '📜 Geschichte & Geschichten') + GRID([
       [('Werk', 'Wanderführer für Südbayern und die Alpen, viele Jahre Redakteur der Mitgliederzeitung' + q('muenchenwiki – Theodor Trautwein', 'https://www.muenchenwiki.de/wiki/Theodor_Trautwein')),
        ('Tod', '1894 in München, nach einer Wanderung an einer Lungenentzündung' + q('muenchenwiki – Theodor Trautwein', 'https://www.muenchenwiki.de/wiki/Theodor_Trautwein')),
        ('Gedenktafel', 'Am Spitzingsee erinnert eine Bronzetafel in einer Felswand an ihn: Name, Lebensdaten 1833–1894, gestiftet von der Sektion München des D. u. Ö. Alpenvereins und einem Münchner Alpen-Kränzchen (Inschrift teils von Zweigen verdeckt). Foto: alpenexperte.de, Juni 2026')], img='trautwein-gedenktafel.jpg', alt='Bronzene Gedenktafel für Theodor Trautwein, 1833–1894, in einer Felswand am Spitzingsee'),
- CARD('wilparting', 'Wilparting – nicht am Tegernsee', 'Wallfahrtskirche St. Marinus und Anian · Irschenberg', 'Die markante Kirche an der A8 gehört zu Irschenberg. Unter ihr sollen die beiden Heiligen begraben sein – Marinus und Anian, Missionare, die der Legende nach im 7. Jahrhundert in die Gegend kamen.' + q('Wikipedia (via Wikiwand) – Wallfahrtskirche Wilparting', 'https://wikiwand.com/de/articles/Wallfahrtskirche_Wilparting') + q('ausflugsziele.jetzt – Wilparting', 'https://www.ausflugsziele.jetzt/?p=254674'),
+ CARD('wilparting', 'Wilparting – nicht am Tegernsee', 'Wallfahrtskirche St. Marinus und Anian · Irschenberg', 'Die markante Kirche an der A8 gehört zu Irschenberg. Unter ihr sollen die beiden Heiligen begraben sein – Marinus und Anian, Missionare, die der Legende nach im 7. Jahrhundert in die Gegend kamen.' + q('Wikipedia – Wallfahrtskirche Wilparting', 'https://de.wikipedia.org/wiki/Wallfahrtskirche_Wilparting') + q('ausflugsziele.jetzt – Wilparting', 'https://www.ausflugsziele.jetzt/?p=254674'),
       [('Korrektur', 'Auf früheren Seiten stand „oberhalb von Tegernsee“ und „Kapelle von 657“ – beides falsch.')], icon='⛪')]))
 
 b.append(H2('sommer', '☀️ Im Sommer: Mountaincart am Stümpfling')

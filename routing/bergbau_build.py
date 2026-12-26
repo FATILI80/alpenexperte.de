@@ -5,7 +5,7 @@ sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL, TAB
 
 q = Q('Stand: 1. Dezember 2026.')
-WIKI = ('Wikipedia (Spiegel dewiki.de) – Bergwerk Hausham', 'https://dewiki.de/Lexikon/Bergwerk_Hausham')
+WIKI = ('Wikipedia – Bergwerk Hausham', 'https://de.wikipedia.org/wiki/Bergwerk_Hausham')
 GEO = ('Geologica Bavarica 73 – Die oberbayerische Pechkohle (Bayer. Geologisches Landesamt 1975, PDF)', 'https://www.stmwi.bayern.de/fileadmin/user_upload/stmwi/Energie/Bodensch%C3%A4tze/1975-Die_oberbayerische_Peckkohle_Geologica_Bavarica_Nr_73.pdf')
 BHW1884 = ('Heyrowski: Kohlenvorkommen und Kohlenbergbau in Oberbayern, Österr. Zeitschrift für Berg- und Hüttenwesen 1884 (PDF)', 'https://opac.geologie.ac.at/ais312/dokumente/BHW_1884_431.pdf')
 AG1919 = ('Handbuch der deutschen Aktiengesellschaften 1919, Oberkohle (Uni Mannheim, PDF)', 'https://digi.bib.uni-mannheim.de/~jkamlah/Handbuch_dt_AG/Auflage_15-24/1006345701_191900231/pdf/1006345701_1203.pdf')
