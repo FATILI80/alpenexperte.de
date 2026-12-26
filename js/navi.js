@@ -45,10 +45,7 @@
   // ---------- Zuletzt angesehen ----------
   var titelSeite = document.title.replace(/\s*\|\s*alpenexperte\.de\s*$/, '');
   var zuletzt = [];
-  try {
-    zuletzt = JSON.parse(localStorage.getItem('ae-zuletzt') || '[]').filter(function (z) { return z && z.u && !gleich(z.u); });
-    localStorage.setItem('ae-zuletzt', JSON.stringify([{ u: location.pathname, t: titelSeite }].concat(zuletzt).slice(0, 6)));
-  } catch (e) { zuletzt = []; }
+  try { localStorage.removeItem('ae-zuletzt'); } catch (e) {}  // seit 26.12.2026 kein Verlauf mehr im Browser (Datenschutz, § 25 TDDDG)
 
   // ---------- Jetzt passend ----------
   function bz(d) { var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric', month: 'numeric', day: 'numeric', hour: 'numeric', minute: 'numeric', second: 'numeric', hourCycle: 'h23' }).formatToParts(d).forEach(function (x) { p[x.type] = +x.value; }); return new Date(p.year, p.month - 1, p.day, p.hour, p.minute, p.second); } // Ortszeit der Alm, auch wenn das Geraet in einer anderen Zeitzone laeuft
