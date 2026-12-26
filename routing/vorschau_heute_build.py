@@ -45,14 +45,17 @@ html = f'''<!DOCTYPE html>
 <title>Heute am Spitzingsee | alpenexperte.de</title><meta name="description" content="Vorschau der neuen Startseite: Lage, Touren und Wissen rund um den Spitzingsee."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#17352a">
 <style>{CSS}</style></head><body>
 <div class="kopf"><picture><source media="(min-width:760px)" srcset="/images/neu/wald-nebel-2026-12-26.webp"><img src="/images/neu/wald-nebel-2026-12-26-800.webp" alt="Bergwald an der Oberen Firstalm, dahinter Nebel im Tal" fetchpriority="high"></picture><div class="dunkel"></div>
-<div class="innen"><header><a href="/">alpenexperte.de</a><button type="button" id="menue-auf" aria-haspopup="dialog">Menü</button></header><div><h1>Heute am Spitzingsee</h1><p id="jetzt">&nbsp;</p></div></div>{grat(95, 215, '#e7ece5', 56, 'position:absolute;left:0;bottom:-1px')}</div>
+<div class="innen"><header><a href="/content/vorschau/heute.html">alpenexperte.de</a><button type="button" id="menue-auf" aria-haspopup="dialog">Menü</button></header><div><h1>Heute am Spitzingsee</h1><p id="jetzt">&nbsp;</p></div></div>{grat(95, 215, '#e7ece5', 56, 'position:absolute;left:0;bottom:-1px')}</div>
 <main class="innen"><nav class="bilder hoch" aria-label="Handy hochhalten">{hoch}</nav>
 <section class="lage" aria-label="Lage heute">{lage}</section>
 <h2>Raus gehen</h2><nav class="bilder raus" aria-label="Touren">{raus}</nav>
 <h2>Gut zu wissen</h2><nav class="gut" aria-label="Weitere Themen">{gut}</nav></main>
 <div style="padding-top:26px">{grat(215, 335, '#17352a', 70)}</div>
-<footer><div class="innen"><p>Der Extra-Service für draußen. Aus erster Hand von der Oberen Firstalm, 1.375 m.</p><nav aria-label="Rechtliches"><a href="/about.html">Über diese Seite</a><a href="/kontakt.html">Fehler melden</a><a href="/bildnachweis.html">Fotos</a><a href="/content/methodik/index.html">Woher die Daten kommen</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a></nav></div></footer>
+<footer><div class="innen"><p>Der Extra-Service für draußen. Aus erster Hand von der Oberen Firstalm, 1.375 m.</p><nav aria-label="Rechtliches"><a href="/about.html">Über diese Seite</a><a href="/kontakt.html">Fehler melden</a><a href="/bildnachweis.html">Fotos</a><a href="/content/methodik/index.html">Woher die Daten kommen</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/" id="alte-ansicht">Zurück zur jetzigen Ansicht</a></nav></div></footer>
 <dialog id="menue" aria-label="Menü"><div class="innen"><div class="oben"><span>Menü</span><button type="button" id="menue-zu">Schließen</button></div><a class="suche" href="/suche.html">Suchen</a>{menue}</div></dialog>
-<script src="/js/blick.js?v=20261226b" defer></script><script src="/js/start-heute.js?v=20261226a" defer></script></body></html>
+<script src="/js/blick.js?v=20261226b" defer></script><script src="/js/start-heute.js?v=20261226b" defer></script></body></html>
 '''
+V = '20261226a'
+js = open('routing/neu_vorlage.js', encoding='utf-8').read().replace('__V__', V).replace('__MENUE__', menue.replace("'", "\\'")).replace('__GRAT__', grat(215, 335, '#17352a', 70))
+open('js/neu.js', 'w', encoding='utf-8').write(js)
 open(F, 'w', encoding='utf-8').write(html); print('ok', F, len(html))

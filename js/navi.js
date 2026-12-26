@@ -234,7 +234,14 @@
   var m = document.querySelector('main') || document.querySelector('article'); if (!m || document.getElementById('melden') || /impressum|datenschutz|kontakt|haftung|suche|offline/.test(location.pathname)) return;
   var t = document.title.replace(/ \| alpenexperte\.de$/, ''), p = document.createElement('p');
   p.id = 'melden'; p.style.cssText = 'max-width:1040px;margin:18px auto 0;padding:12px 16px;font-size:.92rem;line-height:1.5;color:#374151;border-top:1px solid #d1d5db;';
-  p.innerHTML = 'Stimmt etwas nicht mehr? <a style="font-weight:700;">Fehler melden</a>. Ich prüfe es und korrigiere die Seite.';
+  p.innerHTML = 'Stimmt etwas nicht mehr? <a style="font-weight:700;">Fehler melden</a>. Jeder Hinweis wird geprüft.';
   p.querySelector('a').href = 'mailto:oezhanfatih@gmail.com?subject=' + encodeURIComponent('Fehler auf alpenexperte.de: ' + t) + '&body=' + encodeURIComponent('Seite: ' + location.href.split('#')[0] + '\n\nWas stimmt nicht?\n\n\nWoher weißt du es (wenn du magst)?\n');
   m.appendChild(p);
+})();
+
+/* Neuer Look als Vorschau: nur auf Geräten, die content/vorschau/heute.html geöffnet haben */
+(function () {
+  var n; try { n = localStorage.getItem('look') === 'neu'; } catch (e) {} if (!n) return;
+  if (/^\/(index\.html)?$/.test(location.pathname)) { location.replace('/content/vorschau/heute.html'); return; }
+  var s = document.createElement('script'); s.src = '/js/neu.js?v=20261226a'; document.body.appendChild(s);
 })();

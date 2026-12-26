@@ -1,0 +1,39 @@
+/* Neuer Look (Vorschau). Wird nur geladen, wenn auf dem Gerät look=neu gesetzt ist (js/navi.js). Farben: Tannengrün #17352a, Hell #e7ece5, Karte #f6f9f4, Linie #b9c6b8, Holz #b8741a. */
+@font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+html.neu,html.neu body{background:#e7ece5!important;color:#17352a}
+html.neu body,html.neu button,html.neu input,html.neu select,html.neu textarea,html.neu h1,html.neu h2,html.neu h3,html.neu h4,html.neu summary{font-family:'Schibsted Grotesk',system-ui,sans-serif!important}
+html.neu main{background:transparent!important}
+html.neu .site-header,html.neu #navi-knopf,html.neu #langPick,html.neu .footer-brand img{display:none!important}
+.neu-kopf{position:sticky;top:0;z-index:1100;background:#17352a;color:#fff}.neu-kopf>div{max-width:1040px;height:60px;margin:0 auto;padding:0 16px;display:flex;justify-content:space-between;align-items:center}
+.neu-kopf a{color:#fff!important;font-weight:700;font-size:20px;text-decoration:none}
+.neu-kopf button{min-height:44px;padding:0 16px;background:#e7ece5;color:#17352a;border:0;border-radius:6px;font-weight:600;font-size:17px;cursor:pointer}
+html.neu a:focus-visible,html.neu button:focus-visible,html.neu summary:focus-visible{outline:3px solid #b8741a!important;outline-offset:2px}
+html.neu main h1,html.neu body>article h1{color:#17352a!important;font-weight:700!important;font-size:clamp(32px,6vw,46px)!important;line-height:1.08!important;letter-spacing:-.025em!important}
+html.neu main h2[data-rf],html.neu main h2.neu-h{background:none!important;color:#17352a!important;padding:0!important;border-radius:0!important;font-weight:700!important;font-size:27px!important;line-height:1.2!important;letter-spacing:-.02em!important;box-shadow:none!important}
+html.neu main h3.neu-h{color:#17352a!important;font-weight:700!important;letter-spacing:-.01em}html.neu main h4.neu-h{color:#17352a!important}
+html.neu main .neu-h{border-left:0!important}
+html.neu main [data-rfk]{border-left-width:1px!important}
+html.neu main .neu-karte{background:#f6f9f4!important}html.neu main .neu-dunkel{background:#17352a!important}
+html.neu main .neu-rand{border-color:#b9c6b8!important}html.neu main .neu-text{color:#17352a!important}html.neu main .neu-link{color:#1d5a3c!important}
+html.neu main [style*="border-radius"]:not([style*="50%"]):not([style*="999px"]),html.neu main article,html.neu main details,html.neu main img,html.neu main input,html.neu main select,html.neu main .hut-card,html.neu main .card{border-radius:6px!important}
+html.neu main [style*="border-radius:999px"]:not(input){border-radius:6px!important}
+html.neu main *{text-shadow:none!important}html.neu main article,html.neu main section,html.neu main div,html.neu main a,html.neu main details,html.neu main nav{box-shadow:none!important}
+html.neu main .kat-nav{background:#e7ece5!important;border:0!important;border-bottom:1px solid #b9c6b8!important;border-radius:0!important}
+html.neu main .kat-nav a{background:#17352a!important;color:#fff!important;border-radius:6px!important;min-height:38px;display:inline-flex;align-items:center;font-weight:600!important}
+html.neu .aff40{background:#17352a!important;border-radius:6px!important}html.neu .aff-tile{border-radius:6px!important}html.neu .aff-tile-emoji{display:none!important}html.neu .aff40-all{background:#e7ece5!important;color:#17352a!important;border-radius:6px!important}
+html.neu .site-footer{background:#17352a!important;color:#c3d0c4!important;border:0!important;margin-top:0!important;box-shadow:none!important}html.neu .site-footer a{color:#e7ece5!important}html.neu .site-footer h4,html.neu .site-footer .footer-brand p{color:#fff!important}
+.neu-grat{padding-top:34px}.neu-wahl{margin:10px 0 0;font-size:.95rem}
+#menue{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#17352a;color:#fff;font:18px/1.45 'Schibsted Grotesk',system-ui,sans-serif}#menue::backdrop{background:rgba(16,28,24,.6)}
+#menue .innen{max-width:980px;margin:0 auto;padding:16px 20px 40px}#menue .oben{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
+#menue button{min-height:44px;padding:0 16px;background:#e7ece5;color:#17352a;border:0;border-radius:6px;font:600 17px 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer}
+#menue h2{margin:24px 0 4px;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:0;color:#e0b27a}#menue .innen>div:not(.oben){display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));column-gap:16px}
+#menue .innen>div:not(.oben) a,#menue .suche{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:18px;font-weight:400}#menue .suche{width:100%;margin-top:16px;padding:0 14px;border:1px solid #8fa58a;border-radius:6px;background:none;color:#fff;text-align:left}
+#menue p{margin:4px 0 0;font-size:15px;color:#c3d0c4}
+html.neu main a:not([style*="background"]):not(.neu-dunkel):not(.aff-tile):not(.aff40-all):not([style*="color:#fff"]):not([class*="btn"]){color:#1d5a3c}
+html.neu main h3.neu-h,html.neu main h4.neu-h{padding-left:0!important}
+html.neu .cookie-banner,html.neu #cookieBanner{background:#17352a!important;border-radius:0!important}html.neu #cookieBanner button{border-radius:6px!important}html.neu #cookieAccept{background:#e7ece5!important;color:#17352a!important}
+html.neu main summary{color:inherit}
+html.neu main .breadcrumb{display:block!important}html.neu main .breadcrumb ol{display:inline-flex!important;gap:6px}html.neu main .breadcrumb>a{display:none!important}html.neu main .featured-badge{background:none!important;padding:0!important;color:#46584c!important}
+html.neu main .neu-karte,html.neu main .neu-dunkel{border-radius:6px!important;background-image:none!important}html.neu main .neu-dunkel{border-color:#17352a!important}
+html.neu main *{transition:none!important}html.neu main p a:not(.neu-dunkel):not(.neu-karte),html.neu main li>a:not(.neu-dunkel):not(.neu-karte),html.neu main small a,html.neu main td a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+html.neu #navi-blatt .nv .i{display:none!important}html.neu #navi-blatt .nb,html.neu #navi-blatt .nk{border-radius:6px 6px 0 0!important}html.neu #navi-blatt .nb{background:#e7ece5!important}html.neu .nv,html.neu #navi-q{border-radius:6px!important;border-color:#b9c6b8!important}

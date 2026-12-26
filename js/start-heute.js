@@ -1,5 +1,8 @@
 /* Neue Startseite "Heute am Spitzingsee" (Vorschau): Uhrzeit, Lage und Menü. Fahrplan kommt aus js/blick.js (window.LETZTER_BUS). */
 (function () {
+  // Vorschau: ab hier zeigt dieses Gerät alle Seiten im neuen Look (js/navi.js lädt js/neu.js)
+  try { localStorage.setItem('look', 'neu'); } catch (e) {}
+  var aa = document.getElementById('alte-ansicht'); if (aa) aa.addEventListener('click', function () { try { localStorage.removeItem('look'); } catch (e) {} });
   function $(i) { return document.getElementById(i); }
   function z(x, d) { return (+x).toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).replace('-', '−'); }
   function hole(u) { return fetch(u).then(function (r) { if (!r.ok) throw 0; return r.json(); }); }

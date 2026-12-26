@@ -66,7 +66,7 @@ body = (
 )
 seite('content/gravel/tour-einreichen.html', 'Gravel-Tour einreichen', '✉️ Deine Gravel-Tour einreichen',
       'Du bist selbst eine Gravel-Tour ab der Oberen Firstalm gefahren? Schick sie ein – nach Prüfung erscheint sie auf der Gravel-Seite mit Karte, GPX-Download und deinem Namen.',
-      FIG('Gravel Pause.jpg', 'Gravelbike bei einer Pause am Wegrand in den Bayerischen Voralpen', 'Pause auf Schotter – Foto: Fatih, alpenexperte.de'),
+      FIG('Gravel Pause.jpg', 'Gravelbike bei einer Pause am Wegrand in den Bayerischen Voralpen', 'Pause auf Schotter – Foto: alpenexperte.de'),
       [('so', 'Ablauf'), ('voraussetzungen', 'Voraussetzungen'), ('fotos', 'Fotos'), ('komoot', 'Komoot & Strava'), ('daten', 'Datenschutz')],
       body,
       'Gravel-Tour einreichen: Selbst gefahrene Touren mit Start an der Oberen Firstalm per E-Mail schicken – nach Prüfung mit Karte und GPX auf alpenexperte.de.',
