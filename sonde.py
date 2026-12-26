@@ -1,14 +1,12 @@
 from playwright.sync_api import sync_playwright as P
-import requests,re,json
+import requests,re,json,csv,io,collections,datetime
 B='https://alpenexperte.de'
-for a in ['jetzt','wetter?latitude=47.6701&longitude=11.854&elevation=1375&current=temperature_2m,weather_code,wind_gusts_10m','brecherspitz','lawine','rodelstatus']:
-    r=requests.get(B+'/api/'+a,timeout=40); print('LIVE API',a[:14],r.status_code,re.sub(r'\s+',' ',r.text)[:260])
 with P() as p:
-    b=p.chromium.launch(); g=b.new_context(viewport={'width':360,'height':800},timezone_id='Europe/Berlin').new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:100])); g.on('response',lambda r: er.append(f'{r.status} {r.url[:90]}') if r.status>=400 else None)
-    g.goto(B+'/'); g.wait_for_timeout(5000); print('LIVE Start',re.sub(r'\s+',' ',g.inner_text('.lage')),er)
-    er.clear(); g.goto(B+'/content/status/index.html'); g.wait_for_timeout(9000); t=re.sub(r'\s+',' ',g.inner_text('main'));
-    for i in range(0,min(len(t),6500),650): print('LIVE S',t[i:i+650])
-    print('LIVE Fehler',er)
-    for u in ['/wetter-webcams.html','/content/winter/index.html','/content/klima/index.html','/content/daten/index.html','/content/satellit/index.html','/content/sternenhimmel/index.html','/content/warnung/index.html']:
-        er.clear(); g.goto(B+u); g.wait_for_timeout(6000); x=g.inner_text('main'); print('LIVE',u,len(x),'nicht abrufbar:',len(re.findall(r'nicht (?:abrufbar|erreichbar|verfügbar|geladen)|Wird geladen|Lade …',x)),re.findall(r'.{0,50}(?:nicht (?:abrufbar|erreichbar|verfügbar)|Wird geladen).{0,30}',x)[:4],er[:4])
+    b=p.chromium.launch(); g=b.new_context(viewport={'width':360,'height':800}).new_page(); R=[]; g.on('response',lambda r: R.append((r.status,r.url[:230])) if '/api/' in r.url or 'open-meteo' in r.url else None); g.on('requestfailed',lambda r:R.append(('FAIL',r.url[:200],r.failure))); C=[]; g.on('console',lambda m:C.append(m.text[:200]) if m.type in('error','warning') else None)
+    for u in ['/content/winter/index.html','/content/winter/index.html','/content/sternenhimmel/index.html','/content/status/index.html']:
+        R.clear();C.clear(); g.goto(B+u); 
+        for y in range(0,20): g.mouse.wheel(0,1500); g.wait_for_timeout(300)
+        g.wait_for_timeout(6000); print('LIVE ##',u); 
+        for x in R: print('LIVE  ',x)
+        print('LIVE  C',C[:6]); print('LIVE  X',g.evaluate("[...document.querySelectorAll('main *')].filter(e=>e.children.length<3&&/nicht erreichbar|Wird geladen/.test(e.textContent)).map(e=>e.tagName+'#'+(e.id||e.closest('[id]')?.id)+' sichtbar:'+!!e.offsetParent+' '+e.textContent.trim().slice(0,90))"))
     b.close()
