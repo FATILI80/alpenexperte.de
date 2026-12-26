@@ -1,9 +1,8 @@
-/* Neuer Look (Vorschau), gebaut von routing/vorschau_heute_build.py. Wird von js/navi.js nur bei look=neu geladen.
+/* Design seit 26.12.2026, gebaut von routing/startseite_build.py, eingebunden von routing/neu_inject.py (Klasse neu und css/neu.css stehen schon im Kopf).
    Setzt Kopf, Menü und Berglinie ein, nimmt Schmuck-Emojis weg und beruhigt die Farben. Warnfarben (rot, orange, gelb) und Ampeln bleiben. */
 (function () {
-  var D = document, H = D.documentElement; if (H.classList.contains('neu')) return;
-  var css = D.createElement('link'); css.rel = 'stylesheet'; css.href = '/css/neu.css?v=__V__'; D.head.appendChild(css); H.classList.add('neu');
-  var START = '/content/vorschau/heute.html', main = D.querySelector('main') || D.querySelector('article') || D.body;
+  var D = document, H = D.documentElement; if (D.querySelector('.neu-kopf')) return; H.classList.add('neu');
+  var START = '/', main = D.querySelector('main') || D.querySelector('article') || D.body;
   // Kopf und Menü
   var k = D.createElement('header'); k.className = 'neu-kopf'; k.innerHTML = '<div><a href="' + START + '">alpenexperte.de</a><button type="button" aria-haspopup="dialog">Menü</button></div>';
   var alt = D.querySelector('.site-header'); if (alt) alt.parentNode.insertBefore(k, alt); else D.body.insertBefore(k, D.body.firstChild);
@@ -12,9 +11,9 @@
   D.body.appendChild(m);
   k.querySelector('button').addEventListener('click', function () { D.querySelectorAll('#langPick [role=menu] a').forEach(function (a, i) { if (i === 0) m.querySelector('.sprachen').innerHTML = ''; var n = D.createElement('a'); n.href = a.href; n.rel = a.rel; n.lang = a.lang; n.textContent = ohne(a.textContent); m.querySelector('.sprachen').appendChild(n); }); m.showModal(); });
   m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.zu')) m.close(); if (e.target.closest('.suche')) { m.close(); var w = D.getElementById('navi-knopf'); if (w) w.click(); else location.href = '/suche.html'; } });
-  D.querySelectorAll('nav[aria-label="Breadcrumb"] a[href="/"],nav[aria-label="Breadcrumb"] a[href="/index.html"]').forEach(function (a) { a.href = START; a.textContent = 'Startseite'; });
+  D.querySelectorAll('nav[aria-label="Breadcrumb"] a[href="/"],nav[aria-label="Breadcrumb"] a[href="/index.html"],nav.breadcrumb>a[href$="index.html"]:first-child').forEach(function (a) { a.href = START; a.textContent = 'Startseite'; });
   // Fuß
-  var f = D.querySelector('.site-footer'); if (f) { var g = D.createElement('div'); g.className = 'neu-grat'; g.innerHTML = '__GRAT__'; f.parentNode.insertBefore(g, f); var p = D.createElement('p'); p.className = 'neu-wahl'; p.innerHTML = '<a href="/">Zurück zur jetzigen Ansicht</a>'; p.firstChild.addEventListener('click', function () { try { localStorage.removeItem('look'); } catch (e) {} }); (f.querySelector('.footer-brand') || f).appendChild(p); }
+  var f = D.querySelector('.site-footer'); if (f) { var g = D.createElement('div'); g.className = 'neu-grat'; g.innerHTML = '__GRAT__'; f.parentNode.insertBefore(g, f); }
   // Farben: Farbwert einordnen
   function hsl(s) { var x = /rgba?\((\d+), ?(\d+), ?(\d+)(?:, ?([\d.]+))?/.exec(s || ''); if (!x || x[4] === '0') return null; var r = x[1] / 255, g = x[2] / 255, b = x[3] / 255, a = Math.max(r, g, b), i = Math.min(r, g, b), l = (a + i) / 2, d = a - i, h = 0; if (d) h = a === r ? ((g - b) / d + 6) % 6 : a === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: h * 60, s: d ? d / (1 - Math.abs(2 * l - 1)) : 0, l: l, a: x[4] == null ? 1 : +x[4], c: d }; }
   function warn(c) { return c.c > 0.03 && (c.h < 62 || c.h > 345); }
@@ -64,7 +63,8 @@
       n.nodeValue = neu;
     });
   }
-  css.onload = function () { farben(main); kontrast(main); }; emojis(main); emojis(D.querySelector('#navi-blatt') || main);
+  try { localStorage.removeItem('look'); } catch (e) {}
+  farben(main); kontrast(main); H.classList.add('neu-da'); emojis(main); emojis(D.querySelector('#navi-blatt') || main);
   var nb = D.querySelector('#navi-blatt .ni') || D.querySelector('#navi-blatt'); if (nb) new MutationObserver(function () { emojis(nb); }).observe(nb, { childList: true, subtree: true });
   var z = 0; new MutationObserver(function (L) { if (z || !L.some(function (x) { return x.addedNodes.length; })) return; z = setTimeout(function () { z = 0; emojis(main); kontrast(main); }, 150); }).observe(main, { childList: true, subtree: true });
 })();

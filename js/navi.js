@@ -238,10 +238,3 @@
   p.querySelector('a').href = 'mailto:oezhanfatih@gmail.com?subject=' + encodeURIComponent('Fehler auf alpenexperte.de: ' + t) + '&body=' + encodeURIComponent('Seite: ' + location.href.split('#')[0] + '\n\nWas stimmt nicht?\n\n\nWoher weißt du es (wenn du magst)?\n');
   m.appendChild(p);
 })();
-
-/* Neuer Look als Vorschau: nur auf Geräten, die content/vorschau/heute.html geöffnet haben */
-(function () {
-  var n; try { n = localStorage.getItem('look') === 'neu'; } catch (e) {} if (!n) return;
-  if (/^\/(index\.html)?$/.test(location.pathname)) { location.replace('/content/vorschau/heute.html'); return; }
-  var s = document.createElement('script'); s.src = '/js/neu.js?v=20261226a'; document.body.appendChild(s);
-})();

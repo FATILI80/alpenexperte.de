@@ -1,7 +1,6 @@
-/* Neue Startseite "Heute am Spitzingsee" (Vorschau): Uhrzeit, Lage und Menü. Fahrplan kommt aus js/blick.js (window.LETZTER_BUS). */
+/* Neue Startseite "Heute am Spitzingsee" : Uhrzeit, Lage und Menü. Fahrplan kommt aus js/blick.js (window.LETZTER_BUS). */
 (function () {
-  // Vorschau: ab hier zeigt dieses Gerät alle Seiten im neuen Look (js/navi.js lädt js/neu.js)
-  try { localStorage.setItem('look', 'neu'); } catch (e) {}
+  try { localStorage.removeItem('look'); } catch (e) {}
   var aa = document.getElementById('alte-ansicht'); if (aa) aa.addEventListener('click', function () { try { localStorage.removeItem('look'); } catch (e) {} });
   function $(i) { return document.getElementById(i); }
   function z(x, d) { return (+x).toLocaleString('de-DE', { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 }).replace('-', '−'); }
@@ -38,5 +37,5 @@
   function bus() { var b = window.LETZTER_BUS && window.LETZTER_BUS(); if (!b) return zeile('bus', 'Heimweg', 'Bus und Taxi ab Spitzingsattel'); if (b.offen.length) zeile('bus', 'Letzter Bus ' + b.letzter + ' Uhr', 'Ab Spitzingsattel' + (b.offen.length > 1 ? ', nächster ' + b.offen[0] : '') + '. Danach Taxi'); else zeile('bus', 'Heute fährt kein Bus mehr', 'Taxi-Nummern zum Antippen'); }
   bus(); setInterval(bus, 6e4);
   var M = $('menue'), auf = $('menue-auf'), zu = $('menue-zu');
-  auf.addEventListener('click', function () { M.showModal(); }); zu.addEventListener('click', function () { M.close(); }); M.addEventListener('click', function (e) { if (e.target === M) M.close(); });
+  auf.addEventListener('click', function () { var S = M.querySelector('.sprachen'); if (!S.firstChild) document.querySelectorAll('#langPick [role=menu] a').forEach(function (a) { var n = document.createElement('a'); n.href = a.href; n.rel = a.rel; n.lang = a.lang; n.textContent = a.textContent.replace(/^[^\s]+\s/, ''); S.appendChild(n); }); M.showModal(); }); zu.addEventListener('click', function () { M.close(); }); M.addEventListener('click', function (e) { if (e.target === M) M.close(); });
 })();

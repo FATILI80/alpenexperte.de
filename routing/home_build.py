@@ -5,7 +5,7 @@ import re
 import sys
 sys.path.insert(0, 'routing')
 
-P = 'index.html'
+P = 'routing/alte_startseite.html'  # bisherige Startseite, seit 26.12.2026 nur noch Ablage; die neue baut routing/startseite_build.py
 W = 'max-width:1100px;margin:26px auto;padding:0 16px;'
 H2 = lambda i, t, sub='': (f'<h2 id="{i}" style="color:#14532d;font-size:1.45rem;margin:0 0 4px;">{t}</h2>'
                            + (f'<p style="margin:0 0 12px;color:#4b5563;">{sub}</p>' if sub else ''))
@@ -122,7 +122,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('25.12.2026', '/content/winter/schneeschuh/index.html#guide', 'Schneeschuhwandern mit Guide: geführte Touren von Wildpfade rund um Schliersee, Spitzingsee und Tegernsee'),
+NEU = [('26.12.2026', '/', 'Neues Design und neue Startseite „Heute am Spitzingsee“: Warnungen, Wetter, Lawinenlage, Rodelbahn und letzter Bus auf einen Blick'),
+       ('25.12.2026', '/content/winter/schneeschuh/index.html#guide', 'Schneeschuhwandern mit Guide: geführte Touren von Wildpfade rund um Schliersee, Spitzingsee und Tegernsee'),
        ('25.12.2026', '/content/obere-firstalm/index.html', 'Zur Oberen Firstalm wandern: fünf Wege hinauf, Öffnungszeiten und Speisekarte'),
        ('25.12.2026', '/content/winter/skitouren/index.html#aktuell', 'Skitouren am Spitzingsee: aktuelle Verhältnisse mit Lawinenstufe, Schneehöhe und Wind auf einen Blick'),
        ('25.12.2026', '/content/heimweg/index.html', 'So kommst du abends heim: letzter Bus ab Spitzingsattel und Taxi-Nummern zum Antippen'),

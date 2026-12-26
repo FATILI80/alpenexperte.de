@@ -9,7 +9,7 @@ PTR = os.environ.get("PTR_PATH", os.path.abspath("node_modules/path-to-regexp"))
 v = json.load(open("vercel.json"))
 srcs = [r["source"] for r in v.get("redirects", [])] + [r["source"] for r in v.get("rewrites", [])]
 files = [f for f in subprocess.run(["git", "ls-files", "*.html"], capture_output=True, text=True).stdout.split()
-         if not f.startswith(("_", "docs/", "templates/"))]
+         if not f.startswith(("_", "docs/", "templates/", "routing/alte_"))]
 bad = {}
 
 def pruefe(u, basis, herkunft):

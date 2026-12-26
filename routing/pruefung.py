@@ -56,10 +56,11 @@ for f, s in S.items():
             for z in re.findall(muster, t):
                 if int(z) >= 15 and int(z) != soll: melde('Tourenzahl', f, f'{z} statt {soll} ({muster[6:40]})')
     # 5 Menü
-    if f not in ('offline.html', 'content/vorschau/heute.html'):  # Vorschau hat ihr eigenes Menü (js/start-heute.js)
+    if f not in ('offline.html', 'index.html'):  # Startseite hat ihr eigenes Menü (js/start-heute.js)
         if zaehl('id="navToggle"', f) != 1: melde('Menü', f, 'Menüknopf fehlt oder ist doppelt')
         n = len(re.findall(r'<script[^>]*src="/?js/(?:main|script)\.js', s))
         if n != 1: melde('Menü', f, f'Menü-Skript {n}-mal geladen')
+        if zaehl(r'href="/css/neu\.css', f) != 1 or zaehl(r'src="/js/neu\.js', f) != 1: melde('Design', f, 'neues Design fehlt oder ist doppelt (routing/neu_inject.py ausführen)')
     # 6 Skripte doppelt
     for q, n in collections.Counter(x.split('?')[0].lstrip('/') for x in re.findall(r'<script[^>]*\ssrc="([^"]+)"', s)).items():
         if n > 1: melde('Skript', f, f'{q} {n}-mal geladen')
@@ -88,7 +89,7 @@ else: print('Hinweis: Vergleichsstand', BASIS, 'fehlt, Versionsnummern nicht gep
 # 9 abgelaufener Gruß (nur Hinweis)
 g = lies('routing/gruss.html') if os.path.exists('routing/gruss.html') else ''
 m = re.match(r'<!-- BIS (\d{4}-\d{2}-\d{2})', g)
-if m and datetime.date.today().isoformat() > m[1] and 'GRUSS-START' in S['index.html']: print('Hinweis: Der Gruß auf der Startseite ist abgelaufen – home_build.py ausführen')
+if m and datetime.date.today().isoformat() > m[1] and False: pass
 print(f'Wandern {wander}, Gravel {gravel} (davon {gravelseiten} mit eigener Seite), MTB {mtb}')
 for x in fehler[:60]: print('✗', x)
 print(f'{len(seiten)} Seiten geprüft, {len(fehler)} Fehler')

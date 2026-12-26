@@ -75,6 +75,11 @@
   ],
   "redirects": [
     {
+      "source": "/content/vorschau/heute.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/ueber-uns(\\.html)?",
       "destination": "/about.html",
       "permanent": true

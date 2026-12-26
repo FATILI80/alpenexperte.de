@@ -1,4 +1,4 @@
-/* Neuer Look (Vorschau). Wird nur geladen, wenn auf dem Gerät look=neu gesetzt ist (js/navi.js). Farben: Tannengrün #17352a, Hell #e7ece5, Karte #f6f9f4, Linie #b9c6b8, Holz #b8741a. */
+/* Design seit 26.12.2026, für alle Seiten außer Startseite (dort eigenes CSS in routing/startseite_build.py). Farben: Tannengrün #17352a, Hell #e7ece5, Karte #f6f9f4, Linie #b9c6b8, Holz #b8741a. */
 @font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
 html.neu,html.neu body{background:#e7ece5!important;color:#17352a}
 html.neu body,html.neu button,html.neu input,html.neu select,html.neu textarea,html.neu h1,html.neu h2,html.neu h3,html.neu h4,html.neu summary{font-family:'Schibsted Grotesk',system-ui,sans-serif!important}
@@ -33,7 +33,11 @@ html.neu main a:not([style*="background"]):not(.neu-dunkel):not(.aff-tile):not(.
 html.neu main h3.neu-h,html.neu main h4.neu-h{padding-left:0!important}
 html.neu .cookie-banner,html.neu #cookieBanner{background:#17352a!important;border-radius:0!important}html.neu #cookieBanner button{border-radius:6px!important}html.neu #cookieAccept{background:#e7ece5!important;color:#17352a!important}
 html.neu main summary{color:inherit}
-html.neu main .breadcrumb{display:block!important}html.neu main .breadcrumb ol{display:inline-flex!important;gap:6px}html.neu main .breadcrumb>a{display:none!important}html.neu main .featured-badge{background:none!important;padding:0!important;color:#46584c!important}
+html.neu main .breadcrumb{display:block!important}html.neu main .breadcrumb ol{display:inline-flex!important;gap:6px}html.neu main .breadcrumb:has(ol)>a,html.neu main .breadcrumb>a[href*="skigebiete"]{display:none!important}html.neu main .section-header{border-left:0!important;padding-left:0!important}html.neu main .section-header::before{display:none!important}html.neu main .featured-badge{background:none!important;padding:0!important;color:#46584c!important}
 html.neu main .neu-karte,html.neu main .neu-dunkel{border-radius:6px!important;background-image:none!important}html.neu main .neu-dunkel{border-color:#17352a!important}
 html.neu main *{transition:none!important}html.neu main p a:not(.neu-dunkel):not(.neu-karte),html.neu main li>a:not(.neu-dunkel):not(.neu-karte),html.neu main small a,html.neu main td a{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
 html.neu #navi-blatt .nv .i{display:none!important}html.neu #navi-blatt .nb,html.neu #navi-blatt .nk{border-radius:6px 6px 0 0!important}html.neu #navi-blatt .nb{background:#e7ece5!important}html.neu .nv,html.neu #navi-q{border-radius:6px!important;border-color:#b9c6b8!important}
+html.neu #cookieBanner{display:none!important}
+@keyframes neu-warten{from{opacity:0}to{opacity:1}}html.neu:not(.neu-da) main{animation:neu-warten 0s .7s both}html.neu:not(.neu-da) body{padding-top:60px}
+@media print{.neu-kopf,.neu-grat,#menue{display:none!important}html.neu:not(.neu-da) body{padding-top:0}}
+html.neu #liste li>span[aria-hidden]:not(:has(img)):not([style*="url("]){display:none!important}

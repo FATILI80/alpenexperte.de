@@ -15,7 +15,7 @@ def block(h, name, inhalt, vor=None, nach=None):
 SEITEN = [f for f in glob.glob('**/*.html', recursive=True) if not f.startswith('routing/')]
 n = 0
 # 1) Startseite
-h0 = h = G('index.html')
+h0 = h = G('routing/alte_startseite.html')
 def feld(k, icon, href, wert, text): return (f'<a id="bl-{k}" href="{href}" style="flex:1 1 30%;min-width:96px;background:#fff;border:1px solid #cbd5e1;border-radius:10px;padding:8px 6px;text-align:center;text-decoration:none;color:#1f2933;line-height:1.3;">'
     f'<span aria-hidden="true">{icon}</span> <b style="font-size:1.08rem;color:#14532d;white-space:nowrap;">{wert}</b><small style="display:block;font-size:.78rem;color:#374151;">{text}</small></a>')
 h = block(h, 'BLICK', '<section id="blick" aria-label="Auf einen Blick" style="max-width:1100px;margin:14px auto 4px;padding:0 16px;"><div style="display:flex;flex-wrap:wrap;gap:8px;">'
@@ -30,7 +30,7 @@ h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Erfahrung & Sicherheit fü
 if 'Wege &amp; Speisekarte' not in h:
     k = '<a href="/content/uebernachten/index.html#feiern" style="flex:0 0 auto;'; assert h.count(k) == 1
     h = h.replace(k, '<a href="/content/obere-firstalm/index.html" style="flex:0 0 auto;background:#fff;color:#14532d;border:1px solid #14532d;padding:6px 11px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.85rem;white-space:nowrap;">🥾 Wege &amp; Speisekarte</a> ' + k)
-n += S('index.html', h, h0)
+n += S('routing/alte_startseite.html', h, h0)
 # 2) Heimweg-Hinweis auf passenden Seiten
 HW = ('<div style="background:#e0f2fe;border-left:5px solid #0369a1;border-radius:10px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>🚕 Abends heimkommen:</b> Der letzte Bus ab Spitzingsattel fährt Montag bis Freitag um 17:32 Uhr, am Wochenende und an Feiertagen um 18:02 Uhr. '
       'Danach hilft nur ein Taxi. <a href="/content/heimweg/index.html">Taxi-Nummern und Tipps</a></div>')
