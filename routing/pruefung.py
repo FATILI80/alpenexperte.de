@@ -56,7 +56,7 @@ for f, s in S.items():
             for z in re.findall(muster, t):
                 if int(z) >= 15 and int(z) != soll: melde('Tourenzahl', f, f'{z} statt {soll} ({muster[6:40]})')
     # 5 Menü
-    if f not in ('offline.html', 'index.html'):  # Startseite hat ihr eigenes Menü (js/start-heute.js)
+    if f not in ('offline.html', '404.html', 'index.html'):  # Startseite hat ihr eigenes Menü (js/start-heute.js)
         if zaehl('id="navToggle"', f) != 1: melde('Menü', f, 'Menüknopf fehlt oder ist doppelt')
         n = len(re.findall(r'<script[^>]*src="/?js/(?:main|script)\.js', s))
         if n != 1: melde('Menü', f, f'Menü-Skript {n}-mal geladen')
@@ -68,7 +68,7 @@ for f, s in S.items():
     k = s[:s.find('</head>')]
     kopf = lambda p: (re.search(p, k, re.S) or [None, ''])[1].strip()
     d = kopf(r'<meta name="description"\s+content="([^"]*)"'); t = kopf(r'<title>(.*?)</title>'); ot = kopf(r'property="og:title"\s+content="([^"]*)"'); ou = kopf(r'property="og:url"\s+content="([^"]*)"')
-    if f != 'offline.html' and not (d and t): melde('Kopf', f, 'Titel oder Beschreibung fehlt')
+    if f not in ('offline.html', '404.html') and not (d and t): melde('Kopf', f, 'Titel oder Beschreibung fehlt')
     if d: beschr[d].append(f)
     if f != 'index.html':
         if ot and html.unescape(ot) != html.unescape(t): melde('Vorschau', f, 'og:title passt nicht zum Titel (routing/vorschau_inject.py ausführen)')

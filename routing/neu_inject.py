@@ -9,7 +9,7 @@ def main():
     n = 0
     for f in subprocess.run(['git', 'ls-files', '--cached', '--others', '--exclude-standard', '*.html'], capture_output=True, text=True, cwd=ROOT).stdout.split('\n'):
         p = os.path.join(ROOT, f)
-        if not f or f.startswith(('_', 'docs/', 'templates/', 'routing/', 'archive/')) or f in ('index.html', 'offline.html') or not os.path.exists(p): continue
+        if not f or f.startswith(('_', 'docs/', 'templates/', 'routing/', 'archive/')) or f in ('index.html', 'offline.html', '404.html') or not os.path.exists(p): continue
         t = open(p, encoding='utf-8').read()
         s = re.sub(r'<script>document\.documentElement\.classList\.add\("neu"\)</script><link rel="stylesheet" href="/css/neu\.css[^>]*>|<script src="/js/neu\.js[^>]*></script>', '', t)
         a = s.find('</head>'); b = s.rfind('</body>')

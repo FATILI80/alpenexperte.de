@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+"""Baut 404.html: Seite für falsche oder alte Adressen (Vercel liefert sie automatisch aus)."""
+L = [('Startseite', '/'), ('Suchen', '/suche.html'), ('Winter', '/content/winter/index.html'), ('Wandern', '/content/wandern/index.html'), ('Hütten', '/huetten.html'), ('Wetter und Webcams', '/wetter-webcams.html'), ('Anreise', '/anreise.html')]
+open('404.html', 'w', encoding='utf-8').write('''<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Seite nicht gefunden | alpenexperte.de</title><meta name="description" content="Diese Adresse gibt es auf alpenexperte.de nicht."><meta name="robots" content="noindex"><meta name="color-scheme" content="only light"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
+<style>@font-face{font-family:'Schibsted Grotesk';src:url(/fonts/schibsted-grotesk-latin-wght-normal.woff2) format('woff2');font-weight:400 900;font-display:swap}
+*{box-sizing:border-box}body{margin:0;background:#e7ece5;color:#17352a;font:18px/1.45 'Schibsted Grotesk',system-ui,sans-serif}header{background:#17352a;padding:16px 20px}header a{color:#fff;font-weight:700;text-decoration:none}main{max-width:640px;margin:0 auto;padding:36px 20px 60px}h1{margin:0 0 10px;font-size:clamp(32px,8vw,44px);line-height:1.08;letter-spacing:-.025em}
+nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:18px}nav a{flex:1 1 40%;padding:13px 0;border-bottom:1px solid #b9c6b8;color:#17352a;font-weight:600;text-decoration:none}a:focus-visible{outline:3px solid #b8741a;outline-offset:3px}</style></head>
+<body><header><a href="/">alpenexperte.de</a></header><main><h1>Diese Seite gibt es nicht</h1><p>Die Adresse ist falsch geschrieben oder die Seite ist umgezogen. Hier geht es weiter:</p><nav aria-label="Weiter">''' + ''.join(f'<a href="{u}">{n}</a>' for n, u in L) + '''</nav><p lang="en">This page does not exist. <a href="/content/en/index.html">English guide</a></p></main></body></html>
+''')

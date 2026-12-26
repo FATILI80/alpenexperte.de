@@ -26,7 +26,7 @@ VORLAGE_BILDER = ['https://alpenexperte.de/images/Schliersee.jpg', 'https://alpe
 def dateien():
     out = subprocess.run(['git', 'ls-files', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.split()
     neu = subprocess.run(['git', 'ls-files', '--others', '--exclude-standard', '*.html'], cwd=ROOT, capture_output=True, text=True).stdout.split()
-    return [f for f in sorted(set(out + neu)) if not f.startswith(('_', 'node_modules')) and f != 'offline.html']
+    return [f for f in sorted(set(out + neu)) if not f.startswith(('_', 'node_modules')) and f not in ('offline.html', '404.html')]
 
 
 TITEL_FIX = {

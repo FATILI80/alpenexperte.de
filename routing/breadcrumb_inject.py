@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """BreadcrumbList (JSON-LD) für Seiten, die noch keine haben – aus Pfad und Seitentiteln."""
 import subprocess, re, os, json, html
-SKIP = {'index.html', 'impressum.html', 'datenschutz.html', 'haftungsausschluss.html', 'offline.html', 'kontakt.html'}
+SKIP = {'index.html', 'impressum.html', 'datenschutz.html', 'haftungsausschluss.html', 'offline.html', '404.html', 'kontakt.html'}
 def titel(p):
     try: s = open(p, encoding='utf-8').read()
     except OSError: return None
