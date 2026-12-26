@@ -71,10 +71,11 @@ seite('content/familie/index.html', 'Mit Kindern am Spitzingsee & Schliersee: Ki
       'Familie', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a>')
 
 # ---------- Schlechtwetter ----------
-q = Q('Stand: 2. Dezember 2026. Öffnungszeiten ändern sich – bitte vor dem Besuch beim Anbieter prüfen.')
-TS_WM = ('tourispo – Wasmeier Freilichtmuseum, Öffnungszeiten', 'https://tourispo.de/museum/markus-wasmeier-freilichtmuseum-schliersee_preise-und-oeffnungszeiten.html')
+q = Q('Stand: 26. Dezember 2026. Öffnungszeiten ändern sich – bitte vor dem Besuch beim Anbieter prüfen.')
+TS_WM = ('Markus Wasmeier Freilichtmuseum – Öffnungszeiten und Eintritt', 'https://www.wasmeier.de/informationen/oeffnungszeiten/')
 ADAC_WM = ('ADAC Maps – Wasmeier Freilichtmuseum', 'https://maps.adac.de/poi/markus-wasmeier-freilichtmuseum-gemeinde-schliersee')
 SLY = ('SLYRS – Anfahrt', 'https://slyrs.com/en/whisky-world/')
+SLE = ('SLYRS Erlebniswelt – täglich 10–18 Uhr, 365 Tage im Jahr', 'https://slyrs.com/erlebniswelt/')
 MTS = ('muenchen.travel – Whiskybrennerei SLYRS', 'https://www.muenchen.travel/artikel/kongressbuero/news-highlights-2023/die-whiskybrennerei-slyrs')
 LH = ('selection – LANTENHAMMER Erlebnisdestillerie', 'https://selection-magazin.de/en/lantenhammer-adventure-distillery/')
 HM = ('alpen-guide – Heimatmuseum Schliersee', 'https://www.alpen-guide.de/reisefuehrer/poi/heimatmuseum-schliersee')
@@ -85,15 +86,15 @@ BM = ('familienausflug.info – Bergbaumuseum Hausham', 'https://familienausflug
 AD = ('ADAC Maps – Tegernsee', 'https://maps.adac.de/ort/schliersee-1')
 
 b = []
-b.append(BOX('<b>Ganzjährig:</b> Lantenhammer (täglich) und die monte mare Seesauna; SLYRS-Führungen online buchen. <b>Nur im Sommerhalbjahr:</b> Wasmeier-Freilichtmuseum, Heimatmuseum Schliersee und Museum Tegernseer Tal.'))
+b.append(BOX('<b>Ganzjährig:</b> SLYRS (täglich, auch an Feiertagen), Lantenhammer und die monte mare Seesauna. <b>Nur im Sommerhalbjahr:</b> Wasmeier-Freilichtmuseum, Heimatmuseum Schliersee und Museum Tegernseer Tal.'))
 b.append(H2('destillerien', '🥃 Destillerien'))
 b.append(TAB(['', 'Adresse', 'Gut zu wissen'], [
-    ('<b>SLYRS Whisky</b>, Neuhaus', 'Bayrischzeller Straße 13, 83727 Neuhaus/Schliersee' + q(*SLY), 'Führung mit Film, Rundgang mit Guide und Verkostung, online buchbar' + q(*MTS) + '. Vom Bahnhof Fischhausen-Neuhaus rund 1 km zu Fuß' + q(*SLY) + '.'),
+    ('<b>SLYRS Whisky</b>, Neuhaus', 'Bayrischzeller Straße 13, 83727 Neuhaus/Schliersee' + q(*SLY), 'das ganze Jahr täglich 10–18 Uhr, auch sonn- und feiertags; auf eigene Faust mit Film und Verkostung, Einlass bis 17 Uhr' + q(*SLE) + '. Führung mit Guide online buchbar' + q(*MTS) + '. Vom Bahnhof Fischhausen-Neuhaus rund 1 km zu Fuß' + q(*SLY) + '.'),
     ('<b>LANTENHAMMER Erlebnisdestillerie</b>, Hausham', 'Josef-Lantenhammer-Platz 1, 83734 Hausham' + q(*LH), 'täglich 10–18 Uhr, an Feiertagen geschlossen' + q(*LH) + '.'),
 ]))
 b.append(H2('museen', '🏛️ Museen'))
 b.append(TAB(['', 'Adresse', 'Öffnungszeiten'], [
-    ('<b>Markus Wasmeier Freilichtmuseum</b>', 'Brunnbichl 5, 83727 Schliersee', 'Di–So 10–17 Uhr, Mo Ruhetag außer an Feiertagen; von Ende März bis Anfang November' + q(*TS_WM) + '. Mehr als 22 historische Gebäude, darunter vier Bauernhöfe' + q(*ADAC_WM) + '.'),
+    ('<b>Markus Wasmeier Freilichtmuseum</b>', 'Brunnbichl 5, 83727 Schliersee', 'Di–So 10–17 Uhr, Mo Ruhetag außer an Feiertagen; Saison 26. März bis 7. November 2027, im Winter geschlossen' + q(*TS_WM) + '. Mehr als 22 historische Gebäude, darunter vier Bauernhöfe' + q(*ADAC_WM) + '.'),
     ('<b>Heimatmuseum Schliersee</b>', 'Lautererstraße 6, 83727 Schliersee', 'Mai bis Oktober Di–Sa 14–16 Uhr; Erwachsene 2 €, Kinder 1 €' + q(*HM)),
     ('<b>Museum Tegernseer Tal</b>', 'Seestraße 17, 83684 Tegernsee', 'Mitte Mai bis Anfang Oktober: Mi–Sa 10–13, So 13–16 Uhr; unter 16 Jahren frei' + q(*MTT)),
     ('<b>Bergbaumuseum Hausham</b>', 'Rathausstraße 2, 83734 Hausham' + q(*BM), 'Zur Geschichte des Bergwerks: <a href="/content/kultur_geschichte/bergbau-hausham.html">Bergwerk Hausham 1860–1966</a>.'),
