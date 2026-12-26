@@ -7,9 +7,16 @@
   var k = D.createElement('header'); k.className = 'neu-kopf'; k.innerHTML = '<div><a href="' + START + '">alpenexperte.de</a><button type="button" aria-haspopup="dialog">Menü</button></div>';
   var alt = D.querySelector('.site-header'); if (alt) alt.parentNode.insertBefore(k, alt); else D.body.insertBefore(k, D.body.firstChild);
   var m = D.createElement('dialog'); m.id = 'menue'; m.setAttribute('aria-label', 'Menü');
-  m.innerHTML = '<div class="innen"><div class="oben"><span>Menü</span><button type="button" class="zu">Schließen</button></div><button type="button" class="suche">Suchen und „Auf dieser Seite“</button>__MENUE__<h2>Sprache</h2><div class="sprachen"></div><p>Maschinelle Übersetzung durch Google</p></div>';
+  m.innerHTML = '<div class="innen"><div class="oben"><span>Menü</span><button type="button" class="zu">Schließen</button></div><button type="button" class="suche">Suchen und „Auf dieser Seite“</button>__MENUE__</div>';
   D.body.appendChild(m);
-  k.querySelector('button').addEventListener('click', function () { D.querySelectorAll('#langPick [role=menu] a').forEach(function (a, i) { if (i === 0) m.querySelector('.sprachen').innerHTML = ''; var n = D.createElement('a'); n.href = a.href; n.rel = a.rel; n.lang = a.lang; n.textContent = ohne(a.textContent); m.querySelector('.sprachen').appendChild(n); }); m.showModal(); });
+  // Sprachen: sichtbare Zeile unter dem Kopf
+  var sz = D.createElement('nav'); sz.className = 'sprachzeile notranslate'; sz.setAttribute('translate', 'no'); sz.setAttribute('aria-label', 'Sprache wählen, Choose language'); sz.innerHTML = '<div>__GLOBUS__</div>';
+  function sprache(u, l, n) { var a = D.createElement('a'); a.href = u; a.rel = 'nofollow noopener'; a.lang = l; a.textContent = n; sz.firstChild.appendChild(a); }
+  if (/translate\.goog$/.test(location.hostname)) sprache('https://alpenexperte.de' + location.pathname, 'de', 'Deutsch (Original)');
+  else { var LP = {}; D.querySelectorAll('#langPick [role=menu] a').forEach(function (a) { LP[a.lang] = a; }); ['en', 'tr', 'it', 'fr', 'ru', 'zh-CN', 'ja'].forEach(function (l) { if (LP[l]) sprache(LP[l].href, l, LP[l].textContent.replace(/^\S+\s/, '')); }); }
+  if (sz.querySelector('a')) sz.firstChild.insertAdjacentHTML('beforeend', '<small>Übersetzung: Google</small>');
+  if (sz.querySelector('a')) k.parentNode.insertBefore(sz, k.nextSibling);
+  k.querySelector('button').addEventListener('click', function () { m.showModal(); });
   m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.zu')) m.close(); if (e.target.closest('.suche')) { m.close(); var w = D.getElementById('navi-knopf'); if (w) w.click(); else location.href = '/suche.html'; } });
   D.querySelectorAll('nav[aria-label="Breadcrumb"] a[href="/"],nav[aria-label="Breadcrumb"] a[href="/index.html"],nav.breadcrumb>a[href$="index.html"]:first-child').forEach(function (a) { a.href = START; a.textContent = 'Startseite'; });
   // Fuß
@@ -67,4 +74,9 @@
   farben(main); kontrast(main); H.classList.add('neu-da'); emojis(main); emojis(D.querySelector('#navi-blatt') || main);
   var nb = D.querySelector('#navi-blatt .ni') || D.querySelector('#navi-blatt'); if (nb) new MutationObserver(function () { emojis(nb); }).observe(nb, { childList: true, subtree: true });
   var z = 0; new MutationObserver(function (L) { if (z || !L.some(function (x) { return x.addedNodes.length; })) return; z = setTimeout(function () { z = 0; emojis(main); kontrast(main); }, 150); }).observe(main, { childList: true, subtree: true });
+  // Sprungziele: Kapitel klappen auf und Inhalte laden nach, deshalb nach dem Laden noch einmal ansteuern, bis der Gast selbst scrollt
+  var frei = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (x) { addEventListener(x, function () { frei = false; }, { passive: true, once: true }); });
+  function ziel() { var e; try { e = location.hash.length > 1 && D.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (!e || !frei) return; for (var q = e; q; q = q.parentElement) if (q.tagName === 'DETAILS') q.open = true; var o = e.getBoundingClientRect().top; if (o < 55 || o > 220) e.scrollIntoView(); }
+  function ziele() { [60, 700, 1800].forEach(function (x) { setTimeout(ziel, x); }); }
+  if (D.readyState === 'complete') ziele(); else addEventListener('load', ziele); addEventListener('hashchange', function () { frei = true; ziele(); });
 })();

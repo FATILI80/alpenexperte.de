@@ -10,6 +10,7 @@
   function alt(t) { return (Date.parse(new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Berlin' }).replace(' ', 'T') + 'Z') - Date.parse(t + ':00Z')) / 36e5; }
   function uhr() { $('jetzt').textContent = new Date().toLocaleString('de-DE', { timeZone: 'Europe/Berlin', weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }).replace(' um ', ', ') + ' Uhr'; }
   uhr(); setInterval(uhr, 2e4);
+  if (/translate\.goog$/.test(location.hostname)) { var SZ = document.querySelectorAll('.sprachzeile a'); SZ.forEach(function (a, i) { if (i) a.remove(); }); SZ[0].href = 'https://alpenexperte.de/'; SZ[0].lang = 'de'; SZ[0].textContent = 'Deutsch (Original)'; }
   // Umschalter Winter/Sommer/Nacht (Vorgabe nach Monat setzt der Kopf der Seite)
   var R = document.documentElement, K = document.querySelectorAll('.modus button');
   function modus(m) { R.dataset.modus = m; K.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.modus === m); }); }
@@ -41,5 +42,5 @@
   function bus() { var b = window.LETZTER_BUS && window.LETZTER_BUS(); if (!b) return zeile('bus', 'Heimweg', 'Bus und Taxi ab Spitzingsattel'); if (b.offen.length) zeile('bus', 'Letzter Bus ' + b.letzter + ' Uhr', 'Ab Spitzingsattel' + (b.offen.length > 1 ? ', nächster ' + b.offen[0] : '') + '. Danach Taxi'); else zeile('bus', 'Heute fährt kein Bus mehr', 'Taxi-Nummern zum Antippen'); }
   bus(); setInterval(bus, 6e4);
   var M = $('menue'), auf = $('menue-auf'), zu = $('menue-zu');
-  auf.addEventListener('click', function () { var S = M.querySelector('.sprachen'); if (!S.firstChild) document.querySelectorAll('#langPick [role=menu] a').forEach(function (a) { var n = document.createElement('a'); n.href = a.href; n.rel = a.rel; n.lang = a.lang; n.textContent = a.textContent.replace(/^[^\s]+\s/, ''); S.appendChild(n); }); M.showModal(); }); zu.addEventListener('click', function () { M.close(); }); M.addEventListener('click', function (e) { if (e.target === M) M.close(); });
+  auf.addEventListener('click', function () { M.showModal(); }); zu.addEventListener('click', function () { M.close(); }); M.addEventListener('click', function (e) { if (e.target === M) M.close(); });
 })();

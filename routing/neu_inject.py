@@ -2,7 +2,7 @@
 """Bindet das Design (css/neu.css, js/neu.js) in alle Seiten außer Start- und Offline-Seite ein. Läuft am Ende von nav_werkzeuge_inject.py mit. Idempotent."""
 import os, re, subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-V = '20261226p'  # bei jeder Änderung an css/neu.css oder routing/neu_vorlage.js erhöhen
+V = '20261226q'  # bei jeder Änderung an css/neu.css oder routing/neu_vorlage.js erhöhen
 KOPF = f'<script>document.documentElement.classList.add("neu")</script><link rel="stylesheet" href="/css/neu.css?v={V}">'
 FUSS = f'<script src="/js/neu.js?v={V}" defer onerror="document.documentElement.classList.remove(\'neu\')"></script>'
 def main():
