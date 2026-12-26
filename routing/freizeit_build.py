@@ -58,7 +58,7 @@ FILTER = ('<div id="fz-filter" style="display:flex;flex-wrap:wrap;gap:8px;margin
           'document.querySelectorAll(".fz-karte").forEach(function(c){var w=c.getAttribute("data-wetter");c.style.display=(k==="alle"||w==="beides"||w===k)?"":"none";});document.querySelectorAll(".fz-grid").forEach(function(g){var v=[].some.call(g.children,function(c){return c.style.display!=="none";});var h=g.previousElementSibling;g.style.display=v?"":"none";if(h&&h.tagName==="H2")h.style.display=v?"":"none";});var n=[].filter.call(document.querySelectorAll(".fz-karte"),function(c){return c.style.display!=="none";}).length;var st=document.getElementById("fz-status");if(st)st.textContent=k==="alle"?"":(k==="sonne"?"☀️ ":"🌧️ ")+n+" Ziele passen – die Liste unten ist gefiltert.";if(k!=="alle"){var g=[].filter.call(document.querySelectorAll(".fz-grid"),function(x){return x.style.display!=="none";})[0];var hh=g&&g.previousElementSibling;if(hh&&hh.scrollIntoView)hh.scrollIntoView({behavior:"smooth",block:"start"});}});})();</script>')
 
 b = []
-b.append(BOX('<b>Kurz gesagt:</b> Hier steht, was es rund um Schliersee, Spitzingsee und Tegernsee außer Wandern und Radeln gibt – mit Adresse, Wetter-Hinweis und Quelle. '
+b.append(BOX('Hier steht, was es rund um Schliersee, Spitzingsee und Tegernsee außer Wandern und Radeln gibt – mit Adresse, Wetter-Hinweis und Quelle. '
              'Mit den Knöpfen unten blendest du nur die Ziele für Sonne oder Regen ein. Badestellen und Wasserqualität stehen auf <a href="/content/limnologie/index.html">Seen &amp; Baden</a>, '
              'Ziele für Kleine auf <a href="/content/familie/index.html">Mit Kindern</a>, Museen und Destillerien auf <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a>.'))
 b.append(FILTER)

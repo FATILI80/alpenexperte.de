@@ -88,7 +88,7 @@ document.querySelector('.sat-eb').click();
 </script>''')
 
 b = []
-b.append(BOX('<b>Kurz gesagt:</b> Der europäische Wettersatellit Meteosat steht in 36.000 km Höhe fest über dem Äquator, vor der Küste Westafrikas, und fotografiert Europa alle 10 Minuten – Tag und Nacht. '
+b.append(BOX('Der europäische Wettersatellit Meteosat steht in 36.000 km Höhe fest über dem Äquator, vor der Küste Westafrikas, und fotografiert Europa alle 10 Minuten – Tag und Nacht. '
              'Hier siehst du, wo gerade Wolken, Nebel oder Gewitter sind, und wie sie sich in den letzten drei Stunden bewegt haben.', '#e0f2fe', '#0369a1'))
 b.append(H2('karte', '🛰️ Das Satellitenbild'))
 b.append(KARTE)

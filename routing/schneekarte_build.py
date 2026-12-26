@@ -88,7 +88,7 @@ zeig();
 </script>''')
 
 b = []
-b.append(BOX('<b>Kurz gesagt:</b> Zwei Wettersatelliten der NASA fotografieren die Alpen jeden Tag. Aus dem Bild wird berechnet, wo Schnee liegt. '
+b.append(BOX('Zwei Wettersatelliten der NASA fotografieren die Alpen jeden Tag. Aus dem Bild wird berechnet, wo Schnee liegt. '
              'Oben wählst du den Tag, unten vergleichst du ihn mit demselben Tag in einem anderen Jahr – zurück bis 2003.', '#e0f2fe', '#0369a1'))
 b.append(H2('karte', '🛰️ Die Schneekarte'))
 b.append(KARTE)

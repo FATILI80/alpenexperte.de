@@ -12,7 +12,7 @@ SNOW = ('Deutscher Wetterdienst – das Schneedeckenmodell SNOW4', 'https://www.
 HP = ('Hedstrom & Pomeroy (1998): Measurements and modelling of snow interception in the boreal forest, Hydrological Processes 12, 1611–1625 (Dichte von Neuschnee)', None)
 DL = lambda n: f'<a href="/api/messlog?reihe={n}" download="alpenexperte-{n}.csv">CSV laden</a>'
 b = []
-b.append(BOX('<b>Kurz gesagt:</b> Hier wird aufgezeichnet, was Messstationen, Wettermodelle und Satelliten rund um die Obere Firstalm liefern, und gegeneinander geprüft. Hier steht, woher die Zahlen kommen, wie genau sie sind, welche Fragen offen sind und welche Fehler es gab. '
+b.append(BOX('Hier wird aufgezeichnet, was Messstationen, Wettermodelle und Satelliten rund um die Obere Firstalm liefern, und gegeneinander geprüft. Hier steht, woher die Zahlen kommen, wie genau sie sind, welche Fragen offen sind und welche Fehler es gab. '
              'Das ist ein privates Projekt, keine begutachtete Forschung.', '#e0f2fe', '#0369a1'))
 b.append(MD.fachleute())
 b.append(H2('regeln', '📏 Die Regeln'))

@@ -28,7 +28,7 @@ ADAC = ('ADAC Maps – Schliersee', 'https://maps.adac.de/ort/schliersee-1')
 SV_WM = ('Servus Schliersee – Markus Wasmeier Freilichtmuseum', 'https://servus-schliersee.de/en/sightseeing/markus-wasmeier-open-air-museum/')
 
 b = []
-b.append(BOX('<b>Kurz gesagt:</b> Mit kleinen Kindern sind der <b>Spitzingsee-Rundweg</b> (rund 3 km, eben) und der <b>Schliersee-Rundweg</b> (rund 7 km) die sicheren Klassiker – beide gehen mit dem Kinderwagen. '
+b.append(BOX('Mit kleinen Kindern sind der <b>Spitzingsee-Rundweg</b> (rund 3 km, eben) und der <b>Schliersee-Rundweg</b> (rund 7 km) die sicheren Klassiker – beide gehen mit dem Kinderwagen. '
              'Für ein Ausflugsziel mit Spielplatz, Rodelbahn und Bergbahn ist die <b>Schliersbergalm</b> kaum zu schlagen.'))
 b.append(H2('kinderwagen', '👶 Mit dem Kinderwagen'))
 b.append(TAB(['Weg', 'Länge / Höhe', 'Gut zu wissen'], [

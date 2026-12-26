@@ -107,7 +107,7 @@ K = [
  ('boden', 'offen', 'Luftqualität Sylvenstein', 'Umweltbundesamt', 'seit 2008, stündlich', '25 km entfernt', 'siehe Anbieter', 'https://www.umweltbundesamt.de/daten/luft/luftdaten', 'Nächste aktive Messstelle in den Bergen. Eine direkt am Spitzingsee gibt es nicht.'),
  ('boden', 'konto', 'Bodenbewegung Europa (EGMS)', 'EU / Copernicus', 'jährlich neu', '100 m', 'frei', 'https://egms.land.copernicus.eu/', 'Wie der deutsche Dienst, aber für ganz Europa. Braucht ein EU-Konto.'),
  ('boden schnee', 'konto', 'NISAR', 'NASA / ISRO', 'Daten frei seit Juli 2026', 'Radar, sieht durch Wolken', 'frei', 'https://nisar.jpl.nasa.gov/', 'Neuer Radarsatellit mit langer Wellenlänge. Spannend für Bodenfeuchte unter Bäumen; diese Werte sind noch nicht geprüft.'),
- ('sterne', 'konto', 'SDGSAT-1: Nachtlichter in Farbe', 'Chinesische Akademie der Wissenschaften', 'seit 2021', '10 und 40 m', 'auf Antrag', 'https://www.sdgsat.ac.cn/', 'Zwölf- bis fünfzigmal feiner als Black Marble: einzelne Lampen statt ganzer Orte. Zugang nur auf Antrag.'),
+ ('sterne', 'konto', 'SDGSAT-1: Nachtlichter in Farbe', 'Chinesische Akademie der Wissenschaften', 'seit 2021', '10 und 40 m', 'auf Antrag', 'https://www.sdgsat.ac.cn/', 'Zwölf- bis fünfzigmal feiner als Black Marble: einzelne Lampen statt ganzer Orte. Kostenlos nach Anmeldung, aber nur für Forschung.'),
  # --- Wandern und Gravel
  ('wandern gravel', 'an', 'Wege und Karte', 'OpenStreetMap', 'laufend', 'jeder Weg', 'ODbL', 'https://www.openstreetmap.org/copyright', 'Grundlage aller Karten und Routen auf dieser Seite.'),
  ('wandern gravel', 'an', 'Gelände in 3D', 'Mapterhorn (aus amtlichen Höhendaten)', 'laufend', 'bis 1 m', 'siehe Anbieter', 'https://mapterhorn.com/', 'Für „Tour abfliegen“ und die Höhenmeter.'),

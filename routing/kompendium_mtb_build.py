@@ -127,7 +127,7 @@ seite("trail-erosion", 3, "Trail-Erosion: Schadet das Bike mehr als der Wandersc
 <li><strong>Pickering u. a. (2010):</strong> Eine Übersicht über Studien aus Australien und den USA kommt zu dem Schluss, dass viele Auswirkungen von Wandern, Reiten und Mountainbiken ähnlich sind, aber unterschiedlich stark ausfallen können. Typisch fürs Mountainbike sind Schäden durch <strong>Blockieren der Räder (Skidding)</strong> und durch <strong>illegal angelegte Trails, Sprünge und Bauten</strong>.</li>
 <li><strong>Marion &amp; Wimpey:</strong> Zu den häufigsten Wegschäden zählen Vegetationsverlust, Bodenverdichtung, Erosion, Schlamm, schlechtere Wasserqualität und Störung von Wildtieren – unabhängig davon, wer den Weg nutzt. Entscheidend sind Lage und Bauweise des Weges.</li>
 </ul>
-<div class="merke"><strong>Kurz gesagt:</strong> Nicht das Rad an sich ist das Problem, sondern das Verhalten – blockierende Hinterräder, Abkürzungen neben dem Weg und selbst gebaute Linien.</div>
+<div class="merke">Nicht das Rad an sich ist das Problem, sondern das Verhalten – blockierende Hinterräder, Abkürzungen neben dem Weg und selbst gebaute Linien.</div>
 
 <h2>Was das für dich heißt</h2>
 <ul>

@@ -51,7 +51,7 @@ H3 = lambda t: f'<h3 style="color:#14532d;margin:24px 0 4px;font-size:1.15rem;">
 pz = lambda v, n=0: Z(v, n) + ' %'
 b = [CSS]
 n_an = sum(k[1] == 'an' for k in KAT); n_neu = sum(k[1] == 'neu' for k in KAT); n_ko = sum(k[1] == 'konto' for k in KAT); n_ne = sum(k[1] == 'nein' for k in KAT); n_of = sum(k[1] == 'offen' for k in KAT)
-b.append(BOX(f'<b>Kurz gesagt:</b> Welche öffentlichen Daten gibt es für die Gegend um die Obere Firstalm, und was sagen sie? {len(KAT)} Quellen stehen im Verzeichnis. '
+b.append(BOX(f'Welche öffentlichen Daten gibt es für die Gegend um die Obere Firstalm, und was sagen sie? {len(KAT)} Quellen stehen im Verzeichnis. '
              f'<b>{n_an}</b> sind schon im Einsatz, <b>{n_neu}</b> wurden neu getestet und sind brauchbar. Zuerst kommen die Ergebnisse, danach das ganze Verzeichnis.', '#e0f2fe', '#0369a1'))
 
 # ---------------- Sterne
@@ -189,7 +189,7 @@ SAT = [('an', 'Meteosat MTG-I1', 'Wolken, Nebel und Blitze alle 10 Minuten. Zu s
        ('an', 'NOAA-20 und Aqua', 'Tägliche Schneekarte. Aqua soll noch bis September 2027 messen.' + q(*AQUA)),
        ('neu', 'SWOT', 'Höhe von Seen. Passt für Schliersee und Tegernsee.'),
        ('neu', 'Gaia', 'Ort und Helligkeit der Sterne. Der vierte Katalog ist am 2. Dezember 2026 erschienen.' + q(*GAIA)),
-       ('konto', 'SDGSAT-1', 'Nachtlichter in Farbe, 10 bis 40 m genau. Für den Nachtschutz an der Alm der interessanteste Kandidat, Zugang nur auf Antrag.'),
+       ('konto', 'SDGSAT-1', 'Nachtlichter in Farbe, 10 bis 40 m genau. Für den Nachtschutz an der Alm der interessanteste Kandidat. Kostenlos nach Anmeldung, aber nur für Forschung.'),
        ('konto', 'NISAR', 'Radar mit langer Wellenlänge, Bodenfeuchte. Diese Werte sind noch nicht geprüft.'),
        ('konto', 'EnMAP', 'Über 200 Farben, zeigt gestresste Pflanzen. Aufnahmen muss man bestellen.'),
        ('nein', 'Suomi NPP und Terra', 'Nachtlicht und Schnee. Suomi NPP liefert seit 2. November 2026 nichts mehr, Terra seit 1. Dezember. Das Archiv bleibt.' + q(*NPP) + q(*TERRA))]

@@ -62,7 +62,7 @@ body = (
  P('Einen Link zu deiner Tour auf Komoot oder Strava kannst du gern mitschicken; er kommt als normaler Link unter die Tour. Die Karte entsteht hier direkt aus deiner GPX-Datei – so werden beim Aufruf keine Daten an Komoot oder Strava übertragen.') +
  H2('daten', '🔒 Deine Daten') +
  P('Deine E-Mail wird nur verwendet, um die Tour zu prüfen und dich bei Rückfragen zu erreichen. Veröffentlicht wird nur, was du dafür freigibst: Tour, Fotos und die Nennung, die du wählst – nie deine E-Mail-Adresse. Du kannst die Löschung jederzeit per E-Mail verlangen; dann kommt die Tour von der Seite. Mehr in der <a href="/datenschutz.html">Datenschutzerklärung</a>.') +
- BOX('Kurz gesagt: Start an der Oberen Firstalm · selbst gefahren · GPX dabei · nur erlaubte Wege · eigene Fotos. Dann schick deine Tour!') + BTN
+ BOX('Start an der Oberen Firstalm · selbst gefahren · GPX dabei · nur erlaubte Wege · eigene Fotos. Dann schick deine Tour!') + BTN
 )
 seite('content/gravel/tour-einreichen.html', 'Gravel-Tour einreichen', '✉️ Deine Gravel-Tour einreichen',
       'Du bist selbst eine Gravel-Tour ab der Oberen Firstalm gefahren? Schick sie ein – nach Prüfung erscheint sie auf der Gravel-Seite mit Karte, GPX-Download und deinem Namen.',

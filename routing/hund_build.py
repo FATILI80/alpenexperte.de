@@ -16,7 +16,7 @@ LT = q('Bayerischer Landtag, Drucksache 18/3361 (2019): Antrag zu Verhaltensrege
 BGD = q('Berchtesgadener Land Tourismus: Richtiges Verhalten auf der Alm (Warnsignale der Kühe)', 'https://www.berchtesgaden.de/verhalten-alm')
 
 b = []
-b.append(H2('kurz', '🐕 Kurz gesagt'))
+b.append(H2('kurz', '🐕 Das gilt'))
 b.append(TAB(['Frage', 'Antwort'], [
     ['Gilt in Bayern Leinenpflicht?', f'Nicht landesweit. Gemeinden können per Verordnung das freie Umherlaufen großer Hunde einschränken oder im Einzelfall eine Leinenpflicht anordnen.{BP}{VGH} Schilder und Ortsrecht vor Ort beachten.'],
     ['Und im Wald, im Jagdrevier?', f'Der Jagdschutz umfasst den Schutz des Wildes vor aufsichtslosen Hunden.{J40} Hunde, die im Revier erkennbar Wild nachstellen und es gefährden können, gelten als wildernd – Jagdschutzberechtigte dürfen sie töten.{J42}'],
@@ -60,7 +60,7 @@ seite('content/wandern/mit-hund.html',
       '🐕 Wandern mit Hund am Spitzingsee',
       'Gilt Leinenpflicht? Was tun bei Mutterkühen? Was ist in Tirol anders? Die Regeln für Bayern und Tirol – mit Gesetzesquellen statt Hörensagen.',
       FIG('weg-zur-unteren-firstalm.jpg', 'Schotterweg über eine Almwiese zur Unteren Firstalm', 'Weg zur Unteren Firstalm: Almwiesen, auf denen im Sommer Vieh weiden kann.'),
-      [('kurz', '🐕 Kurz gesagt'), ('kuehe', '🐄 Kühe'), ('wild', '🦌 Wild'), ('praxis', '🎒 Praxis'), ('quellen', '📚 Quellen')],
+      [('kurz', '🐕 Das gilt'), ('kuehe', '🐄 Kühe'), ('wild', '🦌 Wild'), ('praxis', '🎒 Praxis'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Wandern mit Hund am Spitzingsee: Leinenpflicht in Bayern (Art. 18 LStVG), wildernde Hunde (BayJG), 10 Regeln für Weidevieh und Tiroler Almschutzgesetz – mit Quellen.',
       'Wandern mit Hund', 'Weiter: <a href="/content/wandern/index.html">Alle Wanderungen</a> · <a href="/content/almwirtschaft/index.html">Almwirtschaft</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')

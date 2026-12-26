@@ -20,7 +20,7 @@ RR = q('radrouting.tirol – offizielles Routenangebot des Landes Tirol', 'https
 STD = q('Der Standard: Wo man im Winter mountainbiken darf (Schild „ausgenommen Radfahrer vom 1.4. bis 31.10.“)', 'https://www.derstandard.at/story/3000000294373/wo-man-im-winter-mountainbiken-darf')
 
 b = []
-b.append(H2('kurz', '⚖️ Kurz gesagt',
+b.append(H2('kurz', '⚖️ Der Unterschied',
             'Auf derselben Forststraße kann man in Bayern legal fahren und hundert Meter hinter der Grenze nicht mehr. Der Grund: Die beiden Länder gehen vom entgegengesetzten Grundsatz aus.'))
 b.append(TAB(['', '🇩🇪 Bayern', '🇦🇹 Tirol / Österreich'], [
     ['Grundsatz', f'Radfahren auf Privatwegen in der freien Natur ist <strong>erlaubt</strong>, soweit sich die Wege dafür eignen.{BNS28} Im Wald nur auf Straßen und geeigneten Wegen.{BNS30}',
@@ -82,7 +82,7 @@ seite('content/gravel/rechtslage-bayern-tirol.html',
       '⚖️ Radfahren auf Forststraßen: Bayern und Tirol im Vergleich',
       'In Bayern ist Radfahren auf geeigneten Wegen erlaubt, in Tirol auf Forststraßen grundsätzlich verboten – außer auf freigegebenen Routen. Was das für Touren über die Grenze heißt, mit Gesetzesquellen.',
       FIG('oebf-malerschlag-valeppstrasse.jpg', 'Forststraße der Österreichischen Bundesforste bei der Valepp', 'Schranken an der Malerschlag-Valeppstraße der Österreichischen Bundesforste: „Forststraße – gilt nicht für Radfahrer“. Das Fahrverbot gilt hier also nicht fürs Rad (eigenes Foto, Juli 2026).'),
-      [('kurz', '⚖️ Kurz gesagt'), ('bayern', '🇩🇪 Bayern'), ('miesbach', '⚠️ 1,5-m-Regel'), ('tirol', '🇦🇹 Tirol'), ('touren', '🚴 Die Touren'), ('checkliste', '✅ Checkliste'), ('quellen', '📚 Quellen')],
+      [('kurz', '⚖️ Der Unterschied'), ('bayern', '🇩🇪 Bayern'), ('miesbach', '⚠️ 1,5-m-Regel'), ('tirol', '🇦🇹 Tirol'), ('touren', '🚴 Die Touren'), ('checkliste', '✅ Checkliste'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Gravel und Mountainbike auf Forststraßen: Bayern (Art. 28, 30 BayNatSchG) und Tirol (Forstgesetz, Tiroler MTB-Modell, Saison 1.4.–31.10.) im Vergleich – mit Quellen.',
       'Rechtslage Gravel Bayern/Tirol', 'Weiter: <a href="/gravel.html">Gravel ab der Firstalm</a> · <a href="/content/mtb/index.html">Mountainbike</a> · <a href="/content/sicherheit/index.html">Sicherheit</a>')
