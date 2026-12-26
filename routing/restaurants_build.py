@@ -63,9 +63,9 @@ NEUHAUS = [
 SPITZING = [
  dict(id='spinnradl', name='Spinnradl', kopf='Kult-Disco · unterhalb der Taubensteinbahn', text='Die Kult-Diskothek am Spitzingsee – laut eigener Beschreibung „bekannt, berühmt und berüchtigt bei jung und alt“.', tipp='Die Mega-Disco am Spitzingsee – auf jeden Fall einen Trip wert!',
       f=[('Adresse', 'Spitzingstraße 12, 83727 Schliersee-Spitzingsee'), ('Geöffnet', 'Partyabende – aktuelle Termine beim Spinnradl prüfen')], q=[FA, ('OpenTable (Selbstbeschreibung)', 'https://www.opentable.com/r/spinnradl-spitzingsee-schliersee')]),
- dict(id='spitzing-alm', name='Spitzing Alm am See', kopf='Almhütten-Gaststätte · Spitzingsee', bild='spitzingsee-perfekt.jpg', bildalt='Spitzingsee (Symbolbild)', text='Direkt am See auf rund 1.100 m, gehört zum Arabella Alpenhotel. Mittwochs Grill- bzw. Hüttenabend.',
-      f=[('Adresse', 'Seeweg 7a, 83727 Spitzingsee'), ('Geöffnet', 'Mi 12–22, Do–So 12–20 Uhr, Mo/Di Ruhetag (Prospekt)')],
-      q=[('Spitzing Alm Prospekt', 'https://www.conferencehotelgroup.com/img/hotels/files/7328/Spitzing%20Alm%20Prospekt.pdf'), ('cylex', 'https://web2.cylex.de/firma-home/spitzing-alm-13424849.html')]),
+ dict(id='spitzing-alm', name='Spitzing Alm am See', kopf='Almhütten-Gaststätte · Spitzingsee', bild='spitzingsee-perfekt.jpg', bildalt='Spitzingsee (Symbolbild)', text='Direkt am See auf rund 1.100 m, gehört zum Arabella Alpenhotel.',
+      f=[('Adresse', 'Seeweg 7a, 83727 Spitzingsee'), ('Geöffnet', 'Mi–So 12–20 Uhr, Mo/Di Ruhetag')],
+      q=[('Spitzing Alm Prospekt', 'https://www.conferencehotelgroup.com/img/hotels/files/7328/Spitzing%20Alm%20Prospekt.pdf'), ('Gäste-Information Schliersee – Gastronomie', 'https://www.schliersee.de/winter/ihre-gastgeber/gastronomie/')]),
  dict(id='alte-wurzhuette', name='Alte Wurzhütte', kopf='Gasthof · Südufer Spitzingsee', text='Historischer Gasthof von 1720, früher Enzianbrennerei. Mehr im <a href="/huetten.html#wurzhuette">Hüttenführer</a>.',
       f=[('Adresse', 'Roßkopfweg 1, 83727 Spitzingsee'), ('Geöffnet', 'Stuben täglich 11–23 Uhr, warme Küche 11–21 Uhr, kein Ruhetag'), ('Kontakt', tel('+49802660680', '08026 60680'))], q=[('Alte Wurzhütte', 'https://www.alte-wurzhuette.de/restaurant-spitzingsee')]),
 ]

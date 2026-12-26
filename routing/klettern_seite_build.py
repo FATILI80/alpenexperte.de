@@ -69,7 +69,7 @@ SPITZING = [
         ('Sektoren', 'Black Velvet, Pilastro, Parterre, Sonnendeck und Balkon, Antichrist und Block, Wichtelwand (kurze plattige Routen), Séparée'),
         ('Höhe', '1.414–1.488 m (theCrag)'),
         ('Ausrichtung', 'Süd – lange Saison bis in den Herbst'),
-        ('Zustieg', 'vom Spitzingsattel ca. 40 min auf der Forststraße zur Oberen Firstalm, von dort wenige Minuten zu den Wänden'),
+        ('Zustieg', 'vom Spitzingsattel ca. 45 min auf der Forststraße zur Oberen Firstalm, von dort wenige Minuten zu den Wänden'),
         ('Einkehr', 'Obere Firstalm 1.375 m'),
         ('Kletterführer', 'Panico „München rockt“')],
        'Helm empfohlen. Im Winter bei wenig Schnee kann man zum Bahnhof Fischhausen-Neuhaus absteigen (ca. 1¼ h, nordseitig) – sonst an der Firstalm eine Rodel leihen.',
