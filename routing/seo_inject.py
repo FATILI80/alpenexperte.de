@@ -82,13 +82,13 @@ def git_datum(rel):
 
 
 AUTOR_SEITEN = {
- 'gravel.html': 'Gravel ist mein Steckenpferd – die Touren mit dem Vermerk „selbst gefahren“ kenne ich aus eigener Erfahrung.',
- 'content/wandern/index.html': 'Die meisten Wanderrouten rund um den Spitzingsee bin ich selbst gegangen.',
- 'huetten.html': 'Viele der Hütten kenne ich von meinen eigenen Touren und aus Gesprächen mit Gästen auf der Alm.',
- 'content/winter/firstalm-rodelbahn.html': 'Die Rodelbahn beginnt vor meiner Haustür.',
- 'content/kultur_geschichte/firstalm-geschichte.html': 'Die Geschichte des Hauses sammle ich aus alten Ansichtskarten, Chroniken und Gesprächen mit Gästen.',
- 'content/winter/rodeln-familie.html': 'Die Hausbahn an der Oberen Firstalm erlebe ich jeden Winter aus nächster Nähe.',
- 'content/winter/schneeschuh/firstalm.html': 'Den Weg zur Oberen Firstalm gehe ich im Winter fast täglich.',
+ 'gravel.html': 'Touren mit dem Vermerk „selbst gefahren“ beruhen auf eigener Erfahrung.',
+ 'content/wandern/index.html': 'Die meisten Wanderrouten rund um den Spitzingsee sind selbst gegangen.',
+ 'huetten.html': 'Viele der Hütten sind von eigenen Touren und aus Gesprächen mit Gästen auf der Alm bekannt.',
+ 'content/winter/firstalm-rodelbahn.html': 'Die Rodelbahn beginnt direkt an der Alm.',
+ 'content/kultur_geschichte/firstalm-geschichte.html': 'Die Geschichte des Hauses ist aus alten Ansichtskarten, Chroniken und Gesprächen mit Gästen zusammengetragen.',
+ 'content/winter/rodeln-familie.html': 'Die Angaben zur Hausbahn an der Oberen Firstalm kommen von vor Ort.',
+ 'content/winter/schneeschuh/firstalm.html': 'Der Weg zur Oberen Firstalm ist im Winter viele Male selbst gegangen.',
 }
 
 

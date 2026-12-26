@@ -25,7 +25,7 @@ h = block(h, 'BLICK', '<section id="blick" aria-label="Auf einen Blick" style="m
 h = block(h, 'AUTOR', '<section id="wer" aria-labelledby="wer-titel" style="max-width:1100px;margin:22px auto 8px;padding:0 16px;"><div style="background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:16px 18px;color:#1f2933;line-height:1.6;">'
     '<h2 id="wer-titel" style="color:#14532d;font-size:1.3rem;margin:0 0 6px;">Der Extra-Service für draußen</h2><p style="margin:0 0 10px;">Touren, Wetter, Hütten und Sterne rund um den Spitzingsee, aus erster Hand von der Oberen Firstalm auf 1.375 Metern. Hier steht, was Gäste hier oben jeden Tag fragen. Ein privates Projekt, kein Angebot der Hütte.</p>'
     '<a href="/about.html" style="display:inline-block;color:#14532d;font-weight:700;">Mehr über diese Seite →</a></div></section>', nach=None, vor='<section id="du-bist"')
-h = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")alpenexperte\.de: Keine Tourismus-Werbung[^"]*(")', r'\1Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter, geschrieben von einem, der auf der Oberen Firstalm lebt und arbeitet.\2', h)
+h = re.sub(r'(<meta (?:name="description"|property="og:description"|name="twitter:description") content=")alpenexperte\.de: Keine Tourismus-Werbung[^"]*(")', r'\1Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter, geschrieben auf der Oberen Firstalm.\2', h)
 h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Erfahrung & Sicherheit für dein Bergerlebnis. Unabhängige Tests, Hütten-Guides, Alpinwissen.', 'Spitzingsee, Schliersee und Tegernsee aus erster Hand: Touren, Hütten, Wetter und Sterne, geschrieben auf der Oberen Firstalm.')
 if 'Wege &amp; Speisekarte' not in h:
     k = '<a href="/content/uebernachten/index.html#feiern" style="flex:0 0 auto;'; assert h.count(k) == 1
@@ -44,7 +44,8 @@ for f, anker in [('anreise.html', r'<h2[^>]*id="parken"'), ('content/uebernachte
 for f in SEITEN:
     h0 = h = G(f)
     h = h.replace('Verifiziertes Voralpen- & Alpinwissen. Seit 2025.', 'Aus erster Hand von der Oberen Firstalm. Seit 2025.').replace('Verifiziertes Voralpen- &amp; Alpinwissen. Seit 2025.', 'Aus erster Hand von der Oberen Firstalm. Seit 2025.')
-    if 'href="/about.html">Über mich' not in h: h = re.sub(r'(\n?[ \t]*)(<li><a href="/impressum\.html">Impressum</a></li>)', r'\1<li><a href="/about.html">Über mich</a></li>\1<li><a href="/content/status/index.html">Datenstatus</a></li>\1\2', h, count=1)
+    h = h.replace('<li><a href="/about.html">Über mich</a></li>', '<li><a href="/about.html">Über diese Seite</a></li>')
+    if 'href="/about.html">Über diese Seite' not in h: h = re.sub(r'(\n?[ \t]*)(<li><a href="/impressum\.html">Impressum</a></li>)', r'\1<li><a href="/about.html">Über diese Seite</a></li>\1<li><a href="/content/status/index.html">Datenstatus</a></li>\1\2', h, count=1)
     # 3b) Cookie-Hinweis: Besuche werden gezählt (Vercel Web Analytics, ohne Cookies), also nicht „keine Analyse“
     h = re.sub(r'Kein\s+Tracking, keine Analyse\.', 'Besuche zählen wir anonym und ohne Cookies.', h)
     # 4) Tourenseiten: wer schreibt, worum geht es (schema.org)
@@ -54,7 +55,7 @@ for f in SEITEN:
         h = block(h, 'TOURDATEN', f'<script type="application/ld+json">{ld}</script>', vor='</head>')
     n += S(f, h, h0)
 h0 = h = G('about.html')
-h = block(h, 'PERSON', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': 'https://alpenexperte.de/about.html', 'mainEntity': {'@type': 'Person', 'name': 'Fatih Özhan', 'jobTitle': 'Kellner', 'description': 'Lebt und arbeitet auf der Oberen Firstalm (1.375 m) über dem Spitzingsee und schreibt alpenexperte.de.', 'knowsAbout': ['Spitzingsee', 'Schliersee', 'Wandern', 'Gravelbike', 'Rodeln']}}, ensure_ascii=False) + '</script>', vor='</head>')
+h = block(h, 'PERSON', '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', '@type': 'AboutPage', 'url': 'https://alpenexperte.de/about.html', 'name': 'Über alpenexperte.de', 'author': {'@type': 'Person', 'name': 'Fatih Özhan'}}, ensure_ascii=False) + '</script>', vor='</head>')
 n += S('about.html', h, h0)
 # 5) llms.txt
 h0 = h = G('llms.txt')
