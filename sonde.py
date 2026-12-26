@@ -1,18 +1,13 @@
 from playwright.sync_api import sync_playwright as P
 import requests,re
-U=re.findall(r'<loc>(https://alpenexperte.de/[^<]*)',requests.get('https://alpenexperte.de/sitemap.xml').text); U=[u for u in U if '/touren/' not in u]+[u for u in U if '/touren/' in u][::9]
+B='https://alpenexperte.de'
 with P() as p:
     b=p.chromium.launch(); g=b.new_context(viewport={'width':360,'height':800}).new_page(); er=[]; g.on('pageerror',lambda e:er.append(str(e)[:100])); g.on('response',lambda r: er.append(f'{r.status} {r.url[:110]}') if r.status>=400 else None)
-    g.goto('https://alpenexperte.de/content/winter/index.html')
-    for y in range(20): g.mouse.wheel(0,1500); g.wait_for_timeout(200)
-    g.wait_for_timeout(4000); print('LIVE Föhn',g.inner_text('#fo-out')[:200])
-    n=0
-    for u in U:
-        er.clear()
-        try:
-            g.goto(u,timeout=30000); g.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-            for y in range(12): g.mouse.wheel(0,2500); g.wait_for_timeout(90)
-            g.wait_for_timeout(2500); n+=1; m=g.evaluate("[...document.querySelectorAll('main *')].filter(e=>e.offsetParent&&e.children.length<3&&/(nicht|Keine Daten).{0,20}(erreichbar|abrufbar|geladen)|gerade kein|Wird geladen/i.test(e.textContent)&&e.textContent.length<200).map(e=>(e.id||e.closest('[id]')?.id||'')+': '+e.textContent.trim().slice(0,110))")
-            if m or er: print('LIVE',u[24:],m[:3],er[:3])
-        except Exception as e: print('LIVE',u,str(e)[:90])
-    print('LIVE Seiten',n); b.close()
+    g.goto(B+'/'); g.wait_for_timeout(3000); print('LIVE Start',g.evaluate("[...document.querySelectorAll('.sprachzeile a')].map(a=>a.textContent)"),re.sub(r'\s+',' ',g.inner_text('.lage'))[:300],er)
+    M=g.evaluate("[...new Set([...document.querySelectorAll('a[href]')].map(a=>a.href).filter(h=>h.startsWith(location.origin)).map(h=>h.split('#')[0]))]"); print('LIVE Links Start+Menü',len(M),[u for u in M if requests.get(u).status_code!=200])
+    for u in ['/huetten.html','/content/en/index.html','/content/winter/index.html#rechner','/content/warnung/index.html']:
+        er.clear(); g.goto(B+u); g.wait_for_timeout(3500); print('LIVE',u,g.evaluate("[document.querySelectorAll('.sprachzeile a').length,location.hash&&Math.round(document.getElementById(location.hash.slice(1)).getBoundingClientRect().top)]"),er)
+    print('LIVE LCP',g.evaluate("1"))
+    for l,u in [('en','/'),('tr','/huetten.html')]:
+        er.clear(); g.goto(f'https://alpenexperte-de.translate.goog{u}?_x_tr_sl=de&_x_tr_tl={l}&_x_tr_hl={l}&_x_tr_pto=wapp',timeout=60000); g.wait_for_timeout(8000); g.mouse.wheel(0,600); g.wait_for_timeout(3000); print('LIVE Übersetzt',l,g.evaluate("[document.querySelector('h1').innerText,[...document.querySelectorAll('.sprachzeile a')].map(a=>a.textContent+' '+a.href),document.documentElement.className]"),er[:4])
+    b.close()
