@@ -1,35 +1,53 @@
-import requests,json,re,time
-H={'User-Agent':'Mozilla/5.0 (alpenexperte.de, Datenpruefung)'}
-def g(u,n=300,**k):
+import requests,json,re,time,io,zipfile,math
+H={'User-Agent':'Mozilla/5.0 (alpenexperte.de, Datenpruefung)','Accept-Language':'de'}
+def g(u,q=False,**k):
     try:
-        t=time.time(); r=requests.get(u,headers=H,timeout=60,**k); print('LIVE ##',r.status_code,len(r.content),r.headers.get('last-modified'),u[:150],f'{time.time()-t:.1f}s'); return r
+        t=time.time(); r=requests.get(u,headers=H,timeout=90,**k)
+        if not q: print('LIVE ##',r.status_code,len(r.content),r.headers.get('last-modified'),u[:160],f'{time.time()-t:.1f}s')
+        return r
     except Exception as e: print('LIVE ##',u[:120],repr(e)[:100])
-# Starlink live
-r=g('https://alpenexperte.de/api/tle?gruppe=neu'); j=r.json(); print('LIVE neu',j['ok'],j['anzahl'],[ (t['name'],t['n'],t['hoehe'],t['laenge']) for t in j['tle']],j['starts'])
-r=g('https://alpenexperte.de/api/tle?gruppe=hell'); j=r.json(); print('LIVE hell',j['ok'],j['anzahl'])
-r=g('https://alpenexperte.de/api/firstalm'); j=r.json(); print('LIVE Firstalm zehn',len(j['zehn']))
-# IGRA
-r=g('https://www.ncei.noaa.gov/pub/data/igra/igra2-station-list.txt'); 
+km=lambda lo,la:math.hypot((lo-11.8544)*74.9,(la-47.6701)*111.2)
+# 1 Pegel an Flüssen in der Gegend
+r=g('https://www.gkd.bayern.de/de/fluesse/abfluss/bayern/tabellen')
 if r is not None and r.ok:
-    for l in r.text.split('\n'):
-        if l.startswith(('GMM000108','GMM000109','AUM00011120','AUM000111')): print('LIVE',l)
-for u in ['https://www.ncei.noaa.gov/pub/data/igra/derived/derived-por/GMM00010868-drvd.txt.zip','https://www.ncei.noaa.gov/pub/data/igra/data/data-por/GMM00010868-data.txt.zip']:
-    try: r=requests.head(u,headers=H,timeout=40,allow_redirects=True); print('LIVE HEAD',r.status_code,r.headers.get('content-length'),r.headers.get('last-modified'),u)
-    except Exception as e: print('LIVE',u,repr(e)[:80])
-# EAWS Archiv
-for d in ['2019-01-10','2020-01-15','2021-01-15','2021-12-15','2022-01-15','2023-01-15','2024-01-15','2025-01-15','2026-01-15','2026-12-26']:
-    for s in ('DE-BY.json',):
-        try: r=requests.get(f'https://static.avalanche.report/eaws_bulletins/{d}/{d}-{s}',headers=H,timeout=30); print('LIVE EAWS',d,r.status_code,len(r.content))
-        except Exception as e: print('LIVE',d,repr(e)[:80])
-    try: r=requests.get(f'https://static.avalanche.report/eaws_bulletins/{d}/{d}.ratings.json',headers=H,timeout=30); print('LIVE  ratings',d,r.status_code,len(r.content), [k for k in (r.json().get('maxDangerRatings',{}) if r.ok else {}) if k.startswith('DE-BY')][:12])
-    except Exception as e: print('LIVE',d,repr(e)[:80])
-# BfS
-W='https://www.imis.bfs.de/ogc/opendata/ows'
-r=g(W+'?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_odl_1h_latest&outputFormat=application/json')
+    L=sorted(set(re.findall(r'href="(https://www\.gkd\.bayern\.de/de/fluesse/abfluss/[a-z_]+/([a-z0-9-]+-\d+))',r.text)))
+    print('LIVE Pegel gesamt',len(L)); W=[x[1] for x in L if re.search(r'schliers|miesbach|leitzach|stauden|erb-|valepp|rottach|oberach|gmund|muehlthal|valley|schmerold|rosenheim|feldolling|bayrischzell|fischbachau|hundham|weissach|kreuth|louisenthal|schlierach|mangfall|tegernsee|brannenburg',x[1])]; print('LIVE',W)
+# 2 Phänologie
+r=g('https://opendata.dwd.de/climate_environment/CDC/help/PH_Beschreibung_Phaenologie_Stationen_Jahresmelder.txt')
 if r is not None and r.ok:
-    F=r.json()['features']; import math
-    def km(a): return math.hypot((a[0]-11.8544)*74.9,(a[1]-47.6701)*111.2)
-    F.sort(key=lambda f:km(f['geometry']['coordinates'])); 
-    for f in F[:8]: p=f['properties']; print('LIVE ODL',round(km(f['geometry']['coordinates']),1),{k:p.get(k) for k in ('id','kenn','name','site_status_text','value','unit','height_above_sea','start_measure')})
-r=g(W+'?service=WFS&version=1.1.0&request=GetCapabilities')
-if r is not None and r.ok: print('LIVE',re.findall(r'<Name>(opendata:[^<]*odl[^<]*)</Name>',r.text)); print('LIVE',re.findall(r'<ows:AccessConstraints>[^<]*',r.text)[:2],re.findall(r'<ows:Fees>[^<]*',r.text)[:2])
+    r.encoding='latin1'; Z=[z.split(';') for z in r.text.split('\n')]; print('LIVE',Z[0]); S=[]
+    for z in Z[1:]:
+        try: S.append((km(float(z[3]),float(z[2])),z))
+        except Exception: pass
+    for d,z in sorted(S,key=lambda x:x[0])[:14]: print('LIVE PH',round(d,1),[x.strip() for x in z[:13]])
+r=g('https://opendata.dwd.de/climate_environment/CDC/observations_germany/phenology/annual_reporters/wild/historical/'); 
+if r is not None: print('LIVE',re.findall(r'href="([^"]+)"',r.text)[:60])
+# 3 KOSTRA
+for u in ['https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/','https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/','https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/asc/']:
+    r=g(u); 
+    if r is not None and r.ok: print('LIVE',re.findall(r'href="([^"]+)"',r.text)[:14])
+# 4 GeoSphere Stationen
+r=g('https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1h/metadata')
+if r is not None and r.ok:
+    j=r.json(); 
+    for s in j['stations']:
+        if re.search('PATSCHERK|INNSBRUCK|BRENNER|KUFSTEIN|ACHENKIRCH|STEINBERG|JENBACH|RATTENBERG',s['name'].upper()): print('LIVE GS',s['id'],s['name'],s['altitude'],s['valid_from'][:10],s['valid_to'][:10])
+    print('LIVE',[ (p['name'],p.get('unit')) for p in j['parameters'] if not p['name'].endswith('_flag')][:60])
+# 5 Bozen
+r=g('http://daten.buergernetz.bz.it/services/meteo/v1/sensors?station_code=83200MS'); 
+if r is not None and r.ok: print('LIVE',[ (x['TYPE'],x['DESC_D'],x['UNIT']) for x in r.json()])
+r=g('http://daten.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=83200MS&sensor_code=LD.RED&date_from=199501010000&date_to=199501030000')
+if r is not None and r.ok: print('LIVE Bozen 1995',r.text[:200])
+r=g('http://daten.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=83200MS&sensor_code=LD.RED&date_from=201001010000&date_to=201001020000')
+if r is not None and r.ok: print('LIVE Bozen 2010',r.text[:200])
+# 6 CO2
+r=g('https://gml.noaa.gov/aftp/data/trace_gases/co2/flask/surface/txt/co2_hpb_surface-flask_1_ccgg_month.txt')
+if r is not None and r.ok: L=r.text.strip().split('\n'); print('LIVE',L[-1],'| erste',[l for l in L if not l.startswith('#')][0]); print('LIVE',[l for l in L if 'usage' in l.lower() or 'licen' in l.lower()][:4])
+# 7 CelesTrak aktiv
+r=g('https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json')
+if r is not None and r.ok:
+    j=r.json(); print('LIVE aktiv',len(j),'Starlink',sum(o['OBJECT_NAME'].startswith('STARLINK') for o in j)); import collections; print('LIVE',collections.Counter(re.split(r'[-\s(]',o['OBJECT_NAME'])[0] for o in j).most_common(18))
+# 8 BfS Tageswerte
+for k in ('091821242','091821141'):
+    r=g(f'https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_timeseries_odl_24h&outputFormat=application/json&viewparams=kenn:{k}&sortBy=end_measure%2BA')
+    if r is not None and r.ok: F=r.json()['features']; print('LIVE ODL24',k,len(F),F[0]['properties'] if F else '',F[-1]['properties'] if F else '')
