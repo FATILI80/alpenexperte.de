@@ -52,3 +52,4 @@ html.neu main ol:not(.breadcrumb ol):not(nav ol):not([style*="list-style"]){list
 html.neu main ul:not(nav ul):not([class*="nav"]):not([style*="list-style"]):not([style*="flex"]):not([style*="grid"]):is([style*="line-height"],[style*="padding-left"],[style*="margin-left"],[style*="18px"],.quellen,:not([style]):not([class])){list-style:disc;padding-left:1.25em}
 html.neu main nav[aria-label="Inhalt"] ul{list-style:disc}
 html.neu main :is(ol,ul)>li{overflow-wrap:break-word}html.neu main :is(ol,ul)>li::marker{color:#46584c}
+html.neu main p[style="color:#1f2933;line-height:1.65;"]+p[style="color:#1f2933;line-height:1.65;"],html.neu main p[style="color:#1f2933;line-height:1.6;"]+p[style="color:#1f2933;line-height:1.6;"]{margin-top:.75em}

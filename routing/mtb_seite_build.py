@@ -121,7 +121,7 @@ AUSR = f'''<section id="ausruestung" style="margin:36px 0 10px;padding:24px;bord
 REGELN = '''<div id="sts-info"></div>
 <div style="background:#f0fdf4;border-left:4px solid #2d8a56;padding:14px 16px;border-radius:6px;margin:18px 0;color:#1f2933;">
 <strong>Wo darf ich in Bayern Mountainbike fahren?</strong> Nach Art. 28 Abs. 1 Bayerisches Naturschutzgesetz darf jeder auf Privatwegen in der freien Natur mit Fahrrädern fahren, soweit sich die Wege dafür eignen; im Wald ist Radfahren nur auf Straßen und geeigneten Wegen zulässig (Art. 30 Abs. 2 BayNatSchG). Wanderer haben Vorrang. Auf Tiroler Seite gelten die freigegebenen Mountainbike-Routen. Quelle: Bayerischer Landtag, Drucksache 18/19388.<br>
-<strong>⚠️ Landkreis Miesbach:</strong> Ab 1. April 2027 könnte Radfahren auf Wegen unter 1,5 m Breite in den Landschaftsschutzgebieten verboten sein – je nachdem, ob der Kreistag eine Zonierung beschließt. <a href="/content/gravel/rechtslage-bayern-tirol.html#miesbach">Details und Quellen</a>.<br>
+<strong>⚠️ Landkreis Miesbach:</strong> Eine Regel für Wege unter 1,5 m Breite in den Landschaftsschutzgebieten ist im Gespräch, aber nicht beschlossen (Stand 27. Dezember 2026). <a href="/content/gravel/rechtslage-bayern-tirol.html#miesbach">Details und Quellen</a>.<br>
 <strong>Hinweis zu den Werten:</strong> Länge und Höhenmeter sind BRouter-Berechnungen über OpenStreetMap-Wege (Profil mtb). Die Ziele stammen aus den angegebenen Tourenbeschreibungen; die genaue Linie kann von der beschriebenen Route abweichen. Eine Schwierigkeitsbewertung (STS) steht hier erst, wenn sie belegt ist.</div>'''
 
 intro = f'''<section style="margin:20px 0;">{bild("raineralm-mtb-cc.jpg", "Mountainbiker an der Raineralm")}

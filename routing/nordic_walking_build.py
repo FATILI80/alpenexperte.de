@@ -116,9 +116,9 @@ b.append(H2('schliersee', '🌊 Ausgeschilderte Strecken am Schliersee') + GRID 
          P('Anreise: Schliersee erreichst du mit der BRB; von der Oberen Firstalm aus ist der Bahnhof Schliersee über die Schliersbergalm zu Fuß erreichbar – siehe <a href="/content/wandern/index.html">Wandern</a>.'))
 
 b.append(H2('tegernsee', '⛰️ Tegernseer Tal') +
-         P('Strecken im Tegernseer Tal: Übersicht und Karten bei <a href="https://tegernsee.com/en/nordic-walking-tegernsee-mountain" target="_blank" rel="noopener">Der Tegernsee</a>.'))
+         P('Im Tegernseer Tal gibt es 18 Strecken mit Zertifikat des Deutschen Skiverbands, Übersicht und Karten bei <a href="https://www.tegernsee.com/gesundheit-wellness/nordic-aktiv" target="_blank" rel="noopener">Der Tegernsee</a>.'))
 
-TQ = [('Landessportbund Brandenburg – Die 10 Regeln der Nordic-Walking-Technik (PDF)', 'https://lsb-brandenburg.vibss.de:443/fileadmin/Medienablage/Sportpraxis/WZ_Wissenswertes/HKS/WZ_Wissenswertes_-_HKS_-_10_Regeln_der_Nordic-Walking-Technik.pdf'),
+TQ = [('Helsana (Krankenversicherung) – Die richtige Nordic-Walking-Technik', 'https://www.helsana.ch/de/blog/koerper/bewegung/nordic-walking-technik.html'),
       ('Bundesamt für Sport BASPO / mobilesport.ch – Nordic Walking: Technik (PDF)', 'https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/03/Hm_pb_44_Nordicwalking_1_d.pdf')]
 b.append(H2('technik', '🎯 Technik in 30 Sekunden')
          + '<div style="background:#e8f5e9;border-left:5px solid #2e7d32;padding:12px 16px;border-radius:10px;margin:8px 0 14px;color:#1f2933;line-height:1.6;">'
@@ -126,7 +126,7 @@ b.append(H2('technik', '🎯 Technik in 30 Sekunden')
          '• Gegengleich gehen: rechtes Bein vorn, linker Stock vorn – wie beim normalen Gehen mit den Armen.<br>'
          '• Schultern locker lassen, die Stöcke nah am Körper führen.<br>'
          '• Den Stock etwa in der Mitte des Schritts aufsetzen, ungefähr unter dem Körper, und hinten den Griff loslassen.<br>'
-         '• Mit der Ferse aufsetzen und über den Fuß bis zu den Zehen abrollen.<br>'
+         '• Den Fuß ganz abrollen und über den Großzehenballen abstoßen.<br>'
          '<b>Bergab</b> – wichtig für jede Firstalm-Runde, die erst einmal 290 m hinunterführt:<br>'
          '• Kürzere Schritte, die Stöcke vorn als Bremse einsetzen.'
          '<p style="margin:8px 0 0;font-size:.8rem;color:#4b5563;">Quellen: ' + ' · '.join(f'<a href="{u}" target="_blank" rel="noopener">{E(t)}</a>' for t, u in TQ) + '. Am besten lernt man die Technik in einem Kurs.</p></div>')

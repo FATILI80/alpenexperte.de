@@ -75,7 +75,7 @@ QUELLEN=[('DAV München & Oberland, alpinwelt 4/2015 – Taubensteinbahn stellt 
  ('DAV – Natürlich auf Tour: Karte der empfohlenen Ski- und Schneeschuhrouten Spitzingsee-Rotwand (PDF)','https://magazin.alpenverein.de/files/1801-nat-spitzingsee-rotwand-flyer_ol.pdf'),
  ('alpinwelt 1/24 – Lagebericht täglich 18 Uhr (Lawinenwarndienst Bayern, PDF)','https://lawinenwarndienst.bayern.de/wp-content/uploads/2024/03/Beitrag_alpinwelt_01-24_Reisner.pdf'),
  ('DAV – Notfall-App SOS EU ALP','https://www.alpenverein.de/artikel/notfall-app-sos-eu-alp_69098d79-169b-40df-8bca-daa419eeced6'),
- ('DAV – Notrufnummern in den Alpen (112, Österreich 140)','https://www.alpenverein.de/services/dav-services/gut-informiert-in-den-bergen-unterwegs-notruf-und-rettung-in-den-alpen_aid_10705.html')]
+ ('DAV – Notruf und Rettung in den Alpen (112, Österreich 140)','https://www.alpenverein.de/artikel/notruf-und-rettung-in-den-alpen_3802c636-0bd1-4f83-a33a-e9b266bd51d8')]
 
 HEUTE=('<section id="heute" style="scroll-margin-top:140px;margin:22px 0 8px;">'
  '<div style="position:relative;overflow:hidden;background:linear-gradient(135deg,#0c4a6e,#1e3a8a 60%,#312e81);border-radius:16px;padding:20px 20px 16px;color:#fff;">'

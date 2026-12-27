@@ -11,7 +11,7 @@ J40 = q('BayJG Art. 40 – Jagdschutz auch vor aufsichtslosen Hunden', 'https://
 J42 = q('BayJG Art. 42 – Befugnisse der Jagdschutzberechtigten (wildernde Hunde)', 'https://www.gesetze-bayern.de/Content/Pdf/BayJG-42?all=False')
 BML = q('BMLUK Österreich: 10 Regeln für sicheren Umgang mit Weidevieh auf Almen (2025)', 'https://www.bmluk.gv.at/service/presse/landwirtschaft/2025/10-regeln-fuer-sicheren-umgang-mit-weidevieh-auf-almen-beachten.html')
 OEGV = q('oesterreich.gv.at: Wandern – Verhaltensregeln für den Umgang mit Weidevieh', 'https://www.oesterreich.gv.at/themen/reisen_und_freizeit/freizeit-in-der-natur/Sicheres-Verhalten-bei-Freizeitaktivit%C3%A4ten-Startseite/Wandern.html')
-LKO = q('Landwirtschaftskammer Tirol: Verhaltensregeln für Besucher auf Almen (Tiroler Almschutzgesetz, LGBl. 103/2019)', 'https://tirol.lko.at/verhaltensregeln-für-besucher-auf-almen+2400+3418503')
+LKO = q('Land Tirol: Almschutzverordnung, § 2 Verhaltensregeln mit Hunden (Rechtsinformationssystem RIS)', 'https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000831')
 LT = q('Bayerischer Landtag, Drucksache 18/3361 (2019): Antrag zu Verhaltensregeln auf Almen und Weiden', 'https://www.bayern.landtag.de/www/ElanTextAblage_WP18/Drucksachen/Basisdrucksachen/0000002000/0000002460.pdf')
 BGD = q('Berchtesgadener Land Tourismus: Richtiges Verhalten auf der Alm (Warnsignale der Kühe)', 'https://www.berchtesgaden.de/verhalten-alm')
 

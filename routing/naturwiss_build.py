@@ -107,7 +107,7 @@ LANDSAT = ('USGS – Landsat Collection 2, Oberflächentemperatur (Level 2, ST_B
 PCL = ('Microsoft Planetary Computer – Landsat Collection 2 Level 2', 'https://planetarycomputer.microsoft.com/dataset/landsat-c2-l2')
 b.append(H2('seetemp', '🌡️ Wie warm die Seen sind – vom Satelliten', 'Landsat 8 und 9 messen die Wärme der Wasseroberfläche – seit 2013.'))
 b.append(P('Die Landsat-Satelliten haben eine Wärmekamera an Bord. Aus jeder klaren Aufnahme wird die Temperatur der Wasseroberfläche von Schliersee und Spitzingsee berechnet – '
-           'nur aus der Seemitte, damit das Ufer nicht mitzählt. Jeder Punkt ist ein Vormittag gegen 11 Uhr.' + q(*LANDSAT) + q(*PCL)))
+           'nur aus der Seemitte, damit das Ufer nicht mitzählt. Jeder Punkt ist ein Vormittag gegen 11 Uhr.' + q2(*LANDSAT) + q2(*PCL)))
 b.append(_st_html)
 b.append(UL(['<b>Gemessen wird die oberste Wasserhaut.</b> An sonnigen Sommertagen ist sie oft wärmer als das Wasser einen Meter tiefer, wo die Messstationen messen; in klaren Nächten kühlt sie stärker ab.',
              '<b>Der Spitzingsee ist für die Wärmekamera klein.</b> Sie löst nur etwa 100 Meter auf – über dem See bleiben wenige Bildpunkte. Die Werte sind deshalb gröber als am Schliersee.',
@@ -143,14 +143,15 @@ LTM = ('Bayerischer Landtag – Drucksache 18/4536: Moore und Moorrenaturierung 
 LFUM = ('LfU Bayern – Moore', 'https://www.lfu.bayern.de/natur/moore/index.htm')
 LTA = ('Bayerischer Landtag – Schriftliche Anfrage zu Mooren, Drucksache 19/9645 (PDF)', 'https://www.bayern.landtag.de/www/ElanTextAblage_WP19/Drucksachen/Schriftliche%20Anfragen/19_0009645.pdf')
 BNM = ('Bund Naturschutz – Pressemitteilung Moorrenaturierung im Alpenraum (PDF)', 'https://bund-naturschutz.de/fileadmin/_migrated/news_uploads/PM_FA_39_08_Moore_Alpenvorland_ccalps.pdf')
-LRA = ('Landratsamt Bad Tölz – NSG Ellbach- und Kirchseemoor: Hochmoor-Renaturierung (PDF)', 'https://lra-toelz.de/export/download.php?id=3926')
+LRA = ('Landkreis Bad Tölz-Wolfratshausen – Tölzer Moorachse: Moore renaturieren', 'https://www.lra-toelz.de/de/buergerservice/themen-a-z/toelzer-moorachse/')
+ANLM = ('ANL – Moorrenaturierungen im Klimaschutzprogramm Bayern 2050 (Anliegen Natur 42/1, 2020, PDF)', 'https://www.anl.bayern.de/publikationen/anliegen/doc/an42121demartin_et_al_2020_klip_moore.pdf')
 WAT = ('Regierung von Oberbayern – FFH-Gebiet Wattersdorfer Moor (PDF)', 'https://www.regierung.oberbayern.bayern.de/mam/dokumente/bereich5/sg51/natura2000/mpl-entwuerfe/8137_301_n_wattersdorf_rt.pdf')
 b = []
 b.append(H2('moore', '🌿 Moore im Landkreis Miesbach', 'Klein, aber wichtig – fürs Klima und für Spezialisten unter Pflanzen und Tieren.'))
 b.append(P('Laut Moorbodenkarte des LfU gibt es im Landkreis Miesbach 33 Hochmoore mit zusammen 238 Hektar. Entwässerte Moore verursachen rund 6 Prozent der klimarelevanten Emissionen Bayerns.' + q3(*LTM)))
 b.append(GRID([
  CARD('renaturierung', 'Wiedervernässung', 'so funktioniert Renaturierung',
-      'Der erste Schritt einer Hochmoor-Renaturierung ist die Wiedervernässung mit Regenwasser: Alle Entwässerungsgräben werden verschlossen.' + q3(*LRA),
+      'Der erste Schritt ist, das Wasser im Moor zu halten: Entwässerungsgräben werden verschlossen oder verfüllt, damit die Flächen wieder nass werden.' + q3(*LRA) + q3(*ANLM),
       [('Klima', 'Ein intaktes Moor wächst nur etwa einen Millimeter im Jahr und hält den Kohlenstoff im Torf fest' + q3(*LFUM) + '. Wird es entwässert, setzt jeder Hektar Hochmoor im Jahr etwa so viel CO₂ frei wie ein Mittelklasseauto auf 20.000 Kilometern' + q3(*LTA)),
        ('Vor Ort', 'Der BN Miesbach arbeitet u. a. in den Mariensteiner Mooren' + q3(*BNM))], icon='💧'),
  CARD('wattersdorf', 'Wattersdorfer Moor', 'FFH-Gebiet · Landkreis Miesbach',
@@ -172,6 +173,7 @@ BWP = ('Bergwaldprojekt – Dossier Schliersee (PDF)', 'https://www.bergwaldproj
 N2K = ('BaySF – Natura-2000-Gebiete im Forstbetrieb Schliersee (Stand 01.12.2025, PDF)', 'https://www.baysf.de/index.php/system/files/doc/natura-2000-schliersee.pdf')
 BWR = ('LWF aktuell 1/2019 – Die Bergwaldrichtlinie der BaySF (PDF)', 'https://lfl.bayern.de/mam/cms04/waldbau-bergwald/dateien/a120_bergwaldrichtlinie_baysf.pdf')
 JVS = ('Jahrbuch Verein zum Schutz der Bergwelt 72 (2007): Staatswald im Hochgebirge (PDF)', 'https://www.zobodat.at/pdf/Jb-Verein-Schutz-Bergwelt_72_2007_0133-0140.pdf')
+KTM = ('Merkur – Landschaftsschutz: Kreistag schlägt gemeinsam neuen Weg ein (21.10.2026)', 'https://www.merkur.de/lokales/region-miesbach/miesbach-ort29062/landschaftsschutz-kreistag-schlaegt-gemeinsam-neuen-weg-ein-94552401.html')
 LSG = ('Landkreis Miesbach – Verordnung LSG „Spitzingsee und Umgebung“ (Entwurf, PDF)', 'https://www.landkreis-miesbach.de/media/custom/2823_6641_1.PDF?1763630337')
 b = []
 b.append(H2('bergwald', '🌲 Bergwald ist Schutzwald', 'Am Spitzing geht es im Wald weniger um Holz als um Schutz vor Lawinen, Steinschlag und Erosion.'))
@@ -183,7 +185,7 @@ b.append(GRID([
       [('Natura 2000', 'Er ist an 10 FFH-Gebieten und einem Vogelschutzgebiet mit rund 14.680 ha beteiligt – etwa 43 % seiner Fläche' + q4(*N2K)),
        ('Bergwaldprojekt', 'Freiwillige arbeiten seit 2006 im Forstbetrieb, bauen Steige und pflegen den Wald' + q4(*BWP))], icon='🌲'),
  CARD('lsg', 'Landschaftsschutzgebiet', '„Spitzingsee und Umgebung“',
-      'Der Landkreis Miesbach hat eine neue Verordnung für das rund 3.234 ha große Landschaftsschutzgebiet ausgelegt; prägend sind Spitzingsee, Rote Valepp und die umliegenden Berge mit zahlreichen Almen.' + q4(*LSG), [], icon='📜'),
+      'Der Landkreis Miesbach ordnet seine Landschaftsschutzgebiete neu. Im Entwurf von Ende 2025 umfasst dieses Gebiet rund 3.234 ha mit Spitzingsee, Roter Valepp und den Bergen und Almen ringsum.' + q4(*LSG) + ' Im Oktober 2026 hat der Kreistag entschieden, die Gebiete neu zuzuschneiden und in Zonen zu teilen.' + q4(*KTM), [], icon='📜'),
 ]))
 b.append(P('Welche Baumarten den Bergmischwald bilden, steht in der <a href="/content/botanik/index.html#bergwald">Pflanzenwelt</a>; welche Tiere darin leben, in der <a href="/content/fauna/index.html">Tierwelt</a>.'))
 
@@ -191,7 +193,8 @@ b.append(P('Welche Baumarten den Bergmischwald bilden, steht in der <a href="/co
 import wald_daten
 UBA80 = ('Umweltbundesamt – Umweltgeschichte: 1980, Waldsterben', 'https://www.umweltbundesamt.de/geschichte-umwelt/1980?parent=81789')
 LWFS = ('LWF aktuell – Stoffeinträge an den Waldklimastationen (Wachtveitl, PDF)', 'https://www.lwf.bayern.de/mam/cms04/boden-klima/dateien/a155_s4-7_wachtveitl.pdf')
-WZE = ('StMELF – Ergebnisse der Waldzustandserhebung 2025 (PDF)', 'https://www.stmelf.bayern.de/mam/cms01/wald/forstverwaltung/dateien/waldzustandsbericht_2025_nbf.pdf')
+WZE = ('StMELF – Waldzustandserhebung und Waldbericht 2026: Ergebnisse im Vergleich zum Vorjahr', 'https://www.stmelf.bayern.de/wald/waldschutz/waldbericht-und-kronenzustandserhebung-waldzustand-in/index.html')
+EPD = ('Sonntagsblatt (epd) – Waldbericht 2026: Jeder zweite Baum in Bayern deutlich geschädigt (09.12.2026)', 'https://www.sonntagsblatt.de/artikel/epd/waldbericht-naturschuetzer-fordern-mehr-foerster-bayern')
 WZW = ('waldwissen.net – Waldzustandserhebung 2025 in Bayern', 'https://www.waldwissen.net/de/technik-und-planung/waldinventur/waldzustandserhebung-2025')
 BKS = ('LWF kompakt – Buchdrucker-Schadgeschehen wandert gen Süden (PDF)', 'https://lwf.bayern.de/mam/cms04/wissenstransfer/dateien/a157_s28_kompakt-kiesel+fruehbrodt.pdf')
 BKD = ('Schwäbische Zeitung (dpa) – Mit Duft-Fallen den Borkenkäfer aufspüren', 'https://www.schwaebische.de/regional/bayern/mit-duft-fallen-den-borkenkaefer-aufspueren-4504736')
@@ -204,8 +207,8 @@ b.append(P('Die Tafel spricht von „neuartigen Waldschäden“, die seit Mitte 
 b.append(P('Damals stand die Luft im Mittelpunkt: Anfang der 1980er galten säurebildende Abgase, die als „saurer Regen“ niedergingen, als Hauptursache.' + q4(*UBA80)
            + ' Danach wurde gehandelt. Die Bayerische Landesanstalt für Wald und Forstwirtschaft (LWF) stellt heute fest, dass Luft und Regen deutlich sauberer sind als vor 35 Jahren, Stoffeinträge aber weiter eine Rolle spielen.' + q4(*LWFS)
            + ' Das Waldsterben von damals ist also nicht einfach „ausgefallen“ – Warnen und Handeln haben gewirkt.'))
-b.append(P('<b>Heute</b> stehen die anderen Punkte der Tafel vorne: Trockenheit, Hitze und Schädlinge. In Bayern zeigten 2025 38,8 % aller Waldbäume deutliche Schäden, der mittlere Nadel- und Blattverlust lag bei 26,2 %.' + q4(*WZE)
-           + ' Bei der Fichte ist der Anteil leicht gesunken.' + q4(*WZW) + ' Bei der Tanne – der wichtigsten Mischbaumart im Bergwald – ist er dagegen deutlich gestiegen.' + q4(*WZE)))
+b.append(P('<b>Heute</b> stehen die anderen Punkte der Tafel vorne: Trockenheit, Hitze und Schädlinge. 2026 ging es dem Wald in Bayern deutlich schlechter als im Jahr davor: Der mittlere Nadel- und Blattverlust stieg von 26,2 auf 29,3 %, bei den Laubbäumen von 23,2 auf 29,2 %.' + q4(*WZE)
+           + ' Jeder zweite Baum gilt als deutlich geschädigt, auch Fichte und Tanne haben mehr Nadeln verloren.' + q4(*EPD) + ' Das Schaubild zeigt die beiden Jahre davor: Von 2024 auf 2025 sank der Anteil deutlich geschädigter Fichten leicht, bei der Tanne, der wichtigsten Mischbaumart im Bergwald, stieg er stark.' + q4(*WZW)))
 b.append(wald_daten.KRONEN)
 b.append(P('Beim <b>Borkenkäfer</b> war 2023 ein Katastrophenjahr mit rund 6,3 Millionen Festmetern Schadholz in Bayern; 2025 waren es um die 1,9 Millionen.' + q4(*BKD)
            + ' Die LWF beobachtet aber, dass sich die Hauptschadgebiete nach Süden verlagern.' + q4(*BKS)))

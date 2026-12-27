@@ -8,7 +8,7 @@ q = Q('Stand: 1. Dezember 2026.')
 WIKI = ('Wikipedia – Bergwerk Hausham', 'https://de.wikipedia.org/wiki/Bergwerk_Hausham')
 GEO = ('Geologica Bavarica 73 – Die oberbayerische Pechkohle (Bayer. Geologisches Landesamt 1975, PDF)', 'https://www.stmwi.bayern.de/fileadmin/user_upload/stmwi/Energie/Bodensch%C3%A4tze/1975-Die_oberbayerische_Peckkohle_Geologica_Bavarica_Nr_73.pdf')
 BHW1884 = ('Heyrowski: Kohlenvorkommen und Kohlenbergbau in Oberbayern, Österr. Zeitschrift für Berg- und Hüttenwesen 1884 (PDF)', 'https://opac.geologie.ac.at/ais312/dokumente/BHW_1884_431.pdf')
-AG1919 = ('Handbuch der deutschen Aktiengesellschaften 1919, Oberkohle (Uni Mannheim, PDF)', 'https://digi.bib.uni-mannheim.de/~jkamlah/Handbuch_dt_AG/Auflage_15-24/1006345701_191900231/pdf/1006345701_1203.pdf')
+AG1919 = ('Handbuch der deutschen Aktiengesellschaften 1919, S. 1203, Oberkohle (Digitalisat der Uni Mannheim zurzeit nicht abrufbar)', '')
 AG1933 = ('Handbuch der deutschen Aktiengesellschaften 1933, Oberkohle (Uni Mannheim, PDF)', 'https://digi.bib.uni-mannheim.de/~jkamlah/Handbuch_dt_AG_old/Auflage_25-45/1006345701_193300382/pdf/1006345701_0399.pdf')
 AMMON = ('Ludwig von Ammon: Die oberbayerische Pechkohle (1909, PDF)', 'https://opac.geologie.ac.at/ais312/dokumente/Ammon_1909_Oberbayerische%20Pechkohle.pdf')
 

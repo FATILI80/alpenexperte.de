@@ -149,10 +149,10 @@ seite("uiaa-skala", 3, "UIAA-Skala und Normen: Von Welzenbach bis Fangstoß",
  ("UIAA – The scales of difficulty in climbing (PDF)", "https://www.theuiaa.org/documents/sport/THE-SCALES-OF-DIFFICULTY-IN-CLIMBING_p1b.pdf"),
  ("Grade (climbing) – Geschichte der Skalen", "https://en.wikipedia.org/wiki/Grade_(climbing)"),
  ("DAV – Der siebte Grad und by fair means", "https://www.alpenverein.de/artikel/der-siebte-grad-und-by-fair-means-1970er-bis-1980er-jahre_a7f886f0-ca83-4bd0-97e2-bf747a648299"),
- ("DAV Panorama 4/2021 – Wie funktioniert das? Bergseile (PDF)", "https://services.alpenverein.de/chameleon/public/acfb9707-6801-dea8-e3e2-1a26c6d994e1/Panorama-4-2021-Wie-funktioniert-das-Bergseile_32322.pdf"),
+ ("DAV Panorama 4/2021 – Wie funktioniert das? Bergseile", "https://www.alpenverein.de/artikel/bergseile_9e6e4e17-e227-4875-8b13-ceba229946a3"),
  ("Petzl – Worauf bezieht sich der Fangstoß eines Seils?", "https://www.petzl.com/DE/de/Sport/Worauf-bezieht-sich-der-Fangsto%C3%9F-eines-Seils-"),
  ("DAV – Klettersteigsets: Wie funktioniert das?", "https://www.alpenverein.de/artikel/klettersteigsets-wie-funktioniert-das_68908889-5acd-49e7-aeef-cf311455bff6"),
- ("DIN – EN 958:2017, ersetzt durch EN 958:2024", "https://6sku3uaup9f9.din.de/en/standard/din-en-958/261288707")],
+ ("DIN Media – DIN EN 958:2024-10 für Klettersteigsets, ersetzt die Fassung von 2017", "https://www.dinmedia.de/en/standard/din-en-958/380548267")],
 "Einfachseil nach EN 892", "Dynamisches Kletterseil für Halle und Klettergarten.", AMZ.format("Einfachseil+Kletterseil+EN+892"))
 
 # ---------------------------------------------------------------- 4

@@ -165,7 +165,7 @@ Bei 10 % Steigung und 90 kg Systemgewicht braucht allein das Heben etwa 90 × 9,
  ("SRAM – XG-1351 Kassette (460 % Bandbreite)", "https://www.sram.com/en/sram/models/cs-xg-1351-e1"),
  ("BikeRadar – SRAM Red XPLR AXS mit 13 Gängen", "https://www.bikeradar.com/news/sram-aims-to-set-the-gravel-standard-with-red-axs-xplr"),
  ("bike-components – Campagnolo Ekar 13-fach Kassette (Abstufungen)", "https://www.bike-components.de/en/Campagnolo/Ekar-13-speed-Cassette-p78104"),
- ("Campagnolo – Ekar GT 13-speed Kassette (bis 10–48)", "https://campagnolo.com/ww-it/pignoni-ekar-gt-13-speed/CCSEKAR1X13SGT.html")],
+ ("Campagnolo – Ekar GT, 13-fach-Kassetten bis 10–48", "https://www.campagnolo.com/de-de/ekar-gt-gruppe/")],
 "SRAM eTap AXS Akku & Kettenwachs", "Ersatzakku für lange Tage am Berg.", AMZ.format("SRAM+eTap+AXS+Akku"))
 
 # ---------------------------------------------------------------- 4

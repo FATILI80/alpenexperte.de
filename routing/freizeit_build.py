@@ -16,14 +16,14 @@ WARMBAD2 = ('Tegernseer Tal Tourismus – See- und Warmbad Rottach-Egern', 'http
 KREUTH = ('Tegernseer Tal Tourismus – Warmfreibad Kreuth, Öffnungszeiten', 'https://www.tegernsee.com/pois/warmfreibad-kreuth')
 KREUTH2 = ('Tegernseer Tal Tourismus – Warmfreibad Kreuth', 'https://tegernsee.com/en/a-warm-outdoor-pool-kreuth')
 WALL = ('Wallbergbahn (über Urban Sports Club)', 'https://urbansportsclub.com/de/venues/wallbergbahn-1')
-PARA = ('checkyeti – Tandemflug Wallberg & Brauneck', 'https://www.checkyeti.com/de/d/938/6746')
-PARA_TT = ('Tegernseer Tal Tourismus – Paragliding', 'https://www.tegernsee.com/en/text-paragliding')
+PARA = ('Tegernseer Tal Tourismus – Startplatz am Wallberg-Kircherl', 'https://www.tegernsee.com/pois/startplatz-fuer-drachen-und-gleitschirmflieger')
+PARA_TT = ('Tegernseer Tal Tourismus – Paragliding: Tandemflüge, Startplatz, Landeplatz', 'https://www.tegernsee.com/aktiv/sonstiges/paragliding')
 KLW = ('Tegernseer Tal Tourismus – Kletterwald Tegernsee', 'https://tegernsee.com/en/a-tegernsee-climbing-forest')
 BTP = ('muenchen.de – BergTierPark Blindham', 'https://www.muenchen.de/freizeit/ausflugsziele/bergtierpark-blindham')
 BTP2 = ('muenchen.de – BergTierPark Blindham: Tiere & Grillen', 'https://www.muenchen.de/freizeit/bergtierpark-blindham')
 BTP3 = ('in-muenchen.de – BergTierPark Blindham', 'https://www.in-muenchen.de/orte/bergtierpark-blindham.html')
 FISCH = ('Wikipedia – Fischbachau Priory', 'https://en.wikipedia.org/wiki/Fischbachau_Priory')
-GSOTT = ('Tegernseer Tal Tourismus – Museen am Tegernsee (PDF)', 'https://www.tegernsee.com/museen-am-tegernsee-3')
+GSOTT = ('Tegernseer Tal Tourismus – Museen', 'https://www.tegernsee.com/kultur-tradition/museen')
 GSOTT2 = ('Tegernseer Tal Tourismus – Museum im Gsotthaber Hof', 'https://www.tegernsee.com/en/a-museum-in-the-gsotthaber-hof')
 GSOTT3 = ('museen-in-bayern.de – Museum im Gsotthaber Hof', 'https://museen-in-bayern.de/en/museums/museum-details/museum-im-gsotthaber-hof')
 GOLF1 = ('ADAC Maps – Tegernseer Golf-Club Bad Wiessee', 'https://maps.adac.de/poi/tegernseer-golf-club-bad-wiessee-bad-wiessee')
@@ -89,7 +89,7 @@ b.append(KARTEN([
 b.append(H2('action', '🪂 Bergbahnen &amp; Action'))
 b.append(KARTEN([
     ('Gleitschirm-Tandemflug vom Wallberg', 'sonne', 'Talstation Wallbergbahn, Rottach-Egern',
-     'Der Wallberg gilt wegen seiner Thermik als Eldorado für Gleitschirm- und Drachenflieger' + q(*WALL) + '. Tandemflüge starten auf rund 1.600 m und landen in Rottach-Egern' + q(*PARA)
+     'Der Wallberg gilt wegen seiner Thermik als Eldorado für Gleitschirm- und Drachenflieger' + q(*WALL) + '. Gestartet wird oben am Wallberg-Kircherl, gelandet auf der Wiese nördlich der Talstation' + q(*PARA)
      + '; ob geflogen wird, entscheidet das Wetter am Tag. Anbieter listet die Tourist-Info' + q(*PARA_TT) + '.'),
     ('Kletterwald Tegernsee', 'beides', 'Oedberg, Angerlweber 3, Gmund',
      'Hochseilgarten mit sechs Parcours' + q(*KLW) + '. Kinder klettern ab 5 bzw. 8 Jahren mit erwachsener Begleitung, die genauen Altersregeln stehen beim Betreiber' + q(*KLW)

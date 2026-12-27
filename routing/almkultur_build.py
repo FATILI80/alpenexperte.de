@@ -4,7 +4,8 @@ import sys; sys.path.insert(0, 'routing')
 from kern import Q, CARD, seite, H2, P, BOX, GRID, FIG
 
 q = Q('Stand: 28. November 2026. Termine von Brauchtumsfesten können sich ändern – vor dem Besuch beim Veranstalter oder der Gemeinde nachfragen.')
-KRE = ('Tegernseer Tal Tourismus – Leonhardi Kreuth', 'https://www.tegernsee.com/en/leonhardi-kreuth')
+KRE = ('Tegernseer Tal Tourismus – Leonhardifahrt Kreuth', 'https://www.tegernsee.com/veranstaltungen/leonhardifahrt-kreuth')
+IKE = ('Bayerisches Landesverzeichnis des immateriellen Kulturerbes – Kreuther Leonhardifahrt', 'https://www.ike.bayern.de/verzeichnis/000822/index.html')
 DAVK = ('DAV – Bergsteigerdorf Kreuth: Im Herzen des Mangfallgebirges', 'https://alpenverein.de/artikel/im-herzen-des-mangfallgebirges_dab3578e-4673-4baf-874f-76b76c9aa6c5')
 AZ = ('Abendzeitung (dpa) – Leonhardi-Wallfahrt Benediktbeuern', 'https://www.abendzeitung-muenchen.de/bayern/mehrere-tausend-bei-leonhardi-wallfahrt-in-benediktbeuern-art-645184')
 LIT = ('Literaturportal Bayern – Schillerndes Kreuth (PDF)', 'https://www.literaturportal-bayern.de/images/lpbplaces/2021/TELITO_Schillerndes_Kreuth.pdf')
@@ -28,9 +29,9 @@ b = []
 b.append(H2('jahreslauf', '📅 Bräuche im Jahreslauf', 'Was rund um Schliersee und Tegernsee wirklich gefeiert wird – nicht das Allgäuer Viehscheid-Klischee.'))
 b.append(GRID([
  CARD('leonhardi-kreuth', 'Leonhardifahrt Kreuth', '6. November · Tegernseer Tal',
-      'Die älteste belegte Leonhardifahrt Bayerns: In Kreuth ist sie seit 1442 nachgewiesen und findet jedes Jahr am 6. November statt, dem Festtag des heiligen Leonhard, des Schutzpatrons der Pferde.' + q(*KRE) + q(*AZ),
-      [('Ablauf', 'Nach dem Gottesdienst wird die Kirche St. Leonhard dreimal umfahren' + q(*LIT)),
-       ('Geschichte', 'Nach dem Krieg fand 1946 die erste Leonhardifahrt wieder statt; der vorletzte Tegernseer Abt Benedikt Schwarz starb am Leonharditag 1787 in Kreuth' + q(*KRE)),
+      'Sie gilt als die älteste Leonhardifahrt Bayerns. Eine Urkunde aus dem 15. Jahrhundert deutet auf eine Wallfahrt zu Pferd hin' + q(*KRE) + ', oft wird 1442 genannt' + q(*AZ) + '; das Bayerische Landesverzeichnis des immateriellen Kulturerbes führt sie als seit 1599 belegt' + q(*IKE) + '. Gefeiert wird jedes Jahr am 6. November, dem Festtag des heiligen Leonhard, des Schutzpatrons der Pferde.',
+      [('Ablauf', 'Nach dem Gottesdienst fahren die Gespanne dreimal durch den Ort und bekommen an der Kirche St. Leonhard jedes Mal den Segen' + q(*KRE)),
+       ('Geschichte', 'Anfangs ritten die Teilnehmer, seit dem frühen 20. Jahrhundert fahren geschmückte Truhenwagen mit; gelenkt wird vom Sattel aus, nicht vom Wagen. Seit 2024 im Landesverzeichnis' + q(*IKE)),
        ('Ort', 'Kreuth ist DAV-Bergsteigerdorf; Lederhose, Dirndl und Joppe gehören zum Ortsbild' + q(*DAVK))], icon='🐎'),
  CARD('leonhardi-fischhausen', 'Leonhardifahrt nach Fischhausen', 'Schliersee · St. Leonhard',
       'Auch am Schliersee gibt es eine Leonhardifahrt: Sie führt von Schliersee zur Wallfahrtskirche St. Leonhard in Fischhausen am Südufer.' + q(*LECH),

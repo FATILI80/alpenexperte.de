@@ -369,7 +369,7 @@ KYBA2 = ('Natural History Museum London: Zusammenfassung der Globe-at-Night-Stud
 WUAW = ('Wiener Umweltanwaltschaft, M. Pendl (2010): Licht und Insekten (PDF)', 'https://www.wua-wien.at/images/stories/naturschutz_stadtoekologie/pendl.pdf')
 GLUEH = ('Öko-Test: Studie der University of Sussex im Journal of Experimental Biology zu Glühwürmchen und Kunstlicht', 'https://www.oekotest.de/freizeit-technik/Lichtverschmutzung-Hellere-Naechte-schwindendes-Gluehwuermchenleuchten-_13885_1.html')
 PDN22 = ('Initiative „22 Uhr – Licht aus“ (Paten der Nacht)', 'https://www.22uhr.net/')
-EARTHN = ('Earth Night – Infoblatt der Paten der Nacht (PDF, über Stadt Wörgl)', 'https://www.woergl.at/de/content/download/138756/1558473/file/earth-night-2023-info.pdf')
+EARTHN = ('Paten der Nacht – Earth Night', 'https://www.earth-night.info/')
 b.append(H2('dunkel', '🌌 Wie dunkel ist es hier wirklich?', 'Ehrlich gesagt: dunkel genug für die Milchstraße – aber kein Sternenpark.'))
 b.append(P('Über München liegt eine massive Lichtglocke; selbst vom Peißenberg aus sieht man sie deutlich, und auch Richtung Alpen ist dort viel künstliches Licht zu erkennen.' + q(*AZL)
            + ' Für den Spitzingsee heißt das: Der Blick nach Süden über die Berge ist der dunkelste, nach Norden Richtung Schliersee, Miesbach und München hellt der Horizont auf. Eine offizielle Messung der Himmelshelligkeit für den Spitzingsee ist nicht bekannt.'))
