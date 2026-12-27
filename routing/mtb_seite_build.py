@@ -83,7 +83,7 @@ GRID = 'style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1
 sek = ""
 for gid, titel, img, alt, text in [
     ("kurz", "🟢 Kurz &amp; knackig (unter 700 Hm)", "huetten-hero.jpg", "Almweg in den Bergen", "Feierabendrunden rund um Spitzing, Valepp und Schliersee."),
-    ("alm", "🟡 Almtouren (700–1.600 Hm)", "MTB%20Touren.jpg", "Mountainbikes vor Bergkulisse", "Halbtages- und Tagestouren zu Almen und Hütten zwischen Tegernsee, Kreuth und Tirol."),
+    ("alm", "🟡 Almtouren (700–1.600 Hm)", "raineralm-mtb-cc.jpg", "Mountainbiker an der Raineralm", "Halbtages- und Tagestouren zu Almen und Hütten zwischen Tegernsee, Kreuth und Tirol."),
     ("epic", "🔴 Epic &amp; Grenztouren (über 1.600 Hm)", "forsthaus-valepp.jpg", "Forsthaus Valepp", "Lange Tage über Valepp, Kreuth und die Tiroler Grenze."),
 ]:
     karten = "".join(karte(k) for k in gruppen[gid])
@@ -124,7 +124,7 @@ REGELN = '''<div id="sts-info"></div>
 <strong>⚠️ Landkreis Miesbach:</strong> Ab 1. April 2027 könnte Radfahren auf Wegen unter 1,5 m Breite in den Landschaftsschutzgebieten verboten sein – je nachdem, ob der Kreistag eine Zonierung beschließt. <a href="/content/gravel/rechtslage-bayern-tirol.html#miesbach">Details und Quellen</a>.<br>
 <strong>Hinweis zu den Werten:</strong> Länge und Höhenmeter sind BRouter-Berechnungen über OpenStreetMap-Wege (Profil mtb). Die Ziele stammen aus den angegebenen Tourenbeschreibungen; die genaue Linie kann von der beschriebenen Route abweichen. Eine Schwierigkeitsbewertung (STS) steht hier erst, wenn sie belegt ist.</div>'''
 
-intro = f'''<section style="margin:20px 0;">{bild("MTB%20Touren.jpg", "Zwei Mountainbikes vor einer Bergkulisse")}
+intro = f'''<section style="margin:20px 0;">{bild("raineralm-mtb-cc.jpg", "Mountainbiker an der Raineralm")}
 <h1 style="color:#14532d;margin:6px 0;">🚵 MTB-Touren ab der Oberen Firstalm</h1>
 <p style="color:#334155;font-size:1.05rem;">{n} Touren, alle mit Start und Ziel an der Oberen Firstalm (1.375 m) über dem Spitzingsattel. Jede Tour ist mit BRouter berechnet und hat eine Karte. Die Ziele stammen aus veröffentlichten MTB-Tourenbeschreibungen, die bei jeder Tour genannt sind.</p></section>'''
 

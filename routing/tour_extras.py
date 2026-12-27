@@ -137,6 +137,7 @@ def abschnitte(msgs, art='gravel'):
             + '<p style="font-size:.85rem;color:#4b5563;">Zusammengefasst aus den OpenStreetMap-Angaben entlang der Strecke; kurze Wechsel unter rund 300 m sind dem vorherigen Abschnitt zugeschlagen.</p>')
 
 
+ANZEIGE_KM = {}  # rid -> Länge wie auf der Tourenkarte; leer = aus den Metern gerundet
 def aehnliche(rid, alle, basis, n=3):
     """alle: [(rid, name, laenge_m, hm, url)]"""
     cur = next((x for x in alle if x[0] == rid), None)
@@ -144,5 +145,5 @@ def aehnliche(rid, alle, basis, n=3):
     rest = sorted((x for x in alle if x[0] != rid), key=lambda x: abs(x[2] - cur[2]) / 1000 + abs(x[3] - cur[3]) / 100)[:n]
     if not rest: return ''
     return (H2('aehnlich', '➡️ Ähnliche Touren')
-            + '<ul style="line-height:1.8;">' + ''.join(f'<li><a href="{u}">{nm}</a> – {_km(l)} km, {_t(h)} Hm</li>' for _, nm, l, h, u in rest)
+            + '<ul style="line-height:1.8;">' + ''.join(f'<li><a href="{u}">{nm}</a> – {ANZEIGE_KM.get(r) or _km(l)} km, {_t(h)} Hm</li>' for r, nm, l, h, u in rest)
             + f'</ul><p><a href="{basis}">Alle Touren im Überblick →</a></p>')

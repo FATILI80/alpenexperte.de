@@ -60,7 +60,7 @@ BLOCK = f'''<!--WANDERN-WERKZEUGE-START-->
 <div id="gz-ergebnis" style="margin-top:10px;border-radius:12px;padding:12px 14px;background:#fff;border:2px solid #14532d;color:#1f2933;line-height:1.6;">…</div>
 <p style="font-size:.78rem;color:#4b5563;margin:8px 0 0;">Formel nach DIN 33466, die auch der Deutsche Alpenverein für Gehzeiten nutzt (<a href="https://www.alpenverein.de/artikel/tourenplanung-so-planst-du-deine-bergwanderung_33b4c02b-bb81-492e-be09-8213b2d00649" target="_blank" rel="noopener">DAV: Tourenplanung</a>). Das Ergebnis ist reine Gehzeit ohne Pausen; Gelände, Schnee, Gruppe und Kondition ändern sie deutlich. Sonnenuntergang berechnet für die Obere Firstalm (astronomy-engine).</p>
 </section>
-<script src="/js/wandern-touren-daten.js?v={len(touren)}" defer></script>
+<script src="/js/wandern-touren-daten.js?v=37" defer></script>
 <script src="/js/vendor/astronomy-2.1.19.min.js" defer></script>
 <script src="/js/wandern-werkzeuge.js?v=20261225" defer></script>
 <!--WANDERN-WERKZEUGE-ENDE-->'''

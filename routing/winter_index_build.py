@@ -39,7 +39,7 @@ ski=[card('rotwand-ausblick-im-winter.jpg','Rotwand im Winter','1.884 m · ca. 8
           'Die kurze Tour über Untere und Obere Firstalm – ab der Oberen Firstalm nur rund 255 Hm.','/content/winter/skitouren/brecherspitz.html'),
      card('winter-1.jpeg','Winterwald','1.669 m · 560–810 Hm · mittel bis steil','Bodenschneid',
           'Klassisch von Neuhaus übers Bodenschneidhaus oder steil über Firstalm und Bital.','/content/winter/skitouren/bodenschneid.html')]
-schuh=[card('rotwand-ausblick-im-winter.jpg','Schneeschuhwanderer','ca. 3 km · 20–30 Hm · 1 h · leicht','Spitzingsee-Runde',
+schuh=[card('rotwand-ausblick-im-winter.jpg','Schneeschuhwanderer','rund 3 km · fast eben · 1 h · leicht','Spitzingsee-Runde',
             'Flach um den See, gut mit Kindern – Schneeschuhe nur nach viel Neuschnee nötig.','/content/winter/schneeschuh/spitzingsee-runde.html'),
        card('rodelpiste.jpg','Weg zur Oberen Firstalm','ca. 250 Hm · 45 min · leicht','Obere Firstalm',
             'Vom Spitzingsattel auf dem Trautweinweg – Verlängerung zum Brecherspitz-Westgipfel möglich.','/content/winter/schneeschuh/firstalm.html'),
@@ -149,17 +149,17 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  '<div id="p-liste" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:6px;"></div>'
  '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Deine Haken merkt sich nur dein Browser auf diesem Gerät.</p></div>'
  # Hütten
- f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#1e3a8a;">🏠 Welche Hütte hat heute offen?</h3>'
+ f'<div style="{KASTEN}margin-top:14px;"><h3 id="huetten-heute" style="margin:0 0 10px;color:#1e3a8a;scroll-margin-top:140px;">🏠 Welche Hütte hat heute offen?</h3>'
  f'<div style="display:flex;flex-wrap:wrap;gap:10px;"><input type="date" id="h-datum" style="{FELD}width:auto;"><select id="h-bereich" style="{FELD}width:auto;"></select></div>'
  '<p id="h-stand" style="font-weight:700;color:#14532d;margin:10px 0 6px;"></p>'
  '<div id="h-liste" style="display:grid;gap:6px;max-height:460px;overflow-y:auto;padding-right:4px;"></div>'
- '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Alle Hütten aus dem <a href="/huetten.html">Hüttenführer</a>, die auch im Winter offen haben. Grundlage sind die dort genannten Ruhetage – Feiertage, Betriebsurlaub und Wetter kann der Rechner nicht kennen. Vorher anrufen.</p></div>'
+ '<p style="font-size:.78rem;color:#64748b;margin:8px 0 0;">Alle Hütten aus dem <a href="/huetten.html">Hüttenführer</a>, die auch im Winter offen haben. Berücksichtigt sind die dort genannten Ruhetage und der gemeldete Betriebsurlaub. Wetter und kurzfristige Änderungen kennt der Rechner nicht, also vorher anrufen.</p></div>'
  # Rodelwetter
  f'<div style="{KASTEN}margin-top:14px;"><h3 style="margin:0 0 10px;color:#1e3a8a;">🌙 Rodelwetter heute Abend an der Firstalm</h3>'
  '<div id="rodelwetter" style="line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div></div>'
  '<p style="font-size:.85rem;margin:8px 0 0;">Mehr zur Bahn: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · Wildtiere: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete und offizielle Karten</a></p></div>'
  '<script>window.WINTER_HUETTEN='+_HD+';</script>'
- '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261226w" defer></script>'
+ '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261227a" defer></script>'
  '</section>')
 
 import ast as _ast

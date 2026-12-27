@@ -16,7 +16,9 @@ def TAB(kopf, zeilen):
 # ---------- Mit Kindern ----------
 q = Q('Stand: 26. Dezember 2026.')
 HR_SP = ('hoehenrausch.de – Rund um den Spitzingsee', 'https://www.hoehenrausch.de/wandern/kinder/spitzingsee/')
-BW = ('bergwelten – Spitzingsee & Albert-Link-Hütte', 'https://www.bergwelten.com/t/w/6241')
+EIG = ('Eigene Messung vom 27.12.2026 mit BRouter, Karten von OpenStreetMap', 'https://www.openstreetmap.org/copyright')
+ALH = ('Alpenverein München & Oberland – Albert-Link-Hütte', 'https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/albert-link-huette')
+KLH = ('Alpenregion Tegernsee Schliersee – Berggasthof Klausenhütte', 'https://www.tegernsee-schliersee.de/a-berggasthof-klausenhuette')
 SV_SP = ('Servus Schliersee – Spitzingsee-Rundweg', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/')
 MT = ('muenchen.travel – Schliersee', 'https://www.muenchen.travel/pois/berge-seen/schliersee')
 GS = ('Markt Schliersee – Spielplätze, Erlebnispfad, Schliersbergalm', 'https://www.schliersee.de/sommer/schliersee-erleben/erlebenswert/')
@@ -32,8 +34,8 @@ b.append(BOX('Mit kleinen Kindern sind der <b>Spitzingsee-Rundweg</b> (rund 3 km
              'Für ein Ausflugsziel mit Spielplatz, Rodelbahn und Bergbahn ist die <b>Schliersbergalm</b> kaum zu schlagen.'))
 b.append(H2('kinderwagen', '👶 Mit dem Kinderwagen'))
 b.append(TAB(['Weg', 'Länge / Höhe', 'Gut zu wissen'], [
-    ('<b>Spitzingsee-Rundweg</b>', 'knapp 3 km, 28 Hm' + q(*HR_SP), 'kinderwagentauglich, Einkehr z. B. in der Lyraalm oder der Wurzhütte' + q(*HR_SP) + '; im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt' + q(*SV_SP)),
-    ('<b>Spitzingsee &amp; Albert-Link-Hütte</b>', '4 km, 60 Hm' + q(*BW), 'auch mit dem Kinderwagen machbar; wer die holprige Stelle am Seeanfang meiden will, geht nur bis zur Klausenalm' + q(*BW)),
+    ('<b>Spitzingsee-Rundweg</b>', 'rund 3 km, fast eben' + q(*EIG), 'kinderwagentauglich, Einkehr z. B. in der Lyraalm oder der Wurzhütte' + q(*HR_SP) + '; im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt' + q(*SV_SP)),
+    ('<b>Spitzingsee &amp; Albert-Link-Hütte</b>', 'rund 5 km, 60 Hm' + q(*EIG), 'erst der Uferweg, dann auf Asphalt weiter zur Hütte mit großem Spielplatz' + q(*ALH) + '. Am Südufer liegt die Klausenhütte, im Winter am Wochenende und in den bayerischen Ferien ab 11:30 Uhr offen' + q(*KLH)),
     ('<b>Schliersee-Rundweg mit Baumerlebnispfad</b>', 'rund 7,3 km, ca. 2 Std.' + q(*MT), 'hoher Asphaltanteil, ganzjährig gut begehbar' + q(*MT) + '; dazu ein Erlebnispfad' + q(*GS)),
     ('<b>Bahnhof Schliersee → Schliersbergalm</b>', 'ca. 3 km, 277 Hm' + q(*HR_SB), 'breiter Weg, erst Teer, dann Schotter – gut mit dem Kinderwagen befahrbar' + q(*HR_SB)),
 ]))

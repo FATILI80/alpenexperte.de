@@ -55,7 +55,7 @@ ZIELE = {'content/wandern/index.html': GEWITTER.replace('?v=1', '?v=3'), 'conten
 
 
 def tourblock(art, rid):
-    daten = '/js/gravel-touren-daten.js?v=70' if art == 'gravel' else '/js/wandern-touren-daten.js?v=36'
+    daten = '/js/gravel-touren-daten.js?v=70' if art == 'gravel' else '/js/wandern-touren-daten.js?v=37'
     titel = '⏱️ Fahrzeit für diese Tour' if art == 'gravel' else '⏱️ Gehzeit für diese Tour'
     return (f'<section id="tour-rechner" data-art="{art}" data-id="{rid}" style="{BOX}"><h2 style="color:#14532d;margin:0 0 6px;font-size:1.2rem;">{titel}</h2>'
             f'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;">'

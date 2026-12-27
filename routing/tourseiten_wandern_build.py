@@ -124,6 +124,8 @@ for mk in soup.select('.mini-karte[data-route]'):
 
 BLAU = lambda t: f'<span style="display:inline-block;background:#f1f5f9;border:1px solid #e2e8f0;border-radius:8px;padding:8px 10px;font-size:.92rem;"><b>{t[0]}</b><br>{t[1]}</span>'
 ALLE = [(_r, E(_c.find(['h3','h4']).get_text(' ', strip=True)), int(_g['properties']['track-length']), int(_g['properties']['filtered ascend']), f'/{ORDNER}/{_r.lower()}.html') for _r, _c, _gp, _g in touren]
+# Länge so anzeigen, wie sie auf der Tourenkarte steht (sonst weicht die Liste durch doppeltes Runden um 0,1 km ab)
+TX.ANZEIGE_KM = {_r: _m[1] for _r, _c, _gp, _g in touren if (_m := re.search(r'(\d+(?:,\d)?) km', _c.get_text(' ')))}
 ergebnis = []
 for idx, (rid, card, gp, g) in enumerate(touren):
     pr = g['properties']; coords = g['geometry']['coordinates']

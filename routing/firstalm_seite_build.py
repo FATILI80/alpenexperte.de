@@ -3,10 +3,9 @@
 import sys, os, re, html
 sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL, TAB, FIG
-q = Q('Stand: 25. Dezember 2026. Verbindlich sind die Angaben auf firstalm.de.')
+q = Q('Stand: 27. Dezember 2026. Verbindlich sind die Angaben auf firstalm.de.')
 FA = ('Obere Firstalm – Speisen & Getränke, Öffnungszeiten', 'https://firstalm.de/speisen-getraenke')
 FA = ('Obere Firstalm – Wegbeschreibung', 'https://firstalm.de/wegbeschreibung')
-BW = ('bergwelten.com – Obere Firstalm: Gehzeiten und Höhenmeter', 'https://www.bergwelten.com/h/obere-firstalm')
 def dav(auf, ab, km):
     v, h = auf / 300 + ab / 500, km / 4; t = max(v, h) + min(v, h) / 2; m = round(t * 12) * 5; return f'{m // 60}:{m % 60:02d} Std.'
 def tour(n):
@@ -15,17 +14,18 @@ def tour(n):
 def hinauf(n):  # Streckentour ab der Alm, umgekehrt gegangen
     km, hm, _ = tour(n); a, b = re.search(r'↑ ([\d.]+) / ↓ ([\d.]+)', hm).groups(); return km, b, dav(float(b), float(a), float(km.replace(',', '.')))
 L = lambda n, t: f'<a href="/content/wandern/touren/{n}.html">{t}</a>'
+kT, hT = '3,8', 281; zT = dav(281, 2, 3.76)  # Taubensteinbahn – Untere Firstalm – Obere Firstalm, BRouter (hiking-mountain) 27.12.2026: 3,76 km, 281 Hm
 k33, h33, z33 = hinauf('w33'); k29, h29, z29 = hinauf('w29'); k35, h35, z35 = hinauf('w35')
 b = [FIG('obere-firstalm-terrasse.webp', 'Terrasse der Oberen Firstalm', 'Die Obere Firstalm auf 1.375 Metern.'),
      BOX('<b>Der kürzeste Weg:</b> vom Spitzingsattel in rund 45 Minuten hinauf, 2,4 km und 246 Höhenmeter.' + q(*FA) + ' Der Fahrweg ist für Autos gesperrt. Im Winter ist er zugleich die <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>: Bitte am Rand gehen.', '#e8f5e9', '#2e7d32'),
      H2('wege', '🥾 Fünf Wege zur Oberen Firstalm'),
      TAB(['Start', 'Dauer hinauf', 'Höhenmeter', 'Gut zu wissen'], [
          ['<b>Spitzingsattel</b>', 'rund 45 Min.', '246', 'Am einfachsten, auch mit Kindern. <a href="/anreise.html">Bus 362 und Parkplatz</a> direkt am Sattel. Geht auch im Winter.'],
-         ['<b>Spitzingsee, Taubensteinbahn</b>', 'rund 1:30 Std.', '291', 'Am See entlang und über die Untere Firstalm.' + q(*BW)],
+         ['<b>Spitzingsee, Taubensteinbahn</b>', 'rund ' + zT, str(hT), f'{kT} km am See entlang und über die Untere Firstalm.'],
          ['<b>Josefsthaler Wasserfälle</b>', 'rund ' + z33, h33, f'{k33} km über den Spitzingsattel. ' + L('w33', 'Karte und Höhenprofil')],
          ['<b>Bahnhof Neuhaus</b>', 'rund ' + z29, h29, f'{k29} km über das Bodenschneidhaus. ' + L('w29', 'Karte und Höhenprofil')],
          ['<b>Rottach-Egern</b>', 'rund ' + z35, h35, f'{k35} km über die Freudenreichalm. Nur im Sommer. ' + L('w35', 'Karte und Höhenprofil')]]),
-     P('<small>Die letzten drei Zeiten sind selbst gerechnet, nach der Formel des Alpenvereins und ohne Pausen. Karte und Höhenprofil zeigen die Touren in der Gegenrichtung, also von der Alm hinunter.</small>'),
+     P('<small>Alle Zeiten außer der vom Spitzingsattel sind selbst gerechnet, nach der Formel des Alpenvereins und ohne Pausen. Strecken und Höhenmeter: BRouter auf Karten von OpenStreetMap. Karte und Höhenprofil zeigen die letzten drei Wege in der Gegenrichtung, also von der Alm hinunter.</small>'),
      H2('zeiten', '🕒 Öffnungszeiten'),
      UL(['Täglich 8 bis 22 Uhr geöffnet, Küche bis 21 Uhr' + q(*FA), 'Frühstück 8 bis 10 Uhr', 'Tisch reservieren: <a href="tel:+4980267302">08026 7302</a> oder auf <a href="https://firstalm.de/tischreservierung" target="_blank" rel="noopener">firstalm.de</a>', 'Bis wann abends gerodelt wird und ob die Bahn heute offen ist: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>']),
      H2('speisekarte', '🍽️ Speisekarte'),

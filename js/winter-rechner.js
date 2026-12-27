@@ -125,17 +125,19 @@
     var box = $('h-liste'), D = window.WINTER_HUETTEN; if (!box || !D) return;
     var d = $('h-datum').value ? new Date($('h-datum').value + 'T12:00:00') : new Date();
     var wt = d.getDay(), TAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][wt];
+    var tag = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    function drin(liste) { return (liste || []).some(function (z) { return tag >= z[0] && tag <= z[1]; }); }
     var filter = $('h-bereich').value, gruen = 0;
     var html = D.filter(function (h) { return !filter || h.bereich === filter; }).map(function (h) {
       var st, f;
-      var zu = h.zu && (function () { var a = new Date(h.zu[0], h.zu[1] - 1, h.zu[2]), b = new Date(h.zu[0], h.zu[3] - 1, h.zu[4], 23); return d >= a && d <= b; })();
-      if (zu) { st = '🔴 zu (Hüttenruhe)'; f = '#fee2e2'; }
-      else if (h.ruhe.indexOf(wt) >= 0) { st = '🔴 ' + TAG + ' Ruhetag'; f = '#fee2e2'; }
-      else if (h.ruhe.length || /täglich|kein Ruhetag/.test(h.text)) { st = '🟢 kein Ruhetag'; f = '#dcfce7'; gruen++; }
+      var text = h.text.replace(/<span data-bis="([\d-]+)">(.*?)<\/span>/g, function (x, bis, satz) { return tag <= bis ? satz : ''; });
+      if (drin(h.zu)) { st = '🔴 geschlossen'; f = '#fee2e2'; }
+      else if (h.ruhe.indexOf(wt) >= 0 && !drin(h.auf)) { st = '🔴 ' + TAG + ' Ruhetag'; f = '#fee2e2'; }
+      else if (!h.unsicher && (h.ruhe.length || /täglich|kein Ruhetag/.test(text))) { st = '🟢 kein Ruhetag'; f = '#dcfce7'; gruen++; }
       else { st = '⚪ Zeiten vorher prüfen'; f = '#f1f5f9'; }
       return '<div style="background:' + f + ';border-radius:10px;padding:10px 12px;"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">' +
         '<a href="/huetten.html#' + h.id + '" style="font-weight:700;color:#14532d;">' + h.name + '</a><span style="font-size:.85rem;font-weight:700;">' + st + '</span></div>' +
-        '<div style="font-size:.82rem;color:#475569;margin-top:3px;">' + h.text + '</div></div>';
+        '<div style="font-size:.82rem;color:#475569;margin-top:3px;">' + text + '</div></div>';
     }).join('');
     box.innerHTML = html;
     $('h-stand').textContent = TAG + ', ' + d.toLocaleDateString('de-DE') + ': ' + gruen + ' Hütten ohne Ruhetag laut Hüttenführer.';

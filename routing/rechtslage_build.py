@@ -63,9 +63,8 @@ b.append(UL([
     'Die 11 Tirol-Touren sind für die Saison April bis Oktober gedacht.',
     'Forststraßen sind Arbeitsflächen: Holz auf der Fahrbahn, Forstfahrzeuge und Weidevieh sind normal – auf Sicht fahren.' + BML,
 ]))
-A342 = q('Alpbachtal Tourismus: MTB-Route 342 Erzherzog-Johann-Tour (Anschluss an Route 325 Richtung Ackernalm/Valepp)', 'https://www.alpbachtal.at/en/search-and-book/tours/Erzherzog-Johann-route-342_tour_10446')
-BW = q('Bergwelten: Erzherzog-Johann-Klause – als MTB-Route 342 ausgeschildert', 'https://www.bergwelten.com/t/m/10843')
-b.append(BOX(f'<strong>Beispiel GG-AT-01 (Firstalm – Innsbruck):</strong> Auf Tiroler Seite liegt der Abschnitt Valepp – Erzherzog-Johann-Klause im offiziellen Netz: Die MTB-Route 325 führt rund ums Sonnwendjoch Richtung Ackernalm und Valepp, die Route 342 „Erzherzog-Johann-Tour“ zur Klause und weiter Richtung Brandenberg.{A342}{BW} Sperrungen wegen Holzarbeiten gehen trotzdem vor. <a href="/gravel.html#sec-tirol">Zu den Grenzgänger-Touren →</a>'))
+A342 = q('Alpbachtal Tourismus: MTB-Route 342 Erzherzog-Johann-Tour (Anschluss an Route 325 Richtung Ackernalm/Valepp)', 'https://www.alpbachtal.at/de/suchen-buchen/touren/Erzherzog-Johann-Tour-342_tour_10446')
+b.append(BOX(f'<strong>Beispiel GG-AT-01 (Firstalm – Innsbruck):</strong> Auf Tiroler Seite liegt der Abschnitt Valepp – Erzherzog-Johann-Klause im offiziellen Netz: Die MTB-Route 325 führt rund ums Sonnwendjoch Richtung Ackernalm und Valepp, die Route 342 „Erzherzog-Johann-Tour“ zur Klause, mit Abzweig auf die Route 344 zum Kaiserhaus und zur Gufferthütte.{A342} Sperrungen wegen Holzarbeiten gehen trotzdem vor. <a href="/gravel.html#sec-tirol">Zu den Grenzgänger-Touren →</a>'))
 
 b.append(H2('checkliste', '✅ Checkliste vor der Grenzgänger-Tour', 'Eigene Empfehlung, kein Gesetzestext.'))
 b.append(UL([

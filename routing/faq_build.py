@@ -20,7 +20,7 @@ FRAGEN = [
   'Rechne mit kühlem Wasser: Der Spitzingsee liegt rund 300 m höher als der Schliersee und ist immer kälter.' + Q('Markt Schliersee', 'https://www.schliersee.de/sommer/schliersee-erleben/unsere-seen/') +
   ' Teile der Wasser- und Uferflächen sind Schutzzonen und mit gelben Bojen markiert – dort bitte nicht hinein.' + Q('Landratsamt Miesbach', 'https://www.landkreis-miesbach.de/media/custom/221_590_1.PDF')),
  ('rundweg', 'Wie lang ist der Rundweg um den Spitzingsee – und geht er mit Kinderwagen?',
-  'Die Runde ist knapp 3 km lang, ohne nennenswerte Steigungen und kinderwagentauglich.' + Q('hoehenrausch.de', 'https://www.hoehenrausch.de/wandern/kinder/spitzingsee/') +
+  'Die Runde ist rund 3 km lang (auf Karten von OpenStreetMap gemessen: 3,1 km), fast eben und kinderwagentauglich.' + Q('hoehenrausch.de', 'https://www.hoehenrausch.de/wandern/kinder/spitzingsee/') +
   ' Plane knapp eine Stunde ein.' + Q('servus-schliersee.de', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/') +
   ' Im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt.' + Q('servus-schliersee.de', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/') +
   ' Mehr dazu: <a href="/content/winter/schneeschuh/spitzingsee-runde.html">Spitzingsee-Runde im Winter</a>.'),
