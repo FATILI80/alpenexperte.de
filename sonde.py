@@ -4,31 +4,41 @@ S=requests.Session(); S.headers.update({'User-Agent':'Mozilla/5.0 (X11; Linux x8
 def text(h):
     h=re.sub(r'(?s)<!--.*?-->',' ',h); h=re.sub(r'(?s)<(script|style|noscript|svg).*?</\1>',' ',h); h=re.sub(r'(?i)<(br|/p|/li|/h\d|/tr|/div|/td|/dt|/dd)[^>]*>','\n',h)
     t=html.unescape(re.sub(r'<[^>]+>',' ',h)); t=re.sub(r'[ \t\xa0]+',' ',t); return re.sub(r'\n\s*\n+','\n',t)
-def hol(u):
+def hol(u,n=None):
     try: r=S.get(u,timeout=35)
     except Exception as e: print('LIVE !!',u,type(e).__name__); return ''
-    n=re.sub(r'[^a-z0-9]+','_',u.split('//')[1].lower())[:95]
-    if 'pdf' in r.headers.get('content-type',''): open('daten/'+n+'.pdf','wb').write(r.content); print('LIVE pdf',r.status_code,u); return ''
+    n=n or re.sub(r'[^a-z0-9]+','_',u.split('//')[1].lower())[:95]
+    if 'pdf' in r.headers.get('content-type',''): open('daten/'+n+'.pdf','wb').write(r.content); print('LIVE pdf',r.status_code,len(r.content),u); return ''
     r.encoding=r.encoding if r.encoding and r.encoding.lower()!='iso-8859-1' else r.apparent_encoding
     open('daten/'+n+'.txt','w').write(u+' | '+str(r.status_code)+' | '+r.url+'\n'+text(r.text)); print('LIVE',r.status_code,len(r.text),u); return r.text
-B='https://www.tegernsee-schliersee.de/'
-for x in 'a-berggasthof-klausenhuette a-almbad-huberspitz-1 a-freudenreich-alm a-obere-maxlraineralm a-obere-maxlraineralm-1 a-rotwandhaus a-schoenfeldhuette-1 a-dav-huette-taubensteinhaus-1 a-gindelalm-1 a-gindelalm-2 a-gindelalm-3 a-berggasthof-untere-firstalm a-alte-wurzhuette a-bodenschneidhaus a-schliersbergalm1 a-valepper'.split(): hol(B+x)
-for u in ('https://www.bayrischzell.de/a-berggasthof-walleralm','https://www.lenggrieserhuette.de/kontakt.html','https://www.lenggrieserhuette.de/uebernachten.html','https://www.lenggrieserhuette.de/impressum-agb.html','https://www.rotwandhaus.de/anfahrt-kontakt','https://www.rotwandhaus.de/kontakt','https://www.rotwandhaus.de/aufstieg','https://www.obere-maxlraineralm.com/','https://www.erfurterhuette.at/','https://www.tegernsee.com/pois/hirschberg-rodelbahn'): hol(u)
-for d,m in (('https://www.obere-maxlraineralm.com/','kontakt|uebernacht|impressum|anreise|aufstieg|oeffnung'),('https://www.lenggrieserhuette.de/','kontakt|impressum|uebernacht|lage|aufstieg|raeum'),('https://www.rotwandhaus.de/','kontakt|anfahrt|uebernacht|aufstieg'),('https://www.erfurterhuette.at/','oeffnung|öffnung|preise|kontakt'),('https://www.walleralm.de/','kontakt|anfahrt|oeffnung|winter|impressum'),('https://www.forsthausvalepp.de/','oeffn|öffn|kontakt'),('https://almbad.de/','huberspitz')):
-    h=hol(d); L=sorted({requests.compat.urljoin(d,html.unescape(x)).split('#')[0] for x in re.findall(r'href=["\']([^"\'#]+)["\']',h)}); dom=d.split('//')[1].split('/')[0].replace('www.','')
-    for x in [x for x in L if dom in x and re.search(m,x,re.I) and not re.search(r'\.(css|js|png|jpe?g|svg|ico|webp|woff2?|xml|json|pdf)(\?|$)',x)][:9]: hol(x)
-U={'User-Agent':'alpenexperte.de Datenpruefung/1.0 (+https://alpenexperte.de)'}
-def br(n,p):
-    for pr in ('hiking-mountain','trekking'):
-        for v in range(3):
+h=hol('https://www.neureuth.com/de/anreise'); 
+for x in sorted({requests.compat.urljoin('https://www.neureuth.com/de/anreise',a) for a in re.findall(r'href="([^"]+\.pdf)"',h)}): hol(x)
+for u in ('https://www.neureuth.com/media/Tegernsee.pdf','https://www.muenchen.de/freizeit/ausflugsziele/riederstein','https://www.muenchen.de/freizeit/ausflugsziele/neureuth','https://www.muenchen.de/freizeit/berge-uebersicht/berghuetten/spitzingsee','https://www.muenchen.de/freizeit/berge-uebersicht/berghuetten/tegernsee','https://www.muenchen.de/freizeit/berge-uebersicht/berghuetten/berghuetten-am-wendelstein','https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/albert-link-huette','https://www.alpenverein-muenchen-oberland.de/taubensteinhaus','https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/schoenfeldhuette','https://www.alpbachtal.at/de/suchen-buchen/touren/Erzherzog-Johann-Tour-342_tour_10446','https://www.kufstein.com/de/thiersee/info/kala-alm.html','https://tegernseerhuette.de/kommen','https://www.tegernsee.com/touren/bergtour-ross-und-buchstein-tegernseer-huette','https://www.tegernsee.com/pois/riedersteinkapelle','https://www.priener-huette.de','https://www.prienerhuette.com','https://www.alpenverein.de/artikel/schwierigkeitsgrade-von-bergwegen_aid_28820.html','https://alpenverein.de/huetten-wege-touren/wege/schwierigkeitsgrade-von-bergwegen_aid_28820.html','https://www.tegernsee-schliersee.de/a-auf-dem-prinzenweg-vom-schliersee-an-den-tegernsee','https://www.tegernsee.com/touren/gindelalm-neureuth-ueber-gasse-tour-nr-36-aus-dem-radltraum-sued'): hol(u)
+from playwright.sync_api import sync_playwright
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(locale='de-DE',viewport={'width':1280,'height':1600}); s=c.new_page()
+    for u in ('https://www.tegernsee-schliersee.de/a-prinzenweg-rundtour-tour-nr-19-aus-dem-radltraum-sued','https://www.tegernsee-schliersee.de/a-auf-dem-prinzenweg-vom-schliersee-an-den-tegernsee','https://www.tegernsee-schliersee.de/a-vom-hennerer-zum-bodenschneidhaus','https://www.tegernsee-schliersee.de/winterwandern','https://www.tegernsee-schliersee.de/barrierefrei-erleben-3'):
+        for v in range(2):
             try:
-                r=requests.get('https://brouter.de/brouter',params={'lonlats':'|'.join('%.6f,%.6f'%(b,a) for a,b in p),'profile':pr,'alternativeidx':0,'format':'geojson'},headers=U,timeout=60)
-                if r.ok and r.text.startswith('{'):
-                    f=r.json()['features'][0]; open('daten/br_'+n+'_'+pr+'.json','w').write(r.text); P=f['properties']; h=[c[2] for c in f['geometry']['coordinates'] if len(c)>2]
-                    print('LIVE BR',n,pr,round(int(P['track-length'])/1000,2),'km · filtered',P.get('filtered ascend'),'· plain',P.get('plain-ascend'),'· Höhe',h[0],'→',h[-1],'max',max(h),'min',min(h)); break
-                print('LIVE BR !!',n,pr,r.status_code,r.text[:90])
-            except Exception as e: print('LIVE BR !!',n,type(e).__name__)
-            time.sleep(6)
-        time.sleep(2)
-tb,uf,of=(47.66638,11.88854),(47.66757,11.85151),(47.67025,11.85404); ki,al,wu=(47.66189,11.88806),(47.65491,11.88682),(47.66092,11.88529); kl=(47.66638,11.87420)
-br('taubenstein_untere_obere',[tb,uf,of]); br('kirche_untere_obere',[ki,uf,of]); br('sattel_obere',[(47.67245,11.88625),of]); br('bahnhof_duernbach',[(47.70626,11.87338),(47.70020,11.86685)]); br('kirche_albertlink',[ki,al])
+                s.goto(u,wait_until='networkidle',timeout=70000); s.wait_for_timeout(6000)
+                for f in s.frames:
+                    try: 
+                        t=f.inner_text('body')
+                        if len(t)>400: open('daten/pw_'+re.sub(r'[^a-z0-9]+','_',u.split('//')[1])[:70]+'_'+str(s.frames.index(f))+'.txt','w').write(u+'\n'+t)
+                    except Exception: pass
+                print('LIVE pw',u,len(s.inner_text('body')),len(s.frames)); break
+            except Exception as e: print('LIVE pw !!',u,str(e)[:80])
+    b.close()
+U={'User-Agent':'alpenexperte.de Datenpruefung/1.0 (+https://alpenexperte.de)'}
+def br(n,p,pr='hiking-mountain'):
+    for v in range(4):
+        try:
+            r=requests.get('https://brouter.de/brouter',params={'lonlats':'|'.join('%.6f,%.6f'%(b,a) for a,b in p),'profile':pr,'alternativeidx':0,'format':'geojson'},headers=U,timeout=70)
+            if r.ok and r.text.startswith('{'):
+                f=r.json()['features'][0]; open('daten/br_'+n+'.json','w').write(r.text); P=f['properties']; hh=[c[2] for c in f['geometry']['coordinates'] if len(c)>2]
+                print('LIVE BR',n,round(int(P['track-length'])/1000,2),'km · filtered',P.get('filtered ascend'),'· plain',P.get('plain-ascend'),'· max',max(hh),'min',min(hh)); return
+            print('LIVE BR !!',n,r.status_code,r.text[:100])
+        except Exception as e: print('LIVE BR !!',n,type(e).__name__)
+        time.sleep(8)
+ki,tb,no,we,wu,al=(47.66189,11.88806),(47.66638,11.88854),(47.66950,11.88600),(47.66560,11.88260),(47.66092,11.88529),(47.65491,11.88682)
+br('see_runde',[ki,tb,no,we,wu,ki]); time.sleep(4); br('see_albertlink',[ki,tb,no,we,wu,al,ki]); time.sleep(4); br('neureuth_tegernsee',[(47.72510,11.78900),(47.71480,11.77180)])
