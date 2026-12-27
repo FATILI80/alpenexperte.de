@@ -75,14 +75,24 @@
   ],
   "redirects": [
     {
-      "source": "/content/eingang/schulen.html",
-      "destination": "/content/schule/index.html",
-      "permanent": true
+      "source": "/content/schule/:p*",
+      "destination": "/content/klima/region.html",
+      "permanent": false
     },
     {
-      "source": "/content/eingang/behoerden.html",
-      "destination": "/content/behoerden/index.html",
-      "permanent": true
+      "source": "/content/behoerden/:p*",
+      "destination": "/content/klima/region.html",
+      "permanent": false
+    },
+    {
+      "source": "/content/forschung/:p*",
+      "destination": "/content/klima/region.html",
+      "permanent": false
+    },
+    {
+      "source": "/content/eingang/:p*",
+      "destination": "/",
+      "permanent": false
     },
     {
       "source": "/content/vorschau/forschung.html",

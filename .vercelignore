@@ -91,6 +91,10 @@ scripts/
 
 # --- Ausnahmen: Downloads, die ins Web gehören ---
 !/downloads/*.zip
-!/data/schule/unterrichtspaket.zip
-!/data/forschung/langzeitdaten.zip
-!/data/forschung/auswerten.py
+# --- Abgeschaltet am 28.12.2026 (Schulen, Behörden, Forschung), bleibt nur im Repo ---
+/routing/abgeschaltet/
+/data/schule/
+/data/behoerden/
+/data/forschung/
+/data/schule-*.csv
+/js/datenauszug.js

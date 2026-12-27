@@ -1,4 +1,4 @@
-// Datenblick auf /content/forschung/: Thema antippen, Kurve ansehen, Punkt antippen.
+// Datenblick auf /content/klima/region.html: Thema antippen, Kurve ansehen, Punkt antippen.
 (function () {
   var F = document.getElementById('blick-feld'); if (!F) return; var nr = 0, akt, Z = [], NS = 'http://www.w3.org/2000/svg';
   var el = function (t, a, k) { var e = document.createElement(t); Object.keys(a || {}).forEach(function (n) { if (n === 'text') e.textContent = a[n]; else e.setAttribute(n, a[n]); }); (k || []).forEach(function (c) { e.appendChild(c); }); return e; };
@@ -27,11 +27,12 @@
   }
   function laden(t, b) {
     akt = t; var n = ++nr; chips.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); h.textContent = t.titel; satz.textContent = t.satz; bild.textContent = ''; gw.style.display = 'none'; wert.textContent = 'Wird geladen …';
+    if (t.svg) { bild.innerHTML = t.svg; wert.textContent = ''; return; } // fertige Zeichnung aus der eigenen Datei
     fetch(t.url).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (x) {
       if (n !== nr) return; var A = x.replace(/^\uFEFF/, '').trim().split(/\r?\n/).map(function (z) { return z.split(','); }), K = A[0]; Z = A.slice(1).map(function (z) { var o = {}; K.forEach(function (k, i) { o[k] = z[i] == null ? '' : z[i]; }); return o; }); if (t.letzte) Z = Z.slice(-t.letzte);
       if (t.gruppe) { gw.textContent = ''; Z.map(function (z) { return z[t.gruppe]; }).filter(function (g, i, a) { return a.indexOf(g) === i; }).forEach(function (g) { gw.appendChild(el('option', { value: g, text: g })); }); if (t.start) gw.value = t.start; gw.style.display = ''; }
       malen();
     }).catch(function () { if (n === nr) wert.textContent = 'Gerade nicht erreichbar. Bitte später noch einmal versuchen.'; });
   }
-  fetch('/data/forschung/themen.json').then(function (r) { return r.json(); }).then(function (T) { F.textContent = ''; T.forEach(function (t) { var b = el('button', { type: 'button', text: t.kurz }); b.addEventListener('click', function () { laden(t, b); }); chips.appendChild(b); }); [chips, h, satz, gw, el('div', { class: 'kd' }, [bild, wert])].forEach(function (e) { F.appendChild(e); }); gw.addEventListener('change', malen); laden(T[0], chips.firstChild); }).catch(function () {});
+  fetch('/data/klima-themen.json').then(function (r) { return r.json(); }).then(function (T) { F.textContent = ''; T.forEach(function (t) { var b = el('button', { type: 'button', text: t.kurz }); b.addEventListener('click', function () { laden(t, b); }); chips.appendChild(b); }); [chips, h, satz, gw, el('div', { class: 'kd' }, [bild, wert])].forEach(function (e) { F.appendChild(e); }); gw.addEventListener('change', malen); laden(T[0], chips.firstChild); }).catch(function () {});
 })();

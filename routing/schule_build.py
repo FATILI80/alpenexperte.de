@@ -109,7 +109,7 @@ FR = [FRAGE('Früher lagen hier im Winter rund 120 cm Schnee. Und um das Jahr 20
 b = [BC, '<style>.sm+.sm{margin-top:12px}</style>', *FR, '<h2 style="margin:34px 0 10px">Für den Unterricht</h2>',
      KL('Fertige Stunden zum Ausdrucken', 'Arbeitsblätter, Ablauf und Lösungen', ''.join(MAT), 'material'), KL('Drei Aufgaben zum Rechnen', 'direkt hier, mit Lösung', ''.join(b), 'aufgaben'), KL('Selbst weiterforschen', 'Bergwald, Eis, dunkle Nacht', ''.join(MEHR)), KL('Quellen', 'woher die Zahlen kommen', q.liste()), BJ]
 if __name__ == '__main__':
-    os.makedirs('content/schule', exist_ok=True)
-    seite('content/schule/index.html', 'Unterrichtsmaterial Klima und Wetter: Arbeitsblätter mit Lösungen', 'Schätz mal', 'Vier Fragen aus den Bergen am Spitzingsee, auch für Schule und Unterricht. Erst schätzen, dann nachsehen.', '',
+    os.makedirs('routing/abgeschaltet', exist_ok=True)  # seit 28.12.2026 abgeschaltet
+    seite('routing/abgeschaltet/schule.html', 'Unterrichtsmaterial Klima und Wetter: Arbeitsblätter mit Lösungen', 'Schätz mal', 'Vier Fragen aus den Bergen am Spitzingsee, auch für Schule und Unterricht. Erst schätzen, dann nachsehen.', '',
           [], ''.join(b),
           'Für Schulen: vier fertige Unterrichtsstunden mit echten Messdaten aus den Alpen: Arbeitsblätter als PDF und Word, Ablauf, Lösungen, Daten und Zuordnung zum LehrplanPLUS.', 'Schätz mal', '← <a href="/content/methodik/index.html">Methoden und Daten</a> · <a href="/content/klima/index.html">Klima am Spitzing</a>')

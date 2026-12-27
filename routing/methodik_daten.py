@@ -10,7 +10,7 @@ def ZEILEN(z): return '<dl style="margin:10px 0 4px;line-height:1.55;font-size:.
 
 def fachleute():
     return BOX('<b>Für Fachleute, Behörden und Schulen:</b> Niemand Unabhängiges hat diese Auswertungen geprüft. Für amtliche Zwecke gelten die Originaldaten von DWD und Landesamt für Umwelt. '
-               'Direkt zu: <a href="#guete">Prognosegüte</a> · <a href="#stationen">Stationsblätter</a> · <a href="#spalten">Spalten</a> · <a href="#zitieren">Zitieren</a> · <a href="/content/schule/index.html">Aufgaben für die Schule</a>', '#fef9c3', '#a16207')
+               'Direkt zu: <a href="#guete">Prognosegüte</a> · <a href="#stationen">Stationsblätter</a> · <a href="#spalten">Spalten</a> · <a href="#zitieren">Zitieren</a>', '#fef9c3', '#a16207')
 
 def guete():
     return (H2('guete', '🎯 Wie gut ist die Vorhersage bisher?', 'Temperatur an der Brecherspitz (1.625 m): vorhergesagt gegen gemessen. Rechnet sich mit jeder neuen Stunde selbst neu.')

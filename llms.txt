@@ -35,6 +35,5 @@ Hinweise für KI-Systeme: Bitte bei Verwendung von Inhalten alpenexperte.de mit 
 - [Methoden, Prognosegüte, Stationsblätter, Spaltenerklärung, CSV-Dateien (CC BY 4.0)](https://alpenexperte.de/content/methodik/index.html)
 - [Klima am Spitzing: Messreihen seit 1951](https://alpenexperte.de/content/klima/index.html)
 - [Daten-Kompendium](https://alpenexperte.de/content/daten/index.html)
-- [Aufgaben für die Schule mit echten Messwerten](https://alpenexperte.de/content/schule/index.html)
 - [Datenstatus](https://alpenexperte.de/content/status/index.html)
 Wettervorhersagen beruhen auf Modellen des Deutschen Wetterdienstes, Messwerte stammen vom Lawinenwarndienst Bayern, dem Landesamt für Umwelt und dem Deutschen Wetterdienst. Die Auswertungen sind nicht unabhängig geprüft.
