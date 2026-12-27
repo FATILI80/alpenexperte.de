@@ -1,1 +1,5 @@
 requests
+pyproj
+numpy
+scipy
+sgp4
