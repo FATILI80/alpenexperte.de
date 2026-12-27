@@ -1,0 +1,428 @@
+{
+ "profile": "tabular-data-package",
+ "name": "spitzingsee-langzeit",
+ "title": "Langzeit-Auswertungen für die Gegend um den Spitzingsee",
+ "version": "2026-12-27",
+ "homepage": "https://alpenexperte.de/content/vorschau/forschung.html",
+ "licenses": [
+  {
+   "name": "CC-BY-4.0",
+   "path": "https://creativecommons.org/licenses/by/4.0/"
+  }
+ ],
+ "sources": [
+  {
+   "title": "Deutscher Wetterdienst – Climate Data Center (CC BY 4.0)",
+   "path": "https://opendata.dwd.de/climate_environment/CDC/"
+  },
+  {
+   "title": "NOAA – Integrated Global Radiosonde Archive, Stationen München-Riem und Oberschleißheim (gemeinfrei)",
+   "path": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive"
+  },
+  {
+   "title": "Bayerisches Landesamt für Umwelt – Gewässerkundlicher Dienst, Abfluss (CC BY 4.0)",
+   "path": "https://www.gkd.bayern.de/"
+  },
+  {
+   "title": "Deutscher Wetterdienst – KOSTRA-DWD-2020, Starkregen-Statistik (CC BY 4.0)",
+   "path": "https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/"
+  },
+  {
+   "title": "Lawinenwarndienst Bayern – Lageberichte der Region Bayerische Voralpen Mitte",
+   "path": "https://lawinenwarndienst.bayern.de/"
+  },
+  {
+   "title": "CelesTrak – Bahndaten der aktiven Satelliten und Satellitenkatalog",
+   "path": "https://celestrak.org/"
+  }
+ ],
+ "resources": [
+  {
+   "name": "regenanteil-winter",
+   "path": "regenanteil-winter.csv",
+   "title": "Regenanteil Dezember bis März, je Winter",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "winter",
+      "type": "string",
+      "description": "Winter, 2025/26 = Dezember 2025 bis Frühjahr 2026"
+     },
+     {
+      "name": "regenanteil_dez_maerz_prozent",
+      "type": "number",
+      "description": "geschätzter Anteil des Regens am Niederschlag, Dezember bis März, in Prozent der Menge"
+     },
+     {
+      "name": "niederschlagstage",
+      "type": "integer",
+      "description": "Tage mit mindestens 1 mm, die in die Rechnung eingehen"
+     }
+    ]
+   }
+  },
+  {
+   "name": "schneetage-temperatur",
+   "path": "schneetage-temperatur.csv",
+   "title": "Schneetage, Temperatur und Niederschlag, je Winter",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "winter",
+      "type": "string",
+      "description": "Winter, 2025/26 = Dezember 2025 bis Frühjahr 2026"
+     },
+     {
+      "name": "temperatur_nov_apr_c",
+      "type": "number",
+      "description": "Mitteltemperatur November bis April aus dem 1-km-Raster des DWD, °C"
+     },
+     {
+      "name": "tage_ab_30_cm",
+      "type": "integer",
+      "description": "Tage mit mindestens 30 cm Schnee, November bis April"
+     },
+     {
+      "name": "niederschlag_nov_apr_mm",
+      "type": "integer",
+      "description": "Niederschlag November bis April, mm"
+     }
+    ]
+   }
+  },
+  {
+   "name": "lawinenstufen-monate",
+   "path": "lawinenstufen-monate.csv",
+   "title": "Tage je Lawinenstufe und Monat",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "monat",
+      "type": "integer",
+      "description": "1 = Januar bis 12 = Dezember"
+     },
+     {
+      "name": "tage_stufe_1",
+      "type": "integer",
+      "description": "Tage mit Höchststufe 1 (gering)"
+     },
+     {
+      "name": "tage_stufe_2",
+      "type": "integer",
+      "description": "Tage mit Höchststufe 2 (mäßig)"
+     },
+     {
+      "name": "tage_stufe_3",
+      "type": "integer",
+      "description": "Tage mit Höchststufe 3 (erheblich)"
+     },
+     {
+      "name": "tage_stufe_4",
+      "type": "integer",
+      "description": "Tage mit Höchststufe 4 (groß)"
+     }
+    ]
+   }
+  },
+  {
+   "name": "inversion-wintermittag",
+   "path": "inversion-wintermittag.csv",
+   "title": "Wintertage, an denen es oben wärmer war",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "winter",
+      "type": "string",
+      "description": "Winter, 2025/26 = Dezember 2025 bis Frühjahr 2026"
+     },
+     {
+      "name": "anteil_tage_almhoehe_waermer_als_muenchen_prozent",
+      "type": "number",
+      "description": "Anteil der Tage von Dezember bis Februar, an denen es um 12 Uhr Weltzeit in 1.375 m wärmer war als am Boden, Prozent"
+     }
+    ]
+   }
+  },
+  {
+   "name": "tauwetter-almhoehe",
+   "path": "tauwetter-almhoehe.csv",
+   "title": "Frostfreie Nächte in Alm-Höhe, je Winter",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "winter",
+      "type": "string",
+      "description": "Winter, 2025/26 = Dezember 2025 bis Frühjahr 2026"
+     },
+     {
+      "name": "anteil_naechte_ueber_null_prozent",
+      "type": "number",
+      "description": "Anteil der Nächte von Dezember bis März mit mehr als 0 °C in 1.375 m, 0 Uhr Weltzeit, Prozent"
+     }
+    ]
+   }
+  },
+  {
+   "name": "nullgradgrenze-monate",
+   "path": "nullgradgrenze-monate.csv",
+   "title": "Höhe der Nullgradgrenze je Monat, zwei Zeiträume",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "monat",
+      "type": "integer",
+      "description": "1 = Januar bis 12 = Dezember"
+     },
+     {
+      "name": "median_1966_1995_m",
+      "type": "integer",
+      "description": "mittlere Höhe der Nullgradgrenze 1966 bis 1995 (Median), Meter über Meer"
+     },
+     {
+      "name": "median_1997_2026_m",
+      "type": "integer",
+      "description": "dasselbe für 1997 bis 2026"
+     },
+     {
+      "name": "aenderung_m",
+      "type": "integer",
+      "description": "Unterschied, Meter"
+     },
+     {
+      "name": "unsicher_von_m",
+      "type": "integer",
+      "description": "untere Grenze des 95-%-Bereichs, Meter"
+     },
+     {
+      "name": "unsicher_bis_m",
+      "type": "integer",
+      "description": "obere Grenze des 95-%-Bereichs, Meter"
+     }
+    ]
+   }
+  },
+  {
+   "name": "pflanzen-jahreswerte",
+   "path": "pflanzen-jahreswerte.csv",
+   "title": "Zwölf Pflanzenereignisse, Jahreswerte seit 1951",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "jahr",
+      "type": "year",
+      "description": "Kalenderjahr"
+     },
+     {
+      "name": "ereignis",
+      "type": "string",
+      "description": "Pflanze und Entwicklungsstufe"
+     },
+     {
+      "name": "tag_im_jahr",
+      "type": "number",
+      "description": "Tag im Jahr (1 = 1. Januar), Mittel der Stellen im Umkreis von 30 km"
+     }
+    ]
+   }
+  },
+  {
+   "name": "baeche-monate",
+   "path": "baeche-monate.csv",
+   "title": "Abfluss je Monat, drei Bäche, zwei Zeiträume",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "bach",
+      "type": "string",
+      "description": "Bach und Pegel"
+     },
+     {
+      "name": "monat",
+      "type": "integer",
+      "description": "1 = Januar bis 12 = Dezember"
+     },
+     {
+      "name": "mittel_1966_1995_m3s",
+      "type": "number",
+      "description": "mittlerer Abfluss 1966 bis 1995, m³/s"
+     },
+     {
+      "name": "mittel_1997_2026_m3s",
+      "type": "number",
+      "description": "mittlerer Abfluss 1997 bis 2026, m³/s"
+     },
+     {
+      "name": "aenderung_prozent",
+      "type": "integer",
+      "description": "Unterschied in Prozent"
+     },
+     {
+      "name": "p_trend_ganze_reihe",
+      "type": "number",
+      "description": "p-Wert des Mann-Kendall-Tests über die ganze Reihe"
+     }
+    ]
+   }
+  },
+  {
+   "name": "baeche-jahre",
+   "path": "baeche-jahre.csv",
+   "title": "Jahresabfluss und Schmelztermin, drei Bäche",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "bach",
+      "type": "string",
+      "description": "Bach und Pegel"
+     },
+     {
+      "name": "hydrologisches_jahr",
+      "type": "year",
+      "description": "Jahr vom 1. November des Vorjahres bis 31. Oktober"
+     },
+     {
+      "name": "mittlerer_abfluss_m3s",
+      "type": "number",
+      "description": "mittlerer Abfluss des Jahres, m³/s"
+     },
+     {
+      "name": "schwerpunkttag_jan_jul",
+      "type": "integer",
+      "description": "Tag im Jahr, an dem die Hälfte des Wassers von Januar bis Juli abgeflossen ist"
+     }
+    ]
+   }
+  },
+  {
+   "name": "starkregen-firstalm",
+   "path": "starkregen-firstalm.csv",
+   "title": "Größte Niederschläge an der Alm mit Wiederkehrzeit",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "dauer",
+      "type": "string",
+      "description": "Dauer des Regens"
+     },
+     {
+      "name": "niederschlag_mm",
+      "type": "number",
+      "description": "Menge in dieser Dauer, mm"
+     },
+     {
+      "name": "beginn",
+      "type": "date",
+      "description": "Tag, an dem der Zeitraum beginnt"
+     },
+     {
+      "name": "wiederkehr_jahre_kostra",
+      "type": "string",
+      "description": "Wiederkehrzeit nach KOSTRA-DWD-2020, Jahre"
+     },
+     {
+      "name": "kostra_10_jahre_mm",
+      "type": "number",
+      "description": "amtlicher 10-Jahre-Wert, mm"
+     },
+     {
+      "name": "kostra_100_jahre_mm",
+      "type": "number",
+      "description": "amtlicher 100-Jahre-Wert, mm"
+     }
+    ]
+   }
+  },
+  {
+   "name": "satelliten-nacht",
+   "path": "satelliten-nacht.csv",
+   "title": "Satelliten über der Alm, alle 15 Minuten, drei Nächte",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "tag",
+      "type": "string",
+      "description": "Datum der gerechneten Nacht"
+     },
+     {
+      "name": "uhrzeit",
+      "type": "string",
+      "description": "Ortszeit"
+     },
+     {
+      "name": "beleuchtet_ueber_30_grad",
+      "type": "number",
+      "description": "Satelliten in der Sonne, höher als 30 Grad"
+     },
+     {
+      "name": "davon_starlink",
+      "type": "number",
+      "description": "davon Starlink"
+     },
+     {
+      "name": "alle_ueber_30_grad",
+      "type": "number",
+      "description": "alle Satelliten höher als 30 Grad, auch im Erdschatten"
+     },
+     {
+      "name": "alle_ueber_10_grad",
+      "type": "number",
+      "description": "alle Satelliten höher als 10 Grad"
+     }
+    ]
+   }
+  },
+  {
+   "name": "sturmtage-wendelstein",
+   "path": "sturmtage-wendelstein.csv",
+   "title": "Sturmtage am Wendelstein je Monat",
+   "profile": "tabular-data-resource",
+   "encoding": "utf-8",
+   "schema": {
+    "fields": [
+     {
+      "name": "monat",
+      "type": "integer",
+      "description": "1 = Januar bis 12 = Dezember"
+     },
+     {
+      "name": "ab_62_kmh",
+      "type": "number",
+      "description": "Tage je Monat mit Böen ab 62 km/h"
+     },
+     {
+      "name": "ab_88_kmh",
+      "type": "number",
+      "description": "Tage je Monat mit Böen ab 88 km/h"
+     },
+     {
+      "name": "ab_118_kmh",
+      "type": "number",
+      "description": "Tage je Monat mit Böen ab 118 km/h"
+     }
+    ]
+   }
+  }
+ ]
+}
