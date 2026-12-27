@@ -1,0 +1,5 @@
+station,betreiber,breite_wgs84,laenge_wgs84,hoehe_m,messgroessen,zeitraum
+Obere Firstalm (DWD 04617),Deutscher Wetterdienst,47.6705,11.8539,1373,"Niederschlag, Schneehöhe","November 2006 bis heute; bis Juli 2022 auf 1.367,5 m"
+Schwarzenkopfhütte (DWD 04617),Deutscher Wetterdienst,47.6612,11.9069,1336,"Niederschlag, Schneehöhe",1951 bis Oktober 2006
+Spitzingsee Freiland 1 (42712000),"Lawinenwarndienst Bayern, Daten über LfU",47.662,11.8906,1100,"Schneehöhe, Temperatur",April 2005 bis heute
+Brecherspitz (42711000),"Lawinenwarndienst Bayern, Daten über LfU",47.6753,11.8644,1625,"Temperatur, Feuchte, Wind",2005 bis 2018 und seit 2026

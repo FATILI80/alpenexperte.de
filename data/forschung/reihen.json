@@ -1,0 +1,170 @@
+[
+ {
+  "id": "regenanteil-winter",
+  "titel": "Regenanteil Dezember bis März, je Winter",
+  "url": "/data/reihen/regenanteil-winter.csv",
+  "zeit": "winter",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet; Durre, I.; Yin, X.; Vose, R. S.; Applequist, S.; Arnfield, J. (2016): Integrated Global Radiosonde Archive (IGRA), Version 2, Stationen München. NOAA NCEI. DOI 10.7289/V5X63K0Q",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "schneetage-temperatur",
+  "titel": "Schneetage, Temperatur und Niederschlag, je Winter",
+  "url": "/data/reihen/schneetage-temperatur.csv",
+  "zeit": "winter",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "inversion-wintermittag",
+  "titel": "Wintertage, an denen es oben wärmer war",
+  "url": "/data/reihen/inversion-wintermittag.csv",
+  "zeit": "winter",
+  "quelle": "Durre, I.; Yin, X.; Vose, R. S.; Applequist, S.; Arnfield, J. (2016): Integrated Global Radiosonde Archive (IGRA), Version 2, Stationen München. NOAA NCEI. DOI 10.7289/V5X63K0Q",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "tauwetter-almhoehe",
+  "titel": "Frostfreie Nächte in Alm-Höhe, je Winter",
+  "url": "/data/reihen/tauwetter-almhoehe.csv",
+  "zeit": "winter",
+  "quelle": "Durre, I.; Yin, X.; Vose, R. S.; Applequist, S.; Arnfield, J. (2016): Integrated Global Radiosonde Archive (IGRA), Version 2, Stationen München. NOAA NCEI. DOI 10.7289/V5X63K0Q",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "nullgradgrenze-monate",
+  "titel": "Höhe der Nullgradgrenze je Monat, zwei Zeiträume",
+  "url": "/data/reihen/nullgradgrenze-monate.csv",
+  "zeit": "",
+  "quelle": "Durre, I.; Yin, X.; Vose, R. S.; Applequist, S.; Arnfield, J. (2016): Integrated Global Radiosonde Archive (IGRA), Version 2, Stationen München. NOAA NCEI. DOI 10.7289/V5X63K0Q",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "pflanzen-jahreswerte",
+  "titel": "Zwölf Pflanzenereignisse, Jahreswerte seit 1951",
+  "url": "/data/reihen/pflanzen-jahreswerte.csv",
+  "zeit": "jahr",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "baeche-monate",
+  "titel": "Abfluss je Monat, drei Bäche, zwei Zeiträume",
+  "url": "/data/reihen/baeche-monate.csv",
+  "zeit": "",
+  "quelle": "Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, bearbeitet",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "baeche-jahre",
+  "titel": "Jahresabfluss und Schmelztermin, drei Bäche",
+  "url": "/data/reihen/baeche-jahre.csv",
+  "zeit": "hydrologisches_jahr",
+  "quelle": "Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, bearbeitet",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "starkregen-firstalm",
+  "titel": "Größte Niederschläge an der Alm mit Wiederkehrzeit",
+  "url": "/data/reihen/starkregen-firstalm.csv",
+  "zeit": "beginn",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "sturmtage-wendelstein",
+  "titel": "Sturmtage am Wendelstein je Monat",
+  "url": "/data/reihen/sturmtage-wendelstein.csv",
+  "zeit": "",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Langzeit"
+ },
+ {
+  "id": "messlog",
+  "titel": "Schneehöhe, Temperatur, Wind, Feuchte (stündlich)",
+  "url": "/api/messlog?reihe=messlog",
+  "zeit": "abruf_utc",
+  "quelle": "Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, bearbeitet; Weather data by Open-Meteo.com",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "inversion",
+  "titel": "Temperatur am See und am Gipfel (stündlich)",
+  "url": "/api/messlog?reihe=inversion",
+  "zeit": "zeit_mez",
+  "quelle": "Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, bearbeitet",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "dwdlog",
+  "titel": "Niederschlag an der Alm und Vorhersage MOSMIX (stündlich)",
+  "url": "/api/messlog?reihe=dwdlog",
+  "zeit": "abruf_utc",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet; Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, bearbeitet; Weather data by Open-Meteo.com",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "modelllog",
+  "titel": "Vorhersage ICON-D2 für drei Orte (stündlich)",
+  "url": "/api/messlog?reihe=modelllog",
+  "zeit": "abruf_utc",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "spanne",
+  "titel": "Spanne aus 20 Vorhersagen (zweimal am Tag)",
+  "url": "/api/messlog?reihe=spanne",
+  "zeit": "tag",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "schneewasser",
+  "titel": "Wasser im Schnee (täglich)",
+  "url": "/api/messlog?reihe=schneewasser",
+  "zeit": "datum",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "sonne",
+  "titel": "Sonnenstunden im Modell (täglich)",
+  "url": "/api/messlog?reihe=sonne",
+  "zeit": "datum",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet; Weather data by Open-Meteo.com",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "staub",
+  "titel": "Saharastaub im Modell (täglich)",
+  "url": "/api/messlog?reihe=staub",
+  "zeit": "datum",
+  "quelle": "Datenbasis: Deutscher Wetterdienst, bearbeitet",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "schneegrenze",
+  "titel": "Schneegrenze aus Satellitenbildern",
+  "url": "/api/messlog?reihe=schneegrenze",
+  "zeit": "datum",
+  "quelle": "Enthält veränderte Copernicus-Sentinel-Daten [Jahr]",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "seetemp",
+  "titel": "Seetemperatur aus Satellitenbildern",
+  "url": "/api/messlog?reihe=seetemp",
+  "zeit": "datum",
+  "quelle": "Landsat-Daten: U.S. Geological Survey, bearbeitet",
+  "gruppe": "Laufend"
+ },
+ {
+  "id": "seeeis",
+  "titel": "Eis auf dem Spitzingsee aus Satellitenbildern",
+  "url": "/api/messlog?reihe=seeeis",
+  "zeit": "datum",
+  "quelle": "Enthält veränderte Copernicus-Sentinel-Daten [Jahr]",
+  "gruppe": "Laufend"
+ }
+]

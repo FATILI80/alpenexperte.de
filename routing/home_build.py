@@ -122,7 +122,10 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('27.12.2026', '/content/eingang/gaeste.html', 'Für Gäste, Schulen und Behörden: drei Einstiege mit je sechs Fragen, die direkt zur Antwort führen'),
+NEU = [('27.12.2026', '/content/schule/index.html', 'Für Schulen: vier fertige Unterrichtsstunden mit Arbeitsblättern, Lösungen und echten Messdaten'),
+       ('27.12.2026', '/content/behoerden/index.html', 'Für Behörden: Datenblatt zu Starkregen und Hochwasser, Quellenvermerk und zuständige Stellen'),
+       ('27.12.2026', '/content/forschung/index.html', 'Für Forschung: Datenpaket, eigener Auszug, Vorlagen für Python und R'),
+       ('27.12.2026', '/content/eingang/gaeste.html', 'Für Gäste: sechs Fragen, die direkt zur Antwort führen'),
        ('27.12.2026', '/content/winter/index.html#huetten-heute', 'Welche Hütte hat heute offen: Betriebsurlaub und geänderte Zeiten bis Anfang Januar sind jetzt eingetragen'),
        ('27.12.2026', '/content/klima/region.html', 'Was sich am Spitzingsee verändert hat: elf Auswertungen zu Schnee, Frost, Blühterminen, Bächen, Starkregen, Lawinen und Satelliten, mit Daten zum Herunterladen'),
        ('27.12.2026', '/content/obere-firstalm/index.html#anreise', 'Zur Oberen Firstalm: Anreise mit Bahn, Bus und Auto auf einen Blick'),

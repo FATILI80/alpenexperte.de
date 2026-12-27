@@ -75,6 +75,16 @@
   ],
   "redirects": [
     {
+      "source": "/content/eingang/schulen.html",
+      "destination": "/content/schule/index.html",
+      "permanent": true
+    },
+    {
+      "source": "/content/eingang/behoerden.html",
+      "destination": "/content/behoerden/index.html",
+      "permanent": true
+    },
+    {
       "source": "/content/vorschau/forschung.html",
       "destination": "/content/klima/region.html",
       "permanent": false

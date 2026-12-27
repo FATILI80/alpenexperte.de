@@ -88,3 +88,8 @@ scripts/
 /_tools/
 /_archiv/
 /routing/alte_startseite.html
+
+# --- Ausnahmen: Downloads für Schulen und Forschung ---
+!/data/schule/unterrichtspaket.zip
+!/data/forschung/langzeitdaten.zip
+!/data/forschung/auswerten.py

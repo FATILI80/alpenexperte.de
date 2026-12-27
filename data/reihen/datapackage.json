@@ -4,36 +4,26 @@
  "title": "Langzeit-Auswertungen für die Gegend um den Spitzingsee",
  "version": "2026-12-27",
  "homepage": "https://alpenexperte.de/content/klima/region.html",
- "licenses": [
-  {
-   "name": "CC-BY-4.0",
-   "path": "https://creativecommons.org/licenses/by/4.0/"
-  }
- ],
  "sources": [
   {
-   "title": "Deutscher Wetterdienst – Climate Data Center (CC BY 4.0)",
-   "path": "https://opendata.dwd.de/climate_environment/CDC/"
+   "title": "Deutscher Wetterdienst (DWD), Climate Data Center und Open Data (CC BY 4.0)",
+   "path": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf"
   },
   {
-   "title": "NOAA – Integrated Global Radiosonde Archive, Stationen München-Riem und Oberschleißheim (gemeinfrei)",
-   "path": "https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive"
+   "title": "NOAA, Integrated Global Radiosonde Archive (IGRA), Version 2 (frei zugänglich, Datenpolitik der WMO (Resolution 40), keine CC-Lizenz)",
+   "path": "https://ads.atmosphere.copernicus.eu/licences/igra-data-policy"
   },
   {
-   "title": "Bayerisches Landesamt für Umwelt – Gewässerkundlicher Dienst, Abfluss (CC BY 4.0)",
-   "path": "https://www.gkd.bayern.de/"
+   "title": "Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst (CC BY 4.0)",
+   "path": "https://www.gkd.bayern.de/de/impressum"
   },
   {
-   "title": "Deutscher Wetterdienst – KOSTRA-DWD-2020, Starkregen-Statistik (CC BY 4.0)",
-   "path": "https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/"
-  },
-  {
-   "title": "Lawinenwarndienst Bayern – Lageberichte der Region Bayerische Voralpen Mitte",
+   "title": "Lawinenwarndienst Bayern, Lageberichte (keine offene Lizenz angegeben)",
    "path": "https://lawinenwarndienst.bayern.de/"
   },
   {
-   "title": "CelesTrak – Bahndaten der aktiven Satelliten und Satellitenkatalog",
-   "path": "https://celestrak.org/"
+   "title": "CelesTrak, Bahndaten (frei zugänglich, keine Lizenz angegeben)",
+   "path": "https://celestrak.org/usage-policy.php"
   }
  ],
  "resources": [
@@ -61,7 +51,23 @@
       "description": "Tage mit mindestens 1 mm, die in die Rechnung eingehen"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Deutscher Wetterdienst (DWD), Climate Data Center und Open Data",
+     "path": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf"
+    },
+    {
+     "title": "NOAA, Integrated Global Radiosonde Archive (IGRA), Version 2",
+     "path": "https://ads.atmosphere.copernicus.eu/licences/igra-data-policy"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "schneetage-temperatur",
@@ -92,7 +98,19 @@
       "description": "Niederschlag November bis April, mm"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Deutscher Wetterdienst (DWD), Climate Data Center und Open Data",
+     "path": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "lawinenstufen-monate",
@@ -128,7 +146,19 @@
       "description": "Tage mit Höchststufe 4 (groß)"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Lawinenwarndienst Bayern, Lageberichte",
+     "path": "https://lawinenwarndienst.bayern.de/"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "other-closed",
+     "title": "Keine freie Lizenz zugesagt: Die Quelle nennt keine offene Lizenz"
+    }
+   ]
   },
   {
    "name": "inversion-wintermittag",
@@ -149,7 +179,19 @@
       "description": "Anteil der Tage von Dezember bis Februar, an denen es um 12 Uhr Weltzeit in 1.375 m wärmer war als am Boden, Prozent"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "NOAA, Integrated Global Radiosonde Archive (IGRA), Version 2",
+     "path": "https://ads.atmosphere.copernicus.eu/licences/igra-data-policy"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "tauwetter-almhoehe",
@@ -170,7 +212,19 @@
       "description": "Anteil der Nächte von Dezember bis März mit mehr als 0 °C in 1.375 m, 0 Uhr Weltzeit, Prozent"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "NOAA, Integrated Global Radiosonde Archive (IGRA), Version 2",
+     "path": "https://ads.atmosphere.copernicus.eu/licences/igra-data-policy"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "nullgradgrenze-monate",
@@ -211,7 +265,19 @@
       "description": "obere Grenze des 95-%-Bereichs, Meter"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "NOAA, Integrated Global Radiosonde Archive (IGRA), Version 2",
+     "path": "https://ads.atmosphere.copernicus.eu/licences/igra-data-policy"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "pflanzen-jahreswerte",
@@ -237,7 +303,19 @@
       "description": "Tag im Jahr (1 = 1. Januar), Mittel der Stellen im Umkreis von 30 km"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Deutscher Wetterdienst (DWD), Climate Data Center und Open Data",
+     "path": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "baeche-monate",
@@ -278,7 +356,19 @@
       "description": "p-Wert des Mann-Kendall-Tests über die ganze Reihe"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst",
+     "path": "https://www.gkd.bayern.de/de/impressum"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "baeche-jahre",
@@ -309,7 +399,19 @@
       "description": "Tag im Jahr, an dem die Hälfte des Wassers von Januar bis Juli abgeflossen ist"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Bayerisches Landesamt für Umwelt (LfU), Gewässerkundlicher Dienst",
+     "path": "https://www.gkd.bayern.de/de/impressum"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "starkregen-firstalm",
@@ -350,7 +452,19 @@
       "description": "amtlicher 100-Jahre-Wert, mm"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Deutscher Wetterdienst (DWD), Climate Data Center und Open Data",
+     "path": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   },
   {
    "name": "satelliten-nacht",
@@ -391,7 +505,19 @@
       "description": "alle Satelliten höher als 10 Grad"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "CelesTrak, Bahndaten",
+     "path": "https://celestrak.org/usage-policy.php"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "other-closed",
+     "title": "Keine freie Lizenz zugesagt: Die Quelle nennt keine offene Lizenz"
+    }
+   ]
   },
   {
    "name": "sturmtage-wendelstein",
@@ -422,7 +548,19 @@
       "description": "Tage je Monat mit Böen ab 118 km/h"
      }
     ]
-   }
+   },
+   "sources": [
+    {
+     "title": "Deutscher Wetterdienst (DWD), Climate Data Center und Open Data",
+     "path": "https://opendata.dwd.de/climate_environment/CDC/Nutzungsbedingungen_German.pdf"
+    }
+   ],
+   "licenses": [
+    {
+     "name": "CC-BY-4.0",
+     "path": "https://creativecommons.org/licenses/by/4.0/"
+    }
+   ]
   }
  ]
 }

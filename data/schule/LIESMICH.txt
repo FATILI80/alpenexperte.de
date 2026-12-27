@@ -1,0 +1,17 @@
+﻿Unterrichtspaket alpenexperte.de, Stand 27. Dezember 2026
+
+Vier Stunden mit echten Messdaten aus den Bergen am Spitzingsee.
+Je Stunde: Arbeitsblatt und Lehrkräfte-Blatt mit Lösungen (PDF zum Drucken, Word zum Ändern) und die Daten als CSV.
+CSV: Trennzeichen Semikolon, Dezimalkomma, Zeichensatz UTF-8. Öffnet direkt in Excel und LibreOffice.
+
+Lizenz: CC BY 4.0, https://creativecommons.org/licenses/by/4.0/deed.de
+Kopieren, ändern und weitergeben ist erlaubt. Nennen: alpenexperte.de und die Datenquelle aus der Fußzeile. Änderungen kenntlich machen.
+
+Datenquellen:
+Stunde 1 und 4: Deutscher Wetterdienst, Climate Data Center, CC BY 4.0
+Stunde 2: Deutscher Wetterdienst (Vorhersage MOSMIX) und Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, CC BY 4.0
+Stunde 3: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de, CC BY 4.0
+Alle Daten sind bearbeitet: ausgewählt, gemittelt und gerundet.
+
+Das Material ist mit Hilfe von KI entstanden, wurde noch nicht im Unterricht erprobt und nicht von Fachleuten oder vom ISB geprüft.
+Fehler bitte melden: oezhanfatih@gmail.com

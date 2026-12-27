@@ -1,0 +1,73 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.8539,
+     47.6705
+    ]
+   },
+   "properties": {
+    "station": "Obere Firstalm (DWD 04617)",
+    "betreiber": "Deutscher Wetterdienst",
+    "hoehe_m": 1373,
+    "messgroessen": "Niederschlag, Schneehöhe",
+    "zeitraum": "November 2006 bis heute; bis Juli 2022 auf 1.367,5 m"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.9069,
+     47.6612
+    ]
+   },
+   "properties": {
+    "station": "Schwarzenkopfhütte (DWD 04617)",
+    "betreiber": "Deutscher Wetterdienst",
+    "hoehe_m": 1336,
+    "messgroessen": "Niederschlag, Schneehöhe",
+    "zeitraum": "1951 bis Oktober 2006"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.8906,
+     47.662
+    ]
+   },
+   "properties": {
+    "station": "Spitzingsee Freiland 1 (42712000)",
+    "betreiber": "Lawinenwarndienst Bayern, Daten über LfU",
+    "hoehe_m": 1100,
+    "messgroessen": "Schneehöhe, Temperatur",
+    "zeitraum": "April 2005 bis heute"
+   }
+  },
+  {
+   "type": "Feature",
+   "geometry": {
+    "type": "Point",
+    "coordinates": [
+     11.8644,
+     47.6753
+    ]
+   },
+   "properties": {
+    "station": "Brecherspitz (42711000)",
+    "betreiber": "Lawinenwarndienst Bayern, Daten über LfU",
+    "hoehe_m": 1625,
+    "messgroessen": "Temperatur, Feuchte, Wind",
+    "zeitraum": "2005 bis 2018 und seit 2026"
+   }
+  }
+ ]
+}
