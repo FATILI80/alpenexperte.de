@@ -43,7 +43,7 @@ b.append(TAB(['Reihe', 'Woher', 'Seit', 'Wie genau?', 'Daten'], [
     ['<b>Seetemperatur</b>', 'Landsat 8 und 9', '2013, bei klarem Himmel', 'Oberste Haut des Wassers. Der Spitzingsee ist für die Kamera klein, der Wert ist gröber.', DL('seetemp')],
     ['<b>Eis auf dem Spitzingsee</b>', 'Sentinel-2', '2016, bei klarem Himmel', 'Tage mit Wolken fehlen; der Zeitpunkt des Zufrierens ist nur eingegrenzt.', DL('seeeis')],
 ]))
-b.append(P('<b>Noch mehr Daten:</b> Welche öffentlichen Quellen es für die Gegend gibt und was sie zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>.'))
+b.append(P('<b>Noch mehr Daten:</b> Welche öffentlichen Quellen es für die Gegend gibt und was sie zeigen, steht im <a href="/content/daten/index.html">Daten-Kompendium</a>. Zwölf lange Reihen seit 1951 mit Rechenweg gibt es bei den <a href="/content/klima/region.html#dateien">Langzeitdaten</a>.'))
 b.append(P('<b>Verwenden erlaubt:</b> Die Auswertungen stehen unter der Lizenz <a href="https://creativecommons.org/licenses/by/4.0/deed.de" target="_blank" rel="noopener">CC BY 4.0</a>. Bitte nenne „alpenexperte.de“ und die ursprüngliche Quelle aus der Tabelle. In den Reihen bis 23.12.2026 stehen auch Modellwerte von Open-Meteo (CC BY 4.0). '
            'Leere Felder heißen: kein Wert, nicht null. Zeiten mit „utc“ im Namen sind Weltzeit, die übrigen Messzeiten Winterzeit.'))
 b.append(MD.spalten())

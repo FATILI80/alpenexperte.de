@@ -6,7 +6,7 @@ import sys, os, json, html
 sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, BOX, TAB
 from daten_grafik import rahmen, tab, Z, B
-VORSCHAU = True
+VORSCHAU = False
 ZIEL = 'content/vorschau/forschung.html' if VORSCHAU else 'content/klima/region.html'
 E = json.load(open('data/region.json', encoding='utf-8')); SAT = json.load(open('data/region-satelliten.json', encoding='utf-8'))
 q = Q('Abruf aller Daten: 27. Dezember 2026. Alle Auswertungen sind eigene Rechnungen aus den genannten Daten.')
@@ -23,6 +23,8 @@ LAW = ('Lawler, Boley, Rein (2022): Visibility Predictions for Near-future Satel
 VOR = ('Vorkauf u. a. (2021): Schneeschmelze in den Schweizer Alpen 1958 bis 2019, Climatic Change', 'https://doi.org/10.1007/s10584-021-03027-x')
 MCH = ('MeteoSchweiz: Klimawandel in der Schweiz, Stand Januar 2026', 'https://www.meteoswiss.admin.ch/dam/jcr:57054a03-32b5-4f0c-b0bb-858ce6500c4a/klimawandel_DFIE_v2026.pdf')
 LFUH = ('Bayerisches Landesamt für Umwelt: Auswirkungen des Klimawandels auf Hochwasserabflüsse', 'https://www.lfu.bayern.de/wasser/klimawandel_wasserhaushalt/auswirkung_auf_wasserhaushalt/hochwasserabfluesse/index.htm')
+PHL = ('Deutscher Wetterdienst – Liste aller Stellen im phänologischen Beobachternetz, ausgewertet am 27. Dezember 2026', 'https://opendata.dwd.de/climate_environment/CDC/help/PH_Beschreibung_Phaenologie_Stationen_Jahresmelder.txt')
+APP = ('top agrar (2023): Wetterdienst erweitert WarnWetter-App um Pflanzenmeldungen', 'https://www.topagrar.com/acker/news/deutscher-wetterdienst-erweitert-warnwetter-app-um-phaenologische-pflanzenmeldungen-13329210.html')
 PHB = ('Deutscher Wetterdienst: Phänologie und Suche nach Beobachtern', 'https://www.dwd.de/DE/klimaumwelt/klimaueberwachung/phaenologie/phaenologie_node.html')
 
 # ---------- Bausteine
@@ -144,7 +146,8 @@ for p in E['pflanzen']:
     d = -p['tage']; li += f'<li><b>{p["name"]}</b> <small>{p["alt"]} → {p["neu"]}</small><div class="bz"><i data-farbe="1"{"" if d >= 0 else " class=sp"} style="width:{max(abs(d) / mx * 55, 1):.0f}%"></i><span>{"kein Unterschied" if d == 0 else f"{abs(d)} Tage " + ("früher" if d > 0 else "später")}</span></div></li>'
 b.append('<figure class="kd">' + leg(((NEU, 'früher als 1966 bis 1995'), ('#c2570c', 'später'))) + f'<ul class="kpf">{li}</ul></figure>')
 b.append(P(f'Der Vergleich beruht auf Meldungen von {E["pflanzen_stationen"]} Beobachtungsstellen im Umkreis von 30 km, seit 1951. Im Frühling und Sommer ist alles früher dran, im Herbst ändert sich wenig.' + q(*DWD)))
-b.append(P('Das Netz wird dünn: 1953 meldeten hier 14 Stellen, 2026 noch drei. Die Reihe von Schliersee endet 1982, die von Kreuth 2013. Der Wetterdienst sucht dafür laufend Freiwillige.' + q(*PHB) + ' Eine Schule oder ein Gartenbauverein könnte hier weitermachen.'))
+b.append(BOX('<h4 id="mitmachen" style="margin:0 0 6px;font-size:1.08rem;color:#14532d;scroll-margin-top:80px">Selbst Blühtermine melden</h4>Das Netz wird dünn: 1953 meldeten im Umkreis 14 Stellen, 2026 noch drei. Schliersee fehlt seit 1983, Kreuth seit 2014. Über 1.000 m gibt es in ganz Deutschland seit 2021 keine aktive Stelle mehr.' + q(*PHL)
+             + '<ul class="ku"><li><b>Einmal melden:</b> In der Vollversion der WarnWetter-App lassen sich Pflanze, Stadium, Datum und Ort eintragen, am besten mit Foto.' + q(*APP) + '</li><li><b>Jedes Jahr melden:</b> Der Wetterdienst sucht laufend Freiwillige, die dieselben Pflanzen im Umkreis von 5 km beobachten.' + q(*PHB) + ' Das kann auch eine Schule oder ein Gartenbauverein übernehmen.</li></ul>'))
 b.append(K(['Die Stellen liegen in den Tälern zwischen 480 und 790 m, nicht an der Alm.', 'Jede Stelle hat ihr eigenes Kleinklima. Deshalb wird für jedes Jahr und für jede Stelle ein eigener Wert gerechnet (Median-Politur). Meldungen mit mehr als 30 Tagen Abweichung bleiben draußen.', 'Alle Verschiebungen sind gesichert, außer bei der Herbstzeitlose. In den letzten Jahren stützt sich der Wert auf wenige Beobachter.']))
 
 # ================= Wasser
@@ -262,7 +265,7 @@ os.makedirs(os.path.dirname(ZIEL), exist_ok=True)
 seite(ZIEL, 'Langzeit-Auswertungen für den Spitzingsee und die Region', 'Was sich am Spitzingsee verändert hat',
       'Schnee, Frost, Bäche, Starkregen, Lawinen, Satelliten: elf Auswertungen aus öffentlichen Messreihen, die bis 1951 zurückreichen.', '',
       [('winter', 'Winter'), ('fruehling', 'Frühling'), ('wasser', 'Wasser'), ('himmel', 'Himmel und Wind'), ('nutzen', 'Für Schulen, Behörden, Forschung'), ('quellen', 'Quellen')],
-      ''.join(b), 'Elf Langzeit-Auswertungen für die Gegend um den Spitzingsee aus öffentlichen Messreihen, mit Quellen, Grenzen und Dateien.', 'Langzeit-Auswertungen',
+      ''.join(b).replace('<table>', '<table data-keine-karten>'), 'Elf Langzeit-Auswertungen für die Gegend um den Spitzingsee aus öffentlichen Messreihen, mit Quellen, Grenzen und Dateien.', 'Langzeit-Auswertungen',
       '<a href="/content/klima/index.html">Klima am Spitzing</a> · <a href="/content/daten/index.html">Daten-Kompendium</a> · <a href="/content/methodik/index.html">So wird gemessen und gerechnet</a>')
 if VORSCHAU:
     s = lies(ZIEL); i = s.find('<head>') + 6; s = s[:i] + '<meta name="robots" content="noindex,nofollow">' + s[i:]; open(ZIEL, 'w', encoding='utf-8').write(s)

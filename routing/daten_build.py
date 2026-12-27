@@ -8,7 +8,7 @@ UL = lambda x: '<ul class="ku">' + ''.join(f'<li>{i}</li>' for i in x) + '</ul>'
 from daten_grafik import balken, liegend, rahmen, tab, achse_y, T, Z, B
 from daten_katalog import K as KAT
 D = json.load(open('data/kompendium.json', encoding='utf-8'))
-q = Q('Stand: 24. Dezember 2026. Alle Auswertungen sind eigene Rechnungen aus den genannten Daten.')
+q = Q('Stand: 24. Dezember 2026, vier Quellen am 27. Dezember ergänzt. Alle Auswertungen sind eigene Rechnungen aus den genannten Daten.')
 MON = 'Jan Feb Mär Apr Mai Jun Jul Aug Sep Okt Nov Dez'.split()
 MONL = 'Januar Februar März April Mai Juni Juli August September Oktober November Dezember'.split()
 DWD = ('Deutscher Wetterdienst – Climate Data Center, freie Klimadaten (CC BY 4.0)', 'https://opendata.dwd.de/climate_environment/CDC/')
@@ -53,6 +53,7 @@ b = [CSS]
 n_an = sum(k[1] == 'an' for k in KAT); n_neu = sum(k[1] == 'neu' for k in KAT); n_ko = sum(k[1] == 'konto' for k in KAT); n_ne = sum(k[1] == 'nein' for k in KAT); n_of = sum(k[1] == 'offen' for k in KAT)
 b.append(BOX(f'Welche öffentlichen Daten gibt es für die Gegend um die Obere Firstalm, und was sagen sie? {len(KAT)} Quellen stehen im Verzeichnis. '
              f'<b>{n_an}</b> sind schon im Einsatz, <b>{n_neu}</b> wurden neu getestet und sind brauchbar. Zuerst kommen die Ergebnisse, danach das ganze Verzeichnis.', '#e0f2fe', '#0369a1'))
+b.append(P('<b>Neu:</b> Elf Auswertungen über Jahrzehnte, von Regen statt Schnee bis zu den Satelliten am Nachthimmel, stehen auf der Seite <a href="/content/klima/region.html">Was sich am Spitzingsee verändert hat</a>.'))
 
 # ---------------- Sterne
 b.append(H2('sterne', '⭐ Sterne: Wann lohnt sich die Nacht?'))

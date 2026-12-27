@@ -75,6 +75,11 @@
   ],
   "redirects": [
     {
+      "source": "/content/vorschau/forschung.html",
+      "destination": "/content/klima/region.html",
+      "permanent": false
+    },
+    {
       "source": "/content/vorschau/heute.html",
       "destination": "/",
       "permanent": false

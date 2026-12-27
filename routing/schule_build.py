@@ -16,7 +16,7 @@ LFU = ('Bayerisches Landesamt für Umwelt – Gewässerkundlicher Dienst (CC BY 
 def TAFEL(kopf, zeilen):
     th = ''.join(f'<th style="text-align:{"left" if i == 0 else "right"};padding:7px 8px;background:#e8f5e9;color:#14532d;border-bottom:2px solid #2e7d32;">{k}</th>' for i, k in enumerate(kopf))
     tr = ''.join('<tr>' + ''.join(f'<td style="text-align:{"left" if i == 0 else "right"};padding:6px 8px;border-bottom:1px solid #e5e7eb;">{c}</td>' for i, c in enumerate(r)) + '</tr>' for r in zeilen)
-    return f'<div style="overflow-x:auto;margin:8px 0 10px;"><table style="width:100%;border-collapse:collapse;font-size:.95rem;color:#1f2933;font-variant-numeric:tabular-nums;"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
+    return f'<div style="overflow-x:auto;margin:8px 0 10px;"><table data-keine-karten style="width:100%;border-collapse:collapse;font-size:.95rem;color:#1f2933;font-variant-numeric:tabular-nums;"><thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table></div>'
 OL = lambda a: '<ol style="line-height:1.7;color:#1f2933;padding-left:22px;">' + ''.join(f'<li>{i}</li>' for i in a) + '</ol>'
 DL = lambda n, t: f'<p style="margin:4px 0 12px;"><a href="/data/schule-{n}.csv" download style="display:inline-block;background:#14532d;color:#fff;padding:10px 14px;border-radius:8px;text-decoration:none;font-weight:700;">{t}</a></p>'
 b = [BOX('<b>Für Lehrkräfte:</b> Drei Aufgaben mit echten Messwerten vom Spitzingsee, jede mit Lösung. Die Zahlen darfst du frei verwenden (CC BY 4.0, Quelle nennen). Die Aufgaben sind nicht mit dem Lehrplan abgeglichen und nicht von Fachleuten geprüft.', '#fef9c3', '#a16207')]
@@ -74,7 +74,7 @@ b += [H2('hoehe', '🏔️ Aufgabe 3: Wie viel kälter ist es oben?', 'Proportio
           f'275 m über dem See: {z(s[-1])} − 2,75 · {z(je[-1], 2)} = rund {z(alm)} °C.',
           f'Ungefähr. Ohne die Inversion sind es im Schnitt {z(M(norm), 2)} °C je 100 m. Die Faustregel ist ein Durchschnitt; jeder Tag ist etwas anders.']))]
 b += [H2('mehr', '🔍 Selbst weiterforschen'),
-      UL(['Alle Messreihen zum Herunterladen, mit Erklärung jeder Spalte: <a href="/content/methodik/index.html#spalten">Methodenseite</a>', 'Wo die Stationen stehen und was sich geändert hat: <a href="/content/methodik/index.html#stationen">Stationsblätter</a>', 'Fertige Grafiken über Jahrzehnte: <a href="/content/klima/index.html">Klima am Spitzing</a>']),
+      UL(['Lange Reihen zum Rechnen, zum Beispiel Schneetage gegen Temperatur oder Blühtermine seit 1951: <a href="/content/klima/region.html#dateien">Langzeitdaten</a>', 'Alle Messreihen zum Herunterladen, mit Erklärung jeder Spalte: <a href="/content/methodik/index.html#spalten">Methodenseite</a>', 'Wo die Stationen stehen und was sich geändert hat: <a href="/content/methodik/index.html#stationen">Stationsblätter</a>', 'Fertige Grafiken über Jahrzehnte: <a href="/content/klima/index.html">Klima am Spitzing</a>']),
       P('Fehler gefunden oder eine Idee für eine Aufgabe? Schreib an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.'), q.liste()]
 if __name__ == '__main__':
     os.makedirs('content/schule', exist_ok=True)

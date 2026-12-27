@@ -1,4 +1,4 @@
-"""Verzeichnis der geprüften öffentlichen Datenquellen (Stand 24.12.2026). Status: an = im Einsatz, neu = mit Werten für die Alm getestet und brauchbar,
+"""Verzeichnis der geprüften öffentlichen Datenquellen (Stand 27.12.2026). Status: an = im Einsatz, neu = mit Werten für die Alm getestet und brauchbar,
 offen = frei erreichbar, aber noch nicht ausgewertet, konto = nur mit Anmeldung (nicht getestet), nein = geprüft und nicht geeignet oder beendet."""
 CC = 'CC BY 4.0'
 # (Themen, Status, Name, Betreiber, seit/Takt, Raster/Ort, Lizenz, Link, Text)
@@ -37,6 +37,8 @@ K = [
   'Schnee, Temperatur, Wind und Feuchte. Daran wird jede Vorhersage und jeder Satellit geprüft.'),
  ('wetter wandern gravel', 'an', 'Niederschlag an der Oberen Firstalm', 'DWD-Station 4617', 'seit Oktober 2006, alle 10 Minuten', 'direkt an der Alm', CC, 'https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/',
   'Neu ist die lange Reihe: 20 Sommer in 10-Minuten-Schritten. Daraus ist die Regenuhr oben entstanden.'),
+ ('wetter wandern gravel', 'an', 'KOSTRA: Statistik für Starkregen', 'DWD', 'Ausgabe 2020', '5 km', CC, 'https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/',
+  'Wie oft ein Regen dieser Stärke vorkommt. <a href="/content/klima/region.html#starkregen">Vergleich mit der Messung an der Alm</a>.'),
  ('wetter wandern gravel', 'an', 'Regenradar', 'DWD', 'alle 5 Minuten', '1 km', CC, 'https://www.dwd.de/DE/leistungen/radarklimatologie/radarklimatologie.html',
   'Zeigt Regen, bevor er da ist. In den Bergen übersieht es schwachen Regen.'),
  ('wetter wandern', 'an', 'Satellitenbild Meteosat MTG-I1', 'EUMETSAT', 'alle 10 Minuten', '2 bis 3 km', 'frei', 'https://view.eumetsat.int/',
@@ -66,6 +68,8 @@ K = [
   'Läuft im Hintergrund mit. Es erscheint erst, wenn eine ganze Schneeschmelze geprüft ist.'),
  ('schnee', 'an', 'Lawinenlagebericht', 'Lawinenwarndienst Bayern', 'täglich im Winter', 'Region', 'siehe Anbieter', 'https://lawinenwarndienst.bayern.de/',
   'Maßgeblich für jede Tour im Schnee.'),
+ ('schnee wetter', 'an', 'Wetterballon München', 'DWD, Archiv der NOAA (USA)', 'seit 1946, zweimal am Tag', 'Luftsäule 50 bis 70 km nördlich der Alm', 'frei', 'https://www.ncei.noaa.gov/products/weather-balloon/integrated-global-radiosonde-archive',
+  'Temperatur in der Höhe der Alm und Nullgradgrenze. Ergebnis: <a href="/content/klima/region.html#nullgrad">Im April liegt die Frostgrenze gut 360 m höher als früher</a>.'),
  ('schnee', 'neu', 'SNOWRAS: Schneehöhe seit 1950', 'DWD', 'Winter 1950/51 bis 2025/26, täglich', '1 km', CC, 'https://opendata.dwd.de/climate_environment/CDC/',
   'Neu seit 2026. Für die Alm nur bis 2017/18 verwendet, weil danach die fehlerhafte Schneemessung der Station mit eingerechnet ist.'),
  ('schnee', 'neu', 'MODIS: Schnee jeden Tag', 'NASA (Terra und Aqua)', 'seit 2000, täglich', '500 m', 'frei', 'https://nsidc.org/data/mod10a1',
@@ -84,9 +88,13 @@ K = [
  ('wasser', 'an', 'Eis auf dem Spitzingsee', 'Sentinel-2, ESA', 'seit 2016', '10 bis 20 m', 'frei', 'https://sentiwiki.copernicus.eu/web/s2-mission', 'Wann der See zufriert und wieder aufgeht.'),
  ('wasser', 'neu', 'Seehöhe vom Satelliten SWOT', 'NASA / CNES', 'seit Juli 2023, alle paar Wochen', 'ganze Seen', 'frei', 'https://swot.jpl.nasa.gov/',
   'Trifft den Schliersee auf 3 cm und den Tegernsee auf 2 cm genau. Für den Spitzingsee zu ungenau (rund 26 cm).'),
+ ('wasser', 'an', 'Abfluss von Leitzach, Weißach und Rottach', 'LfU Bayern', 'seit 1940, täglich', 'Messstelle', CC, 'https://www.gkd.bayern.de/',
+  'Ergebnis: <a href="/content/klima/region.html#baeche">Im Mai führen die Bäche 15 bis 23 % weniger Wasser als früher</a>.'),
  ('wasser', 'neu', 'Pegel Schliersee und Tegernsee', 'LfU Bayern', 'seit 1951 und seit 1895, täglich', 'Messstelle', CC, 'https://www.gkd.bayern.de/',
   'Höchster Tageswert am Tegernsee: 727,84 m am 14. September 1899. Das sind 46 cm mehr als beim Hochwasser im Juni 2013.'),
  # --- Wald und Tiere
+ ('natur', 'an', 'Blühtermine und Blattaustrieb (Phänologie)', 'DWD', 'seit 1951, jährlich', '23 Stellen im Umkreis von 30 km', CC, 'https://opendata.dwd.de/climate_environment/CDC/observations_germany/phenology/',
+  'Ergebnis: <a href="/content/klima/region.html#pflanzen">Hasel und Schneeglöckchen blühen zwei Wochen früher</a>. 2026 meldeten nur noch drei Stellen.'),
  ('natur wandern', 'an', 'Grün des Waldes aus Sentinel-2', 'ESA / Copernicus', 'seit 2018, jährlich', '10 m', 'frei', 'https://sentiwiki.copernicus.eu/web/s2-mission', 'Zeigt, wo der Wald lichter wird.'),
  ('natur wandern gravel', 'an', 'Schutzgebiete', 'LfU Bayern', 'laufend', 'Karte', CC, 'https://www.lfu.bayern.de/umweltdaten/geodatendienste/', 'Naturschutz- und Wildschutzgebiete auf der Karte.'),
  ('natur', 'neu', 'Waldstörungen in Europa', 'Technische Universität München und Universität Münster', '1985 bis 2024, jährlich', '30 m', CC, 'https://zenodo.org/records/21722408',
