@@ -107,10 +107,10 @@ TOUREN = {
            ('DAV München & Oberland – Bodenschneid ab Parkplatz Kurvenlift über den Suttenstein: 560 Hm','https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/bodenschneid_bergwanderung'),
            ('DAV München & Oberland – Wanderparkplatz Dürnbachstraße: 841 m, 1,1 km und 15 Minuten vom Bahnhof','https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/brecherspitz-westgipfel_skitour')]),
  'content/winter/schneeschuh/spitzingsee-runde.html': dict(
-  title='Spitzingsee-Runde im Winter – leichte Seeumrundung',
-  desc='Winterrunde um den Spitzingsee: rund 3 km, fast eben, ca. 1 h. Familienfreundlich, mit Einkehr an der Wurzhütte. Daten mit Quellen.',
+  title='Spitzingsee Rundweg: Länge, Dauer, im Winter', h1='Spitzingsee Rundweg im Winter',
+  desc='Rundweg um den Spitzingsee: rund 3 km, fast eben, etwa eine Stunde. Wie er im Winter zu gehen ist, mit Start, Parken und Einkehr.',
   crumb=('Schneeschuh','/content/winter/schneeschuh/index.html'), name='Spitzingsee-Runde', icon='❄️',
-  lead='Die Uferlinie des Sees ist knapp 3 km lang. Die Runde auf dem Uferweg ist fast eben, auch im Winter leicht und gut mit Kindern machbar – Schneeschuhe braucht es nur nach viel Neuschnee, sonst reichen Winterschuhe und Grödel.',
+  lead='Der Rundweg um den Spitzingsee ist rund 3 km lang, fast eben und dauert etwa eine Stunde. Er ist auch im Winter leicht und gut mit Kindern machbar – Schneeschuhe braucht es nur nach viel Neuschnee, sonst reichen Winterschuhe und Grödel.',
   fakten=[('Länge','rund 3 km (selbst gemessen 3,1 km; die Tourist-Info nennt je nach Startpunkt 2,8 und 3,4 km)'),('Höhenmeter','unter 30 Hm'),('Zeit','ca. 1 h, gemütlich mit Fotopausen 1,5 h'),
           ('Start','Ort Spitzingsee, z. B. Parkplatz Taubensteinbahn am Ostufer'),
           ('Schwierigkeit','leicht'),('Einkehr','u. a. Alte Wurzhütte, Albert-Link-Hütte (kurzer Abstecher)'),
@@ -118,7 +118,7 @@ TOUREN = {
   route=['Im Ort Spitzingsee starten und dem Uferweg rund um den See folgen.',
          'Am Südende Richtung Valepp liegt die Alte Wurzhütte; wer verlängern will, geht zur Albert-Link-Hütte weiter (Runde dann rund 5 km, 60 Hm).',
          'Auf der anderen Seeseite zurück zum Ausgangspunkt. Am Westufer ist der Weg stellenweise nur 1,40 m breit, einzelne kurze Stücke sind bis 23 % steil; im Winter kann es glatt sein.'],
-  hinweis='Eine offizielle Freigabe der Eisfläche gibt es nicht – wer den zugefrorenen See betritt, tut das auf eigene Gefahr. Mehr unter <a href="/content/sicherheit/index.html#spitzing">Sicherheit am Spitzing</a>.',
+  hinweis='Das Eis nur betreten, wenn die Gemeinde es ausdrücklich freigibt. Eine solche Freigabe ist nicht bekannt. Mehr unter <a href="/content/sicherheit/index.html#spitzing">Sicherheit am Spitzing</a>.',
   aff=SCHNEESCHUH_AFF, lawine=False,
   quellen=[('Alpenregion Tegernsee Schliersee – Rund um den Spitzingsee (Winterwandern): 3,4 km, 27 Hm, 1 h','https://www.tegernsee-schliersee.de/a-rund-um-den-spitzingsee'),
            ('Alpenregion Tegernsee Schliersee – barrierefreier Weg um den Spitzingsee: 2,8 km, 18 Hm, im Winter Rutschgefahr','https://web.destination.one/en/tour/accessible-hiking-trail-around-spitzingsee'),
@@ -175,7 +175,7 @@ def build_main(d):
     out=['<main id="main">','<article class="container" style="max-width:860px;margin:0 auto;padding:24px 16px 48px;">',
          '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <a href="/content/winter/index.html">Winter-Guide</a> › '
          f'<a href="{d["crumb"][1]}">{esc(d["crumb"][0])}</a> › <span aria-current="page">{esc(d["name"])}</span></nav>',
-         f'<header style="margin-bottom:20px;"><h1 style="color:#14532d;margin:0 0 10px;">{d["icon"]} {esc(d["title"])}</h1>',
+         f'<header style="margin-bottom:20px;"><h1 style="color:#14532d;margin:0 0 10px;">{d["icon"]} {esc(d.get("h1", d["title"]))}</h1>',
          f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{esc(d["lead"])}</p></header>']
     if d.get('lawine',True): out.append(LAWINE)
     out.append('<section style="margin-bottom:28px;"><h2 style="color:#14532d;">📋 Tourdaten</h2><table style="width:100%;border-collapse:collapse;font-size:.97rem;">')

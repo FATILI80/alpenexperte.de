@@ -63,7 +63,7 @@ DIENSTE = [
 CAMS = faerben(CAMS, FARBE['webcams'], '📹'); SCHNEE = faerben(SCHNEE, FARBE['schnee'], '❄️'); DIENSTE = faerben(DIENSTE, FARBE['dienste'], '⚠️')
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Wetter &amp; Webcams</span></nav>',
-     '<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">⛅ Wetter, Webcams &amp; Lawinenlage am Spitzingsee</h1>'
+     '<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">⛅ Spitzingsee: Webcams, Wetter und Schnee</h1>'
      '<p style="font-size:1.08rem;color:#1f2933;margin:0;">Live-Wetter für die Obere Firstalm, die Rotwand und den Schliersee, die Webcams rund um Spitzingsee und Firstalm und die offiziellen Dienste für Bergwetter und Lawinen – alles auf einer Seite.</p></header>',
      '<nav class="kat-nav" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 16px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
      + ''.join(f'<a href="#{i}" style="background:#14532d;color:#fff;padding:6px 10px;border-radius:6px;text-decoration:none;font-size:.84rem;font-weight:700;">{t}</a>' for i, t in

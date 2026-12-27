@@ -232,10 +232,10 @@ b.append(BOX('<b>Was du tun kannst</b><br>'
 forst = (b, q4)
 
 for pfad, titel, h1, intro, hero, nav, (body, qq), desc, crumb in [
-    ('content/limnologie/index.html', 'Seen & Baden: Spitzingsee, Schliersee, Tegernsee', '💧 Seen &amp; Baden', 'Wo man baden kann, wie warm und wie sauber das Wasser ist – und wie die Seen funktionieren: warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde.',
+    ('content/limnologie/index.html', 'Wassertemperatur und Eis: Spitzingsee, Schliersee, Tegernsee', '💧 Seen: Baden, Wassertemperatur und Eis', 'Wo man baden kann, wie warm und wie sauber das Wasser ist – und wie die Seen funktionieren: warum der Spitzingsee früh zufriert und wie der Tegernsee mit der ersten Ringkanalisation der Welt gerettet wurde. Der aktuelle Messwert vom Schliersee steht bei den <a href="/content/werkzeuge/index.html#wz-seetemp">Werkzeugen</a>.',
      FIG('spitzingsee-perfekt.jpg', 'Spitzingsee', 'Der Spitzingsee auf 1.084 m.'),
      [('seen', '💧 Seen'), ('eis', '❄️ Eis'), ('seetemp', '🌡️ Temperatur'), ('baden', '🏊 Baden'), ('quellen', '📚 Quellen')], limno,
-     'Baden am Spitzingsee, Schliersee und Tegernsee: Strandbäder, Wassertemperatur, Wasserqualität (LGL), Hunde, Schutzzonen – und wie die Seen funktionieren. Mit Quellen.', 'Seen & Baden'),
+     'Wie warm Spitzingsee, Schliersee und Tegernsee werden, wann der Spitzingsee zufriert und wo man baden kann. Mit Messwerten, Wasserqualität und Quellen.', 'Seen & Baden'),
 ]:
     body.append(qq.liste())
     seite(pfad, titel, h1, intro, hero, nav, ''.join(body), desc, crumb, WEITER)

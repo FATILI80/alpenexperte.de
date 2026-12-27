@@ -35,7 +35,7 @@ FRAGEN = [
   'An Wochenenden und bei schönem Wetter ist viel los – auf der Oberen Firstalm ist die Stimmung dann super, ruhiger wird es unter der Woche. Schlitten zum Leihen gibt es dort rund tausend, die gehen auch an vollen Tagen nicht aus (Angaben der Alm, Stand 1.12.2026). '
   'Wie voll es typischerweise zu welcher Uhrzeit ist, zeigt Google Maps beim jeweiligen Ort unter „Stoßzeiten“. Tipp: früh anreisen oder mit Bahn und Bus 362 kommen – siehe <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('eis', 'Kann man im Winter auf den zugefrorenen Spitzingsee?',
-  'Eine offizielle Freigabe der Eisfläche ist nicht bekannt. Das Betreten ist auf eigene Gefahr – niemand prüft für dich, ob das Eis trägt. '
+  'Nur, wenn die Gemeinde das Eis ausdrücklich freigibt. Eine solche Freigabe ist nicht bekannt, und niemand prüft für dich, ob das Eis trägt. '
   'Bei geschlossener, tragfähiger Eisdecke werden zusätzliche Langlaufloipen auf dem See gespurt.' + Q('Wikivoyage', 'https://en.wikivoyage.org/wiki/Schliersee') +
   ' Loipen und Langlauf: <a href="/content/winter/langlauf/index.html">Langlauf</a>.'),
  ('rodeln', 'Wo kann man am Spitzingsee rodeln – auch abends?',

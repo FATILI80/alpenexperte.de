@@ -329,7 +329,7 @@ for h in ALLE:
 # ---------------- Seite ----------------
 b = ['<main id="main"><article class="container" style="max-width:1100px;margin:0 auto;padding:24px 16px 48px;">',
      '<nav aria-label="Breadcrumb" style="font-size:.9rem;margin-bottom:12px;"><a href="/">Home</a> › <span aria-current="page">Hüttenführer</span></nav>',
-     f'<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🏠 Hüttenführer Spitzingsee, Schliersee &amp; Tegernsee</h1>'
+     f'<header style="margin-bottom:14px;"><h1 style="color:#14532d;margin:0 0 8px;">🏠 Hütten am Spitzingsee, Schliersee und Tegernsee</h1>'
      f'<p style="font-size:1.08rem;color:#1f2933;margin:0;">{len(ALLE)} Hütten, Almen und Berggasthöfe – vom Spitzingsee über Schliersee, Wendelstein und Tegernsee bis zu den Grenzgängern in Tirol. Mit Höhe, Übernachtung, Öffnungszeiten und Zustieg, jede Angabe mit Quelle. Öffnungszeiten ändern sich: vor der Tour bei der Hütte prüfen.</p></header>',
      '<img src="/images/huetten-hero.jpg" alt="Berghütte in den Bayerischen Voralpen" style="width:100%;max-height:300px;object-fit:cover;border-radius:12px;display:block;margin:10px 0 14px;">',
      '<nav class="kat-nav" aria-label="Regionen" style="background:#e8f5e9;border:1px solid #2e7d32;border-radius:10px;padding:10px;margin:12px 0 10px;display:flex;flex-wrap:wrap;gap:8px;z-index:50;">'
@@ -370,8 +370,8 @@ bt.forEach(function(b){b.addEventListener('click',function(){f(b.dataset.f);});}
 s = open(F, encoding='utf-8').read()
 a = s.find('<main'); z = s.find('</main>') + 7
 head, tail = s[:a], s[z:]
-DESC = f'Hüttenführer Spitzingsee, Schliersee, Tegernsee & Tirol: {len(ALLE)} Hütten und Almen mit Höhe, Übernachtung, Öffnungszeiten und Zustieg – jede Angabe mit Quelle. Mit Obere Firstalm und Lyra Alm.'
-head = re.sub(r'<title>.*?</title>', '<title>Hüttenführer Spitzingsee, Schliersee &amp; Tegernsee – Hütten &amp; Almen mit Quellen | alpenexperte.de</title>', head, count=1, flags=re.S)
+DESC = f'Hütten am Spitzingsee, Schliersee und Tegernsee: Öffnungszeiten, Ruhetage, Höhe, Übernachtung und Zustieg von {len(ALLE)} Hütten und Almen, mit Quellen.'
+head = re.sub(r'<title>.*?</title>', '<title>Spitzingsee Hütten: Öffnungszeiten, Ruhetage, Almen</title>', head, count=1, flags=re.S)
 for prop in ('name="description"', 'property="og:description"', 'name="twitter:description"'):
     head = re.sub(r'(<meta ' + prop + r'\s+content=")[^"]*(")', lambda m: m.group(1) + html.escape(DESC) + m.group(2), head)
 for pat in [r'<!-- URWAHN-AFFILIATE -->.*?<!-- /URWAHN-AFFILIATE -->\s*', r'<!-- DS24-AFFILIATE -->.*?<!-- /DS24-AFFILIATE -->\s*',

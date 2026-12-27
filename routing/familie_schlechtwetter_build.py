@@ -69,7 +69,7 @@ seite('content/familie/index.html', 'Mit Kindern am Spitzingsee & Schliersee: Ki
       '', [('kinderwagen', 'Kinderwagen'), ('ausflugsziele', 'Ausflugsziele'), ('winter', 'Winter'), ('tipps', 'Tipps'), ('quellen', 'Quellen')],
       ''.join(b),
       'Spitzingsee und Schliersee mit Kindern: kinderwagentaugliche Wege (3–7 km), Schliersbergalm mit Sommerrodelbahn, Spielplätze, Rodeln im Winter – mit Quellen.',
-      'Familie', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a>')
+      'Familie', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a> · <a href="/content/entdecker/index.html">Entdeckerpass</a> · <a href="/content/sternenhimmel/sternenjagd.html">Sternenjagd</a> · <a href="/entdecken.html">Quiz</a>')
 
 # ---------- Schlechtwetter ----------
 q = Q('Stand: 27. Dezember 2026. Öffnungszeiten ändern sich – bitte vor dem Besuch beim Anbieter prüfen.')
@@ -109,12 +109,12 @@ b.append(UL(['Auch bei Nieselwetter ist der <a href="/content/familie/index.html
              'Live-Wetter, Webcams und Regenradar-Links: <a href="/wetter-webcams.html">Wetter &amp; Webcams</a>.',
              'Gemütlich einkehren im Tal: siehe <a href="/restaurants.html">Restaurants &amp; Cafés</a>.']))
 b.append(q.liste())
-seite('content/schlechtwetter/index.html', 'Schlechtwetter-Tipps Schliersee, Spitzingsee & Tegernsee: Museen, Destillerien, Sauna',
-      '🌧️ Schlechtwetter-Tipps rund um Schliersee &amp; Tegernsee',
+seite('content/schlechtwetter/index.html', 'Schliersee bei Regen: Museen, Sauna, Destillerien',
+      '🌧️ Schliersee bei Regen: Museen, Sauna, Destillerien',
       'Was tun, wenn es regnet? Destillerien mit Führung, Museen, Sauna am See – mit Adressen, Öffnungszeiten und Quellen. Und was davon auch im Winter geht.',
       '', [('destillerien', 'Destillerien'), ('museen', 'Museen'), ('wellness', 'Sauna'), ('quellen', 'Quellen')],
       ''.join(b),
-      'Regenwetter am Schliersee und Tegernsee: SLYRS, Lantenhammer, Wasmeier-Museum, Heimatmuseum, monte mare Seesauna – Adressen, Öffnungszeiten, Quellen.',
+      'Was tun am Schliersee bei Regen? Museen, Sauna am See und Destillerien am Schliersee und Tegernsee, mit Adressen, Öffnungszeiten und Quellen.',
       'Schlechtwetter-Tipps', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/familie/index.html">Mit Kindern</a> · <a href="/restaurants.html">Restaurants &amp; Cafés</a>')
 import affiliate_inject; affiliate_inject.main()
 import seo_inject; seo_inject.main()

@@ -21,9 +21,8 @@ Disallow: /archive/
 # Hilfsskripte und temporäre/wartungs-Dateien (mit _-Präfix)
 Disallow: /_*
 
-# Keine Python- oder Konfigurationsdateien im Root
+# Keine Python- oder Textdateien im Root
 Disallow: /*.py$
-Disallow: /*.json$
 Disallow: /*.md$
 
 # === SITEMAP ===

@@ -90,12 +90,12 @@ h = block(h, 'JAEGERKAMP', '<div style="background:#fff;border:2px solid #991b1b
 n += S(f, h, h0)
 # 7) Parkplatz Spitzingsattel, Webcam-Titel, Hinweise auf die Firstalm-Seite
 f = 'anreise.html'; h0 = h = G(f)
-h = titel(h, 'Parkplatz Spitzingsattel: 8 € am Tag, Bus 362 und Anreise', 'Parken am Spitzingsattel kostet 8 € pro Tag. Dazu Ausweichparkplatz am Kurvenlift, Bus 362, Bahn RB 55, letzter Bus am Abend und Anfahrt zum Spitzingsee.')
+h = titel(h, 'Spitzingsee parken: Kosten, Spitzingsattel 8 €, Bus 362', 'Parken am Spitzingsee: Spitzingsattel 8 € am Tag, dazu Kurvenlift und Stümpflingbahn. Ohne Auto: Bahn RB 55 und Bus 362 von München und Schliersee.')
 h = block(h, 'PARKPLATZ', '<div style="background:#fff;border:2px solid #1d4ed8;border-radius:12px;padding:12px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><b>Parkplatz Spitzingsattel:</b> 8 € pro Tag. An schönen Wochenenden ist es dort recht voll, meistens findet man aber noch einen Platz. Wenn nicht, nimm den Parkplatz am Kurvenlift, knapp einen Kilometer weiter. <a href="#parken">Mehr zum Parken</a></div>', vor='<nav class="sprung">')
 h = h.replace('Ausgangspunkt für die Obere Firstalm, die Aiplspitz und den Jägerkamp.</p>', 'Ausgangspunkt für die Obere Firstalm, die Aiplspitz und den Jägerkamp. Der Jägerkamp ist vom 1. Dezember bis 14. Juli <a href="/content/winter/wildschutzgebiete.html">als Wildschutzgebiet gesperrt</a>.</p>')
 n += S(f, h, h0)
 f = 'wetter-webcams.html'; h0 = h = G(f)
-h = titel(h, 'Webcam Obere Firstalm live: Wetter und Schnee am Spitzingsee', 'Webcams von der Oberen Firstalm (1.375 m) und vom Spitzingsee, dazu gemessene Schneehöhe, Neuschnee-Vorhersage, Regenradar und Lawinenlage.')
+h = titel(h, 'Spitzingsee Webcam, Wetter und Schnee: Obere Firstalm live', 'Webcams vom Spitzingsee und von der Oberen Firstalm (1.375 m), dazu Wetter, gemessene Schneehöhe, Neuschnee-Vorhersage, Regenradar und Lawinenlage.')
 n += S(f, h, h0)
 FA = '<p style="background:#e8f5e9;border-left:5px solid #2e7d32;border-radius:10px;padding:11px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><a href="/content/obere-firstalm/index.html"><b>Zur Oberen Firstalm wandern</b></a>: fünf Wege hinauf, Öffnungszeiten und Speisekarte</p>'
 for f, anker in [('content/wandern/index.html', '<!--WZ-START-->'), ('content/uebernachten/index.html', '<h2 id="region"')]:

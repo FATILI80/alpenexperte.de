@@ -43,7 +43,7 @@ html.neu #cookieBanner{display:none!important}
 html.neu #liste li>span[aria-hidden]:not(:has(img)):not([style*="url("]){display:none!important}
 html.neu main :is(h1,h2,h3,h4,summary){overflow-wrap:break-word;hyphens:auto;hyphenate-limit-chars:14 5 5}html.neu main :is(input,select,textarea,button){max-width:100%}
 html.neu main label{max-width:100%}html.neu main [style*="grid"]>*,html.neu main [style*="flex"]>*{min-width:0}
-.sprachzeile{background:#0f261e;color:#fff}.sprachzeile>div{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:0 4px;overflow-x:auto;scrollbar-width:none}.sprachzeile svg{flex:none;margin-right:6px}html.neu .sprachzeile a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 8px;color:#fff!important;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}@media print{.sprachzeile{display:none!important}}
+.sprachzeile{background:#0f261e;color:#fff}.sprachzeile>div{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:0 4px;overflow-x:auto;scrollbar-width:none}.sprachzeile svg{flex:none;margin-right:6px;stroke:#fff}html.neu .sprachzeile a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 8px;color:#fff!important;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}@media print{.sprachzeile{display:none!important}}
 .sprachzeile small{flex:none;padding:0 8px;font-size:14px}
 html.neu :where(main [id]){scroll-margin-top:76px}
 

@@ -193,8 +193,8 @@ RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
           ('DAV München & Oberland – Mit Schlitten zur Oberen Firstalm: 240 Hm, Rodelstrecke leicht','https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/obere-firstalm_winter-bergwanderung'),
           ('Obere Firstalm – Wegbeschreibung: 2,4 km, ca. 45 min ab Spitzingsattel','https://firstalm.de/wegbeschreibung')]))
 
-RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
- 'Die Familien-Rodelbahn am Spitzingsee ist die an der Oberen Firstalm – leicht, schneesicher und abends beleuchtet. Darunter alle weiteren belegten Bahnen der Region, von kurzen Familienbahnen bis zur 6,5 km langen Wallberg-Bahn.',
+RODELN = page('Rodeln', '🛷 Rodeln am Schliersee, Spitzingsee und Tegernsee',
+ 'Die Familien-Rodelbahn am Spitzingsee ist die an der Oberen Firstalm – leicht und abends beleuchtet. Darunter alle weiteren belegten Bahnen der Region, von kurzen Familienbahnen bis zur 6,5 km langen Wallberg-Bahn.',
  '<div style="background:linear-gradient(135deg,#14532d,#2d8a56);color:#fff;border-radius:14px;padding:20px 22px;margin:0 0 22px;">'
  '<div style="font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.9;">Hausbahn der Oberen Firstalm · Familien-Tipp</div>'
  '<h2 style="color:#fff;margin:6px 0 8px;">⭐ Rodelbahn Obere Firstalm</h2>'
@@ -309,7 +309,7 @@ LAWINE = page('Lawinenkunde', '⚠️ Lawinenkunde – die Grundlagen',
 
 for f,body,title,desc in [
   ('content/winter/firstalm-rodelbahn.html',RODEL,'Rodelbahn Obere Firstalm: heute offen? Zeiten, Schlitten leihen','Rodelbahn Obere Firstalm am Spitzingsee: ca. 2,5 km, 250 Hm, abends beleuchtet, Rodelverleih an der Alm – Eckdaten mit Quellen.'),
-  ('content/winter/rodeln-familie.html',RODELN,'Rodeln am Spitzingsee & Tegernsee – Bahnen im Überblick','Rodeln am Spitzingsee: Familien-Rodelbahn Obere Firstalm (2,5 km, bis 22:30 Uhr beleuchtet) – dazu Neureuth, Riederstein, Aueralm, Hirschberg, Wallberg und Blomberg mit Quellen.'),
+  ('content/winter/rodeln-familie.html',RODELN,'Rodeln Schliersee, Spitzingsee, Tegernsee: Bahnen im Überblick','Rodeln am Schliersee, Spitzingsee und Tegernsee: Obere Firstalm (2,5 km, abends beleuchtet), Neureuth, Riederstein, Hirschberg, Wallberg und Blomberg.'),
   ('content/winter/skitouren-anfaenger.html',EINSTEIGER,'Skitouren für Einsteiger am Spitzingsee','Leichte Einstiegs-Skitouren am Spitzingsee: Brecherspitz-Westgipfel, Taubenstein, Rotwand – plus Checkliste vor der ersten Tour, mit Quellen.'),
   ('content/winter/lawinenkunde-grundlagen.html',LAWINE,'Lawinenkunde – Gefahrenstufen und Lagebericht','Lawinenkunde-Grundlagen: die fünf europäischen Gefahrenstufen, Aufbau des Lawinenlageberichts Bayern, Notfallausrüstung und Notruf – mit Quellen.'),
   ('content/winter/langlauf/index.html',LL,'Langlauf am Spitzingsee & Schliersee – Loipen','Loipen am Spitzingsee und Schliersee: Valepper-Almen-Loipe 6,5 km, Langlaufzentrum Albert-Link-Hütte, Loipen in Neuhaus und Schliersee – mit Quellen.')]:
