@@ -17,22 +17,18 @@ def hol(u,name=None,n=2,to=45):
     ti=re.search(r'(?s)<title[^>]*>(.*?)</title>',r.text) if 'html' in ct else None
     print('LIVE',r.status_code,len(r.content),u,('-> '+r.url) if r.url!=u else '','|',re.sub(r'\s+',' ',ti.group(1)).strip()[:90] if ti else ct[:30])
     return r
-def links(u,pat,n=14):
-    try:
-        r=requests.get(u,headers=UA,timeout=60); L=re.findall(r'href="([^"]+)"[^>]*>(.*?)</a>',r.text,re.S)
-        T=[(html.unescape(a),re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b)).strip()[:80]) for a,b in L if re.search(pat,a+' '+re.sub(r'<[^>]+>',' ',b),re.I)]
-        print('LIVE LINKS',r.status_code,len(L),u); [print('LIVE    ',a,'|',b) for a,b in dict.fromkeys(T[:200]) if True][:n]
-    except Exception as e: print('LIVE LINKS XX',u,type(e).__name__)
-for u in ['https://www.merkur.de/suche/?tt=1&tx=&sb=&td=&fd=&qr=Brecherspitz+t%C3%B6dlich','https://www.br.de/nachrichten/suche?param=Brecherspitz','https://www.abendzeitung-muenchen.de/suche?q=Brecherspitz','https://www.sueddeutsche.de/suche?search=Brecherspitz','https://www.tegernseerstimme.de/?s=Brecherspitz','https://schlierseemagazin.de/?s=Brecherspitz','https://www.rosenheim24.de/suche/?qr=Brecherspitz','https://www.zeit.de/suche/index?q=Brecherspitz','https://www.ovb-online.de/suche/?qr=Brecherspitz','https://www.radio-alpenwelle.de/?s=Brecherspitz','https://www.alpin.de/suche.html?q=Brecherspitz','https://www.bergwacht-bayern.de/?s=Brecherspitz']: links(u,r'Brecherspitz',8)
-for n,u in [('gruene','https://gruene-miesbach.de/2026/10/22/neuer-weg-beim-landschaftsschutz-im-landkreis-miesbach-erfolg-mit-augenmass/'),('lk_lsg','https://www.landkreis-miesbach.de/index.php?object=tx,2716.5&ModID=7&FID=2823.5008.1'),('lk_such','https://www.landkreis-miesbach.de/index.php?ModID=255&FID=2823.1.1&search=Landschaftsschutzgebiet'),('bsz','https://www.bayerische-staatszeitung.de/staatszeitung/kommunales/detailansicht-kommunales/artikel/schlammschlacht-im-alpenidyll.html'),
-('gc_wc','https://climate.weather.gc.ca/glossary_e.html'),('gc_wc2','https://www.canada.ca/en/environment-climate-change/services/weather-health/wind-chill-cold-weather/wind-chill-index.html'),
-('ris1','https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20000831'),('ris2','https://www.ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=LrT&Gesetzesnummer=20001067'),
-('bavk','https://www.bavarikon.de/object/bav:BSB-CMS-0000000000002404'),('augs','https://opus.bibliothek.uni-augsburg.de/opus4/frontdoor/deliver/index/docId/40887/file/40887.pdf'),('icking','https://icking.de/_Resources/Persistent/7/b/4/2/7b42abb593e2efcc57d693e4294d0628abfc1fac/Gemeinde_Apian_Info_070414_3_.pdf'),
-('teg_leo','https://www.tegernsee.com/kultur-tradition/brauchtum/brauchtumsfeste/leonhardifahrt-kreuth'),('teg_leo2','https://www.tegernsee.com/veranstaltungen/leonhardifahrt-kreuth'),('teg_par','https://www.tegernsee.com/aktiv/sonstiges/paragliding'),('teg_gs','https://www.tegernsee.com/pois/paragliding-tegernsee-gleitschirmschule'),('teg_start','https://www.tegernsee.com/pois/startplatz-fuer-drachen-und-gleitschirmflieger'),('teg_land','https://www.tegernsee.com/pois/landeplatz-fuer-gleitschirmflieger'),
-('wb_ski','https://www.wallbergbahn.de/de/skirouten.html'),('lwf_pub','https://www.lwf.bayern.de/cms04/service/publikationen/index.php'),('lwf_wt','https://www.lwf.bayern.de/cms04/wissenstransfer/index.php'),
-('campb','https://www.campagnolo.com/'),('campde','https://www.campagnolo.com/de-de/'),('campww','https://www.campagnolo.com/ww-de/'),('mobsp','https://www.mobilesport.ch/')]: hol(u,n)
-links('https://www.lwf.bayern.de/cms04/service/publikationen/index.php',r'merkbl|mb-?49|amphib',20)
-links('https://www.lwf.bayern.de/cms04/wissenstransfer/index.php',r'merkbl|amphib',20)
-links('https://www.campagnolo.com/',r'ekar|gravel',10); links('https://www.campagnolo.com/de-de/',r'ekar|gravel',10)
-links('https://www.landkreis-miesbach.de/',r'landschaftsschutz|LSG|Kreistag',15)
-links('https://www.landkreis-miesbach.de/index.php?object=tx,2716.5&ModID=7&FID=2823.5008.1',r'landschaftsschutz|LSG|PDF|verordnung',40)
+B='https://www.landkreis-miesbach.de/Bauen-Sicherheit-Umwelt/Umwelt-und-Naturschutz/Ausweisungsverfahren-Landschaftsschutzgebiete/'
+for n,u in [('lsg0',B),('lsg_h',B+'Hintergrundinformationen/'),('lsg_f',B+'FAQs/'),('lsg_2',B+'Unterlagen-2-Auslegung/'),('lsg_e',B+'Einwendungen/'),('lk_kt','https://www.landkreis-miesbach.de/index.php?object=tx,2716.5&ModID=7&FID=2823.6104.1'),('lk_pm','https://www.landkreis-miesbach.de/Landratsamt-Verwaltung-Aktuelles/Aktuelles-und-Presse-/Pressemitteilungen/'),
+('ts1','https://tegernseerstimme.de/toedlicher-unfall-an-der-brecherspitz-32-jaehriger-tot/'),('ts2','https://tegernseerstimme.de/tod-an-brecherspitz/'),('ts_lsg','https://www.tegernseerstimme.de/?s=Landschaftsschutzgebiet'),
+('lwf_ml','https://www.lwf.bayern.de/cms04/service/publikationen/012448/index.php'),('camp_ekgt','https://www.campagnolo.com/de-de/ekar-gt-gruppe/'),('camp_ekgt2','https://www.campagnolo.com/us-en/ekar-gt-groupset/'),
+('dimb','https://www.dimb.de/2025/04/30/radfahrverbote-miesbach/'),('dimb2','https://www.dimb.de/?s=Miesbach'),('teg_tandem','https://www.tegernsee.com/pois/tandemfliegen-tegernsee'),('dav_lsg2','https://www.alpenverein.de/files/251219-sn-dav-lsg-miesbach.pdf')]: hol(u,n)
+r=requests.get('https://gruene-miesbach.de/2026/10/22/neuer-weg-beim-landschaftsschutz-im-landkreis-miesbach-erfolg-mit-augenmass/',headers=UA,timeout=40); print('LIVE Merkur',[x for x in re.findall(r'href="([^"]+)"',r.text) if 'merkur' in x][:4])
+for x in [x for x in re.findall(r'href="([^"]+)"',r.text) if 'merkur' in x][:2]: hol(html.unescape(x),'merkur_lsg')
+r=requests.get('https://www.lwf.bayern.de/cms04/service/publikationen/012448/index.php',headers=UA,timeout=40)
+for a,b in re.findall(r'(?s)href="([^"]+)"[^>]*>(.*?)</a>',r.text):
+    b=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b)).strip()
+    if re.search(r'mphib|49|merkblatt',a+b,re.I): print('LIVE LWF',a,'|',b[:80])
+s=requests.get('https://www.tegernseerstimme.de/?s=Landschaftsschutzgebiet',headers=UA,timeout=40).text
+for a,b in dict.fromkeys(re.findall(r'(?s)href="(https://tegernseerstimme\.de/[^"]+)"[^>]*>(.*?)</a>',s)):
+    b=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b)).strip()
+    if len(b)>25 and '{' not in b: print('LIVE TS',a,'|',b[:120])
