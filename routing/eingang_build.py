@@ -4,7 +4,7 @@ import os, sys
 sys.path.insert(0, 'routing')
 from kern import seite
 S = {
- 'gaeste': ('Für Gäste', 'Heute am Spitzingsee unterwegs? Tipp auf die Frage, die passt.', 'Tour-Vorschläge, Rodelbahn, offene Hütten, letzter Bus und Sternenhimmel am Spitzingsee: sechs Fragen, jede führt direkt zur Antwort.', [
+ 'gaeste': ('Heute hier', 'Heute am Spitzingsee unterwegs? Tipp auf die Frage, die passt.', 'Tour-Vorschläge, Rodelbahn, offene Hütten, letzter Bus und Sternenhimmel am Spitzingsee: sechs Fragen, jede führt direkt zur Antwort.', [
   ('Was machen wir heute?', 'Vier kurze Fragen, dann passende Touren', '/content/heute/index.html'),
   ('Ist die Rodelbahn offen?', 'Status, Zeiten und Preise', '/content/winter/firstalm-rodelbahn.html'),
   ('Welche Hütte hat heute offen?', 'Mit Ruhetagen und Betriebsurlaub', '/content/winter/index.html#huetten-heute'),
@@ -15,6 +15,6 @@ CSS = '<style>.eing{display:grid;gap:12px;margin:18px 0}.eing a{display:block;ba
 os.makedirs('content/eingang', exist_ok=True)
 for k, (t, i, d, L) in S.items():
     b = CSS + '<nav class="eing" aria-label="Fragen">' + ''.join(f'<a href="{u}"><b>{f}</b><span>{a}</span></a>' for f, a, u in L) + '</nav>'
-    w = 'Auch hier: <a href="/content/schule/index.html">Für Schulen</a> · <a href="/content/behoerden/index.html">Für Behörden</a> · <a href="/content/forschung/index.html">Für Forschung</a> · <a href="/content/werkzeuge/index.html">Alle Werkzeuge</a>'
-    p = f'content/eingang/{k}.html'; seite(p, t, t, i, '', [], b, d, t, w)
+    w = 'Auch hier: <a href="/content/schule/index.html">Schätz mal</a> · <a href="/content/behoerden/index.html">Regen und Hochwasser</a> · <a href="/content/forschung/index.html">Berge in Zahlen</a> · <a href="/content/werkzeuge/index.html">Alle Werkzeuge</a>'
+    p = f'content/eingang/{k}.html'; seite(p, 'Heute am Spitzingsee: sechs Fragen für Gäste', t, i, '', [], b, d, t, w)
     s = open(p, encoding='utf-8').read(); import re; s = re.sub(r'<nav class="kat-nav"[^>]*></nav>', '', s); open(p, 'w', encoding='utf-8').write(s)
