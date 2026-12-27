@@ -1,58 +1,42 @@
-# B: Lawinenstufen-Archiv, Ortsdosisleistung, Phänologie
-import requests,json,os,datetime as D,re,math,csv,collections
-os.makedirs('daten',exist_ok=True); H={'User-Agent':'alpenexperte.de (Datenauswertung; Kontakt siehe Impressum)'}
+# C: Pegel (Wege suchen), KOSTRA, Niederschlag Firstalm 10 min, Bahndaten
+import requests,re,io,zipfile,os,gzip,json,math
+os.makedirs('daten',exist_ok=True); H={'User-Agent':'Mozilla/5.0 (alpenexperte.de Datenauswertung)','Accept-Language':'de'}
 S=requests.Session(); S.headers.update(H)
-out=[]; heute=D.date(2026,12,27); d=D.date(2021,10,1); typ=collections.Counter(); fehl=collections.Counter(); regs=set()
-while d<=heute:
-    if d.month in(6,7,8,9): d=D.date(d.year,10,1); continue
-    t=d.isoformat(); j=None
-    for sp in('_de',''):
-        try:
-            r=S.get(f'https://static.avalanche.report/eaws_bulletins/{t}/{t}-DE-BY{sp}.json',timeout=30)
-            if r.ok: j=r.json(); break
-        except Exception as e: fehl[repr(e)[:40]]+=1
-    if j:
-        for b in j.get('bulletins') or []:
-            R=[x.get('regionID') for x in b.get('regions') or []]; regs.update(R)
-            if 'DE-BY-42' in R:
-                out.append({'d':t,'pub':b.get('publicationTime'),'valid':b.get('validTime'),'dr':b.get('dangerRatings'),'ap':[{k:p.get(k) for k in('problemType','aspects','elevation','validTimePeriod','snowpackStability','frequency','avalancheSize')} for p in b.get('avalancheProblems') or []]})
-                for p in b.get('avalancheProblems') or []: typ[p.get('problemType')]+=1
-    d+=D.timedelta(1)
-json.dump(out,open('daten/lawinen.json','w'),ensure_ascii=False); print('LIVE Berichte',len(out),out[0]['d'],out[-1]['d'],typ,fehl,sorted(x for x in regs if x)[:20])
-W='https://www.imis.bfs.de/ogc/opendata/ows'
-r=S.get(W+'?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_timeseries_odl_24h&outputFormat=application/json&viewparams=kenn:091821242',timeout=60); print('LIVE',r.status_code,r.text[:600].replace('\n',' '))
-for tn in('odlinfo_timeseries_odl_24h','odl_brutto_24h_timeseries','odlinfo_timeseries_odl_1h','odlinfo_timeseries_precipitation_15min'):
-    for q in('&viewparams=kenn:091821242','&CQL_FILTER=kenn=%27091821242%27','&viewparams=kenn:091821242;start:2024-01-01;end:2026-12-27'):
-        try:
-            r=S.get(W+f'?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:{tn}&outputFormat=application/json{q}',timeout=90)
-            try: F=r.json()['features']; print('LIVE ODL',tn,q[:40],len(F),(F[0]['properties'],F[-1]['properties']) if F else '')
-            except Exception: print('LIVE ODL',tn,q[:40],r.status_code,re.sub(r'<[^>]+>',' ',r.text)[:200].replace('\n',' '))
-        except Exception as e: print('LIVE',tn,repr(e)[:80])
-# Phänologie: alle Dateien, nur Stationen der Gegend
-km=lambda lo,la:math.hypot((lo-11.8544)*74.9,(la-47.6701)*111.2)
-B='https://opendata.dwd.de/climate_environment/CDC/'
-r=S.get(B+'help/PH_Beschreibung_Phaenologie_Stationen_Jahresmelder.txt',timeout=60); r.encoding='latin1'; ST={}
-for z in r.text.split('\n')[1:]:
-    z=[x.strip() for x in z.split(';')]
-    try: k=km(float(z[3]),float(z[2])); 
-    except Exception: continue
-    if k<=30 and float(z[4])<=1000: ST[z[0]]=(z[1],round(k,1),z[4],z[9])
-print('LIVE Stationen',len(ST),ST)
-r=S.get(B+'help/PH_Beschreibung_Phase.txt',timeout=60); r.encoding='latin1'; print('LIVE',r.status_code,r.text[:200].replace('\n','|')); open('daten/ph_phasen.txt','w').write(r.text)
-n=0
-with open('daten/phaenologie.csv','w') as o:
-    o.write('art,stat,jahr,phase,datum,tag\n')
-    for g in('wild','fruit','crops'):
-        for sub in('historical','recent'):
-            u=f'{B}observations_germany/phenology/annual_reporters/{g}/{sub}/'; r=S.get(u,timeout=60); F=re.findall(r'href="(PH_[^"]+\.txt)"',r.text); neu={}
-            for f in F:
-                if 'Beschreibung' in f or 'Spezifizierung' in f: continue
-                k=re.sub(r'_\d{4}_\d{4}_hist\.txt|_akt\.txt','',f); neu[k]=max(neu.get(k,''),f)
-            for k,f in neu.items():
-                art=k.split('_')[-1]
-                if not re.search('Hasel|Schneegl|Huflattich|Apfel|Holunder|Rotbuche|Buche|Laerche|Fichte|Loewenzahn|Eberesche|Sal-Weide|Herbstzeitlose|Winter-Linde|Sommer-Linde|Rosskastanie|Esche|Forsythie|Windroeschen|Dauergr|Suesskirsche|Birne|Spitz-Ahorn|Berg-Ahorn|Hunds-Rose|Kornelkirsche',f): continue
-                r=S.get(u+f,timeout=120); r.encoding='latin1'
-                for z in r.text.split('\n')[1:]:
-                    z=[x.strip() for x in z.split(';')]
-                    if len(z)>7 and z[0] in ST: o.write(f'{f.split("Jahresmelder_")[-1].split("_19")[0].split("_akt")[0]},{z[0]},{z[1]},{z[4]},{z[5]},{z[7]}\n'); n+=1
-print('LIVE Phänologie Zeilen',n); json.dump(ST,open('daten/ph_stationen.json','w'),ensure_ascii=False)
+def g(u):
+    r=S.get(u,timeout=120); print('LIVE ##',r.status_code,len(r.content),u[:170]); return r
+r=g('https://www.gkd.bayern.de/de/fluesse/abfluss/bayern/tabellen'); L=dict((m[1],m[0]) for m in re.findall(r'href="(https://www\.gkd\.bayern\.de/de/fluesse/abfluss/[a-z_]+/([a-z0-9-]+-\d+))',r.text))
+for s in('stauden-18242005','erb-18246006','miesbach-18226009','oberach-18212004','rottach-18216005','valley-18203003','bad-kreuth-18214000','schmerold-q-18202001'):
+    r=g(L[s]); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',r.text))); i=t.find('Gewässer'); print('LIVE',s,re.findall(r'(?:Gewässer|Einzugsgebiet|Pegelnullpunkt|Messstellen-Nr|Daten ab|Zeitraum)[^A-Z]{0,60}',t)[:8])
+r=S.get(L['stauden-18242005']); print('LIVE Links',sorted(set(re.findall(r'href="([^"]*stauden[^"]*)"',r.text)))[:40])
+r=S.get(L['stauden-18242005']+'/statistik'); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',r.text)); i=t.find('Hauptwerte'); print('LIVE Statistik',r.status_code,t[i:i+1500])
+for q in('/messwerte/tabelle?beginn=01.01.1990&ende=31.12.1990','/tageswerte?beginn=01.01.1990&ende=31.12.1990','/jahreswerte/tabelle','/monatswerte/tabelle','/gesamtzeitraum/tabelle','/download'):
+    r=S.get(L['stauden-18242005']+q,timeout=60); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',r.text))); print('LIVE Weg',q,r.status_code,len(t),t[1200:1900])
+# KOSTRA
+B='https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/asc/'
+r=S.get(B); F=re.findall(r'href="(StatRR[^"]+\.zip)"',r.text); from pyproj import Transformer; res={}
+for f in F:
+    z=zipfile.ZipFile(io.BytesIO(S.get(B+f,timeout=120).content))
+    for n in z.namelist():
+        if not n.lower().endswith('.asc'): continue
+        Z=z.read(n).decode('latin1').split('\n'); hd={}
+        i=0
+        while re.match(r'[A-Za-z]',Z[i].strip() or '0'): p=Z[i].split(); hd[p[0].lower()]=float(p[1]); i+=1
+        if 'x' not in hd.get('_xy',{}):
+            pass
+        for crs in(3034,):
+            x,y=Transformer.from_crs(4326,crs,always_xy=True).transform(11.8544,47.6701)
+        c=int((x-hd['xllcorner'])/hd['cellsize']); rr=int(hd['nrows'])-1-int((y-hd['yllcorner'])/hd['cellsize'])
+        if 0<=rr<hd['nrows'] and 0<=c<hd['ncols']: res[n]=float(Z[i+rr].split()[c])
+        else: res[n]=('außerhalb',x,y,hd)
+json.dump(res,open('daten/kostra.json','w'),default=str); print('LIVE KOSTRA',len(res),list(res.items())[:6])
+z=zipfile.ZipFile(io.BytesIO(S.get(B+F[0]).content)); print('LIVE',z.namelist()[:6])
+# Niederschlag Firstalm 10 min
+C='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/10_minutes/precipitation/'
+A=[]
+for sub in('historical/','recent/','now/'):
+    for f in re.findall(r'href="([^"]*04617[^"]*\.zip)"',S.get(C+sub).text):
+        z=zipfile.ZipFile(io.BytesIO(S.get(C+sub+f,timeout=120).content)); n=[x for x in z.namelist() if x.startswith('produkt')][0]; t=z.read(n).decode('latin1').split('\n'); print('LIVE',f,len(t),t[0][:90]); A+=t[1:]
+open('daten/rr10.txt.gz','wb').write(gzip.compress('\n'.join(A).encode()))
+j=S.get('https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json',timeout=120).json()
+open('daten/aktiv.json.gz','wb').write(gzip.compress(json.dumps(j).encode())); print('LIVE aktiv',len(j))
+r=S.get('https://celestrak.org/pub/satcat.csv',timeout=120); print('LIVE satcat',r.status_code,len(r.content),r.text[:200]); open('daten/satcat.csv.gz','wb').write(gzip.compress(r.content)) if r.ok else None
