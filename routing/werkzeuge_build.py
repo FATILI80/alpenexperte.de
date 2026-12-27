@@ -24,7 +24,8 @@ GRUPPEN = [
         ('gpx', '📈 Eigene GPX vergleichen', 'Deine Aufzeichnung neben eine Tour von hier legen: Länge, Höhenmeter, Profil. Die Datei bleibt auf deinem Gerät.', 'Öffnen')]),
     ('see-himmel', '🌊 See & Himmel', [
         ('seetemp', '🏊 Wassertemperatur Schliersee', 'Gemessene Wassertemperatur des Schliersees, alle 15 Minuten aktualisiert.', 'Temperatur laden'),
-        ('iss', '🛰️ ISS über der Alm', 'Wann die Internationale Raumstation in den nächsten Tagen sichtbar über die Obere Firstalm zieht.', 'Überflüge berechnen')]),
+        ('iss', '🛰️ ISS über der Alm', 'Wann die Internationale Raumstation in den nächsten Tagen sichtbar über die Obere Firstalm zieht.', 'Überflüge berechnen'),
+        ('satelliten', '✨ Helle Satelliten und Starlink-Ketten', 'Welche Satelliten heute Nacht über die Alm ziehen, und ob in den nächsten drei Nächten eine frische Starlink-Kette zu sehen ist.', 'Heute Nacht berechnen')]),
 ]
 CSS = ('<style>.wz-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}.wz-g>div{min-width:0}'
        '.wz-k{background:#fff;border:1px solid #cbd5e1;border-radius:14px;padding:16px;box-shadow:0 2px 8px rgba(15,23,42,.06)}'

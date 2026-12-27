@@ -46,3 +46,9 @@ html.neu main label{max-width:100%}html.neu main [style*="grid"]>*,html.neu main
 .sprachzeile{background:#0f261e;color:#fff}.sprachzeile>div{max-width:1040px;margin:0 auto;padding:0 16px;display:flex;align-items:center;gap:0 4px;overflow-x:auto;scrollbar-width:none}.sprachzeile svg{flex:none;margin-right:6px}html.neu .sprachzeile a{flex:none;display:flex;align-items:center;min-height:44px;padding:0 8px;color:#fff!important;font-size:16px;font-weight:600;text-decoration:underline;text-underline-offset:4px}@media print{.sprachzeile{display:none!important}}
 .sprachzeile small{flex:none;padding:0 8px;font-size:14px}
 html.neu :where(main [id]){scroll-margin-top:76px}
+
+/* Nummern und Punkte in Textlisten: Der Reset in style.css nimmt sie weg, dadurch waren die Quellen [1], [2] … nicht mehr zuzuordnen (27.12.2026) */
+html.neu main ol:not(.breadcrumb ol):not(nav ol):not([style*="list-style"]){list-style:decimal;padding-left:1.9em}
+html.neu main ul:not(nav ul):not([class*="nav"]):not([style*="list-style"]):not([style*="flex"]):not([style*="grid"]):is([style*="line-height"],[style*="padding-left"],[style*="margin-left"],[style*="18px"],.quellen,:not([style]):not([class])){list-style:disc;padding-left:1.25em}
+html.neu main nav[aria-label="Inhalt"] ul{list-style:disc}
+html.neu main :is(ol,ul)>li{overflow-wrap:break-word}html.neu main :is(ol,ul)>li::marker{color:#46584c}

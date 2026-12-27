@@ -51,6 +51,7 @@ LISTE = [
     ('🌌 Nacht & Himmel', '🌌 Polarlicht', 'Wann es in Bayern möglich ist', S + '#polarlicht'),
     ('🌌 Nacht & Himmel', '🧮 Belichtungs-Rechner', 'Wie lange belichten, bevor Sterne zu Strichen werden', S + '#kamera-rechner'),
     ('🌌 Nacht & Himmel', '🛰️ ISS über der Alm', 'Wann die Raumstation sichtbar vorbeizieht', WK + '#wz-iss'),
+    ('🌌 Nacht & Himmel', '✨ Helle Satelliten und Starlink-Ketten', 'Was heute Nacht über die Alm zieht', WK + '#wz-satelliten'),
     ('🆘 Sicherheit', '🆘 Notfall-Kärtchen', 'Zum Ausdrucken und Einstecken', '/content/sicherheit/index.html#notfall-karte'),
     ('🆘 Sicherheit', '🥶 Kälte-Notfall', 'Unterkühlung und Erfrierung erkennen', W + '#notfallkarte'),
     ('🆘 Sicherheit', '⚡ Wie weit ist das Gewitter?', 'Sekunden zwischen Blitz und Donner zählen', WK + '#wz-gewitter'),
