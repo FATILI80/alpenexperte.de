@@ -89,7 +89,8 @@ scripts/
 /_archiv/
 /routing/alte_startseite.html
 
-# --- Ausnahmen: Downloads für Schulen und Forschung ---
+# --- Ausnahmen: Downloads, die ins Web gehören ---
+!/downloads/*.zip
 !/data/schule/unterrichtspaket.zip
 !/data/forschung/langzeitdaten.zip
 !/data/forschung/auswerten.py
