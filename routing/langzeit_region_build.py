@@ -77,7 +77,9 @@ CSS = '''<style>
 </style>'''
 b = [CSS]
 b.append(BOX('Verglichen werden die 30 Jahre <b>1966 bis 1995</b> mit den 30 Jahren <b>1997 bis 2026</b>, wenn die Reihe lang genug ist. Es sind Statistiken der Vergangenheit, keine Vorhersagen. '
-             '„Gesichert“ heißt: Dass der Unterschied nur Zufall ist, hat eine Wahrscheinlichkeit von unter 5 %.', '#e0f2fe', '#0369a1'))
+             '„Gesichert“ heißt: Gäbe es keine Veränderung, käme ein so deutlicher Trend in weniger als 5 von 100 Fällen zustande.', '#e0f2fe', '#0369a1'))
+b.append('<details class="kd-g"><summary>Verfahren für Fachleute</summary><ul class="ku"><li>Trend nach Theil-Sen, Test nach Mann-Kendall (zweiseitig, mit Bindungskorrektur), Schwelle p &lt; 0,05.</li><li>Unsicherheit: 95-%-Bereich aus einem Block-Bootstrap der Residuen (Blöcke von fünf Jahren, 400 bis 2.000 Wiederholungen). Bei der Nullgradgrenze Bootstrap über ganze Jahre.</li>'
+         '<li>Ein Winter oder Jahr zählt nur, wenn mindestens 85 % der Tage vorliegen, bei Schneehöhe, Abfluss und Wind mindestens 95 %.</li><li>Wo viele Monate zugleich geprüft werden, ist im Schnitt einer von zwanzig auch ohne echten Trend auffällig. Einzelne Monate deshalb nicht überbewerten.</li></ul></details>')
 
 b.append('@@UEBERBLICK@@')
 
