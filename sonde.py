@@ -1,9 +1,8 @@
-import requests,re
-from concurrent.futures import ThreadPoolExecutor
-B='https://alpenexperte.de/'; H={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'}
-P={'index.html':'class="eingang"','content/eingang/gaeste.html':'Ist die Rodelbahn offen','content/eingang/schulen.html':'Wird der Schnee weniger','content/eingang/behoerden.html':'Wie werden die Daten zitiert','content/winter/firstalm-rodelbahn.html':'wird nicht gerodelt','content/winter/index.html':'<meta name="description"','content/obere-firstalm/index.html':'id="anreise"','wetter-webcams.html':'Gemessen oder gerechnet','content/satellit/index.html':'region.html#inversion','neuigkeiten.html':'drei Einstiege','js/neu.js?v=20261227d':'eingang/schulen','gravel.html':'20261227d','js/suche-index.json':'eingang'}
-for u,t in P.items():
-    r=requests.get(B+u,headers=H,timeout=40); print('LIVE','OK' if r.status_code==200 and t in r.text else 'FEHLER',r.status_code,u)
-L=re.findall('<loc>(.*?)</loc>',requests.get(B+'sitemap.xml',headers=H,timeout=40).text)
-with ThreadPoolExecutor(6) as e: C=list(e.map(lambda u:(requests.get(u,headers=H,timeout=40).status_code,u),L))
-print('LIVE Sitemap',len(C),'davon 200:',sum(c==200 for c,_ in C),[x for x in C if x[0]!=200])
+import requests,time,json
+S=['spitzingsee','spitzingsee ','spitzingsee winter','spitzingsee parken','spitzingsee hütten','spitzingsee webcam','spitzingsee rodeln','spitzingsee wandern','spitzingsee schnee','spitzingsee schwimmen','spitzingsee bus','spitzingsee eis','spitzingsee rundweg','spitzingsee mit hund','spitzingsee kinderwagen','spitzingsee langlauf','spitzingsee skitour','spitzingsee schneeschuh','spitzingsattel','spitzingsattel parkplatz','obere firstalm','obere firstalm rodeln','obere firstalm webcam','obere firstalm wanderung','untere firstalm','firstalm','mondscheinrodeln','brecherspitz','brecherspitz skitour','rotwand','rotwand skitour','rotwandhaus winter','rotwandreibn','bodenschneid','taubenstein skitour','jägerkamp','jägerkamp gesperrt','aiplspitz','schliersee wandern','schliersee rodeln','schliersee wassertemperatur','tegernsee wassertemperatur','spitzingsee wassertemperatur','schliersee weihnachtsmarkt','schliersee schlechtwetter','schliersee bei regen','tegernsee rodeln','tegernsee gravel','schliersee gravel','gravel tegernsee','mangfallgebirge','valepp','valepp radtour','schliersbergalm','josefsthaler wasserfälle','hennerer','bodenschneidhaus','albert link hütte','schönfeldhütte','blecksteinhaus','gindelalm','bergwerk hausham','sternenhimmel bayern','taxi schliersee','bus 362','münchen spitzingsee','lawinenlage spitzingsee','rodelbahnen münchen umgebung','rodeln schliersee','weihnachtsmarkt tegernsee','wetter spitzingsee','schneehöhe spitzingsee']
+for s in S:
+    try:
+        r=requests.get('https://suggestqueries.google.com/complete/search',params={'client':'firefox','hl':'de','gl':'de','q':s},headers={'User-Agent':'Mozilla/5.0'},timeout=20); r.encoding=r.apparent_encoding if 'charset' not in r.headers.get('content-type','') else r.encoding
+        print('LIVE',s,'=>',' ; '.join(json.loads(r.text)[1][:10]))
+    except Exception as e: print('LIVE XX',s,type(e).__name__,getattr(r,'status_code',''))
+    time.sleep(.4)
