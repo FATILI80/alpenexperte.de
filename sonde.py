@@ -1,7 +1,7 @@
 import requests,re
 from concurrent.futures import ThreadPoolExecutor
 B='https://alpenexperte.de/'; H={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'}
-P={'index.html': 'content/forschung', 'content/schule/index.html': 'Ein Wintertag, 12 Uhr', 'content/behoerden/index.html': 'Wann kommt das Hochwasser', 'content/forschung/index.html': 'blick-feld', 'js/datenblick.js?v=20261227a': 'blick-feld', 'data/forschung/themen.json': 'Berg und Tal jetzt', 'js/neu.js?v=20261227g': 'content/forschung'}
+P={'index.html': '>Berge in Zahlen</a>', 'content/schule/index.html': '>Schätz mal</h1>', 'content/behoerden/index.html': '>Regen und Hochwasser</h1>', 'content/forschung/index.html': '>Berge in Zahlen</h1>', 'content/eingang/gaeste.html': '>Heute hier</h1>', 'neuigkeiten.html': 'Schätz mal: vier Fragen', 'js/neu.js?v=20261228a': 'Heute hier'}
 for u,t in P.items():
     r=requests.get(B+u,headers=H,timeout=40); print('LIVE','OK' if r.status_code==200 and t in r.text else 'FEHLER',r.status_code,u)
 r=requests.get(B+'robots.txt',headers=H); print('LIVE robots','json' not in r.text)
