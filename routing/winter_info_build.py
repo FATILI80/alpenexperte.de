@@ -21,8 +21,8 @@ def _lvl(a):
     return 'leicht','#15803d','#dcfce7'
 OSM_KM={'rotwandhaus':'4,7','kala-alm':'3,1','obere-firstalm':'2,6','hirschberg':'3,9','wallberg':'5,7','blomberg':'3,7'}
 EXTRA={
- 'Obere Firstalm':{'f':[('📏','ca. 2,5 km'),('⛰️','ca. 240–250 Hm'),('🔝','1.375 m'),('🥾','Aufstieg ca. 1 h ab Spitzingsattel'),('💡','Dez.–Mitte März bis 22:30 Uhr beleuchtet'),('🛷','Verleih an der Alm, 7 €')],'map':'obere-firstalm','link':('/content/winter/firstalm-rodelbahn.html','Alles zum Mondscheinrodeln an der Oberen Firstalm →')},
- 'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','660 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')],'map':'rotwandhaus'},
+ 'Obere Firstalm':{'f':[('📏','ca. 2,5 km'),('⛰️','ca. 240–250 Hm'),('🔝','1.375 m'),('🥾','Aufstieg 45 min bis 1 h ab Spitzingsattel'),('💡','Dez.–Mitte März bis 22:30 Uhr beleuchtet'),('🛷','Verleih an der Alm, 7 €')],'map':'obere-firstalm','link':('/content/winter/firstalm-rodelbahn.html','Alles zum Mondscheinrodeln an der Oberen Firstalm →')},
+ 'Rotwandhaus':{'f':[('🔝','1.737 m'),('⛰️','rund 650 Hm'),('🥾','Aufstieg ca. 2:30 h ab Spitzingsee'),('⚠️','Forstweg wird nicht als Rodelbahn präpariert')],'map':'rotwandhaus'},
  'Kala Alm (Thiersee)':{'f':[],'map':'kala-alm'},
  'Riederstein':{'f':[]},
  'Neureuth → Tegernsee':{'f':[('🔝','1.264 m'),('⬇️','bis 900 m')]},
@@ -95,6 +95,8 @@ NEUR={k:[rf_neu(n) for n in v] for k,v in NEU.items()}
 NEUR['tirol'][-1]=('Söll – Hexenritt (Wilder Kaiser)','ca. 3,8 km','mittel (laut Betreiber)','Präparierte Piste, Nachtrodeln. Hoch nur mit der Hexenwasser-Gondel, Aufstieg zu Fuß entlang der Bahn nicht erlaubt. Start Bergstation auf 1.140 m, 410 Hm bis Söll (725 m), beleuchtet und beschneit, Einkehr Stöcklalm. Daten: SkiWelt Wilder Kaiser – Brixental.')
 # Hocheck: Angaben des Betreibers (26.12.2026); Aufstieg auf der Bahn ist verboten
 NEUR['inntal'][1]=('Hocheck (Oberaudorf)','ca. 3 km','ohne Einstufung','Start am Berggasthof Hocheck, 300 Hm, Auffahrt mit der 4er-Sesselbahn. Zu Fuß nur über die geräumte Fahrstraße, auf der Rodelbahn ist Bergaufgehen verboten. Beschneit und beleuchtet, Verleih an der Talstation 11 €.')
+# Alte Spitzingseestraße: Angaben des Markts Schliersee (27.12.2026)
+NEUR['spitzing'][-1]=('Alte Spitzingseestraße (Josefsthal)','ca. 1,3 km','leicht','von 986 m hinunter auf 821 m, gut für Familien. Aufstieg rund 30 min, kein Rodelverleih und keine Hütte an der Strecke.')
 def bahnen(rows):
     h='<div class="rodel-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin:8px 0 16px;">'
     for name,laenge,anspruch,hinweis in rows:
@@ -173,8 +175,8 @@ LL = page('Langlauf', '🎿 Langlauf am Spitzingsee &amp; Schliersee',
 RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
  'Die Familien-Rodelbahn am Spitzingsee: vom Spitzingsattel hinauf zur Oberen Firstalm (1.375 m), oben einkehren, auf rund 2,5 km wieder hinunter. Keine scharfen Kurven, keine Steilstücke – und abends beleuchtet. Öffnungszeiten und Preise kommen direkt von der Hütte, die Streckendaten aus den unten genannten Quellen.',
  H2('📋 Eckdaten')+tab([
-   ('Länge','ca. 2,5–2,6 km'),('Höhe','Spitzingsattel ca. 1.130 m → Obere Firstalm 1.375 m (ca. 250 Hm)'),
-   ('Aufstieg','ca. 40–45 min zu Fuß auf der Bahn (für Autos gesperrter Fahrweg)'),
+   ('Länge','ca. 2,5–2,6 km'),('Höhe','Spitzingsattel 1.127 m → Obere Firstalm 1.375 m (rund 245 Hm)'),
+   ('Aufstieg','45 min (Angabe der Alm) bis 1 h (Tourist-Info) zu Fuß auf der Bahn, einem für Autos gesperrten Fahrweg'),
    ('Schwierigkeit','leicht, gut mit Kindern'),('Beleuchtung','Mondscheinrodeln: Dezember bis Mitte März täglich bis 22:30 Uhr beleuchtet (Saisonstart 2026: 27.11.)'),
    ('Rodelverleih','an der Oberen Firstalm, 7 € pro Schlitten; Rückgabe am Ende der Rodelstrecke'),
    ('Alternative','vom Parkplatz Kurvenlift über die Untere Firstalm (1.318 m) hinauf'),
@@ -186,10 +188,9 @@ RODEL = page('Rodelbahn Obere Firstalm', '🛷 Rodelbahn Obere Firstalm',
  __import__('abend_box').ABEND('rodel')+
  H2('⚠️ Hinweise')+'<ul style="line-height:1.7;color:#1f2933;"><li><strong>Außerhalb der Öffnungszeiten ist Rodeln nicht erlaubt</strong> – dann wird die Bahn präpariert.</li><li>Rodeln auf eigene Gefahr.</li><li>Bergauf am Rand gehen – die Bahn ist gleichzeitig Aufstiegsweg.</li><li>Bei harter, vereister Bahn langsam fahren; Grödel für den Aufstieg helfen.</li><li>Den aktuellen Zustand der Bahn vorab prüfen – auf <a href="https://mondscheinrodeln.de/" target="_blank" rel="noopener">mondscheinrodeln.de</a> steht, ob die Bahn geöffnet ist.</li></ul>'+
  '<p><a href="/content/winter/schneeschuh/firstalm.html">Obere Firstalm als Winterwanderung</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></p>'+
- quellen([('mondscheinrodeln.de – Seite der Oberen Firstalm: Bahnstatus, Öffnungszeiten, Verleih 7 €, Beleuchtung Dezember bis Mitte März, Stand 30.11.2026','https://mondscheinrodeln.de/'),('bergtour-online.de – Obere Firstalm Rodeln: 2,5 km, 250 Hm, beleuchtet bis 22:30, Rodelverleih','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/'),
-          ('hoehenrausch.de – Obere Firstalm: 2,5 km vom Spitzingsattel, Öffnungszeiten, Telefon','https://www.hoehenrausch.de/huetten/obere-firstalm/huettenbuch.php'),
-          ('mux.de – Rodelbahn Obere Firstalm 2.600 m, 1.130–1.375 m','https://www.mux.de/info/die-schoensten-rodelbahnen-im-muenchner-umland/'),
-          ('bergtour-online.de – Rodelverleih 7 € (Stand 2024/2025)','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
+ quellen([('mondscheinrodeln.de – Seite der Oberen Firstalm: Bahnstatus, Öffnungszeiten, Verleih 7 €, Beleuchtung Dezember bis Mitte März, Stand 30.11.2026','https://mondscheinrodeln.de/'),('Alpenregion Tegernsee Schliersee – Berggasthof Obere Firstalm: 2,6 km, 245 Hm, rund 1 h','https://www.tegernsee-schliersee.de/a-berggasthof-obere-firstalm'),
+          ('Markt Schliersee – Rodeln an der Oberen Firstalm: 2,5 km, 1.127 bis 1.372 m','https://www.schliersee.de/winter/schliersee-erleben/wintersport/'),
+          ('DAV München & Oberland – Mit Schlitten zur Oberen Firstalm: 240 Hm, Rodelstrecke leicht','https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/obere-firstalm_winter-bergwanderung'),
           ('Obere Firstalm – Wegbeschreibung: 2,4 km, ca. 45 min ab Spitzingsattel','https://firstalm.de/wegbeschreibung')]))
 
 RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
@@ -238,8 +239,8 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
  P('Zur Einordnung: Der Wildkogel liegt nicht am Spitzingsee, sondern im Salzburger Pinzgau (Anfahrt z.\u00a0B. über Kufstein, Kitzbühel und den Pass Thurn) – das ist eher ein Ausflug mit Übernachtung als eine Feierabend-Runde. Für den Abend direkt am Spitzingsee: das <a href="/content/winter/firstalm-rodelbahn.html">Mondscheinrodeln an der Oberen Firstalm</a>.')+
  H2('⚠️ Sicher rodeln')+'<ul style="line-height:1.7;color:#1f2933;"><li><b>Tempo unterschätzt:</b> Auf hartem Schnee oder Eis erreicht ein Rodel schnell 50–60 km/h – nur so schnell fahren, dass du jederzeit bremsen kannst.</li><li><b>Aufstieg:</b> am Rand und in der Innenkurve gehen, an unübersichtlichen Stellen hintereinander; den Schlitten nicht mitten über die Bahn ziehen. Beim Hochgehen die Bahn anschauen – Eisplatten in Kurven merkst du dir so für die Abfahrt.</li><li><b>Nicht in der Außenkurve stehen:</b> Wer zuschauen will, geht neben die Bahn oder auf einen erhöhten Schneehaufen.</li><li><b>Sturz:</b> die Bahn sofort freimachen, auch wenn es wehtut – und nie dicht hintereinander fahren.</li><li><b>Gegenverkehr:</b> Viele Rodelbahnen sind zugleich Zufahrt zu den Hütten – mit Fahrzeugen rechnen.</li><li><b>Hund:</b> nur mit, wenn er zuverlässig folgt, lieber auf ruhigen Bahnen und nicht bei Eis. Bei der Abfahrt nicht an die Leine nehmen – sonst fährst du ihm über die Pfoten oder er reißt dich mit.</li><li><b>Nachts auf unbeleuchteten Bahnen:</b> Stirnlampe, fest am Kopf, schon beim Aufstieg einschalten, damit dich Abfahrende sehen. Ersatzbatterien mitnehmen.</li><li><b>Ausrüstung:</b> Helm (vor allem für Kinder), feste Winterschuhe – keine Skischuhe –, stabile Ski- oder Snowboardhandschuhe statt Wolle, bei Schneefall eine Skibrille.</li><li><b>Kein Alkohol vor der Abfahrt</b> – du gefährdest nicht nur dich.</li><li>Zustand der Bahn vorab beim Betreiber, bei der Hütte oder bei <a href="https://www.rodelfuehrer.de/" target="_blank" rel="noopener">rodelfuehrer.de</a> (Meldungen von Rodlern) prüfen.</li></ul>'+
  quellen([('Obere Firstalm – Öffnungszeiten, Preise, Mondscheinrodeln (Angabe der Hütte, 27.11.2026)','/content/winter/firstalm-rodelbahn.html'),
-          ('bergtour-online.de – Obere Firstalm: ca. 2,5 km, Rodelverleih an der Alm','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/schoenste-rodeltouren-bayerische-alpen/'),
-          ('in-muenchen.de – Firstalm: beleuchtet bis 22:30 Uhr, schneesicher','https://www.in-muenchen.de/stadtleben/schlittenfahren-rodeln.html'),
+          ('mondscheinrodeln.de – Seite der Oberen Firstalm: 2,5 km, Dezember bis Mitte März bis 22:30 Uhr beleuchtet, Verleih 7 €','https://mondscheinrodeln.de/'),
+          ('Markt Schliersee – Rodeln: Obere Firstalm (2,5 km, 1.127 bis 1.372 m) und Alte Spitzingstraße (1,3 km, leicht, kein Verleih)','https://www.schliersee.de/winter/schliersee-erleben/wintersport/'),
           ('Tegernseer Tal Tourismus – Rodelbahnen im Überblick','https://www.tegernsee.com/aktiv/wintersport/rodeln'),
           ('Tegernseer Tal Tourismus – Rodelbahn Am Sibli: 1,1 km, 116 Hm, leicht','https://www.tegernsee.com/touren/rodelbahn-am-sibli'),
           ('Berggasthof Neureuth – Wege ab Tegernsee (PDF): Forststraße 2,5 km, rund 360 Hm, im Winter mit Schlittenfahrern und Lieferverkehr','https://www.neureuth.com/media/Tegernsee.pdf'),
@@ -256,9 +257,9 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
           ('Der Blomberg (Betreiber) – Winterrodeln: vier Bereiche, Mittelstation ins Tal für geübte Rodler','https://www.der-blomberg.de/winterrodeln'),
           ('rodelfuehrer.de – Übersicht „Rodelbahnen in Bayern und Oesterreich“: Länge, Talhöhe, Höhenmeter, Auf-/Abfahrtszeit, Lift, Beleuchtung, Hütte','https://www.rodelfuehrer.de/'),
           ('rodelfuehrer.de – Rodel-Tipps: Verhaltensregeln und Ausrüstung','https://www.rodelfuehrer.de/'),
-          ('bergtour-online.de – Obere Firstalm: ca. 240 Hm, Aufstieg ca. 1 h, ca. 2,5 km, beleuchtet bis 22:30','https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/'),
+          ('DAV München & Oberland – Mit Schlitten zur Oberen Firstalm: 2,5 km, 240 Hm, rund 1 h, leicht','https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/obere-firstalm_winter-bergwanderung'),
           ('alpenverein.de – Obere Firstalm: beleuchtet Dez.–Mitte März bis 22:30, Verleih 7 €','https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8'),
-          ('hoehenrausch.de – Rotwandhaus: Aufstieg 2:30 h, 660 Hm, 1.737 m, Forstweg nicht präpariert','https://www.hoehenrausch.de/wandern/rodeln/rotwandhaus-spitzingsee'),
+          ('Rotwandhaus – Aufstieg: Normalweg ab Alter Wurzhütte 2,5 h','https://www.rotwandhaus.de/Aufstieg'),
           ('Der Blomberg (Betreiber) – Nachtrodeln: Winterrodelbahn über 2 km, 220 Hm; Blomberg-Blitz ganzjährig','https://www.der-blomberg.de/nachtrodeln'),
           ('OpenStreetMap (ODbL) – Streckenlinien der Rodelbahnen (piste:type=sled)','https://www.openstreetmap.org/copyright'),
           ('Bergbahnen Wildkogel (Ticketshop) – letzte Auffahrt 16:15, Fr bis 18:30, beleuchtet bis 22 Uhr, Abendauffahrt nur mit Rodelticket','https://bergbahnen-wildkogel.skiperformance.com/en/product/sledging-tickets/day-pass-tobogganing/1682/6522'),
@@ -271,18 +272,19 @@ RODELN = page('Rodeln', '🛷 Rodeln am Spitzingsee &amp; Tegernsee',
 EINSTEIGER = page('Skitouren für Einsteiger', '🎿 Skitouren für Einsteiger am Spitzingsee',
  'Wer sicher Parallelschwung fährt, kann am Spitzingsee mit kurzen, leichten Touren beginnen. Lawinenwissen und Notfallausrüstung gehören von Anfang an dazu – am besten lernt man beides in einem Kurs, etwa bei einer DAV-Sektion.',
  H2('🟢 Leichte Einstiegstouren')+tab([
-   ('Brecherspitz-Westgipfel','ca. 500 Hm','leicht','Kurvenlift – Firstalmen – Westgipfel; breiter Südwesthang'),
-   ('Taubenstein / Taubensteinsattel','ca. 490–600 Hm','leicht','ehemalige Taubenstein-Piste, vom DAV als Pisten- und Nachtroute beschrieben'),
-   ('Rotwand (direkt)','ca. 800 Hm','mittel','Forststraße zum Rotwandhaus – lang, aber technisch moderat')],
+   ('Brecherspitz-Westgipfel','rund 520 Hm','leicht bis mittel','Kurvenlift – Firstalmen – Westgipfel; freier Südwesthang'),
+   ('Taubenstein / Taubensteinsattel','rund 510–600 Hm','leicht','ehemalige Taubenstein-Piste; am Sattel ist Schluss, der Gipfel ist eine Felsrinne'),
+   ('Rotwand (direkt)','rund 800 Hm','mittel','Forststraße zum Rotwandhaus – lang; Querung vor dem Haus und Gipfelhang können lawinengefährdet sein')],
    kopf=['Tour','Höhenmeter','Schwierigkeit','Charakter'])+
  '<p><a href="/content/winter/skitouren/brecherspitz.html">Brecherspitz</a> · <a href="/content/winter/skitouren/taubenstein.html">Taubenstein</a> · <a href="/content/winter/skitouren/rotwand.html">Rotwand</a></p>'+
  H2('✅ Vor der ersten Tour')+'<ul style="line-height:1.7;color:#1f2933;"><li>Lawinenlagebericht lesen – er erscheint im Winter täglich um 18 Uhr für den Folgetag.</li>'
  '<li>LVS-Gerät, Sonde, Schaufel mitnehmen und die Verschüttetensuche vorher üben.</li><li>Felle, Harscheisen, Stöcke, warme Wechselkleidung, Stirnlampe.</li>'
  '<li>Pistentouren nur nach den Regeln der Liftbetreiber; die alte Taubenstein-Piste ist die ruhige Alternative.</li><li>Notruf 112, Notfall-App SOS EU ALP.</li></ul>'+
  '<p><a href="/content/winter/lawinenkunde-grundlagen.html">Lawinenkunde-Grundlagen</a> · <a href="/content/winter/ausruestung-winter.html">Winter-Ausrüstung</a></p>'+
- quellen([('hoehenrausch.de – Brecherspitz-Westgipfel als Skitour (leicht, 500 Hm)','https://www.hoehenrausch.de/berge/brecherspitz/skitour/'),
+ quellen([('Markt Schliersee – Skitour vom Kurvenlift zum Brecherspitz-Westgipfel: 3 h hin und zurück, mittel','https://www.schliersee.de/winter/schliersee-erleben/wintersport/'),
           ('DAV München & Oberland – Pistentouren Taubenstein (PDF)','https://www.alpenverein-muenchen-oberland.de/uploads/images/quXDtdW8KTYAmijoMd1CJQ/pistentouren_taubenstein.pdf'),
-          ('hoehenrausch.de – Rotwand als Winterwanderung (800 Hm)','https://www.hoehenrausch.de/berge/rotwand/winterwanderung/'),
+          ('DAV – Klassiker Rotwand-Reib’n (2026): 800 Hm bis zur Rotwand, Hinweise zu Lawinen','https://www.alpenverein.de/artikel/klassiker-rotwand-reibn_bc7eb889-8a3c-4d7c-b38c-c0e48ee299d8'),
+          ('DAV – Natürlich auf Tour: Karte der empfohlenen Ski- und Schneeschuhrouten (PDF)','https://magazin.alpenverein.de/files/1801-nat-spitzingsee-rotwand-flyer_ol.pdf'),
           ('alpinwelt 1/24 – Lagebericht täglich 18 Uhr (PDF)','https://lawinenwarndienst.bayern.de/wp-content/uploads/2024/03/Beitrag_alpinwelt_01-24_Reisner.pdf'),
           ('DAV – Notfall-App SOS EU ALP','https://www.alpenverein.de/artikel/notfall-app-sos-eu-alp_69098d79-169b-40df-8bca-daa419eeced6')]))
 

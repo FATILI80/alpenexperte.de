@@ -127,11 +127,13 @@
     var wt = d.getDay(), TAG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'][wt];
     var tag = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
     function drin(liste) { return (liste || []).some(function (z) { return tag >= z[0] && tag <= z[1]; }); }
+    var mt = tag.slice(5), sommer = mt >= '05-01' && mt <= '10-31';  // die Ruhetage in der Liste sind Winterzeiten
     var filter = $('h-bereich').value, gruen = 0;
     var html = D.filter(function (h) { return !filter || h.bereich === filter; }).map(function (h) {
       var st, f;
       var text = h.text.replace(/<span data-bis="([\d-]+)">(.*?)<\/span>/g, function (x, bis, satz) { return tag <= bis ? satz : ''; });
       if (drin(h.zu)) { st = '🔴 geschlossen'; f = '#fee2e2'; }
+      else if (sommer) { st = '⚪ Zeiten vorher prüfen'; f = '#f1f5f9'; }
       else if (h.ruhe.indexOf(wt) >= 0 && !drin(h.auf)) { st = '🔴 ' + TAG + ' Ruhetag'; f = '#fee2e2'; }
       else if (!h.unsicher && (h.ruhe.length || /täglich|kein Ruhetag/.test(text))) { st = '🟢 kein Ruhetag'; f = '#dcfce7'; gruen++; }
       else { st = '⚪ Zeiten vorher prüfen'; f = '#f1f5f9'; }
@@ -140,7 +142,7 @@
         '<div style="font-size:.82rem;color:#475569;margin-top:3px;">' + text + '</div></div>';
     }).join('');
     box.innerHTML = html;
-    $('h-stand').textContent = TAG + ', ' + d.toLocaleDateString('de-DE') + ': ' + gruen + ' Hütten ohne Ruhetag laut Hüttenführer.';
+    $('h-stand').textContent = TAG + ', ' + d.toLocaleDateString('de-DE') + ': ' + (sommer ? 'Diese Liste gilt für November bis April. Die Zeiten im Sommer stehen im Hüttenführer.' : gruen + ' Hütten ohne Ruhetag laut Hüttenführer.');
   }
   if ($('h-datum')) {
     var t = new Date(); $('h-datum').value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');

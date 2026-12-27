@@ -31,19 +31,19 @@ GRID='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260p
 H2=lambda id_,t: f'<h2 id="{id_}" style="color:#14532d;margin:34px 0 10px;scroll-margin-top:140px;">{t}</h2>'
 P=lambda t: f'<p style="color:#1f2933;line-height:1.6;">{t}</p>'
 
-ski=[card('rotwand-ausblick-im-winter.jpg','Rotwand im Winter','1.884 m · ca. 800 Hm direkt · Reibn 1.200–1.300 Hm · mittel','Rotwand & Rotwand-Reibn',
+ski=[card('rotwand-ausblick-im-winter.jpg','Rotwand im Winter','1.884 m · rund 800 Hm direkt · Reibn rund 1.200 Hm · mittel','Rotwand & Rotwand-Reibn',
           'Über die Forststraße zum Rotwandhaus – oder die große Runde über Auerspitz und Miesingsattel.','/content/winter/skitouren/rotwand.html'),
-     card('AusblickWinterunterfirst.jpg','Verschneite Hänge am Taubenstein','1.692 m · ca. 600 Hm · leicht','Taubenstein',
+     card('AusblickWinterunterfirst.jpg','Verschneite Hänge am Taubenstein','1.692 m · rund 510–600 Hm · leicht','Taubenstein',
           'Auf der stillgelegten Taubenstein-Piste zum Sattel; der Gipfel ist ein kurzer Felsaufbau.','/content/winter/skitouren/taubenstein.html'),
-     card('AusblickWinterunterfirst.jpg','Winterblick von der Unteren Firstalm','ca. 1.630 m Westgipfel · ca. 500 Hm · leicht','Brecherspitz-Westgipfel',
+     card('AusblickWinterunterfirst.jpg','Winterblick von der Unteren Firstalm','rund 1.630 m Westgipfel · rund 520 Hm · leicht bis mittel','Brecherspitz-Westgipfel',
           'Die kurze Tour über Untere und Obere Firstalm – ab der Oberen Firstalm nur rund 255 Hm.','/content/winter/skitouren/brecherspitz.html'),
-     card('winter-1.jpeg','Winterwald','1.669 m · 560–810 Hm · mittel bis steil','Bodenschneid',
-          'Klassisch von Neuhaus übers Bodenschneidhaus oder steil über Firstalm und Bital.','/content/winter/skitouren/bodenschneid.html')]
+     card('winter-1.jpeg','Winterwald','1.669 m · 560–830 Hm · mittel bis schwer','Bodenschneid',
+          'Von Neuhaus zum Bodenschneidhaus oder von der Unteren Firstalm über den Suttenstein; ab der Hütte nur für Geübte.','/content/winter/skitouren/bodenschneid.html')]
 schuh=[card('rotwand-ausblick-im-winter.jpg','Schneeschuhwanderer','rund 3 km · fast eben · 1 h · leicht','Spitzingsee-Runde',
             'Flach um den See, gut mit Kindern – Schneeschuhe nur nach viel Neuschnee nötig.','/content/winter/schneeschuh/spitzingsee-runde.html'),
-       card('rodelpiste.jpg','Weg zur Oberen Firstalm','ca. 250 Hm · 45 min · leicht','Obere Firstalm',
+       card('rodelpiste.jpg','Weg zur Oberen Firstalm','2,5 km · 245 Hm · 45 min bis 1 h · leicht','Obere Firstalm',
             'Vom Spitzingsattel auf dem Trautweinweg – Verlängerung zum Brecherspitz-Westgipfel möglich.','/content/winter/schneeschuh/firstalm.html'),
-       card('rotwandhaus-winter.jpg','Rotwandhaus im Winter','660 Hm Rotwandhaus · 800 Hm Gipfel · 2:30–2:45 h','Rotwand im Winter',
+       card('rotwandhaus-winter.jpg','Rotwandhaus im Winter','650 Hm Rotwandhaus · 800 Hm Gipfel · 2:30 h zum Haus','Rotwand im Winter',
             'Breite, meist gespurte Forststraße zum Rotwandhaus, zum Gipfel deutlich anspruchsvoller.','/content/winter/schneeschuh/rotwand.html')]
 
 LAW=('<div style="background:#fef2f2;border-left:5px solid #b91c1c;padding:16px 18px;border-radius:10px;color:#1f2933;">'
@@ -70,8 +70,9 @@ QUELLEN=[('DAV München & Oberland, alpinwelt 4/2015 – Taubensteinbahn stellt 
  ('destination.one / Alpenregion Tegernsee Schliersee – Valepper-Almen-Loipe 6,5 km','https://web.destination.one/en/tour/valepper-almen-trails'),
  ('skiresort.info – Langlauf an den Valepper Almen, Langlaufzentrum an der Albert-Link-Hütte','https://www.skiresort.info/ski-resort/spitzingsee-tegernsee/test-result/cross-country'),
  ('muenchen.de – Loipen in Schliersee und am Spitzingsee, einzeln mit Länge','https://www.muenchen.de/freizeit/berge-uebersicht/skigebiete/tegernseer-tal.html'),
- ('hoehenrausch.de – Winterwandern und Rodeln an der Oberen Firstalm','https://www.hoehenrausch.de/wandern/kinder/obere-firstalm'),
- ('hoehenrausch.de – Rotwandhaus: Forstweg nicht als Rodelbahn präpariert','https://www.hoehenrausch.de/wandern/rodeln/rotwandhaus-spitzingsee'),
+ ('Alpenregion Tegernsee Schliersee – Berggasthof Obere Firstalm: 2,6 km, 245 Hm, rund 1 h','https://www.tegernsee-schliersee.de/a-berggasthof-obere-firstalm'),
+ ('DAV – Schlemmen und Rodeln: Forststraße zum Rotwandhaus nicht präpariert','https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8'),
+ ('DAV – Natürlich auf Tour: Karte der empfohlenen Ski- und Schneeschuhrouten Spitzingsee-Rotwand (PDF)','https://magazin.alpenverein.de/files/1801-nat-spitzingsee-rotwand-flyer_ol.pdf'),
  ('alpinwelt 1/24 – Lagebericht täglich 18 Uhr (Lawinenwarndienst Bayern, PDF)','https://lawinenwarndienst.bayern.de/wp-content/uploads/2024/03/Beitrag_alpinwelt_01-24_Reisner.pdf'),
  ('DAV – Notfall-App SOS EU ALP','https://www.alpenverein.de/artikel/notfall-app-sos-eu-alp_69098d79-169b-40df-8bca-daa419eeced6'),
  ('DAV – Notrufnummern in den Alpen (112, Österreich 140)','https://www.alpenverein.de/services/dav-services/gut-informiert-in-den-bergen-unterwegs-notruf-und-rettung-in-den-alpen_aid_10705.html')]
@@ -159,7 +160,7 @@ RECHNER=('<section id="rechner" style="scroll-margin-top:140px;">'+H2('rechner-t
  '<div id="rodelwetter" style="line-height:1.6;"><div id="rw-mond">Mond wird berechnet …</div><button type="button" id="rw-laden" style="margin-top:8px;padding:8px 14px;border-radius:8px;border:0;background:#14532d;color:#fff;font-weight:700;cursor:pointer;">Wetter 17–22 Uhr laden</button><div id="rw-wetter" style="margin-top:8px;"></div></div>'
  '<p style="font-size:.85rem;margin:8px 0 0;">Mehr zur Bahn: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn Obere Firstalm</a> · Wildtiere: <a href="/content/winter/wildschutzgebiete.html">Wildschutzgebiete und offizielle Karten</a></p></div>'
  '<script>window.WINTER_HUETTEN='+_HD+';</script>'
- '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261227a" defer></script>'
+ '<script src="/js/vendor/astronomy-2.1.19.min.js" defer></script><script src="/js/rodel-wetter.js?v=20261225" defer></script><script src="/js/winter-rechner.js?v=20261227b" defer></script>'
  '</section>')
 
 import ast as _ast
@@ -268,7 +269,7 @@ body.append(H2('skitouren','🎿 Skitouren')+P('Vier Gipfel, alle mit Start am S
 body.append('<p style="margin-top:10px;"><a href="/content/winter/skitouren/index.html">→ Skitouren-Übersicht</a> · <a href="/content/winter/skitouren-anfaenger.html">Skitouren für Einsteiger</a></p>')
 body.append(H2('schneeschuh','👣 Schneeschuh &amp; Winterwandern')+P('Bei festgetretener Spur reichen oft Winterschuhe mit Grödeln; Schneeschuhe lohnen sich nach Neuschnee und abseits der Wege.')+GRID+''.join(schuh)+'</div>')
 body.append('<p style="margin-top:10px;"><a href="/content/winter/schneeschuh/index.html">→ Schneeschuh-Übersicht</a></p>')
-body.append(H2('rodeln','🛷 Rodeln')+P('Die bekannteste Rodelbahn am Spitzingsee führt vom Spitzingsattel zur <strong>Oberen Firstalm</strong>: hinauf etwa 45 Minuten und 250 Hm auf dem für Autos gesperrten Trautweinweg, hinunter auf derselben Bahn. '
+body.append(H2('rodeln','🛷 Rodeln')+P('Die bekannteste Rodelbahn am Spitzingsee führt vom Spitzingsattel zur <strong>Oberen Firstalm</strong>: hinauf 45 Minuten bis eine Stunde und rund 245 Hm auf dem für Autos gesperrten Trautweinweg, hinunter auf derselben Bahn. '
             'Zum <strong>Rotwandhaus</strong> führt eine breite Forststraße, die aber nicht als Rodelbahn präpariert ist – mit eigenem Schlitten nur bei passender Schneelage.')+
             '<p><a href="/content/winter/firstalm-rodelbahn.html">→ Rodelbahn Obere Firstalm</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit Familie</a></p>')
 body.append(H2('skigebiet','⛷️ Skigebiet Spitzingsee-Tegernsee')+P('Das Skigebiet reicht vom Spitzingsee über die Firstalmen, Stümpfling und Roßkopf bis zum Sutten auf der Tegernseer Seite. Die Portale zählen unterschiedlich – deshalb hier die Spanne mit Quelle:')+tab+

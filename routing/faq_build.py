@@ -20,13 +20,13 @@ FRAGEN = [
   'Rechne mit kühlem Wasser: Der Spitzingsee liegt rund 300 m höher als der Schliersee und ist immer kälter.' + Q('Markt Schliersee', 'https://www.schliersee.de/sommer/schliersee-erleben/unsere-seen/') +
   ' Teile der Wasser- und Uferflächen sind Schutzzonen und mit gelben Bojen markiert – dort bitte nicht hinein.' + Q('Landratsamt Miesbach', 'https://www.landkreis-miesbach.de/media/custom/221_590_1.PDF')),
  ('rundweg', 'Wie lang ist der Rundweg um den Spitzingsee – und geht er mit Kinderwagen?',
-  'Die Runde ist rund 3 km lang (auf Karten von OpenStreetMap gemessen: 3,1 km), fast eben und kinderwagentauglich.' + Q('hoehenrausch.de', 'https://www.hoehenrausch.de/wandern/kinder/spitzingsee/') +
-  ' Plane knapp eine Stunde ein.' + Q('servus-schliersee.de', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/') +
+  'Die Runde ist rund 3 km lang, fast eben und kinderwagentauglich. Plane knapp eine Stunde ein.' + Q('Alpenregion Tegernsee Schliersee', 'https://web.destination.one/en/tour/accessible-hiking-trail-around-spitzingsee') +
+  ' Am Westufer ist der Weg stellenweise nur 1,40 m breit, einzelne kurze Stücke sind bis 23 % steil.' + Q('Bayern Tourismus, Reisen für Alle', 'https://erlebe.bayern/urlaub-fuer-alle/wanderweg-um-den-spitzingsee') +
   ' Im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt.' + Q('servus-schliersee.de', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/') +
   ' Mehr dazu: <a href="/content/winter/schneeschuh/spitzingsee-runde.html">Spitzingsee-Runde im Winter</a>.'),
  ('oepnv', 'Wie komme ich ohne Auto zum Spitzingsee?',
-  'Mit der Bahn (RB 55) bis Schliersee oder Fischhausen-Neuhaus, dann mit dem MVV-Regionalbus 362 zum Spitzingsattel, zur Taubensteinbahn oder zur Kirche Spitzingsee.' + Q('DAV', 'https://www.alpenverein.de/artikel/linie-9562-zum-spitzingsee_3d7a35c7-cb46-4106-9e2f-6d5ac5aedd6b') +
-  ' Den aktuellen Fahrplan gibt es beim MVV.' + Q('MVV-Fahrplan Linie 362', 'https://www.mvv-muenchen.de/fileadmin/mediapool/03-Plaene_Bahnhoefe/Minifahrplaene/2026/RegionalBus/362-s26-1-MFP_M.pdf') +
+  'Mit der Bahn (RB 55) bis Schliersee oder Fischhausen-Neuhaus, dann mit dem MVV-Regionalbus 362 zum Spitzingsattel, zur Taubensteinbahn oder zur Kirche Spitzingsee.' + Q('Alpenregion Tegernsee Schliersee', 'https://www.tegernsee-schliersee.de/a-berggasthof-obere-firstalm') +
+  ' Den aktuellen Fahrplan gibt es beim MVV.' + Q('MVV-Fahrplan Linie 362', 'https://efa.mvv-muenchen.de/ttb2/mvv_19362___H_s27_1.pdf') +
   ' Alles Weitere: <a href="/anreise.html">Anreise &amp; Parken</a>.'),
  ('parken', 'Was kostet das Parken am Spitzingsee?',
   'Am Spitzingsattel kostet der Tag 8 € (Stand November 2026, Angabe der Oberen Firstalm). Für die Parkplätze unten im Ort nennt die Obere Firstalm 5 € am Tag.' + Q('Obere Firstalm', 'https://firstalm.de/wegbeschreibung') +
@@ -58,7 +58,7 @@ for i, frage, antwort in FRAGEN:
     body += (f'<section id="{i}" style="scroll-margin-top:120px;border-bottom:1px solid #e5e7eb;padding:4px 0 14px;">'
              f'<h2 style="color:#14532d;font-size:1.2rem;margin:20px 0 8px;">{frage}</h2>'
              f'<p style="color:#1f2933;line-height:1.65;margin:0;">{antwort}</p></section>')
-body += '<p style="margin-top:18px;color:#4b5563;font-size:.9rem;">Stand: 1. Dezember 2026. Fehlt eine Frage? Schreib über die <a href="/kontakt.html">Kontaktseite</a>.</p>'
+body += '<p style="margin-top:18px;color:#4b5563;font-size:.9rem;">Stand: 27. Dezember 2026. Fehlt eine Frage? Schreib über die <a href="/kontakt.html">Kontaktseite</a>.</p>'
 
 pfad = 'content/faq/index.html'
 seite(pfad, 'Spitzingsee: Häufige Fragen – Baden, Parken, Bus, Rodeln',

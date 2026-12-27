@@ -68,13 +68,13 @@ b.append(GRID([
 b.append(H2('alm', '🧀 Auf der Alm', 'Almkultur heißt hier vor allem: Brotzeit, Milch und Käse dort, wo das Vieh im Sommer steht.'))
 b.append(FIG('valepper-almen-cc.jpg', 'Die Valepper Almen südlich vom Spitzingsee', 'Die Valepper Almen südlich vom Spitzingsee. Foto: Strubbl, CC BY-SA 4.0, Wikimedia Commons.'))
 b.append(P('Welche Almen rund um den Spitzingsee bewirtschaftet sind, was es dort gibt und wann sie offen haben, steht im <a href="/huetten.html">Hüttenführer</a> – jede Alm mit Quelle. Wie die Almwirtschaft selbst funktioniert, steht in der Kategorie <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.'))
-b.append(BOX('<strong>Von der Oberen Firstalm aus:</strong> Die <a href="/huetten.html#ankelalm">Ankelalm</a> (1.311 m) im Kessel unter dem Brecherspitz ist eine der kleinen Brotzeitalmen, die im Sommer Käse und Milch von der eigenen Alm anbieten.'))
+b.append(BOX('<strong>Von der Oberen Firstalm aus:</strong> Die <a href="/huetten.html#ankelalm">Ankelalm</a> (1.285 m) im Kessel unter dem Brecherspitz ist eine der kleinen Brotzeitalmen, die im Sommer Käse und Milch von der eigenen Alm anbieten.'))
 b.append(q.liste())
 
 seite('content/almkultur/index.html', 'Almkultur & Brauchtum am Schliersee und Tegernsee',
       '🎺 Almkultur & Brauchtum',
       'Leonhardifahrten, Kirchtag, Tracht und Volksmusik rund um Schliersee, Tegernsee und Leitzachtal – nur was belegt ist, mit Quellen.',
-      FIG('ankelalm-front.jpg', 'Ankel-Alm mit Namensschild 1311 m', 'Ankel-Alm (1.311 m) unter dem Brecherspitz – eigenes Foto.'),
+      FIG('ankelalm-front.jpg', 'Ankel-Alm mit Namensschild 1311 m', 'Ankel-Alm unter dem Brecherspitz. Auf dem Schild stehen 1.311 m, nach dem amtlichen Geländemodell sind es 1.285 m – eigenes Foto.'),
       [('jahreslauf', '📅 Jahreslauf'), ('tracht', '👗 Tracht'), ('musik', '🎻 Volksmusik'), ('alm', '🧀 Auf der Alm'), ('quellen', '📚 Quellen')],
       ''.join(b),
       'Almkultur & Brauchtum mit Quellen: älteste Leonhardifahrt Bayerns in Kreuth, Leonhardifahrt Fischhausen, Alt-Schlierseer Kirchtag, erster Trachtenverein 1883, Kiem Pauli.',

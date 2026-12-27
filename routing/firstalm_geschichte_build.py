@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, 'routing')
 from kern import Q, seite, H2, P, BOX, UL, TAB, FIG
 
-q = Q('Stand: 21. Dezember 2026. Alle Angaben am 21.12.2026 gegen die Quellen geprüft.')
+q = Q('Stand: 27. Dezember 2026.')
 WIKI = ('Wikipedia – Firstalm', 'https://de.wikipedia.org/wiki/Firstalm')
 GAMS = ('gamssteig.de – Bodenschneid vom Spitzingsattel', 'https://www.gamssteig.de/touren/bodenschneid-spitzingsattel')
 AW = ('Franziska Baumann: Von Skinarren und Brettlhelden – eine kleine Geschichte des Münchner Skisports, alpinwelt 4/2007 (Themenheft „100 Jahre Faszination Skisport“), S. 10 (PDF)', 'https://www.alpenverein-muenchen-oberland.de/uploads/images/zWwB6aFz9CwqcHVg0ku79g/aw_4_07_thema.pdf')
@@ -28,8 +28,9 @@ FOTO41 = ('Deutsche Digitale Bibliothek / Deutsche Fotothek: Rudolf Reinhard, �
 SAN = ('Judith Weber: Obere Firstalm am Spitzingsee – Neuer Glanz in uriger Berghütte, Schliersee Magazin, 2018', 'https://magazin.schliersee.de/obere-firstalm-am-spitzingsee-neuer-glanz-in-uriger-berghuette/')
 BUCH = ('Buchungsportal Alpenregion Tegernsee Schliersee – Berggasthof Obere Firstalm', 'https://booking.tegernsee-schliersee.de/de/berggasthof-obere-firstalm?id=93739')
 SAISON = ('Schliersee Magazin – Start in die Almsaison 2018', 'https://magazin.schliersee.de/tag/blecksteinhaus/page/2/')
-HR_U = ('hoehenrausch.de – Untere Firstalm', 'https://www.hoehenrausch.de/huetten/untere-firstalm/')
-HR_O = ('hoehenrausch.de – Obere Firstalm', 'https://www.hoehenrausch.de/huetten/obere-firstalm/')
+UF = ('Untere Firstalm – Berggasthof am Spitzingsee', 'https://unterefirstalm.de/')
+DGM = ('Bayerische Vermessungsverwaltung – Geländemodell DGM1 (offene Daten), eigene Abfrage vom 27.12.2026: Untere Firstalm 1.318 m', 'https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1')
+OF = ('Alpenregion Tegernsee Schliersee – Berggasthof Obere Firstalm: 1.375 m', 'https://www.tegernsee-schliersee.de/a-berggasthof-obere-firstalm')
 ALM = ('Angaben der Oberen Firstalm, Stand 30.11.2026 (Hüttenführer auf dieser Seite)', '/huetten.html#untere-firstalm')
 SUMMIT = ('summitpost.org – Ski ascent from Spitzingsattel (Foto des alten Skilifts an der Oberen Firstalm)', 'https://summitpost.org/ski-ascent-from-spitzingsattel/191386')
 BB1 = ('Bergbahnen.org Seilbahndatenbank – 1-SLE Untere Firstalm–Obere Firstalm (SEBA, 1969–1997)', 'https://www.bergbahnen.org/de/datenbank/seilbahn/4514/')
@@ -45,8 +46,8 @@ b.append(TAB(['', ''], [
     ('Lage', 'Almgelände am Ende des Tals zwischen Brecherspitz und Stümpfling, rund 2,5 km vom Spitzingsee' + q(*WIKI)),
     ('Talboden', '1.325 m, etwa 240 m über dem Spitzingsee; hier entspringt der Firstgraben' + q(*WIKI)),
     ('Fläche', '32 ha Almlichte und 51 ha Waldweide, Privatalm; bestoßen (mit Vieh beweidet) und bewirtet' + q(*WIKI)),
-    ('Untere Firstalm', '1.318 m, Berggasthof im Talboden' + q(*HR_U) + '; wird heute von der Oberen Firstalm mitbewirtschaftet, dort gibt es auch eine Ferienwohnung' + q(*ALM)),
-    ('Obere Firstalm', '1.375 m, etwa 400 m nordöstlich und rund 50 m höher, Berggasthof mit Zimmern' + q(*WIKI) + q(*HR_O)),
+    ('Untere Firstalm', '1.318 m' + q(*DGM) + ', Berggasthof im Talboden' + q(*UF) + '; wird heute von der Oberen Firstalm mitbewirtschaftet, dort gibt es auch eine Ferienwohnung' + q(*ALM)),
+    ('Obere Firstalm', '1.375 m, etwa 400 m nordöstlich und rund 50 m höher, Berggasthof mit Zimmern' + q(*WIKI) + q(*OF)),
 ]))
 
 b.append(H2('name', '🏠 Woher der Name kommt'))
@@ -70,7 +71,7 @@ b.append(UL([
     '<b>Berggasthaus:</b> Auf einer Karte des Alpinen Verlags Werner Nicolai aus Neuhaus heißt es „Berggasthaus“ mit „Sommer-Autozufahrt“, Besitzer J. u. E. Ehrensberger.' + q(*KARTEN),
 ]))
 b.append(P('Auch die Höhe hat sich auf dem Papier verändert: Auf den alten Karten und Stempeln stehen 1.340, 1.345, 1.350 und 1.370 m, eine alte Wanderplakette trägt „1350 Meter“.' + q(*KARTEN) + q(*EBAY)
-           + ' Heute gelten 1.375 m.' + q(*HR_O)
+           + ' Heute gelten 1.375 m.' + q(*OF)
 ))
 b.append(FIG('obere-firstalm-1941.jpg', 'Die Obere Firstalm im Jahr 1941, Holzhaus mit Balkon und Schindelfassade', 'Die Obere Firstalm 1941. Foto: Rudolf Reinhard, Deutsche Fotothek (Public Domain Mark 1.0)' + q(*FOTO41)))
 b.append(BOX('<b>Hast du alte Karten oder Fotos von den Firstalmen?</b> Hier wird die Geschichte des Hauses gesammelt. '
@@ -110,7 +111,7 @@ b.append(P('2018 war die Obere Firstalm wegen Renovierung bis September geschlos
 b.append(H2('heute', '📍 Heute'))
 b.append(UL([
     'Die <b>Obere Firstalm</b> ist ganzjährig geöffnet, mit Zimmern und Platz für Feiern. Aktuelle Infos: <a href="https://www.firstalm.de" target="_blank" rel="noopener">firstalm.de</a>.',
-    'Die <b>Untere Firstalm</b> wird heute von der Oberen Firstalm mitbewirtschaftet: ein Berggasthof im Talboden, im Winter mitten im Skibetrieb.' + q(*HR_U) + q(*ALM),
+    'Die <b>Untere Firstalm</b> wird heute von der Oberen Firstalm mitbewirtschaftet: ein Berggasthof im Talboden, im Winter mitten im Skibetrieb.' + q(*UF) + q(*ALM),
     'Mehr zur Alm heute steht im <a href="/huetten.html#obere-firstalm">Hüttenführer</a> und auf der Seite zur <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>.',
 ]))
 b.append(H2('weiter', '🔗 Weiterlesen'))

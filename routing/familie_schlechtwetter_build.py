@@ -14,15 +14,17 @@ def TAB(kopf, zeilen):
                       + '</div>' for z in zeilen) + '</div>')
 
 # ---------- Mit Kindern ----------
-q = Q('Stand: 26. Dezember 2026.')
-HR_SP = ('hoehenrausch.de – Rund um den Spitzingsee', 'https://www.hoehenrausch.de/wandern/kinder/spitzingsee/')
+q = Q('Stand: 27. Dezember 2026.')
+SEE = ('Alpenregion Tegernsee Schliersee – barrierefreier Weg um den Spitzingsee: 2,8 km, 18 Hm, für Kinderwagen geeignet', 'https://web.destination.one/en/tour/accessible-hiking-trail-around-spitzingsee')
+SEE2 = ('Bayern Tourismus, Reisen für Alle – Breite, Steigung und Belag des Wegs um den Spitzingsee', 'https://erlebe.bayern/urlaub-fuer-alle/wanderweg-um-den-spitzingsee')
+MSW = ('Markt Schliersee – Wandern: Obere Firstalm auch mit dem Kinderwagen, Schliersbergalm', 'https://www.schliersee.de/sommer/schliersee-erleben/wandern-und-berge/')
 EIG = ('Eigene Messung vom 27.12.2026 mit BRouter, Karten von OpenStreetMap', 'https://www.openstreetmap.org/copyright')
 ALH = ('Alpenverein München & Oberland – Albert-Link-Hütte', 'https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/albert-link-huette')
 KLH = ('Alpenregion Tegernsee Schliersee – Berggasthof Klausenhütte', 'https://www.tegernsee-schliersee.de/a-berggasthof-klausenhuette')
 SV_SP = ('Servus Schliersee – Spitzingsee-Rundweg', 'https://servus-schliersee.de/en/hiking/spitzingsee-loop-trail/')
 MT = ('muenchen.travel – Schliersee', 'https://www.muenchen.travel/pois/berge-seen/schliersee')
 GS = ('Markt Schliersee – Spielplätze, Erlebnispfad, Schliersbergalm', 'https://www.schliersee.de/sommer/schliersee-erleben/erlebenswert/')
-HR_SB = ('hoehenrausch.de – Schliersbergalm', 'https://www.hoehenrausch.de/wandern/kinder/schliersbergalm/')
+TTS_SB = ('Alpenregion Tegernsee Schliersee – Schliersbergalm: Seilbahn, Sommerrodelbahn, Golf, Pool', 'https://www.tegernsee-schliersee.de/a-schliersbergalm1')
 SV_SB = ('Servus Schliersee – Schliersbergalm', 'https://servus-schliersee.de/?p=6742')
 BAHN = ('bahn.de – Obere Firstalm am Spitzingsee', 'https://www.bahn.de/angebot/urlaub/bahnreisen/summerrail/obere-firstalm-am-spitzingsee')
 BO = ('bergtour-online – Kinderwagen-Wanderungen Spitzingsee', 'https://www.bergtour-online.de/beschreibungen/wanderungen-spitzingsee/mit-kinderwagen/')
@@ -34,16 +36,16 @@ b.append(BOX('Mit kleinen Kindern sind der <b>Spitzingsee-Rundweg</b> (rund 3 km
              'Für ein Ausflugsziel mit Spielplatz, Rodelbahn und Bergbahn ist die <b>Schliersbergalm</b> kaum zu schlagen.'))
 b.append(H2('kinderwagen', '👶 Mit dem Kinderwagen'))
 b.append(TAB(['Weg', 'Länge / Höhe', 'Gut zu wissen'], [
-    ('<b>Spitzingsee-Rundweg</b>', 'rund 3 km, fast eben' + q(*EIG), 'kinderwagentauglich, Einkehr z. B. in der Lyraalm oder der Wurzhütte' + q(*HR_SP) + '; im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt' + q(*SV_SP)),
+    ('<b>Spitzingsee-Rundweg</b>', 'rund 3 km, 18 Hm' + q(*SEE), 'kinderwagentauglich und ohne Stufen, Einkehr am Weg' + q(*SEE) + '. Am Westufer stellenweise nur 1,40 m breit, einzelne kurze Stücke bis 23 % steil' + q(*SEE2) + '; im Winter ist der Weg am Ostufer meist gut geräumt, am West- und Nordufer gewalzt' + q(*SV_SP)),
     ('<b>Spitzingsee &amp; Albert-Link-Hütte</b>', 'rund 5 km, 60 Hm' + q(*EIG), 'erst der Uferweg, dann auf Asphalt weiter zur Hütte mit großem Spielplatz' + q(*ALH) + '. Am Südufer liegt die Klausenhütte, im Winter am Wochenende und in den bayerischen Ferien ab 11:30 Uhr offen' + q(*KLH)),
     ('<b>Schliersee-Rundweg mit Baumerlebnispfad</b>', 'rund 7,3 km, ca. 2 Std.' + q(*MT), 'hoher Asphaltanteil, ganzjährig gut begehbar' + q(*MT) + '; dazu ein Erlebnispfad' + q(*GS)),
-    ('<b>Bahnhof Schliersee → Schliersbergalm</b>', 'ca. 3 km, 277 Hm' + q(*HR_SB), 'breiter Weg, erst Teer, dann Schotter – gut mit dem Kinderwagen befahrbar' + q(*HR_SB)),
+    ('<b>Bahnhof Schliersee → Schliersbergalm</b>', '2,2 km, 270 Hm' + q(*EIG), 'befestigt, erst Asphalt, dann Schotter und Rasengitter, aber im Schnitt gut 12 % steil – mit dem Kinderwagen anstrengend' + q(*EIG) + '. Bequemer geht es mit der Seilbahn' + q(*TTS_SB)),
 ]))
 b.append(H2('ausflugsziele', '🎠 Ausflugsziele mit Programm'))
 b.append(UL([
-    '<b>Schliersbergalm (1.061 m):</b> oben Spielplatz, Alpenroller, Minigolf und ein Schwimmbecken' + q(*HR_SB) + '. Die Sommerrodelbahn fährt nur bei trockenem Wetter' + q(*SV_SB) + '. Hoch und runter geht es auch mit der Seilbahn.',
+    '<b>Schliersbergalm (1.061 m):</b> oben Spielplatz, Minigolf' + q(*MSW) + ', Sommerrodelbahn (nur bei trockenem Wetter) und Pool mit Ticket' + q(*TTS_SB) + '. Hoch und runter geht es auch mit der Seilbahn.',
     '<b>Parkstrandbad Schliersee:</b> Nichtschwimmerbereich mit Badeaufsicht, Aquapark, Sprungturm, Spielplatz und Restaurant' + q(*MT) + '. Weitere Spielplätze gibt es am Kurpark, schräg gegenüber dem Strandbad, in Neuhaus und an der Seepromenade am Spitzingsee' + q(*GS) + '.',
-    '<b>Obere Firstalm:</b> Oben wartet ein Spielplatz mit Barfußpfad' + q(*BAHN) + '. Der Weg über den Spitzingsee-Rundweg gilt mit rund 300 Hm als leichte Kinderwagen-Tour' + q(*BO)
+    '<b>Obere Firstalm:</b> Oben wartet ein Spielplatz mit Barfußpfad' + q(*BAHN) + '. Der Weg vom Spitzingsattel (2,5 km, rund 245 Hm) geht auch mit dem Kinderwagen' + q(*MSW)
     + '. Hunde sind ausdrücklich willkommen – Wasser und Leckerli stehen immer bereit.',
     '<b>Rotwandhaus (1.737 m):</b> für größere Kinder mit Kondition. Oben warten ein Spielplatz und Bücher für Kinder – das Haus ist auf junge Gäste vorbereitet' + q(*ADAC) + '.',
     '<b>Markus Wasmeier Freilichtmuseum:</b> altes Dorf zum Anfassen – im Winter geschlossen, außer zum Weihnachtsmarkt Mitte Dezember' + q(*SV_WM) + '. Mehr unter <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a>.',
@@ -70,7 +72,7 @@ seite('content/familie/index.html', 'Mit Kindern am Spitzingsee & Schliersee: Ki
       'Familie', '→ <a href="/content/freizeit/index.html">Freizeit &amp; Ausflüge</a> · <a href="/content/schlechtwetter/index.html">Schlechtwetter-Tipps</a> · <a href="/content/winter/rodeln-familie.html">Rodeln mit der Familie</a>')
 
 # ---------- Schlechtwetter ----------
-q = Q('Stand: 26. Dezember 2026. Öffnungszeiten ändern sich – bitte vor dem Besuch beim Anbieter prüfen.')
+q = Q('Stand: 27. Dezember 2026. Öffnungszeiten ändern sich – bitte vor dem Besuch beim Anbieter prüfen.')
 TS_WM = ('Markus Wasmeier Freilichtmuseum – Öffnungszeiten und Eintritt', 'https://www.wasmeier.de/informationen/oeffnungszeiten/')
 ADAC_WM = ('ADAC Maps – Wasmeier Freilichtmuseum', 'https://maps.adac.de/poi/markus-wasmeier-freilichtmuseum-gemeinde-schliersee')
 SLY = ('SLYRS – Anfahrt', 'https://slyrs.com/en/whisky-world/')
