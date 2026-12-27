@@ -112,4 +112,4 @@ if __name__ == '__main__':
     os.makedirs('content/schule', exist_ok=True)
     seite('content/schule/index.html', 'Unterrichtsmaterial Klima und Wetter: Arbeitsblätter mit Lösungen', 'Schätz mal', 'Vier Fragen aus den Bergen am Spitzingsee, auch für Schule und Unterricht. Erst schätzen, dann nachsehen.', '',
           [], ''.join(b),
-          'Vier fertige Unterrichtsstunden mit echten Messdaten aus den Alpen: Arbeitsblätter als PDF und Word, Ablauf, Lösungen, Daten und Zuordnung zum LehrplanPLUS.', 'Schätz mal', '← <a href="/content/methodik/index.html">Methoden und Daten</a> · <a href="/content/klima/index.html">Klima am Spitzing</a>')
+          'Für Schulen: vier fertige Unterrichtsstunden mit echten Messdaten aus den Alpen: Arbeitsblätter als PDF und Word, Ablauf, Lösungen, Daten und Zuordnung zum LehrplanPLUS.', 'Schätz mal', '← <a href="/content/methodik/index.html">Methoden und Daten</a> · <a href="/content/klima/index.html">Klima am Spitzing</a>')
