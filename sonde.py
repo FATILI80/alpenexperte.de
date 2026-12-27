@@ -17,18 +17,7 @@ def hol(u,name=None,n=2,to=45):
     ti=re.search(r'(?s)<title[^>]*>(.*?)</title>',r.text) if 'html' in ct else None
     print('LIVE',r.status_code,len(r.content),u,('-> '+r.url) if r.url!=u else '','|',re.sub(r'\s+',' ',ti.group(1)).strip()[:90] if ti else ct[:30])
     return r
-B='https://www.landkreis-miesbach.de/Bauen-Sicherheit-Umwelt/Umwelt-und-Naturschutz/Ausweisungsverfahren-Landschaftsschutzgebiete/'
-for n,u in [('lsg0',B),('lsg_h',B+'Hintergrundinformationen/'),('lsg_f',B+'FAQs/'),('lsg_2',B+'Unterlagen-2-Auslegung/'),('lsg_e',B+'Einwendungen/'),('lk_kt','https://www.landkreis-miesbach.de/index.php?object=tx,2716.5&ModID=7&FID=2823.6104.1'),('lk_pm','https://www.landkreis-miesbach.de/Landratsamt-Verwaltung-Aktuelles/Aktuelles-und-Presse-/Pressemitteilungen/'),
-('ts1','https://tegernseerstimme.de/toedlicher-unfall-an-der-brecherspitz-32-jaehriger-tot/'),('ts2','https://tegernseerstimme.de/tod-an-brecherspitz/'),('ts_lsg','https://www.tegernseerstimme.de/?s=Landschaftsschutzgebiet'),
-('lwf_ml','https://www.lwf.bayern.de/cms04/service/publikationen/012448/index.php'),('camp_ekgt','https://www.campagnolo.com/de-de/ekar-gt-gruppe/'),('camp_ekgt2','https://www.campagnolo.com/us-en/ekar-gt-groupset/'),
-('dimb','https://www.dimb.de/2025/04/30/radfahrverbote-miesbach/'),('dimb2','https://www.dimb.de/?s=Miesbach'),('teg_tandem','https://www.tegernsee.com/pois/tandemfliegen-tegernsee'),('dav_lsg2','https://www.alpenverein.de/files/251219-sn-dav-lsg-miesbach.pdf')]: hol(u,n)
-r=requests.get('https://gruene-miesbach.de/2026/10/22/neuer-weg-beim-landschaftsschutz-im-landkreis-miesbach-erfolg-mit-augenmass/',headers=UA,timeout=40); print('LIVE Merkur',[x for x in re.findall(r'href="([^"]+)"',r.text) if 'merkur' in x][:4])
-for x in [x for x in re.findall(r'href="([^"]+)"',r.text) if 'merkur' in x][:2]: hol(html.unescape(x),'merkur_lsg')
-r=requests.get('https://www.lwf.bayern.de/cms04/service/publikationen/012448/index.php',headers=UA,timeout=40)
-for a,b in re.findall(r'(?s)href="([^"]+)"[^>]*>(.*?)</a>',r.text):
-    b=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b)).strip()
-    if re.search(r'mphib|49|merkblatt',a+b,re.I): print('LIVE LWF',a,'|',b[:80])
-s=requests.get('https://www.tegernseerstimme.de/?s=Landschaftsschutzgebiet',headers=UA,timeout=40).text
-for a,b in dict.fromkeys(re.findall(r'(?s)href="(https://tegernseerstimme\.de/[^"]+)"[^>]*>(.*?)</a>',s)):
-    b=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',b)).strip()
-    if len(b)>25 and '{' not in b: print('LIVE TS',a,'|',b[:120])
+r=requests.get('https://www.lwf.bayern.de/service/publikationen/012448/index.php',headers=UA,timeout=40); t=r.text; i=t.find('Merkblatt 49'); print('LIVE LWF49',re.findall(r'href="([^"]+)"',t[max(0,i-1500):i+1800]))
+for x in dict.fromkeys(re.findall(r'href="([^"]*(?:lwf_merkblatt|mb-?49)[^"]*)"',t[max(0,i-1500):i+1800])): hol('https://www.lwf.bayern.de'+x if x.startswith('/') else x,'lwf49_'+re.sub(r'\W','',x)[-20:])
+for n,u in [('mvv360','https://efa.mvv-muenchen.de/ttb2/mvv_19360___H_s27_1.pdf'),('mvv361','https://efa.mvv-muenchen.de/ttb2/mvv_19361___H_s27_1.pdf'),('mvv356','https://efa.mvv-muenchen.de/ttb2/mvv_19356___H_s27_1.pdf'),('netz','https://www.alpenverein-muenchen-oberland.de/uploads/images/mHHnkg3WjZkU16C84XpGng/netz-oberland-2026-05-03.pdf'),('ike','https://www.bayern.de/pdf/printpdf.php?id=148894'),('lk_kt2','https://www.landkreis-miesbach.de/Landratsamt-Verwaltung-Aktuelles/Aktuelles-und-Presse-/Pressemitteilungen/Kreistag-stellt-Weichen-f%C3%BCr-die-Zukunft-des-Landkreises.php?object=tx,2716.5.1&ModID=7&FID=2823.6060.1'),('mobnw','https://www.mobilesport.ch/assets/lbwp-cdn/mobilesport/files/2011/03/Hm_pb_44_Nordicwalking_1_d.pdf'),('valepp_teg','https://www.tegernsee.com/gastronomie/forsthaus-valepp'),('moni','https://www.moni-alm.de/'),('valmaut','https://www.gemeinde-rottach-egern.de/'),('servusv','https://servus-schliersee.de/en/forsthaus-valepp/'),('davcampde','https://www.campagnolo.com/de-de/ekar-gt-gruppe/'),('mountw','https://www.wallbergbahn.de/de/skirouten.html')]: hol(u,n)
+s=requests.get('https://www.tegernsee.com/anreise-verkehr',headers=UA,timeout=40); print('LIVE teg anreise',s.status_code)
