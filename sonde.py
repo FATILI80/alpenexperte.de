@@ -1,14 +1,27 @@
-import os
+import requests,re,os,gzip,html,concurrent.futures as C
 os.makedirs('daten',exist_ok=True); open('daten/x','w').write('x')
-from playwright.sync_api import sync_playwright as P
-B='https://alpenexperte.de'
-with P() as p:
-    b=p.chromium.launch(); c=b.new_context(viewport={'width':360,'height':800},locale='de-DE'); g=c.new_page(); F=[]; g.on('pageerror',lambda e:F.append(str(e)[:160]))
-    r=g.goto(B+'/content/klima/region.html',wait_until='networkidle'); print('LIVE Seite',r.status,g.title(),g.evaluate("[document.documentElement.scrollWidth,document.querySelectorAll('.kd').length,(document.querySelector('meta[name=robots]')||{}).content||'kein noindex',!!document.querySelector('#mitmachen')]"))
-    g.click('.neu-kopf button'); g.wait_for_timeout(500); print('LIVE Menü',g.evaluate("[...document.querySelectorAll('#menue a')].filter(a=>/Langzeit/.test(a.textContent)).map(a=>a.href)"))
-    r=g.goto(B+'/content/vorschau/forschung.html',wait_until='domcontentloaded'); print('LIVE Vorschau-Adresse →',g.url,r.status)
-    g.goto(B+'/',wait_until='networkidle'); print('LIVE Start',g.evaluate("[...document.querySelectorAll('a[href*=\"klima/region\"]')].map(a=>a.textContent.trim().slice(0,60))"))
-    for u,t in (('/content/klima/','Was sich am Spitzingsee'),('/content/daten/','74 Quellen'),('/content/schule/','Langzeitdaten'),('/content/methodik/','Langzeitdaten'),('/neuigkeiten.html','Was sich am Spitzingsee'),('/sitemap.xml','klima/region.html')):
-        x=c.request.get(B+u); print('LIVE',u,x.status,t in x.text())
-    j=c.request.get(B+'/data/reihen/datapackage.json').json(); print('LIVE Paket',j['homepage'],len(j['resources']),[c.request.get(B+'/data/reihen/'+r['path']).status for r in j['resources']],c.request.get(B+'/data/reihen/rechenweg.txt').status)
-    print('LIVE Fehler',F); b.close()
+S=requests.Session(); S.headers.update({'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143 Safari/537.36','Accept-Language':'de'})
+def g(u,t=40):
+    try: r=S.get(u,timeout=t); return r
+    except Exception as e: return None
+def karte(u,tiefe=0):
+    r=g(u); 
+    if not r or not r.ok: return []
+    b=r.content
+    if u.endswith('.gz'): 
+        try: b=gzip.decompress(b)
+        except Exception: pass
+    L=re.findall(r'<loc>\s*([^<]+?)\s*</loc>',b.decode('utf8','replace'))
+    if '<sitemapindex' in b.decode('utf8','replace')[:2000] and tiefe<2:
+        o=[]
+        for x in L[:60]: o+=karte(html.unescape(x),tiefe+1)
+        return o
+    return [html.unescape(x) for x in L]
+W=re.compile(r'rodel|kreuzbergalm|buchstein|rossstein|tegernseer-h|neureuth|riederstein|galaun|wallberghaus|spitzingsee|albert-link|kesselalm|bodenschneid|prinzenweg|blecksteinhaus|trautwein|firstalm',re.I)
+for d in ('https://www.tegernsee.com','https://www.schliersee.de','https://www.fischbachau.de','https://www.kala-alm.at','https://www.kufstein.com','https://firstalm.de','https://www.tegernseer-huette.de','https://www.bodenschneidhaus.de','https://www.tegernsee-schliersee.de'):
+    r=g(d+'/robots.txt'); sm=re.findall(r'(?im)^sitemap:\s*(\S+)',r.text) if r and r.ok else []; sm=sm or [d+'/sitemap.xml',d+'/sitemap_index.xml']; A=[]
+    for x in sm[:8]: A+=karte(x)
+    T=sorted({x for x in A if W.search(x)}); print('LIVE ##',d,r.status_code if r else None,len(A),'Treffer',len(T))
+    for x in T[:45]: print('LIVE   ',x[:170])
+for u in ('https://www.blecksteinhaus.de','https://blecksteinhaus.de','https://www.kreuzbergalm.de','https://www.kesselalm.de','https://www.kesselalm.com','https://www.altes-wallberghaus.de','https://altes-wallberghaus.de','https://www.wallberghaus.de','https://www.kala-alm.at','https://firstalm.de/wegbeschreibung','https://www.tegernseerhuette.de','https://www.tegernseer-huette.de','https://bodenschneidhaus.de','https://www.albertlinkhuette.de'):
+    r=g(u); t=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',r.text)))) if r else ''; print('LIVE @@',u,(r.status_code,r.url) if r else 'keine Antwort','|',t[:260])
