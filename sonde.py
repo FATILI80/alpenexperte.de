@@ -1,28 +1,35 @@
-import requests,re,os,io,zipfile,json
+import requests,re,os,json,csv,time,io,zipfile,gzip
 os.makedirs('daten',exist_ok=True); H={'User-Agent':'Mozilla/5.0 (alpenexperte.de Datenauswertung)','Accept-Language':'de'}
 S=requests.Session(); S.headers.update(H)
-B='https://www.gkd.bayern.de/de/'
-P={'leitzach_stauden':'fluesse/abfluss/isar/stauden-18242005','leitzach_erb':'fluesse/abfluss/isar/erb-18246006','schlierach_miesbach':'fluesse/abfluss/isar/miesbach-18226009','weissach_oberach':'fluesse/abfluss/isar/oberach-18212004','rottach_rottach':'fluesse/abfluss/isar/rottach-18216005','mangfall_valley':'fluesse/abfluss/isar/valley-18203003','weissach_badkreuth':'fluesse/abfluss/isar/bad-kreuth-18214000','mangfall_schmerold':'fluesse/abfluss/isar/schmerold-q-18202001'}
-de=lambda s:s.replace('.','').replace(',','.') if ',' in s else s
-with open('daten/pegel.csv','w') as o:
-    o.write('pegel,datum,mittel,max,min\n')
-    for k,p in P.items():
-        try: r=S.get(B+p+'/gesamtzeitraum/tabelle',timeout=300)
-        except Exception as e: print('LIVE',k,repr(e)[:80]); continue
-        R=re.findall(r'<tr[^>]*>\s*<td[^>]*>\s*(\d\d)\.(\d\d)\.(\d{4})\s*</td>\s*<td[^>]*>\s*([^<]*)</td>\s*<td[^>]*>\s*([^<]*)</td>\s*<td[^>]*>\s*([^<]*)</td>',r.text)
-        print('LIVE',k,r.status_code,len(r.content),len(R),R[:1],R[-1:]); 
-        for d,m,j,a,b,c in R: o.write(f"{k},{j}-{m}-{d},{de(a.strip())},{de(b.strip())},{de(c.strip())}\n")
-        s=S.get(B+p+'/statistik',timeout=60).text; t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',s)); i=t.find('Höchste Abfl',t.find('Höchste Abfl')+20); print('LIVE  ',t[i:i+700]); i=t.find('Hauptwerte',t.find('NQ &nbsp;')); print('LIVE  HW',re.findall(r'(?:HQ|MHQ|MQ|MNQ|NQ)\s+[\d.,]+[^A-Z]{0,40}',t)[:14])
-B2='https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/asc/'
-from pyproj import Transformer; res={}; F=re.findall(r'href="(StatRR[^"]+\.zip)"',S.get(B2).text); x,y=Transformer.from_crs(4326,3035,always_xy=True).transform(11.8544,47.6701); erst=True
-for f in F:
-    z=zipfile.ZipFile(io.BytesIO(S.get(B2+f,timeout=120).content))
-    for n in z.namelist():
-        if not n.lower().endswith('.asc') or not n.startswith(('Hn','UC')): continue
-        Z=z.read(n).decode('latin1').split('\n'); hd={}; i=0
-        while re.match(r'[A-Za-z]',Z[i].strip() or '0'): q=Z[i].split(); hd[q[0].lower()]=float(q[1]); i+=1
-        c=int((x-hd['xllcorner'])/hd['cellsize']); rr=int(hd['nrows'])-1-int((y-hd['yllcorner'])/hd['cellsize'])
-        if erst: print('LIVE Kopf',hd,x,y,c,rr); erst=False
-        res[n]=float(Z[i+rr].split()[c]) if 0<=rr<hd['nrows'] and 0<=c<hd['ncols'] else None
-json.dump(res,open('daten/kostra.json','w')); print('LIVE KOSTRA',{k:v for k,v in res.items() if 'Hn' in k and ('D00060' in k or 'D01440' in k)})
-r=S.get('https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/'); print('LIVE',re.findall(r'href="([^"]+)"',r.text))
+def g(u,**k):
+    for _ in range(3):
+        try: return S.get(u,timeout=120,**k)
+        except Exception as e: print('LIVE wdh',u[:90],repr(e)[:90]); time.sleep(3)
+# 1 BfS ODL Tageswerte + Stundenwerte
+B='https://www.imis.bfs.de/ogc/opendata/ows'
+for k,n in (('091821242','kreuth'),('091821141','fischbachau')):
+    for t in ('24h','1h'):
+        r=g(B,params={'service':'WFS','version':'1.1.0','request':'GetFeature','typeName':f'opendata:odlinfo_timeseries_odl_{t}','outputFormat':'application/json','viewparams':f'kenn:{k}'})
+        try:
+            F=[f['properties'] for f in r.json()['features']]; json.dump(F,open(f'daten/odl_{n}_{t}.json','w')); print('LIVE ODL',n,t,len(F),F[0] if F else '')
+        except Exception as e: print('LIVE ODL Fehler',n,t,r.status_code,r.text[:200])
+# 2 GKD Gewässernamen + Seepegel
+for p in ('fluesse/abfluss/isar/bad-kreuth-18214000','fluesse/abfluss/isar/oberach-18212004','fluesse/abfluss/isar/stauden-18242005','fluesse/abfluss/isar/rottach-18216005','fluesse/abfluss/isar/miesbach-18226009'):
+    r=g('https://www.gkd.bayern.de/de/'+p); t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',r.text)); i=t.find('Messstellen-Nr'); print('LIVE',p,re.findall(r'<title>([^<]+)',r.text)[:1],t[i-250:i+420])
+r=g('https://www.gkd.bayern.de/de/seen/wasserstand/isar'); print('LIVE Seen',r.status_code,sorted(set(re.findall(r'/de/seen/wasserstand/[a-z_]+/([a-z0-9-]+)',r.text)))[:60])
+r=g('https://www.gkd.bayern.de/de/seen/wasserstand'); print('LIVE Seen2',r.status_code,[x for x in sorted(set(re.findall(r'/de/seen/wasserstand/([a-z_]+/[a-z0-9-]+)',r.text))) if re.search('schlier|tegern|gmund|spitz|rottach',x)])
+# 3 eHYD Brandenberger Ache
+for i in ('201525','201541','201517'):
+    for f in range(1,9):
+        r=g(f'https://ehyd.gv.at/eHYD/MessstellenExtraData/owf?id={i}&file={f}'); 
+        if r is None: break
+        print('LIVE eHYD',i,f,r.status_code,len(r.content),r.headers.get('content-disposition'),r.content[:160])
+r=g('https://ehyd.gv.at/'); print('LIVE eHYD start',None if r is None else (r.status_code,len(r.content)))
+# 4 DWD Wendelstein Tageswerte
+D='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/daily/kl/'
+for sub in ('historical/','recent/'):
+    for f in re.findall(r'href="(tageswerte_KL_05467[^"]+)"',g(D+sub).text):
+        z=zipfile.ZipFile(io.BytesIO(g(D+sub+f).content)); n=[x for x in z.namelist() if x.startswith('produkt')][0]; b=z.read(n); print('LIVE',f,len(b),b[:200]); open(f'daten/KL_05467_{sub[:-1]}.txt.gz','wb').write(gzip.compress(b))
+# 5 GBIF: Funde nach Lizenz, Monat, Art
+Q={'geoDistance':'47.6701,11.8544,5km','hasCoordinate':'true','hasGeospatialIssue':'false','limit':0}
+r=g('https://api.gbif.org/v1/occurrence/search',params={**Q,'facet':['license','class','year','datasetKey'],'facetLimit':60}); J=r.json(); print('LIVE GBIF',J['count'],[(f['field'],[(c['name'],c['count']) for c in f['counts']][:14]) for f in J['facets']]); json.dump(J,open('daten/gbif.json','w'))
