@@ -1,53 +1,86 @@
-import requests,json,re,time,io,zipfile,math
-H={'User-Agent':'Mozilla/5.0 (alpenexperte.de, Datenpruefung)','Accept-Language':'de'}
-def g(u,q=False,**k):
-    try:
-        t=time.time(); r=requests.get(u,headers=H,timeout=90,**k)
-        if not q: print('LIVE ##',r.status_code,len(r.content),r.headers.get('last-modified'),u[:160],f'{time.time()-t:.1f}s')
-        return r
-    except Exception as e: print('LIVE ##',u[:120],repr(e)[:100])
-km=lambda lo,la:math.hypot((lo-11.8544)*74.9,(la-47.6701)*111.2)
-# 1 Pegel an Flüssen in der Gegend
-r=g('https://www.gkd.bayern.de/de/fluesse/abfluss/bayern/tabellen')
-if r is not None and r.ok:
-    L=sorted(set(re.findall(r'href="(https://www\.gkd\.bayern\.de/de/fluesse/abfluss/[a-z_]+/([a-z0-9-]+-\d+))',r.text)))
-    print('LIVE Pegel gesamt',len(L)); W=[x[1] for x in L if re.search(r'schliers|miesbach|leitzach|stauden|erb-|valepp|rottach|oberach|gmund|muehlthal|valley|schmerold|rosenheim|feldolling|bayrischzell|fischbachau|hundham|weissach|kreuth|louisenthal|schlierach|mangfall|tegernsee|brannenburg',x[1])]; print('LIVE',W)
-# 2 Phänologie
-r=g('https://opendata.dwd.de/climate_environment/CDC/help/PH_Beschreibung_Phaenologie_Stationen_Jahresmelder.txt')
-if r is not None and r.ok:
-    r.encoding='latin1'; Z=[z.split(';') for z in r.text.split('\n')]; print('LIVE',Z[0]); S=[]
-    for z in Z[1:]:
-        try: S.append((km(float(z[3]),float(z[2])),z))
-        except Exception: pass
-    for d,z in sorted(S,key=lambda x:x[0])[:14]: print('LIVE PH',round(d,1),[x.strip() for x in z[:13]])
-r=g('https://opendata.dwd.de/climate_environment/CDC/observations_germany/phenology/annual_reporters/wild/historical/'); 
-if r is not None: print('LIVE',re.findall(r'href="([^"]+)"',r.text)[:60])
-# 3 KOSTRA
-for u in ['https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/','https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/','https://opendata.dwd.de/climate_environment/CDC/grids_germany/return_periods/precipitation/KOSTRA/KOSTRA_DWD_2020/asc/']:
-    r=g(u); 
-    if r is not None and r.ok: print('LIVE',re.findall(r'href="([^"]+)"',r.text)[:14])
-# 4 GeoSphere Stationen
-r=g('https://dataset.api.hub.geosphere.at/v1/station/historical/klima-v2-1h/metadata')
-if r is not None and r.ok:
-    j=r.json(); 
-    for s in j['stations']:
-        if re.search('PATSCHERK|INNSBRUCK|BRENNER|KUFSTEIN|ACHENKIRCH|STEINBERG|JENBACH|RATTENBERG',s['name'].upper()): print('LIVE GS',s['id'],s['name'],s['altitude'],s['valid_from'][:10],s['valid_to'][:10])
-    print('LIVE',[ (p['name'],p.get('unit')) for p in j['parameters'] if not p['name'].endswith('_flag')][:60])
-# 5 Bozen
-r=g('http://daten.buergernetz.bz.it/services/meteo/v1/sensors?station_code=83200MS'); 
-if r is not None and r.ok: print('LIVE',[ (x['TYPE'],x['DESC_D'],x['UNIT']) for x in r.json()])
-r=g('http://daten.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=83200MS&sensor_code=LD.RED&date_from=199501010000&date_to=199501030000')
-if r is not None and r.ok: print('LIVE Bozen 1995',r.text[:200])
-r=g('http://daten.buergernetz.bz.it/services/meteo/v1/timeseries?station_code=83200MS&sensor_code=LD.RED&date_from=201001010000&date_to=201001020000')
-if r is not None and r.ok: print('LIVE Bozen 2010',r.text[:200])
-# 6 CO2
-r=g('https://gml.noaa.gov/aftp/data/trace_gases/co2/flask/surface/txt/co2_hpb_surface-flask_1_ccgg_month.txt')
-if r is not None and r.ok: L=r.text.strip().split('\n'); print('LIVE',L[-1],'| erste',[l for l in L if not l.startswith('#')][0]); print('LIVE',[l for l in L if 'usage' in l.lower() or 'licen' in l.lower()][:4])
-# 7 CelesTrak aktiv
-r=g('https://celestrak.org/NORAD/elements/gp.php?GROUP=active&FORMAT=json')
-if r is not None and r.ok:
-    j=r.json(); print('LIVE aktiv',len(j),'Starlink',sum(o['OBJECT_NAME'].startswith('STARLINK') for o in j)); import collections; print('LIVE',collections.Counter(re.split(r'[-\s(]',o['OBJECT_NAME'])[0] for o in j).most_common(18))
-# 8 BfS Tageswerte
-for k in ('091821242','091821141'):
-    r=g(f'https://www.imis.bfs.de/ogc/opendata/ows?service=WFS&version=1.1.0&request=GetFeature&typeName=opendata:odlinfo_timeseries_odl_24h&outputFormat=application/json&viewparams=kenn:{k}&sortBy=end_measure%2BA')
-    if r is not None and r.ok: F=r.json()['features']; print('LIVE ODL24',k,len(F),F[0]['properties'] if F else '',F[-1]['properties'] if F else '')
+# A: Radiosonden München (IGRA), Wendelstein stündlich, Schnee + Temperaturraster
+import requests,io,zipfile,os,re,math,gzip,csv,json
+os.makedirs('daten',exist_ok=True)
+H={'User-Agent':'alpenexperte.de (Datenauswertung; Kontakt siehe Impressum)'}
+def hol(u):
+    for _ in range(3):
+        try:
+            r=requests.get(u,headers=H,timeout=300)
+            if r.ok: return r.content
+            print('LIVE',r.status_code,u); return None
+        except Exception as e: print('LIVE wdh',repr(e)[:80])
+def num(s):
+    s=s.strip()
+    try: v=int(s)
+    except ValueError: return None
+    return None if v in(-9999,-8888) else v
+def sonden(name):
+    b=hol(f'https://www.ncei.noaa.gov/pub/data/igra/data/data-por/{name}-data.txt.zip'); z=zipfile.ZipFile(io.BytesIO(b)); f=io.TextIOWrapper(z.open(z.namelist()[0]),encoding='ascii',errors='replace')
+    kopf=None; L=[]
+    for l in f:
+        if l[0]=='#':
+            if kopf: yield kopf,L
+            kopf=(int(l[13:17]),int(l[18:20]),int(l[21:23]),int(l[24:26]),l[27:31].strip()); L=[]
+        else:
+            p=num(l[9:15]); g=num(l[16:21]); t=num(l[22:27]); r=num(l[28:33]); d=num(l[34:39]); wd=num(l[40:45]); ws=num(l[46:51])
+            L.append((p,g,None if t is None else t/10,r,d,wd,ws))
+    if kopf: yield kopf,L
+def hoehen(L,z0):
+    # Druckflächen mit Temperatur; fehlende Höhen hypsometrisch aus der nächsten bekannten Höhe
+    P=[[p,g,t] for p,g,t,*_ in L if p and p>0 and t is not None and p>=30000]
+    P.sort(key=lambda x:-x[0])
+    if len(P)<4: return []
+    if P[0][1] is None:
+        # Bodenniveau: Stationshöhe einsetzen, wenn erste Zeile Boden ist
+        P[0][1]=z0
+    for i in range(1,len(P)):
+        if P[i][1] is None:
+            tm=(P[i][2]+P[i-1][2])/2+273.15; P[i][1]=P[i-1][1]+29.27*tm*math.log(P[i-1][0]/P[i][0])
+    return [(z,t) for p,z,t in P]
+def bei(H_,z):
+    for (a,ta),(b,tb) in zip(H_,H_[1:]):
+        if a<=z<=b and b>a: return ta+(tb-ta)*(z-a)/(b-a)
+def null(H_):
+    # oberster Durchgang durch 0 Grad
+    for (a,ta),(b,tb) in reversed(list(zip(H_,H_[1:]))):
+        if ta>0>=tb and b>a: return a+(b-a)*ta/(ta-tb)
+    return None if H_[0][1]>0 else -1
+n=0
+with open('daten/sonde.csv','w') as o:
+    o.write('station,jahr,monat,tag,stunde,t1375,t1625,t1832,null_m,t_boden,z_boden,max_inv\n')
+    for st,z0 in (('GMM00010866',529),('GMM00010868',489)):
+        k=0
+        for (j,m,d,h,rel),L in sonden(st):
+            HH=hoehen(L,z0)
+            if len(HH)<4: continue
+            a,b,c=bei(HH,1375),bei(HH,1625),bei(HH,1832); nn=null(HH)
+            o.write(f"{st[-5:]},{j},{m},{d},{h},{'' if a is None else round(a,1)},{'' if b is None else round(b,1)},{'' if c is None else round(c,1)},{'' if nn is None else round(nn)},{HH[0][1]},{round(HH[0][0])},\n"); k+=1
+        print('LIVE',st,k)
+# Wendelstein stündlich
+def dwdliste(u): return re.findall(r'href="([^"]+)"',hol(u).decode('utf8','replace'))
+B='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/'
+for sub,pre in (('hourly/air_temperature/historical/','stundenwerte_TU_05467'),('hourly/wind/historical/','stundenwerte_FF_05467'),('daily/more_precip/historical/','tageswerte_RR_04617'),('daily/more_precip/recent/','tageswerte_RR_04617')):
+    for f in dwdliste(B+sub):
+        if f.startswith(pre):
+            z=zipfile.ZipFile(io.BytesIO(hol(B+sub+f))); n=[x for x in z.namelist() if x.startswith('produkt')][0]; b=z.read(n); print('LIVE',f,len(b),b[:120]); open('daten/'+(pre+('_akt' if 'recent' in sub else ''))+'.txt.gz','wb').write(gzip.compress(b))
+# Temperatur- und Niederschlagsraster Monat (1 km) am Punkt Alm und Spitzingsee
+def gk3(lat,lon): # Gauß-Krüger Zone 3 (Bessel) näherungsweise über pyproj
+    from pyproj import Transformer
+    return Transformer.from_crs(4326,31467,always_xy=True).transform(lon,lat)
+P={'alm':(47.6701,11.8544),'schwarzenkopf':(47.6612,11.9069),'see':(47.6655,11.8870)}
+XY={k:gk3(*v) for k,v in P.items()}; out={}
+for par,ordner in (('t','air_temperature_mean'),):
+    for mi,mn in enumerate(['01_Jan','02_Feb','03_Mar','04_Apr','05_May','06_Jun','07_Jul','08_Aug','09_Sep','10_Oct','11_Nov','12_Dec'],1):
+        u=f'https://opendata.dwd.de/climate_environment/CDC/grids_germany/monthly/{ordner}/{mn}/'
+        for f in dwdliste(u):
+            m=re.search(r'_(\d{4})(\d{2})\.asc\.gz$',f)
+            if not m: continue
+            b=hol(u+f)
+            if not b: continue
+            Z=gzip.decompress(b).decode().split('\n'); hd={x.split()[0].lower():float(x.split()[1]) for x in Z[:6]}
+            for k,(x,y) in XY.items():
+                c=int((x-hd['xllcorner'])/hd['cellsize']); r=int(hd['nrows']-1-int((y-hd['yllcorner'])/hd['cellsize'])); v=float(Z[6+r].split()[c]); out[(int(m[1]),int(m[2]),k)]=v/10
+    print('LIVE Raster',par,len(out))
+with open('daten/traster.csv','w') as o:
+    o.write('jahr,monat,ort,t\n')
+    for (j,m,k),v in sorted(out.items()): o.write(f'{j},{m},{k},{v}\n')
