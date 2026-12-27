@@ -1,39 +1,41 @@
-import requests,re,os,gzip,html,json
+import requests,re,os,html,json,time
 os.makedirs('daten',exist_ok=True)
 S=requests.Session(); S.headers.update({'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/143 Safari/537.36','Accept-Language':'de'})
-def g(u,t=40):
-    try: return S.get(u,timeout=t)
-    except Exception as e: print('LIVE !!',u,type(e).__name__); return None
-def text(h):
+def text(h,komm=True):
+    if komm: h=re.sub(r'(?s)<!--.*?-->',' ',h)
     h=re.sub(r'(?s)<(script|style|noscript|svg).*?</\1>',' ',h); h=re.sub(r'(?i)<(br|/p|/li|/h\d|/tr|/div|/td)[^>]*>','\n',h)
     t=html.unescape(re.sub(r'<[^>]+>',' ',h)); t=re.sub(r'[ \t\xa0]+',' ',t); return re.sub(r'\n\s*\n+','\n',t)
-def sichern(u,name=None):
-    r=g(u); 
-    if r is None: return ''
-    n=name or re.sub(r'[^a-z0-9]+','_',u.split('//')[1].lower())[:90]; ct=r.headers.get('content-type','')
-    if 'pdf' in ct: open('daten/'+n+'.pdf','wb').write(r.content); print('LIVE pdf',r.status_code,len(r.content),u); return ''
+def hol(u,n=None):
+    try: r=S.get(u,timeout=40)
+    except Exception as e: print('LIVE !!',u,type(e).__name__); return ''
+    n=n or re.sub(r'[^a-z0-9]+','_',u.split('//')[1].lower())[:90]
+    if 'pdf' in r.headers.get('content-type',''): open('daten/'+n+'.pdf','wb').write(r.content); print('LIVE pdf',r.status_code,len(r.content),u); return ''
     r.encoding=r.encoding if r.encoding and r.encoding.lower()!='iso-8859-1' else r.apparent_encoding
-    t=text(r.text); open('daten/'+n+'.txt','w').write(u+' | '+str(r.status_code)+' | '+r.url+'\n'+t); print('LIVE',r.status_code,len(t),u,'->',n); return r.text
-def karte(u,tiefe=0):
-    r=g(u); 
-    if r is None or not r.ok: return []
-    b=r.content
-    if u.endswith('.gz'):
-        try: b=gzip.decompress(b)
-        except Exception: pass
-    s=b.decode('utf8','replace'); L=[html.unescape(x) for x in re.findall(r'<loc>\s*([^<]+?)\s*</loc>',s)]
-    if '<sitemapindex' in s[:2000] and tiefe<2: return [y for x in L[:60] for y in karte(x,tiefe+1)]
-    return L
+    open('daten/'+n+'.txt','w').write(u+' | '+str(r.status_code)+' | '+r.url+'\n'+text(r.text)); print('LIVE',r.status_code,len(r.text),u); return r.text
+# Betreiberseiten der Tegernsee-Hütten: Link „Website“ aus tegernsee.com
+for x in ('altes-wallberghaus','berggasthof-neureuth','berggasthaus-riederstein-am-galaun-1','tegernseer-huette','buchstein-huette'):
+    h=hol('https://www.tegernsee.com/gastronomie/'+x); L=sorted({html.unescape(a) for a in re.findall(r'href="(https?://[^"]+)"',h) if not re.search(r'tegernsee\.com|facebook|instagram|youtube|google|cookie|whatsapp|outdooractive|imxplatform|pinterest|twitter|linkedin|bayern\.by|usercentrics',a)}); print('LIVE Website',x,L[:12])
+    for a in L[:3]: hol(a)
+hol('https://www.blecksteinhaus.com','bleck_ohne_kommentar')
+for u in ('https://www.neureuth.com','https://www.neureuth.com/oeffnungszeiten','https://www.neureuth.com/rodeln','https://www.berggasthaus-riederstein.de','https://www.alpenverein.de/artikel/geoeffnete-hutten-im-winter_3d09094b-2404-40fb-86d5-13368d4da39a','https://www.sac-cas.ch/de/ausbildung-und-sicherheit/tourenplanung/','https://www.alpbachtal.at/en/search-and-book/tours/Erzherzog-Johann-route-342_tour_10446','https://www.alpbachtal.at/de/suchen-buchen/touren/Erzherzog-Johann-Tour-342_tour_10446','https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/albert-link-huette'): hol(u)
+# OpenStreetMap
+def op(q,n):
+    for e in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'):
+        try:
+            r=S.post(e,data={'data':q},timeout=120)
+            if r.ok: open('daten/'+n+'.json','w').write(r.text); print('LIVE OSM',n,len(r.json()['elements'])); return r.json()
+        except Exception as x: print('LIVE OSM !!',n,type(x).__name__)
+j=op('[out:json][timeout:90];(way["piste:type"="sled"](47.60,11.66,47.78,11.90);relation["piste:type"="sled"](47.60,11.66,47.78,11.90););out tags center geom;','rodel')
+for e in (j or {}).get('elements',[]): print('LIVE  ',e['type'],e['id'],json.dumps(e.get('tags',{}),ensure_ascii=False)[:260])
+j=op('[out:json][timeout:90];(nwr["name"~"Trautwein|Klausenalm|Klausenhütte|Albert-Link|Lyra",i](47.62,11.83,47.70,11.92););out tags center;','namen')
+for e in (j or {}).get('elements',[]): print('LIVE  ',e['type'],e['id'],e.get('center') or (e.get('lat'),e.get('lon')),json.dumps(e.get('tags',{}),ensure_ascii=False)[:260])
+from playwright.sync_api import sync_playwright
 B='https://www.tegernsee-schliersee.de/'
-for x in 'a-albert-link-huette a-rund-um-den-spitzingsee a-berggasthof-blecksteinhaus a-kreuzbergalm a-berggasthof-obere-firstalm a-obere-firstalm a-rodelbahn-obere-firstalm a-prinzenweg-rundtour-tour-nr-19-aus-dem-radltraum-sued a-auf-dem-prinzenweg-vom-schliersee-an-den-tegernsee a-bodenschneidhaus a-vom-spitzingsee-auf-die-bodenschneid a-vom-hennerer-zum-bodenschneidhaus rodeln winterwandern-rodeln'.split(): sichern(B+x)
-A=karte('https://www.tegernsee.com/sitemap.xml'); R=sorted({x for x in A if re.search(r'rodel|galaun|riederstein|neureuth|wallberghaus|buchstein|tegernseer-huette|kreuzbergalm|bodenschneid',x,re.I) and '/en/' not in x}); print('LIVE Karte',len(A),len(R))
-for x in R: print('LIVE  ',x)
-for x in [y for y in R if re.search(r'rodel|gastronomie/(altes-wall|tegernseer|berggast)|buchstein|kreuzbergalm|riederstein|galaun',y)][:40]: sichern(x)
-for u in ('https://www.fischbachau.de/a-bergwirtschaft-kesselalm','https://www.fischbachau.de/a-zur-kesselalm','https://www.fischbachau.de/winterwandern-rodeln','https://www.kufstein.com/de/tours/naturrodelbahn-kala-alm.html','https://kesselalm.com/','https://firstalm.de/wegbeschreibung'): sichern(u)
-for d in ('https://www.blecksteinhaus.com','https://www.kala-alm.at','https://www.tegernseerhuette.de','https://bodenschneidhaus.de','https://kesselalm.com'):
-    h=sichern(d); 
-    L=sorted({requests.compat.urljoin(d+'/',html.unescape(x)).split('#')[0] for x in re.findall(r'href="([^"#]+)"',h)}); L=[x for x in L if d.split('//')[1].replace('www.','') in x and not re.search(r'\.(css|js|png|jpe?g|svg|ico|webp|woff2?|xml|json)(\?|$)|feed|wp-json|xmlrpc',x)]
-    print('LIVE Links',d,len(L))
-    for x in L[:25]: print('LIVE  ',x); sichern(x)
-K=karte('https://www.kufstein.com/sitemap.xml'); 
-for x in sorted({x for x in K if re.search(r'34[0-9]|325|erzherzog|ackernalm|kala|mountainbike|valepp|sonnwendjoch',x,re.I)})[:40]: print('LIVE K',x)
+with sync_playwright() as p:
+    b=p.chromium.launch(); c=b.new_context(locale='de-DE',viewport={'width':1280,'height':1600}); s=c.new_page()
+    for x in 'a-rund-um-den-spitzingsee a-obere-firstalm a-rodelbahn-obere-firstalm a-prinzenweg-rundtour-tour-nr-19-aus-dem-radltraum-sued a-auf-dem-prinzenweg-vom-schliersee-an-den-tegernsee a-vom-spitzingsee-auf-die-bodenschneid a-vom-hennerer-zum-bodenschneidhaus a-rodelbahn'.split()+['https://www.fischbachau.de/a-zur-kesselalm']:
+        u=x if x.startswith('http') else B+x
+        try:
+            s.goto(u,wait_until='domcontentloaded',timeout=60000); s.wait_for_timeout(7000); t=s.inner_text('body'); n='pw_'+re.sub(r'[^a-z0-9]+','_',u.split('//')[1])[:80]; open('daten/'+n+'.txt','w').write(u+'\n'+t); print('LIVE pw',len(t),u,s.url)
+        except Exception as e: print('LIVE pw !!',u,str(e)[:90])
+    b.close()
