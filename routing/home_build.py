@@ -122,8 +122,11 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('27.12.2026', '/content/winter/index.html#huetten-heute', 'Welche Hütte hat heute offen: Betriebsurlaub und geänderte Zeiten bis Anfang Januar sind jetzt eingetragen'),
+NEU = [('27.12.2026', '/content/eingang/gaeste.html', 'Für Gäste, Schulen und Behörden: drei Einstiege mit je sechs Fragen, die direkt zur Antwort führen'),
+       ('27.12.2026', '/content/winter/index.html#huetten-heute', 'Welche Hütte hat heute offen: Betriebsurlaub und geänderte Zeiten bis Anfang Januar sind jetzt eingetragen'),
        ('27.12.2026', '/content/klima/region.html', 'Was sich am Spitzingsee verändert hat: elf Auswertungen zu Schnee, Frost, Blühterminen, Bächen, Starkregen, Lawinen und Satelliten, mit Daten zum Herunterladen'),
+       ('27.12.2026', '/content/obere-firstalm/index.html#anreise', 'Zur Oberen Firstalm: Anreise mit Bahn, Bus und Auto auf einen Blick'),
+       ('27.12.2026', '/wetter-webcams.html#schnee', 'Schnee und Wetter: was gemessen und was gerechnet ist'),
        ('26.12.2026', '/', 'Neues Design und neue Startseite „Heute am Spitzingsee“: Warnungen, Wetter, Lawinenlage, Rodelbahn und letzter Bus auf einen Blick'),
        ('25.12.2026', '/content/winter/schneeschuh/index.html#guide', 'Schneeschuhwandern mit Guide: geführte Touren von Wildpfade rund um Schliersee, Spitzingsee und Tegernsee'),
        ('25.12.2026', '/content/obere-firstalm/index.html', 'Zur Oberen Firstalm wandern: fünf Wege hinauf, Öffnungszeiten und Speisekarte'),

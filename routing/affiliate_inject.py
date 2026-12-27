@@ -7,7 +7,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AMZ = lambda s: f'https://www.amazon.de/s?k={quote_plus(s)}&amp;linkCode=ll2&amp;tag=bb8ozi-21'
 SEITEN = {
  'content/winter/rodeln-familie.html': ('Fürs Rodeln', [('Rodel / Holzschlitten','Rodel Holzschlitten'),('Helm für Kinder','Kinder Skihelm'),('Stirnlampe','Stirnlampe'),('Grödel für den Aufstieg','Grödel Schuhspikes')]),
- 'content/winter/firstalm-rodelbahn.html': ('Für den Abend an der Firstalm', [('Rodel / Hörnerschlitten','Hörnerschlitten Rodel'),('Helm','Skihelm'),('Stirnlampe','Stirnlampe'),('Grödel','Grödel Schuhspikes'),('Thermoskanne','Thermoskanne 1 Liter')]),
+ 'content/winter/firstalm-rodelbahn.html': ('Für den Abend an der Firstalm', [('Stirnlampe mit Rotlicht','Stirnlampe Rotlicht'),('Warme Handschuhe','Winterhandschuhe wasserdicht'),('Sitzkissen','Sitzkissen Outdoor'),('Grödel','Grödel Schuhspikes'),('Helm','Skihelm')]),
  'content/winter/lawinenkunde-grundlagen.html': ('Notfallausrüstung', [('LVS-Gerät','LVS Gerät'),('Lawinensonde','Lawinensonde'),('Lawinenschaufel','Lawinenschaufel'),('Erste-Hilfe-Set','Erste Hilfe Set Bergsport')]),
  'content/winter/skitouren-anfaenger.html': ('Für die ersten Skitouren', [('LVS-Set','LVS Set Sonde Schaufel'),('Steigfelle','Steigfelle Skitouren'),('Harscheisen','Harscheisen'),('Tourenrucksack','Skitourenrucksack'),('Stirnlampe','Stirnlampe')]),
  'content/wandern/mit-hund.html': ('Für Touren mit Hund', [('Hundeleine','Hundeleine 2 m'),('Hundegeschirr','Hundegeschirr Wandern'),('Pfotenschutz','Pfotenschutz Hund'),('Faltnapf','Faltnapf Hund'),('Kotbeutel','Kotbeutel Hund')]),

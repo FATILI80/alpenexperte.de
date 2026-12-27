@@ -26,6 +26,11 @@ b = [FIG('obere-firstalm-terrasse.webp', 'Terrasse der Oberen Firstalm', 'Die Ob
          ['<b>Bahnhof Neuhaus</b>', 'rund ' + z29, h29, f'{k29} km über das Bodenschneidhaus. ' + L('w29', 'Karte und Höhenprofil')],
          ['<b>Rottach-Egern</b>', 'rund ' + z35, h35, f'{k35} km über die Freudenreichalm. Nur im Sommer. ' + L('w35', 'Karte und Höhenprofil')]]),
      P('<small>Alle Zeiten außer der vom Spitzingsattel sind selbst gerechnet, nach der Formel des Alpenvereins und ohne Pausen. Strecken und Höhenmeter: BRouter auf Karten von OpenStreetMap. Karte und Höhenprofil zeigen die letzten drei Wege in der Gegenrichtung, also von der Alm hinunter.</small>'),
+     H2('anreise', '🚌 Anreise mit Bahn, Bus oder Auto'),
+     UL(['<b>Ohne Auto von München:</b> Bahn RB 55 bis Fischhausen-Neuhaus, dann Bus 362 bis zum Spitzingsattel. Fahrplan und Tickets: <a href="/anreise.html">Anreise</a>.',
+         '<b>Mit dem Auto:</b> Der Parkplatz am Spitzingsattel kostet 8 € am Tag. An schönen Wochenenden ist er recht voll, meistens findet man aber noch einen Platz. Sonst geht es zum Parkplatz am Kurvenlift, knapp einen Kilometer weiter.',
+         '<b>Am Abend:</b> Vorher nachsehen, wann der <a href="/content/heimweg/index.html">letzte Bus</a> fährt.',
+         '<b>Über Nacht:</b> Zimmer gibt es bei der Alm selbst, der Weg dorthin steht unter <a href="/content/uebernachten/index.html">Übernachten</a>.']),
      H2('zeiten', '🕒 Öffnungszeiten'),
      UL(['Täglich 8 bis 22 Uhr geöffnet, Küche bis 21 Uhr' + q(*FA), 'Frühstück 8 bis 10 Uhr', 'Tisch reservieren: <a href="tel:+4980267302">08026 7302</a> oder auf <a href="https://firstalm.de/tischreservierung" target="_blank" rel="noopener">firstalm.de</a>', 'Bis wann abends gerodelt wird und ob die Bahn heute offen ist: <a href="/content/winter/firstalm-rodelbahn.html">Rodelbahn</a>']),
      H2('speisekarte', '🍽️ Speisekarte'),
@@ -38,6 +43,6 @@ b = [FIG('obere-firstalm-terrasse.webp', 'Terrasse der Oberen Firstalm', 'Die Ob
      P('Abends heim: <a href="/content/heimweg/index.html">letzter Bus und Taxi</a>. Oder bleib gleich oben: <a href="/content/uebernachten/index.html">Übernachten</a>.'),
      P('<small>alpenexperte.de ist ein privates Projekt und kein Angebot der Hütte. Die Links zur Alm sind keine Werbelinks.</small>'), q.liste()]
 os.makedirs('content/obere-firstalm', exist_ok=True)
-seite('content/obere-firstalm/index.html', 'Obere Firstalm: Wanderung, Öffnungszeiten und Speisekarte', '🏡 Zur Oberen Firstalm wandern', 'Fünf Wege hinauf mit Dauer und Höhenmetern, dazu Öffnungszeiten, Speisekarte und kurze Touren ab der Alm.', '',
-      [('wege', 'Wege hinauf'), ('zeiten', 'Öffnungszeiten'), ('speisekarte', 'Speisekarte'), ('weiter', 'Touren ab der Alm'), ('quellen', 'Quellen')], ''.join(b),
-      'Wanderung zur Oberen Firstalm am Spitzingsee: fünf Wege mit Dauer und Höhenmetern, ab Spitzingsattel rund 45 Minuten. Dazu Öffnungszeiten und Link zur aktuellen Speisekarte.', 'Obere Firstalm', '← <a href="/content/wandern/index.html">Wandern</a> · <a href="/anreise.html">Anreise &amp; Parken</a>')
+seite('content/obere-firstalm/index.html', 'Obere Firstalm (1.375 m): Anreise, Wanderung, Öffnungszeiten', '🏡 Zur Oberen Firstalm wandern', 'Fünf Wege hinauf mit Dauer und Höhenmetern, dazu Anreise, Öffnungszeiten, Speisekarte und kurze Touren ab der Alm.', '',
+      [('wege', 'Wege hinauf'), ('anreise', 'Anreise'), ('zeiten', 'Öffnungszeiten'), ('speisekarte', 'Speisekarte'), ('weiter', 'Touren ab der Alm'), ('quellen', 'Quellen')], ''.join(b),
+      'Obere Firstalm am Spitzingsee: Parkplatz Spitzingsattel, Bahn RB 55 und Bus 362, dann rund 45 Minuten zu Fuß. Dazu fünf Wege, Öffnungszeiten und Speisekarte.', 'Obere Firstalm', '← <a href="/content/wandern/index.html">Wandern</a> · <a href="/anreise.html">Anreise &amp; Parken</a>')

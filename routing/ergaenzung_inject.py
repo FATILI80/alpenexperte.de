@@ -81,7 +81,7 @@ h = block(h, 'VERHAELTNISSE', '<section id="aktuell" aria-labelledby="aktuell-ti
     '<p style="margin:8px 0 0;font-size:.82rem;color:#374151;">Messwerte und Lawinenbericht: Lawinenwarndienst Bayern, Bayerisches Landesamt für Umwelt (CC BY 4.0). Vorhersage: Deutscher Wetterdienst, eigene Auswertung. <a href="/content/status/index.html">Wie aktuell sind die Daten?</a></p></section>' + VH, vor='<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">')
 n += S(f, h, h0)
 f = 'content/winter/firstalm-rodelbahn.html'; h0 = h = G(f)
-h = titel(h, 'Rodelbahn Obere Firstalm: heute geöffnet? Status, Zeiten, Preise', 'Ist die Rodelbahn an der Oberen Firstalm heute offen? Tagesaktueller Status, Mondscheinrodeln bis 22:30 Uhr, Schlittenverleih 7 €, ca. 2,5 km, Anreise und Heimweg.')
+h = titel(h, 'Rodelbahn Obere Firstalm: heute offen? Zeiten, Schlitten leihen', 'Ist die Rodelbahn an der Oberen Firstalm heute offen? Status, Mondscheinrodeln am Spitzingsee bis 22:30 Uhr, Schlitten leihen für 7 €, rund 2,5 km, Anreise und Heimweg.')
 h = block(h, 'BAHNSTATUS', '<div id="rb-status" aria-live="polite" style="background:#374151;color:#fff;border-radius:12px;padding:14px 18px;margin:12px 0;line-height:1.55;">Ob die Bahn heute offen ist, steht auf <a href="https://www.mondscheinrodeln.de/" target="_blank" rel="noopener" style="color:#fff;font-weight:700;">mondscheinrodeln.de</a>.</div>' + VH, vor='<!--HEIMWEG-START-->')
 n += S(f, h, h0)
 f = 'content/winter/wildschutzgebiete.html'; h0 = h = G(f)
@@ -95,7 +95,7 @@ h = block(h, 'PARKPLATZ', '<div style="background:#fff;border:2px solid #1d4ed8;
 h = h.replace('Ausgangspunkt für die Obere Firstalm, die Aiplspitz und den Jägerkamp.</p>', 'Ausgangspunkt für die Obere Firstalm, die Aiplspitz und den Jägerkamp. Der Jägerkamp ist vom 1. Dezember bis 14. Juli <a href="/content/winter/wildschutzgebiete.html">als Wildschutzgebiet gesperrt</a>.</p>')
 n += S(f, h, h0)
 f = 'wetter-webcams.html'; h0 = h = G(f)
-h = titel(h, 'Webcam Obere Firstalm live, Wetter und Lawinenlage Spitzingsee', 'Webcams von der Oberen Firstalm und vom Spitzingsee, dazu Messwerte vom Berg, Regenradar, Neuschnee-Vorhersage und Lawinenlage auf einer Seite.')
+h = titel(h, 'Webcam Obere Firstalm live: Wetter und Schnee am Spitzingsee', 'Webcams von der Oberen Firstalm (1.375 m) und vom Spitzingsee, dazu gemessene Schneehöhe, Neuschnee-Vorhersage, Regenradar und Lawinenlage.')
 n += S(f, h, h0)
 FA = '<p style="background:#e8f5e9;border-left:5px solid #2e7d32;border-radius:10px;padding:11px 16px;margin:14px 0;color:#1f2933;line-height:1.6;"><a href="/content/obere-firstalm/index.html"><b>Zur Oberen Firstalm wandern</b></a>: fünf Wege hinauf, Öffnungszeiten und Speisekarte</p>'
 for f, anker in [('content/wandern/index.html', '<!--WZ-START-->'), ('content/uebernachten/index.html', '<h2 id="region"')]:

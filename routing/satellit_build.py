@@ -119,7 +119,7 @@ b.append(UL([
 ]))
 b.append(H2('lesen', '🔎 So nutzt du die Bilder'))
 b.append(UL([
-    '<b>Sonne über dem Nebel?</b> Liegt im Tal von Schliersee und Miesbach eine graue Fläche, aber über den Bergen um den gelben Punkt ist es klar, dann hängt der Nebel unten – oben an der Alm scheint oft die Sonne. Ob es dazu oben wärmer ist, zeigt die <a href="/content/winter/index.html">Inversions-Messung im Winter-Guide</a>.',
+    '<b>Sonne über dem Nebel?</b> Liegt im Tal von Schliersee und Miesbach eine graue Fläche, aber über den Bergen um den gelben Punkt ist es klar, dann hängt der Nebel unten – oben an der Alm scheint oft die Sonne. Ob es dazu oben wärmer ist, zeigt die <a href="/content/winter/index.html">Inversions-Messung im Winter-Guide</a>. Wie oft das im Winter vorkommt, steht in den <a href="/content/klima/region.html#inversion">Langzeit-Auswertungen</a>.',
     '<b>Nebel-Ansicht:</b> Sie ist für die Nacht und den frühen Morgen gemacht. Tagsüber sind die Farben schwerer zu deuten.',
     '<b>Gewitter im Sommer:</b> Mit „Blitze“ siehst du, wo es gerade blitzt. Das Bild ist aber schon mindestens eine halbe Stunde alt, ein Gewitter kann inzwischen viel näher sein. Warte unterwegs nicht auf das nächste Bild: Bei dunklen Wolken oder Donner sofort absteigen. Für die Entfernung eines Gewitters, das du hörst, gibt es den <a href="/content/werkzeuge/index.html#wz-gewitter">Blitz-Donner-Rechner</a>.',
     '<b>Abspielen:</b> Der Knopf zeigt die letzten drei Stunden in 10-Minuten-Schritten. So erkennst du, wohin Wolken und Gewitter ziehen.',
