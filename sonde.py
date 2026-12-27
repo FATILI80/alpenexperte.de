@@ -1,34 +1,18 @@
-import requests,re,os,html,time
+import requests,re,os,html
 os.makedirs('daten',exist_ok=True); open('daten/x','w').write('x')
 UA={'User-Agent':'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/129 Safari/537.36','Accept-Language':'de-DE,de;q=0.9'}
-EU={'User-Agent':'alpenexperte.de Datenpruefung/1.0 (+https://alpenexperte.de)'}
-def hol(u,n=None):
-    n=n or re.sub(r'[^a-z0-9]+','_',u.lower().replace('https://',''))[-120:]
+def hol(u,n):
     try:
         r=requests.get(u,headers=UA,timeout=40); t=r.text; ti=re.search(r'<title[^>]*>(.*?)</title>',t,flags=re.S)
         x=re.sub(r'<(script|style|noscript).*?</\1>',' ',t,flags=re.S); x=re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',x)))
         open('daten/'+n+'.txt','w').write(u+' | '+str(r.status_code)+' | '+r.url+'\n'+x+'\n\nLINKS\n'+'\n'.join(dict.fromkeys(html.unescape(l) for l in re.findall(r'href="([^"#]+)"',t))))
         print('LIVE',r.status_code,len(x),u,('-> '+r.url) if r.url!=u else '','|',(html.unescape(ti[1]).strip()[:70] if ti else ''))
     except Exception as e: print('LIVE FEHLER',u,type(e).__name__)
-for u,n in (('https://www.schliersee.de/winter/schliersee-erleben/wintersport/','sch_wintersport'),('https://www.schliersee.de/winter/ihre-gastgeber/gastronomie/','sch_gastro'),('https://www.schliersee.de/sommer/schliersee-erleben/wandern-und-berge/','sch_wandern'),('https://www.schliersee.de/sommer/schliersee-erleben/unsere-seen/','sch_seen'),('https://www.schliersee.de/winter/schliersee-erleben/','sch_winter'),('https://www.schliersee.de/sommer/schliersee-erleben/familie/','sch_familie'),
-  ('https://powo.science.kew.org/taxon/50426485-2',None),('https://www.skijuwel.com/en/info-service/ski-juwel-a-z/Jausenstation-Erzherzog-Johann-Klause_isd_37435',None),('https://www.skijuwel.com/de/info-service/ski-juwel-a-z/Jausenstation-Erzherzog-Johann-Klause_isd_37435',None),('https://www.kaiserhaus.eu/',None),('https://www.achensee.com/en/map-detail/gasthaus-kaiserhaus',None),('https://www.brandenberg.gv.at/',None),('https://www.gemeinde-brandenberg.at/',None),('https://www.tt.com/artikel/15704696/beliebtes-ausflugsgasthaus-in-brandenberg-bleibt-heuer-geschlossen',None),('https://www.alpenverein.de/artikel/das-alpen-edelweiss_249617f9-e31c-4f8c-98bd-f9f4b81c9dcf',None),('https://bodenschneidhaus.de/','bodenschneidhaus')): hol(u,n)
-def br(n,pkt,profil='hiking-mountain'):
-    l='|'.join(f'{b},{a}' for a,b in pkt)
-    for fmt in ('geojson','csv'):
-        for v in range(4):
-            try:
-                r=requests.get('https://brouter.de/brouter',params={'lonlats':l,'profile':profil,'alternativeidx':0,'format':fmt},headers=EU,timeout=90)
-                if r.status_code==200 and len(r.text)>400 and '<html' not in r.text[:200]: break
-            except Exception as x: pass
-            time.sleep(6)
-        open(f'daten/br_{n}.{fmt}','w').write(r.text)
-        try:
-            if fmt=='geojson': p=r.json()['features'][0]['properties']; print('LIVE BR',n,p['track-length'],'m',p['filtered ascend'],'Hm, netto',p['plain-ascend'])
-        except Exception as x: print('LIVE BR !!',n,r.status_code,r.text[:100])
-        time.sleep(3)
-K=(47.6617,11.8871); R=(47.64615,11.93514); G=(47.65021,11.93442); BF=(47.73558,11.85976); S=(47.74091,11.87377)
-br('kirche_rotwandhaus',[K,R]); br('rotwandhaus_rotwand',[R,G]); br('kirche_rotwand',[K,R,G]); br('kirche_rotwandhaus_rad',[K,R],'trekking')
-br('sch_bf_alm_hike',[BF,S]); br('sch_bf_alm_rad',[BF,S],'trekking'); br('sch_bf_alm_kurz',[BF,S],'shortest')
-br('sattel_obere',[(47.67263,11.8867),(47.67008,11.85401)])
-br('obere_brecherwest',[(47.67008,11.85401),(47.67516,11.86456)])
-br('kurven_untere',[(47.66634,11.8764),(47.66775,11.85057)])
+for u,n in (('https://bavaria.travel/accessible-holidays/wanderweg-um-den-spitzingsee','bay_see'),('https://www.bayern.by/barrierefrei-reisen/wanderweg-um-den-spitzingsee/','bay_see_de'),('https://web.destination.one/en/tour/accessible-hiking-trail-around-spitzingsee','dest_see'),('https://web.destination.one/de/tour/barrierefreier-wanderweg-um-den-spitzingsee','dest_see_de'),
+ ('https://www.alpenverein.de/artikel/seen-mit-bergblick-die-schoensten-barrierefreien-wege_0a6c08dc-b7a3-402d-8653-5b3fed53000c','dav_see'),('https://www.bahn.de/angebot/urlaub/bahnreisen/summerrail/obere-firstalm-am-spitzingsee','bahn_firstalm'),
+ ('https://www.tegernsee-schliersee.de/a-kreuzbergalm','tts_kreuzberg'),('https://www.erfurterhuette.at/uebernachten','erf_ueb'),('https://www.tegernsee.com/gastronomie/berggasthaus-riederstein-am-galaun-1','tt_rieder'),('https://www.berggasthaus-riederstein-am-galaun.de/','rieder'),('https://www.obere-maxlraineralm.com/','maxl'),
+ ('https://www.alpenverein-muenchen-oberland.de/huetten/alpenvereinshuetten/schoenfeldhuette','mo_schoenfeld'),('https://www.alpenverein-muenchen-oberland.de/schoenfeldhuette','mo_schoenfeld2'),('https://www.alpenverein.de/artikel/schlemmen-und-rodeln_0248a1d2-9810-4987-8e1c-ad83a741c8e8','dav_rodeln'),
+ ('https://geodaten.bayern.de/opengeodata/OpenDataDetail.html?pn=dgm1','ldbv'),('https://www.schliersee.de/winter/schliersee-erleben/wintersport/','sch_w'),('https://www.schliersee.de/winter/ihre-gastgeber/gastronomie/','sch_g'),('https://www.schliersee.de/sommer/schliersee-erleben/wandern-und-berge/','sch_s'),
+ ('https://www.schliersee.de/sommer/ihre-gastgeber/gastronomie/','sch_g_sommer'),('https://www.infoflora.ch/de/flora/rhododendron-hirsutum.html','info'),('https://www.alpenbahnen-spitzingsee.de/taubensteinbahn','ab_tb'),('https://www.alpenbahnen-spitzingsee.de/skitouren','ab_ski'),('https://www.alpenbahnen-spitzingsee.de/winter','ab_winter')): hol(u,n)
+x=open('daten/ab_winter.txt').read() if os.path.exists('daten/ab_winter.txt') else ''
+r=requests.get('https://www.alpenbahnen-spitzingsee.de/',headers=UA,timeout=30); L=sorted(set(re.findall(r'href="(/[^"#]*)"',r.text))); print('LIVE AB',L[:60])
