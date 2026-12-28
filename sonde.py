@@ -1,3 +1,7 @@
+import requests
+B='https://alpenexperte.de/'; H={'User-Agent':'Mozilla/5.0','Cache-Control':'no-cache'}
+for u,w in {'content/sternenhimmel/index.html':'sternatlas.js?v=20261228a','js/sternatlas.js?v=20261228a':'Frei schauen','js/flug3d.js?v=20261228c':'var ae = Math.min','gravel.html':'flug3d.js?v=20261228c','content/winter/rodeln-familie.html':'flug3d.js?v=20261228c','content/wandern/index.html':'flug3d.js?v=20261228c','content/mtb/index.html':'flug3d.js?v=20261228c'}.items():
+    r=requests.get(B+u,headers=H,timeout=40); r.encoding='utf-8'; print('LIVE','OK' if w in r.text else 'FEHLER',r.status_code,u)
 import subprocess,sys,os
 subprocess.run([sys.executable,'-m','playwright','install','--with-deps','chromium'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
 from playwright.sync_api import sync_playwright
