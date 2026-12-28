@@ -80,11 +80,11 @@
     var url = box.getAttribute('data-geojson'), titel = box.getAttribute('data-titel') || '',
       start = box.getAttribute('data-start') || 'Start', ziel = box.getAttribute('data-ziel') || 'Ziel',
       quelle = box.getAttribute('data-quelle') || 'BRouter, Daten', richtung = box.getAttribute('data-richtung');
-    box.innerHTML = '<div class="f3-wrap" style="position:relative;height:min(78vh,620px);min-height:420px;border-radius:14px;overflow:hidden;background:#dfe4ea">' +
+    box.innerHTML = '<style>.f3-wrap:fullscreen{border-radius:0!important}</style><div class="f3-wrap" style="position:relative;height:min(78vh,620px);min-height:420px;border-radius:14px;overflow:hidden;background:#dfe4ea">' +
       '<div class="f3-map" style="position:absolute;inset:0"></div>' +
       '<div class="f3-kopf" style="position:absolute;left:12px;right:60px;top:10px;pointer-events:none;color:#0f172a;text-shadow:0 1px 3px rgba(255,255,255,.9)">' +
       '<div style="font:800 1.25rem/1.15 system-ui,sans-serif">' + titel + '</div><div class="f3-eck" style="font:700 .95rem system-ui,sans-serif;margin-top:3px"></div></div>' +
-      '<div class="f3-hud" style="position:absolute;left:10px;right:10px;bottom:10px;background:rgba(15,23,42,.72);color:#fff;border-radius:10px;padding:8px 10px;font:600 .85rem system-ui,sans-serif">' +
+      '<div class="f3-hud" style="position:absolute;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));background:rgba(15,23,42,.72);color:#fff;border-radius:10px;padding:8px 10px;font:600 .85rem system-ui,sans-serif">' +
       '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px">' +
       '<button type="button" class="f3-play" style="background:#fde047;color:#0f172a;border:0;border-radius:8px;padding:8px 14px;font:800 .95rem system-ui,sans-serif;cursor:pointer">▶ Tour abfliegen</button>' +
       '<button type="button" class="f3-bild" style="background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:8px;padding:7px 10px;font:600 .85rem system-ui,sans-serif;cursor:pointer">🛰️ Luftbild</button>' +
@@ -136,7 +136,7 @@
           }
         });
         map.addControl(new ML.NavigationControl({ visualizePitch: true }), 'top-right');
-        map.addControl(new ML.FullscreenControl(), 'top-right');
+        map.addControl(new ML.FullscreenControl({ container: box.querySelector('.f3-wrap') }), 'top-right'); // samt Leiste mit Play-Knopf
         // Beschriftungen als HTML-Marker (kein Schrift-Server nötig)
         var schildM = [];
         function schilder() {
@@ -191,7 +191,7 @@
           this.textContent = luft ? '⛰️ Relief' : '🛰️ Luftbild';
         };
 
-        var lauf = null;
+        var lauf = null, blick = { dreh: 0, neig: 0, zoom: 0 };
         var play = box.querySelector('.f3-play');
         function stopp(neu) {
           if (lauf) cancelAnimationFrame(lauf.raf); lauf = null;
@@ -217,7 +217,7 @@
             var diff = ((ziel - peilung + 540) % 360) - 180;
             peilung += diff * 0.03;
             var mitte = [P.p[0] + (V1.p[0] - P.p[0]) * 0.3, P.p[1] + (V1.p[1] - P.p[1]) * 0.3];
-            map.jumpTo({ center: mitte, bearing: peilung, pitch: 48, zoom: zoomF });
+            map.jumpTo({ center: mitte, bearing: peilung + blick.dreh, pitch: Math.max(5, Math.min(78, 48 + blick.neig)), zoom: Math.max(8, Math.min(16.5, zoomF + blick.zoom)) });
             posM.setLngLat(P.p); if (!posM._map) posM.addTo(map);
             map.setPaintProperty('spur', 'line-gradient', spurFarbe(m / S.L));
             zeige(m, P.h); play._m = m;
@@ -225,8 +225,31 @@
             else { stopp(true); play._m = 0; ueberblick(2500); }
           })(performance.now());
         };
-        map.on('mousedown', function () { if (lauf) stopp(false); });
-        map.on('touchstart', function () { if (lauf) stopp(false); });
+        // Während des Flugs: drehen, neigen und zoomen, ohne dass der Flug anhält. Die Gesten gehen dann nicht an die Karte, sondern verstellen nur den Blick.
+        var griff = null, stelle = function (e) {
+          var t = e.touches || [e], a = t[0], b2 = t[1];
+          return b2 ? { n: 2, x: (a.clientX + b2.clientX) / 2, y: (a.clientY + b2.clientY) / 2, w: Math.atan2(b2.clientY - a.clientY, b2.clientX - a.clientX) * 180 / Math.PI, l: Math.hypot(b2.clientX - a.clientX, b2.clientY - a.clientY) || 1 } : { n: 1, x: a.clientX, y: a.clientY };
+        };
+        function halt(e) { e.stopPropagation(); if (e.cancelable) e.preventDefault(); }
+        function anfang(e) { if (!lauf || e.target.closest('.maplibregl-ctrl')) return; halt(e); griff = stelle(e); }
+        function ziehen(e) {
+          if (!griff) return; if (!lauf) { griff = null; return; } halt(e); var n = stelle(e);
+          if (n.n === griff.n) {
+            blick.neig = Math.max(-43, Math.min(30, blick.neig - (n.y - griff.y) * 0.25));
+            if (n.n === 2) { blick.dreh -= ((n.w - griff.w + 540) % 360) - 180; blick.zoom = Math.max(-3, Math.min(3, blick.zoom + Math.log(n.l / griff.l) / Math.LN2)); }
+            else blick.dreh -= (n.x - griff.x) * 0.4;
+          }
+          griff = n;
+        }
+        function ende3(e) { if (griff && e.touches && e.touches.length) griff = stelle(e); else griff = null; }
+        mapEl.addEventListener('touchstart', anfang, { capture: true, passive: false }); mapEl.addEventListener('touchmove', ziehen, { capture: true, passive: false });
+        mapEl.addEventListener('touchend', ende3, true); mapEl.addEventListener('touchcancel', ende3, true);
+        mapEl.addEventListener('mousedown', anfang, true); window.addEventListener('mousemove', ziehen, true); window.addEventListener('mouseup', ende3, true);
+        mapEl.addEventListener('wheel', function (e) { if (!lauf) return; halt(e); blick.zoom = Math.max(-3, Math.min(3, blick.zoom - e.deltaY * 0.002)); }, { capture: true, passive: false });
+        mapEl.addEventListener('click', function (e) {
+          var k = lauf && e.target.closest('.maplibregl-ctrl-zoom-in,.maplibregl-ctrl-zoom-out,.maplibregl-ctrl-compass'); if (!k) return; halt(e);
+          if (/compass/.test(k.className)) blick = { dreh: 0, neig: 0, zoom: 0 }; else blick.zoom = Math.max(-3, Math.min(3, blick.zoom + (/zoom-in/.test(k.className) ? 0.5 : -0.5)));
+        }, true);
       })
       .catch(function (e) {
         mapEl.innerHTML = '<p style="padding:20px;color:#7f1d1d;font:600 .95rem system-ui">3D-Ansicht konnte nicht geladen werden (' + (e && e.message || e) + '). Braucht WebGL und eine Internetverbindung.</p>';
@@ -277,6 +300,7 @@
   function fertigeKnoepfe() {
     document.querySelectorAll('.flug3d-knopf').forEach(function (b) {
       if (b._f3) return; b._f3 = true;
+      var zu = b.closest('details'); if (zu) { b.style.margin = '6px 0 10px'; b.style.display = 'block'; b.style.minHeight = '44px'; zu.insertAdjacentElement('beforebegin', b); }
       b.onclick = function () { overlay({ geojson: b.dataset.geojson, titel: b.dataset.titel, start: b.dataset.start, ziel: b.dataset.ziel, quelle: b.dataset.quelle, richtung: b.dataset.richtung }); };
     });
   }
