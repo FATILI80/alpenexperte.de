@@ -253,24 +253,25 @@
     o.querySelector('button').onclick = function () { o.remove(); document.body.style.overflow = ''; };
     document.body.appendChild(o); document.body.style.overflow = 'hidden'; init();
   }
-  /* Seiten mit kleinen Tourenkarten (MTB, Nordic Walking, Klettern): Knopf „3D-Flug“ öffnet die Ansicht im Vollbild */
+  /* Seiten mit kleinen Tourenkarten (Gravel, MTB, Nordic Walking, Klettern): Knopf „3D-Flug“ öffnet die Ansicht im Vollbild */
   function knoepfe() {
-    var std = location.pathname.indexOf('/content/mtb/') === 0 ? 'mtb' : 'wandern';
+    var std = location.pathname.indexOf('/content/mtb/') === 0 ? 'mtb' : location.pathname === '/gravel.html' ? 'gravel' : 'wandern';
     document.querySelectorAll('.mini-karte[data-route]').forEach(function (mk) {
-      if (mk._f3 || location.pathname === '/gravel.html') return; mk._f3 = true;
+      if (mk._f3 || mk.getAttribute('data-route') === 'F06') return; mk._f3 = true; // F06: noch keine Strecke
       var pf = mk.getAttribute('data-pfad') || std, rid = mk.getAttribute('data-route');
       var karte = null, h = null, el = mk.parentElement;
       for (var stufe = 0; el && stufe < 8 && !h; stufe++, el = el.parentElement) {
         var hs = el.querySelectorAll('h2,h3,h4');
         for (var k = 0; k < hs.length; k++) if (hs[k].compareDocumentPosition(mk) & Node.DOCUMENT_POSITION_FOLLOWING) { h = hs[k]; karte = el; }
       }
-      var titel = h ? h.textContent.replace(/\s*\(.*?\)/g, '').replace(/^[^A-Za-zÄÖÜäöü0-9]+/, '').trim() : rid;
+      var titel = h ? h.textContent.replace(/\s*\(.*?\)/g, '').replace(/^[^A-Za-zÄÖÜäöü0-9]+/, '').replace(/^Ziel:\s*/, '').trim() : rid;
       var txt = karte ? karte.textContent : '', sm = /Start:\s*([^·✅(]+)/.exec(txt);
       var startN = sm ? sm[1].trim() : (/ab Oberer Firstalm/.test(txt) ? 'Obere Firstalm' : 'Start');
       var b = document.createElement('button'); b.type = 'button';
       b.textContent = '🏔️ 3D-Flug'; b.style.cssText = 'margin:8px 0 0;background:#fde047;color:#0f172a;border:0;border-radius:8px;padding:6px 12px;font:800 .85rem system-ui,sans-serif;cursor:pointer';
       b.onclick = function () { overlay({ geojson: '/content/' + pf + '/geojson/' + rid + '_' + pf + '.geojson', titel: titel, start: startN, ziel: titel }); };
-      mk.insertAdjacentElement('afterend', b);
+      var zu = mk.closest('details'); // sichtbar auf der Tourenkarte, nicht in den zugeklappten Details
+      if (zu) { b.style.margin = '6px 0 10px'; b.style.display = 'block'; b.style.minHeight = '44px'; zu.insertAdjacentElement('beforebegin', b); } else mk.insertAdjacentElement('afterend', b);
     });
   }
   function fertigeKnoepfe() {
