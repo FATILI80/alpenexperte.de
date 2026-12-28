@@ -25,10 +25,8 @@
   function hsl(s) { var x = /rgba?\((\d+), ?(\d+), ?(\d+)(?:, ?([\d.]+))?/.exec(s || ''); if (!x || x[4] === '0') return null; var r = x[1] / 255, g = x[2] / 255, b = x[3] / 255, a = Math.max(r, g, b), i = Math.min(r, g, b), l = (a + i) / 2, d = a - i, h = 0; if (d) h = a === r ? ((g - b) / d + 6) % 6 : a === g ? (b - r) / d + 2 : (r - g) / d + 4; return { h: h * 60, s: d ? d / (1 - Math.abs(2 * l - 1)) : 0, l: l, a: x[4] == null ? 1 : +x[4], c: d }; }
   function warn(c) { return c.c > 0.03 && (c.h < 62 || c.h > 345); }
   var AUS = 'svg,.leaflet-container,canvas,td,tr,.neu-aus,[id^="wh-"],[id^="ts-"],[data-farbe]';
-  function farben(w) {
-    var A = [];
-    w.querySelectorAll('*').forEach(function (e) {
-      if (!(e instanceof HTMLElement) || /^(IMG|INPUT|SELECT|OPTION|SCRIPT|STYLE|SUP|BR|VIDEO|PROGRESS)$/.test(e.tagName) || e.closest(AUS)) return;
+  function klassen(e) {
+      if (!(e instanceof HTMLElement) || /^(IMG|INPUT|SELECT|OPTION|SCRIPT|STYLE|SUP|BR|VIDEO|PROGRESS)$/.test(e.tagName) || e.closest(AUS)) return [];
       var c = getComputedStyle(e), t = e.tagName, bg = hsl(c.backgroundColor), im = c.backgroundImage, txt = hsl(c.color), K = [];
       var leer = !e.textContent.trim(), klein = leer && e.offsetWidth < 40, zeile = (t === 'SPAN' || t === 'I' || t === 'B') && c.display === 'inline';
       var weiss = txt && txt.l > 0.85, holz = bg && bg.h > 18 && bg.h < 62;
@@ -40,9 +38,19 @@
       if (txt && !zeile && txt.l < 0.5 && txt.c > 0.05 && !warn(txt) && (e.style.color || t === 'H3' || t === 'H4')) K.push(t === 'A' ? 'neu-link' : 'neu-text');
       if (c.borderTopWidth !== '0px' || c.borderLeftWidth !== '0px') { var r = hsl(c.borderLeftWidth !== '0px' ? c.borderLeftColor : c.borderTopColor); if (r && r.a > 0.5 && (!warn(r) || t === 'ARTICLE') && !weiss) K.push('neu-rand'); }
       if (/^H[234]$/.test(t) && !e.closest('.aff40') && (e.hasAttribute('data-rf') || (t === 'H2' && bg && bg.l < 0.5) || (txt && txt.l < 0.55))) K = ['neu-h'];
-      if (K.length) A.push([e, K]);
+      return K;
+  }
+  function farben(w) {
+    var A = []; w.querySelectorAll('*').forEach(function (e) { var K = klassen(e); if (K.length) A.push([e, K]); });
+    A.forEach(function (x) { x[0]._nk = x[1]; x[0].classList.add.apply(x[0].classList, x[1]); });
+  }
+  // Knöpfe, die eine Seite später umschaltet (gewählt / nicht gewählt): Farben neu bestimmen, sonst bleibt der alte Stand stehen
+  var KN = 'button,[role=button],[role=tab],a,label';
+  function neuFarbe(e) {
+    [e].concat([].slice.call(e.querySelectorAll('*'))).forEach(function (x) {
+      if (x._nf && x.style && x.style.getPropertyPriority('color') === 'important') x.style.setProperty('color', x._nf[0]); x._nf = null;
     });
-    A.forEach(function (x) { x[0].classList.add.apply(x[0].classList, x[1]); });
+    if (e._nk) e.classList.remove.apply(e.classList, e._nk); var K = klassen(e); e._nk = K; if (K.length) e.classList.add.apply(e.classList, K); kontrast(e);
   }
   // Lesbarkeit: Wo Text und Grund zu nah beieinander liegen, wird der Text hell oder dunkel
   function lum(s) { var x = /rgba?\((\d+), ?(\d+), ?(\d+)/.exec(s); return x ? [1, 2, 3].reduce(function (a, i) { var v = x[i] / 255; v = v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); return a + v * [0, 0.2126, 0.7152, 0.0722][i]; }, 0) : 1; }
@@ -53,7 +61,7 @@
     S.forEach(function (e) {
       if (e.closest('svg,.leaflet-container,script,style,option,textarea') || !e.offsetParent) return; var g = grund(e); if (!g) return;
       var a = lum(g), b = lum(getComputedStyle(e).color), q = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05); if (q >= 4.4) return;
-      var f = hsl(getComputedStyle(e).color) || { c: 0 }; e.style.setProperty('color', a < 0.2 ? '#ffffff' : warn(f) ? (f.h > 18 && f.h < 62 ? '#7d480c' : '#8a2f10') : '#17352a', 'important');
+      var f = hsl(getComputedStyle(e).color) || { c: 0 }; e._nf = [e.style.getPropertyPriority('color') ? '' : e.style.color]; e.style.setProperty('color', a < 0.2 ? '#ffffff' : warn(f) ? (f.h > 18 && f.h < 62 ? '#7d480c' : '#8a2f10') : '#17352a', 'important');
     });
   }
   // Emojis: nur Schmuck am Anfang von Überschriften, Knöpfen, Links und Beschriftungen. Zeichen mit Bedeutung bleiben.
@@ -73,7 +81,9 @@
   try { localStorage.removeItem('look'); } catch (e) {}
   farben(main); kontrast(main); H.classList.add('neu-da'); emojis(main); emojis(D.querySelector('#navi-blatt') || main);
   var nb = D.querySelector('#navi-blatt .ni') || D.querySelector('#navi-blatt'); if (nb) new MutationObserver(function () { emojis(nb); }).observe(nb, { childList: true, subtree: true });
-  var z = 0; new MutationObserver(function (L) { if (z || !L.some(function (x) { return x.addedNodes.length; })) return; z = setTimeout(function () { z = 0; emojis(main); kontrast(main); }, 150); }).observe(main, { childList: true, subtree: true });
+  var um = new MutationObserver(function (L) { var S = new Set(); L.forEach(function (x) { if (x.target.matches && x.target.matches(KN) && x.target.isConnected) S.add(x.target); }); S.forEach(neuFarbe); um.takeRecords(); });
+  um.observe(main, { attributes: true, attributeFilter: ['aria-pressed', 'aria-selected', 'aria-current', 'class', 'style'], subtree: true });
+  var z = 0; new MutationObserver(function (L) { if (z || !L.some(function (x) { return x.addedNodes.length; })) return; z = setTimeout(function () { z = 0; emojis(main); kontrast(main); um.takeRecords(); }, 150); }).observe(main, { childList: true, subtree: true });
   // Sprungziele: Kapitel klappen auf und Inhalte laden nach, deshalb nach dem Laden noch einmal ansteuern, bis der Gast selbst scrollt
   var frei = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (x) { addEventListener(x, function () { frei = false; }, { passive: true, once: true }); });
   function ziel() { var e; try { e = location.hash.length > 1 && D.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (!e || !frei) return; for (var q = e; q; q = q.parentElement) if (q.tagName === 'DETAILS') q.open = true; var o = e.getBoundingClientRect().top; if (o < 55 || o > 220) e.scrollIntoView(); }

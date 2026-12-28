@@ -65,13 +65,13 @@ function wahl(wx){var g=GR[st.zeit],L=[],gruende=[];
   var ziel=(g[0]+g[1])/2;L.sort(function(a,b){var sa=Math.abs(a.min-ziel)-(st.wer==='sport'?a.hm/8:0),sb=Math.abs(b.min-ziel)-(st.wer==='sport'?b.hm/8:0);return sa-sb});
   L=L.slice(0,nass?2:3).map(function(t){return{t:t.t,url:t.url,m:t.km.toString().replace('.',',')+' km · '+t.hm.toLocaleString('de-DE')+' Hm · ca. '+h(t.min)+(t.t3?' · Trittsicherheit nötig (T3-Abschnitte)':''),w:t.strecke?'Streckentour – zurück mit Bus oder Bahn':''}});
  }else{
-  L=D.w.filter(function(t){if(st.wer==='kinder'&&!t.kinder)return false;if(st.wer==='gem'&&t.art==='skitour')return false;
+  L=D.w.filter(function(t){if(st.wer==='kinder'&&!t.kinder)return false;if(st.wer==='gem'&&t.art==='skitour')return false;if((sturm||gew)&&(t.sport||t.art==='skitour'))return false;
    if(st.zeit==='kurz'&&t.min>150)return false;if(st.zeit==='ganz'&&t.min<120&&st.wer==='sport')return false;return true});
   L.sort(function(a,b){return (st.wer==='sport'?(b.sport-a.sport):(a.sport-b.sport))||(a.min-b.min)});
   L=L.slice(0,3).map(function(t){return{t:t.t,url:t.url,m:t.info,w:''}});
  }
  if(gew)gruende.push('⛈️ Laut Modell sind heute Gewitter möglich: früh los, Gipfel und Grate meiden, rechtzeitig zurück.');
- if(sturm)gruende.push('🌬️ Böen bis '+Math.round(wx.boe)+' km/h im Modell: ausgesetzte Grate und hohe Gipfel sind weggelassen.');
+ if(sturm)gruende.push('🌬️ Böen bis '+Math.round(wx.boe)+' km/h im Modell: '+(st.z==='winter'?'Skitouren, Rotwand und Skigebiet sind weggelassen.':'ausgesetzte Grate und hohe Gipfel sind weggelassen.'));
  if(nass)gruende.push('🌧️ Viel Niederschlag angesagt: lieber kürzer – und eine Einkehr einplanen (<a href="/huetten.html">Hüttenführer</a>).');
  if(st.z==='winter')gruende.push('❄️ Abseits präparierter Wege vor jeder Tour den <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">Lawinenlagebericht</a> lesen. Vom 1.12. bis 14.7. gilt in den Wildschutzgebieten im Rotwandgebiet Betretungsverbot.');
  if(st.hund==='ja')gruende.push(st.z==='winter'?'🐕 Mit Hund: Wild im Winter in Ruhe lassen und den Hund an die Leine nehmen – mehr in der <a href="/content/natur/index.html#waldkrank">Natur</a>.':'🐕 Mit Hund: an Weiden kurz anleinen und Abstand zu Mutterkühen halten – mehr in der <a href="/content/almwirtschaft/index.html">Almwirtschaft</a>.');
