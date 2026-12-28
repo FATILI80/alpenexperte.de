@@ -73,3 +73,13 @@ SCHNELL = {
 LINK = {n: u for _, n, _, u in LISTE}
 for v in SCHNELL.values():
     for n in v: assert n in LINK, n
+
+
+# Kurznamen für die QR-Adressen /q/<name> (qr_build.py, werkzeuge_build.py). Name geändert = neue Adresse: gedruckte Codes brauchen dann eine Weiterleitung.
+import re
+def ohne(t): return re.sub(r'^[^0-9A-Za-zÄÖÜäöü]+', '', t).strip()
+def kurz(t):
+    t = ohne(t).lower()
+    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')): t = t.replace(a, b)
+    w = [x for x in re.sub(r'[^a-z0-9]+', ' ', t).split() if x not in ('der', 'die', 'das', 'an', 'auf', 'in', 'fuer', 'fuers', 'am', 'was', 'wie', 'wann', 'ist', 'hat', 'und', 'oder', 'eine', 'einer', 'heute', 'alle')]
+    return '-'.join(w[:3])

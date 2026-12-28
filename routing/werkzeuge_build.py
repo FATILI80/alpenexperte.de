@@ -45,6 +45,11 @@ for gid, gname, tools in GRUPPEN:
     body += H2(gid, gname) + '<div class="wz-g">' + ''.join(karte(*t) for t in tools) + '</div>'
 import html as _h, werkzeug_liste as WL
 _gr = []
+def QRK(a, n):  # kleiner QR-Code neben dem Eintrag, antippen macht ihn groß
+    n = _h.escape(n); return f'<button type="button" class="wl-q" data-a="{a}" data-n="{n}" aria-label="QR-Code groß zeigen: {n}"><img src="/images/qr/{a.split("/")[-1]}.svg" alt="" width="64" height="64" loading="lazy"></button>'
+QRX = '''<style>.wl-g li,.wl-oben{display:flex;align-items:center;gap:10px}.wl-g li{padding-right:8px}.wl-g li a{flex:1 1 0;min-width:0;text-decoration:none!important}html .wl-g li a strong{display:block;font-size:1.05rem!important;line-height:1.25}html .wl-g li a span{font-size:.92rem!important;line-height:1.35}html .wl-q{flex:none;padding:0!important;border:1px solid #b9c6b8!important;border-radius:4px;background:#fff!important;width:66px;height:66px;min-height:0;cursor:pointer;overflow:hidden}.wl-q img{display:block;width:64px;height:64px}
+#wl-gross{margin:auto;border:0;border-radius:10px;padding:18px;background:#fff;color:#17352a;width:min(92vw,420px);box-sizing:border-box;text-align:center}#wl-gross::backdrop{background:rgba(16,28,24,.8)}#wl-gross img{display:block;width:100%;max-width:min(100%,58vh);margin:8px auto;height:auto}#wl-gross b{display:block;font-size:1.15rem;line-height:1.25}#wl-gross small{display:block;overflow-wrap:anywhere;font-size:14px!important;margin:0 0 12px}#wl-gross button{width:100%;min-height:48px;background:#17352a!important;color:#fff!important;border:0;border-radius:6px;font-weight:700;font-size:1rem;cursor:pointer}</style>'''
+QRD = '''<dialog id="wl-gross" data-farbe="aus" aria-labelledby="wl-gn"><b id="wl-gn"></b><img id="wl-gi" alt=""><small id="wl-ga"></small><button type="button" id="wl-gz">Schließen</button></dialog><script>(function(){var d=document.getElementById("wl-gross"),z=function(i){return document.getElementById(i)};document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest(".wl-q");if(b){var a=b.getAttribute("data-a"),n=b.getAttribute("data-n");z("wl-gn").textContent=n;z("wl-gi").src=b.querySelector("img").src;z("wl-gi").alt="QR-Code: "+n;z("wl-ga").textContent="alpenexperte.de/"+a;d.showModal()}else if(e.target===d||e.target.id==="wl-gz")d.close()})})()</script>'''
 for g, n, t, u in WL.LISTE:
     if not _gr or _gr[-1][0] != g: _gr.append((g, []))
     _gr[-1][1].append((n, t, u))
@@ -56,14 +61,14 @@ VERZ = ('<style>.wl-g h3{color:#14532d;margin:16px 0 4px;font-size:1.05rem}.wl-g
         'style="width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #94a3b8;border-radius:10px;font-size:1rem;min-height:44px;">'
         '<p id="wl-leer" style="display:none;color:#475569;margin:10px 0;">Nichts gefunden – versuch ein anderes Wort.</p>'
         '<div class="wl-g">' + ''.join('<div class="wl-gr"><h3>' + _h.escape(g, quote=False) + '</h3><ul>' + ''.join(
-            f'<li class="wl-i"><a href="{u}"><strong>{_h.escape(n, quote=False)}</strong> <span>– {_h.escape(t, quote=False)}</span></a></li>' for n, t, u in it) + '</ul></div>' for g, it in _gr) + '</div>'
+            f'<li class="wl-i"><a href="{u}"><strong>{_h.escape(n, quote=False)}</strong> <span>{_h.escape(t, quote=False)}</span></a>{QRK("q/" + WL.kurz(n), WL.ohne(n))}</li>' for n, t, u in it) + '</ul></div>' for g, it in _gr) + '</div>'
         '<script>(function(){var f=document.getElementById("wl-such"),l=document.getElementById("wl-leer");if(!f)return;'
         'f.addEventListener("input",function(){var q=f.value.toLowerCase().trim(),n=0;'
         'document.querySelectorAll(".wl-gr").forEach(function(g){var k=0;g.querySelectorAll(".wl-i").forEach(function(i){var ok=!q||i.textContent.toLowerCase().indexOf(q)>=0;i.style.display=ok?"":"none";if(ok)k++;});g.style.display=k?"":"none";n+=k;});'
         'l.style.display=n?"none":"block";});'
         'window.addEventListener("hashchange",function(){var k=document.querySelector(location.hash+" .wz-b");if(k&&!k.disabled)k.click();});})();</script>')
 _i = body.find('</p>') + 4
-body = (body[:_i] + H2('alle', '🔎 Alle Werkzeuge der Seite') + P('Alle ' + str(len(WL.LISTE)) + ' Werkzeuge von alpenexperte.de auf einen Blick – ein Tipp springt direkt hin. Weiter unten liegen die Werkzeuge, die direkt hier im Werkzeugkasten laufen.') + VERZ + body[_i:]) + JS
+body = (body[:_i] + H2('alle', '🔎 Alle Werkzeuge der Seite') + P('Alle ' + str(len(WL.LISTE)) + ' Werkzeuge von alpenexperte.de auf einen Blick. Ein Tipp auf den Namen springt direkt hin, ein Tipp auf den QR-Code macht ihn groß, zum Weitergeben oder Abscannen. Weiter unten liegen die Werkzeuge, die direkt hier im Werkzeugkasten laufen.') + QRX + '<div class="wl-oben" style="margin:0 0 12px"><span style="flex:1"><strong>Alle Werkzeuge in einem Code</strong></span>' + QRK('werkzeuge', 'Alle Werkzeuge') + '</div>' + VERZ + QRD + body[_i:]) + JS
 seite('content/werkzeuge/index.html', 'Alle Werkzeuge: Lawinenlage, Rodelwetter, Gehzeit, Sternkarte und mehr', '🧰 Alle Werkzeuge',
       'Lawinenlage, Mondschein-Planer, Höhenmesser, Gewitter-Abstand, ISS und mehr – Rechner und Live-Daten rund um die Obere Firstalm.', '',
       [('alle', '🔎 Alle Werkzeuge')] + [(g[0], g[1]) for g in GRUPPEN], body,

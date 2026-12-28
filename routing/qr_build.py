@@ -1,19 +1,13 @@
 """QR-Codes für Schulseite und alle Werkzeuge: kurze Adressen /q/<name> (Weiterleitungen in vercel.json, damit gedruckte Codes nie sterben) und ein Druckblatt.
 Aufruf: python3 routing/qr_build.py [Ausgabe-Ordner]   Braucht: segno, reportlab"""
 import json, re, sys, os, unicodedata, segno
-sys.path.insert(0, 'routing'); from werkzeug_liste import LISTE
+sys.path.insert(0, 'routing'); from werkzeug_liste import LISTE, kurz, ohne
 from reportlab.pdfgen import canvas
 from reportlab.lib.pagesizes import A4
 from reportlab.lib.units import mm
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 AUS = sys.argv[1] if len(sys.argv) > 1 else '/tmp/qr'; os.makedirs(AUS, exist_ok=True)
-def ohne(t): return re.sub(r'^[^0-9A-Za-zÄÖÜäöü]+', '', t).strip()
-def kurz(t):
-    t = ohne(t).lower()
-    for a, b in (('ä', 'ae'), ('ö', 'oe'), ('ü', 'ue'), ('ß', 'ss')): t = t.replace(a, b)
-    w = [x for x in re.sub(r'[^a-z0-9]+', ' ', t).split() if x not in ('der', 'die', 'das', 'an', 'auf', 'in', 'fuer', 'fuers', 'am', 'was', 'wie', 'wann', 'ist', 'hat', 'und', 'oder', 'eine', 'einer', 'heute', 'alle')]
-    return '-'.join(w[:3])
 Z = [('schule', 'Für Schulen', 'Vier Schätzfragen, vier fertige Stunden mit Lösungen', '/content/schule/index.html', ''), ('werkzeuge', 'Alle Werkzeuge', 'Wetter, Winter, Touren, Himmel auf einen Blick', '/content/werkzeuge/index.html', '')]
 for g, n, s, u in LISTE: Z.append((kurz(n), ohne(n), ohne(s), u.replace('/content/winter/index.html#rechner', '/content/winter/index.html#huetten-heute') if 'Hütte hat' in n else u, ohne(g)))
 assert len({z[0] for z in Z}) == len(Z), [z[0] for z in Z]
@@ -60,3 +54,5 @@ for n, t in enumerate(seiten):
 c.save()
 for k, n in (('schule', 'qr-schule.png'), ('werkzeuge', 'qr-alle-werkzeuge.png')): segno.make(adr(k), error='q', micro=False).save(AUS + '/' + n, scale=24, border=4)
 json.dump([[adr(z[0]), z[3], z[1]] for z in Z], open(AUS + '/liste.json', 'w', encoding='utf-8'), ensure_ascii=False); print('ok', len(Z), 'Codes,', len(seiten) + 1, 'Seiten')
+os.makedirs('images/qr', exist_ok=True)
+for z in Z: segno.make(adr(z[0]), error='m', micro=False).save(f'images/qr/{z[0]}.svg', border=3, dark='#000', light='#fff', xmldecl=False, svgclass=None, lineclass=None, omitsize=True)
