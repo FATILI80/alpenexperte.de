@@ -1,5 +1,6 @@
 // Wassertemperatur Schliersee (Messstelle 18222008) aus dem Gewässerkundlichen Dienst Bayern.
 // Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (CC BY 4.0). 60 Minuten Cache.
+const { abruf, speicher } = require('./_abruf.js');
 const URL = 'https://www.gkd.bayern.de/de/seen/wassertemperatur/bayern/schliersee-18222008/messwerte';
 function lesen(html) {
   const werte = [], re = /(\d{2})\.(\d{2})\.(\d{4})\s+(\d{2}):(\d{2})(?:(?!\d{2}\.\d{2}\.\d{4})[\s\S]){0,250}?<td[^>]*>\s*(-?\d+(?:,\d+)?)\s*</g;
@@ -8,8 +9,8 @@ function lesen(html) {
 }
 module.exports = async (req, res) => {
   let werte = [];
-  try { const r = await fetch(URL, { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } }); werte = r.ok ? lesen(await r.text()) : []; } catch (e) { werte = []; }
+  try { werte = await abruf(URL, async (r) => lesen(await r.text())) || []; } catch (e) { werte = []; }
   werte = werte.filter((w) => w.wert > -1 && w.wert < 35);
-  res.setHeader('Cache-Control', 'public, s-maxage=3600, stale-while-revalidate=7200');
+  speicher(res, werte.length, 3600, 7200);
   res.status(200).json({ see: 'Schliersee (Messstelle Schliersee, 18222008)', quelle: 'Datenquelle: Bayerisches Landesamt für Umwelt, www.lfu.bayern.de (CC BY 4.0)', werte: werte.slice(0, 200) });
 };

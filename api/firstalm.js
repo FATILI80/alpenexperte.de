@@ -15,7 +15,8 @@ function produkt(buf) { // kleine ZIP-Lesefunktion über das zentrale Verzeichni
   }
   return null;
 }
-async function hole(pfad) { const r = await fetch(B + pfad, { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } }); if (!r.ok) throw new Error(r.status); return produkt(Buffer.from(await r.arrayBuffer())); }
+const { abruf, speicher } = require('./_abruf.js');
+async function hole(pfad) { const t = await abruf(B + pfad, async (r) => produkt(Buffer.from(await r.arrayBuffer()))); if (!t) throw new Error('keine Datei'); return t; }
 const zeilen = (t) => t.trim().split('\n').slice(1).map((l) => l.split(';').map((x) => x.trim()));
 module.exports = async (req, res) => {
   const out = { station: 'Obere Firstalm/Schlierseer Berge (DWD 04617, 1.373 m)', quelle: 'Deutscher Wetterdienst (DWD), Climate Data Center, CC BY 4.0', zehn: [], tage: [] };
@@ -28,7 +29,7 @@ module.exports = async (req, res) => {
     const t = await hole('daily/more_precip/recent/tageswerte_RR_04617_akt.zip');
     out.tage = zeilen(t).map((r) => ({ d: `${r[1].slice(0, 4)}-${r[1].slice(4, 6)}-${r[1].slice(6, 8)}`, rs: +r[3] >= 0 ? +r[3] : null, sh: +r[5] >= 0 ? +r[5] : null, nsh: +r[6] >= 0 ? +r[6] : null })).slice(-30);
   } catch (e) { out.fehler_tage = String(e.message || e); }
-  res.setHeader('Cache-Control', 'public, s-maxage=900, stale-while-revalidate=1800');
+  speicher(res, out.zehn.length && out.tage.length, 900, 1800);
   res.status(200).json(out);
 };
 // Für /api/jetzt: letzte 10-Minuten-Werte

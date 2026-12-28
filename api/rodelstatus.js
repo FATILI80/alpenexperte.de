@@ -29,15 +29,15 @@ function sekundenBisMorgen() {
   return Math.max(600, Math.round((ziel - ber) / 1000));
 }
 
+const { abruf } = require('./_abruf.js');
 module.exports = async (req, res) => {
   let out = { quelle: QUELLE, status: null };
   try {
-    const r = await fetch(QUELLE, { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } });
-    if (r.ok) out.status = lesen(await r.text());
+    out.status = lesen(await abruf(QUELLE, (r) => r.text()) || '');
   } catch (e) { /* Status bleibt null */ }
   out.gelesen = new Date().toISOString();
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
-  res.setHeader('Cache-Control', `public, s-maxage=${out.status ? sekundenBisMorgen() : 1800}, stale-while-revalidate=3600`);
+  res.setHeader('Cache-Control', `public, s-maxage=${out.status ? sekundenBisMorgen() + ', stale-while-revalidate=3600' : 120}`);
   res.status(200).send(JSON.stringify(out));
 };
 module.exports.lesen = lesen;

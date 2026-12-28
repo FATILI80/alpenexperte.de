@@ -40,6 +40,6 @@ module.exports = async (req, res) => {
   const nied = dl.map((o) => ({ t: o.abruf_utc, mess: n(o.mess_firstalm_nied_1h), mod: oder(d2(o, 'firstalm_nied_1h_mm'), modN[o.abruf_utc]) })).filter((o) => o.mess != null && o.mod != null);
   const inv = iv.map((o) => ({ t: o.zeit_mez, see: n(o.spitzingsee_temp), gip: n(o.brecherspitz_temp) })).filter((o) => o.see != null && o.gip != null);
   const lawine = lw.map((o) => ({ d: o.datum, max: n(o.stufe_max), min: n(o.stufe_min) })).filter((o) => o.max != null);
-  res.setHeader('Cache-Control', 'public, s-maxage=1800, stale-while-revalidate=3600');
+  res.setHeader('Cache-Control', iv.length && dl.length && ml.length && lw.length ? 'public, s-maxage=1800, stale-while-revalidate=3600' : 'public, s-maxage=60'); // Abruf misslungen: nur kurz speichern
   res.status(200).json({ quelle: 'Messung: Bayerisches Landesamt für Umwelt (CC BY 4.0), Deutscher Wetterdienst (CC BY 4.0); Lawinenwarndienst Bayern; Modelle: Deutscher Wetterdienst (ICON-D2; MOSMIX über brightsky.dev), bis 23.12.2026 zusätzlich Open-Meteo', schnee, temp, nied, inv, lawine });
 };

@@ -121,7 +121,7 @@ o.innerHTML='<div style="display:grid;grid-template-columns:repeat(auto-fit,minm
 (TS[0]?k('🌡️ Temperatur Spitzingsee',z(TS[0].wert,1)+' °C','1.100 m, um '+TS[0].zeit.slice(11)+' Uhr'):'')+
 (W[0]?(function(){var e=W[0].wert===0&&T[0]&&T[0].wert<=0.5&&F[0]&&F[0].wert>=95;return k('💨 Wind am Brecherspitz-Grat (1.625 m)',e?'–':z(W[0].wert*3.6)+' km/h',(e?'Messer vermutlich vereist':'um '+W[0].zeit.slice(11)+' Uhr')+' · Gipfelwert – an der Alm meist schwächer');})():'')+
 (s0?k('❄️ Schneehöhe Spitzingsee',z(s0.wert)+' cm','1.100 m, '+s0.zeit.slice(11)+' Uhr'):'')+
-(F[0]?k('💧 Luftfeuchte',z(F[0].wert)+' %',F[0].wert>=97?'Gipfel vermutlich in Wolken':'relative Feuchte'):'')+'</div>'+
+(F[0]?k('💧 Luftfeuchte',z(F[0].wert)+' %',F[0].wert>=97?'Gipfel vermutlich in Wolken':'relative Feuchte'):'')+'</div>'+(d.aus_aufzeichnung?'<p style="font-size:.85rem;margin:8px 0 0;">Das Landesamt antwortet gerade nicht. Das sind die zuletzt aufgezeichneten Werte.</p>':'')+
 inv(T,TS)+(vereist?'<p style="font-size:.85rem;background:#fef3c7;border-radius:8px;padding:6px 10px;margin:8px 0 0;">⚠️ Seit Stunden 0 km/h bei Frost und fast 100 % Feuchte: Der Windmesser ist dann oft vereist – der echte Wind kann stärker sein.</p>':'');
 var G=d.tage||[];if(G.length>=3){var tg=document.getElementById('ms-tage');G=G.slice().reverse();
 var t0=new Date(G[0].datum),n=Math.round((new Date(G[G.length-1].datum)-t0)/864e5)+1,W=560,H=170,pl=30,pb=24,mx=10;G.forEach(function(g){mx=Math.max(mx,g.wert);});mx=Math.ceil(mx/10)*10;

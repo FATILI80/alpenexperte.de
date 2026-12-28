@@ -1,7 +1,7 @@
 """Stündliches Protokoll: Messung (LfU, über /api/brecherspitz) nach messlog.csv und dazu unsere Vorhersage aus DWD-Modelldaten nach modelllog.csv.
 Bis 23.12.2026 stand das Modell (Open-Meteo) direkt in messlog.csv; diese Spalten bleiben seitdem leer.
 Hängt je eine Zeile an. Läuft per GitHub Actions auf dem Branch 'messlog'."""
-import csv, json, os, sys, urllib.request, datetime as dt
+import csv, json, os, sys, time, urllib.request, datetime as dt
 
 DATEI = sys.argv[1] if len(sys.argv) > 1 else 'messlog.csv'
 UA = {'User-Agent': 'alpenexperte.de messlog'}
@@ -22,6 +22,10 @@ if os.path.exists(DATEI):
 # Messung (LfU-Rohdaten, Zeiten in MEZ wie auf gkd.bayern.de)
 try:
     m = hole('https://alpenexperte.de/api/brecherspitz')
+    for v in range(3):  # Quelle kurz weg: frisch (am Zwischenspeicher vorbei) noch einmal versuchen
+        if m.get('temperatur') and m.get('wind') and m.get('schnee') and not m.get('aus_aufzeichnung'): break
+        time.sleep(60); m = hole(f'https://alpenexperte.de/api/brecherspitz?frisch={int(time.time())}')
+    for k in m.get('aus_aufzeichnung') or []: m[k] = []  # eigene Aufzeichnung nicht noch einmal als Messung eintragen
     for k in ('schnee', 'temperatur', 'wind', 'feuchte'):
         v = (m.get(k) or [None])[0]
         zeile[f'mess_{k}_zeit'] = v['zeit'] if v else ''
