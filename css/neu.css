@@ -53,3 +53,4 @@ html.neu main ul:not(nav ul):not([class*="nav"]):not([style*="list-style"]):not(
 html.neu main nav[aria-label="Inhalt"] ul{list-style:disc}
 html.neu main :is(ol,ul)>li{overflow-wrap:break-word}html.neu main :is(ol,ul)>li::marker{color:#46584c}
 html.neu main p[style="color:#1f2933;line-height:1.65;"]+p[style="color:#1f2933;line-height:1.65;"],html.neu main p[style="color:#1f2933;line-height:1.6;"]+p[style="color:#1f2933;line-height:1.6;"]{margin-top:.75em}
+#menue .innen>div:not(.oben) a{padding-top:7px;padding-bottom:7px;line-height:1.2}

@@ -86,8 +86,8 @@ b += [H2('hoehe', '🏔️ Aufgabe 3: Wie viel kälter ist es oben?', 'Proportio
           f'275 m über dem See: {z(s[-1])} − 2,75 · {z(je[-1], 2)} = rund {z(alm)} °C.',
           f'Ungefähr. Ohne die Inversion sind es im Schnitt {z(M(norm), 2)} °C je 100 m. Die Faustregel ist ein Durchschnitt; jeder Tag ist etwas anders.']))]
 MEHR = [H2('mehr', '🔍 Selbst weiterforschen'),
-      UL(['Ist der Bergwald krank? <a href="/content/natur/index.html#waldkrank">Damals und heute verglichen</a>', 'Wann friert der Spitzingsee zu? <a href="/content/limnologie/index.html#eis">Aus Satellitenbildern abgelesen</a>', 'Wie dunkel ist die Nacht hier? <a href="/content/sternenhimmel/index.html#wie-dunkel">Und wie man das misst</a>', 'Eigenen Zeitraum aus einer Messreihe ausschneiden: <a href="/content/forschung/index.html#auszug">Datenauszug</a>']),
-      UL(['Lange Reihen zum Rechnen, zum Beispiel Schneetage gegen Temperatur oder Blühtermine seit 1951: <a href="/content/klima/region.html#dateien">Langzeitdaten</a>', 'Alle Messreihen zum Herunterladen, mit Erklärung jeder Spalte: <a href="/content/methodik/index.html#spalten">Methodenseite</a>', 'Wo die Stationen stehen und was sich geändert hat: <a href="/content/methodik/index.html#stationen">Stationsblätter</a>', 'Fertige Grafiken über Jahrzehnte: <a href="/content/klima/index.html">Klima am Spitzing</a>']),
+      UL(['Ist der Bergwald krank? <a href="/content/natur/index.html#waldkrank">Damals und heute verglichen</a>', 'Wann friert der Spitzingsee zu? <a href="/content/limnologie/index.html#eis">Aus Satellitenbildern abgelesen</a>', 'Wie dunkel ist die Nacht hier? <a href="/content/sternenhimmel/index.html#wie-dunkel">Und wie man das misst</a>']),
+      UL(['Lange Reihen zum Rechnen, zum Beispiel Schneetage gegen Temperatur oder Blühtermine seit 1951: <a href="/content/klima/region.html">Langzeitdaten</a>', 'Alle Messreihen zum Herunterladen, mit Erklärung jeder Spalte: <a href="/content/methodik/index.html#spalten">Methodenseite</a>', 'Wo die Stationen stehen und was sich geändert hat: <a href="/content/methodik/index.html#stationen">Stationsblätter</a>', 'Fertige Grafiken über Jahrzehnte: <a href="/content/klima/index.html">Klima am Spitzing</a>']),
       P('Fehler gefunden oder eine Idee für eine Aufgabe? Schreib an <a href="mailto:oezhanfatih@gmail.com">oezhanfatih@gmail.com</a>.')]
 from blick import CSS as BC, JS as BJ, KL, FRAGE, SVG, T
 PF = {int(r['jahr']): float(r['tag_im_jahr']) for r in __import__('csv').DictReader(open('data/reihen/pflanzen-jahreswerte.csv', encoding='utf-8')) if r['ereignis'] == 'Löwenzahn blüht'}
@@ -109,7 +109,7 @@ FR = [FRAGE('Früher lagen hier im Winter rund 120 cm Schnee. Und um das Jahr 20
 b = [BC, '<style>.sm+.sm{margin-top:12px}</style>', *FR, '<h2 style="margin:34px 0 10px">Für den Unterricht</h2>',
      KL('Fertige Stunden zum Ausdrucken', 'Arbeitsblätter, Ablauf und Lösungen', ''.join(MAT), 'material'), KL('Drei Aufgaben zum Rechnen', 'direkt hier, mit Lösung', ''.join(b), 'aufgaben'), KL('Selbst weiterforschen', 'Bergwald, Eis, dunkle Nacht', ''.join(MEHR)), KL('Quellen', 'woher die Zahlen kommen', q.liste()), BJ]
 if __name__ == '__main__':
-    os.makedirs('routing/abgeschaltet', exist_ok=True)  # seit 28.12.2026 abgeschaltet
-    seite('routing/abgeschaltet/schule.html', 'Unterrichtsmaterial Klima und Wetter: Arbeitsblätter mit Lösungen', 'Schätz mal', 'Vier Fragen aus den Bergen am Spitzingsee, auch für Schule und Unterricht. Erst schätzen, dann nachsehen.', '',
+    os.makedirs('content/schule', exist_ok=True)
+    seite('content/schule/index.html', 'Unterrichtsmaterial Klima und Wetter: Arbeitsblätter mit Lösungen', 'Schätz mal', 'Vier Fragen aus den Bergen am Spitzingsee, auch für Schule und Unterricht. Erst schätzen, dann nachsehen.', '',
           [], ''.join(b),
           'Für Schulen: vier fertige Unterrichtsstunden mit echten Messdaten aus den Alpen: Arbeitsblätter als PDF und Word, Ablauf, Lösungen, Daten und Zuordnung zum LehrplanPLUS.', 'Schätz mal', '← <a href="/content/methodik/index.html">Methoden und Daten</a> · <a href="/content/klima/index.html">Klima am Spitzing</a>')

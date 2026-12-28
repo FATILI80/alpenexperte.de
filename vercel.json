@@ -71,12 +71,25 @@
     }
   ],
   "rewrites": [
-    { "source": "/api/warnung", "destination": "/api/beobachtung?modul=warnung" }
+    {
+      "source": "/api/warnung",
+      "destination": "/api/beobachtung?modul=warnung"
+    }
   ],
   "redirects": [
     {
-      "source": "/content/schule/:p*",
-      "destination": "/content/klima/region.html",
+      "source": "/content/eingang/schulen.html",
+      "destination": "/content/schule/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/schule",
+      "destination": "/content/schule/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/werkzeuge",
+      "destination": "/content/werkzeuge/index.html",
       "permanent": false
     },
     {
@@ -7898,6 +7911,306 @@
       "source": "/_wartungs_report_2026-06-01.html",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/q/schule",
+      "destination": "/content/schule/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/q/werkzeuge",
+      "destination": "/content/werkzeuge/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/q/gemessen-jetzt",
+      "destination": "/wetter-webcams.html#gemessen",
+      "permanent": false
+    },
+    {
+      "source": "/q/wetter-prognose",
+      "destination": "/wetter-webcams.html#live",
+      "permanent": false
+    },
+    {
+      "source": "/q/neuschnee-7-tage",
+      "destination": "/wetter-webcams.html#neuschnee",
+      "permanent": false
+    },
+    {
+      "source": "/q/faellt-gerade-alm",
+      "destination": "/content/werkzeuge/index.html#wz-niederschlag",
+      "permanent": false
+    },
+    {
+      "source": "/q/regen-schnee-alm",
+      "destination": "/content/werkzeuge/index.html#wz-regenschnee",
+      "permanent": false
+    },
+    {
+      "source": "/q/gut-war-prognose",
+      "destination": "/content/werkzeuge/index.html#wz-prognose",
+      "permanent": false
+    },
+    {
+      "source": "/q/hoehenmesser-einstellen",
+      "destination": "/content/werkzeuge/index.html#wz-hoehenmesser",
+      "permanent": false
+    },
+    {
+      "source": "/q/fernsicht",
+      "destination": "/content/werkzeuge/index.html#wz-fernsicht",
+      "permanent": false
+    },
+    {
+      "source": "/q/sonnenbrand-gefahr",
+      "destination": "/content/werkzeuge/index.html#wz-uv",
+      "permanent": false
+    },
+    {
+      "source": "/q/webcams",
+      "destination": "/wetter-webcams.html#webcams",
+      "permanent": false
+    },
+    {
+      "source": "/q/klima-spitzing",
+      "destination": "/content/klima/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/q/sich-veraendert",
+      "destination": "/content/klima/region.html#antippen",
+      "permanent": false
+    },
+    {
+      "source": "/q/winter-ampel",
+      "destination": "/content/winter/index.html#winter-heute",
+      "permanent": false
+    },
+    {
+      "source": "/q/lawinenlage",
+      "destination": "/content/werkzeuge/index.html#wz-lawine",
+      "permanent": false
+    },
+    {
+      "source": "/q/foehn-check",
+      "destination": "/content/winter/index.html#fo-box",
+      "permanent": false
+    },
+    {
+      "source": "/q/tauwetter-dachlawinen",
+      "destination": "/content/winter/index.html#tw-box",
+      "permanent": false
+    },
+    {
+      "source": "/q/kaelte-rechner",
+      "destination": "/content/winter/index.html#rechner",
+      "permanent": false
+    },
+    {
+      "source": "/q/aufstiegs-umkehrzeit-rechner",
+      "destination": "/content/winter/index.html#rechner",
+      "permanent": false
+    },
+    {
+      "source": "/q/welche-huette-offen",
+      "destination": "/content/winter/index.html#huetten-heute",
+      "permanent": false
+    },
+    {
+      "source": "/q/winter-packliste",
+      "destination": "/content/winter/index.html#p-box",
+      "permanent": false
+    },
+    {
+      "source": "/q/rodelwetter-abend",
+      "destination": "/content/winter/index.html#rodelwetter",
+      "permanent": false
+    },
+    {
+      "source": "/q/mondschein-planer-rodeln",
+      "destination": "/content/werkzeuge/index.html#wz-mond",
+      "permanent": false
+    },
+    {
+      "source": "/q/winterabend-planen",
+      "destination": "/content/winter/index.html#abendplan",
+      "permanent": false
+    },
+    {
+      "source": "/q/ruhezeiten-wildtiere",
+      "destination": "/content/winter/index.html#ruhezeiten",
+      "permanent": false
+    },
+    {
+      "source": "/q/hangneigung-schneedecke",
+      "destination": "/content/winter/index.html#lawinenwissen",
+      "permanent": false
+    },
+    {
+      "source": "/q/wohin",
+      "destination": "/content/heute/index.html",
+      "permanent": false
+    },
+    {
+      "source": "/q/gewitter-check",
+      "destination": "/content/wandern/index.html#gewitter-check",
+      "permanent": false
+    },
+    {
+      "source": "/q/gehzeit-rechner",
+      "destination": "/content/wandern/index.html#gehzeit",
+      "permanent": false
+    },
+    {
+      "source": "/q/tageslicht-jeder-wandertour",
+      "destination": "/content/wandern/index.html#firstalm-hub",
+      "permanent": false
+    },
+    {
+      "source": "/q/gravel-fahrbar",
+      "destination": "/gravel.html#ampel",
+      "permanent": false
+    },
+    {
+      "source": "/q/gravel-fahrzeit-rechner",
+      "destination": "/gravel.html#fahrzeit",
+      "permanent": false
+    },
+    {
+      "source": "/q/gravel-touren-karte",
+      "destination": "/gravel.html#karte-alle",
+      "permanent": false
+    },
+    {
+      "source": "/q/3d-tourenflug",
+      "destination": "/gravel.html#sec-firstalm20",
+      "permanent": false
+    },
+    {
+      "source": "/q/mtb-fahrbar",
+      "destination": "/content/mtb/index.html#ampel",
+      "permanent": false
+    },
+    {
+      "source": "/q/mtb-fahrzeit-rechner",
+      "destination": "/content/mtb/index.html#fahrzeit",
+      "permanent": false
+    },
+    {
+      "source": "/q/eigene-gpx-vergleichen",
+      "destination": "/content/werkzeuge/index.html#wz-gpx",
+      "permanent": false
+    },
+    {
+      "source": "/q/trinken-essen-tour",
+      "destination": "/content/werkzeuge/index.html#wz-proviant",
+      "permanent": false
+    },
+    {
+      "source": "/q/kalt-es-oben",
+      "destination": "/content/layering/index.html#temperatur-rechner",
+      "permanent": false
+    },
+    {
+      "source": "/q/packlisten-zum-abhaken",
+      "destination": "/packlisten.html#pack-werkzeug",
+      "permanent": false
+    },
+    {
+      "source": "/q/welcher-berg",
+      "destination": "/content/panorama/index.html#blick",
+      "permanent": false
+    },
+    {
+      "source": "/q/sonne-mond-alm",
+      "destination": "/content/panorama/index.html#sonne",
+      "permanent": false
+    },
+    {
+      "source": "/q/kompass-abweichung",
+      "destination": "/content/werkzeuge/index.html#wz-kompass",
+      "permanent": false
+    },
+    {
+      "source": "/q/nacht-himmel",
+      "destination": "/content/sternenhimmel/index.html#heute",
+      "permanent": false
+    },
+    {
+      "source": "/q/sternkarte",
+      "destination": "/content/sternenhimmel/index.html#sternkarte",
+      "permanent": false
+    },
+    {
+      "source": "/q/blick-himmelsrichtung",
+      "destination": "/content/sternenhimmel/index.html#ausblick",
+      "permanent": false
+    },
+    {
+      "source": "/q/polarlicht",
+      "destination": "/content/sternenhimmel/index.html#polarlicht",
+      "permanent": false
+    },
+    {
+      "source": "/q/belichtungs-rechner",
+      "destination": "/content/sternenhimmel/index.html#kamera-rechner",
+      "permanent": false
+    },
+    {
+      "source": "/q/iss-ueber-alm",
+      "destination": "/content/werkzeuge/index.html#wz-iss",
+      "permanent": false
+    },
+    {
+      "source": "/q/helle-satelliten-starlink",
+      "destination": "/content/werkzeuge/index.html#wz-satelliten",
+      "permanent": false
+    },
+    {
+      "source": "/q/notfall-kaertchen",
+      "destination": "/content/sicherheit/index.html#notfall-karte",
+      "permanent": false
+    },
+    {
+      "source": "/q/kaelte-notfall",
+      "destination": "/content/winter/index.html#notfallkarte",
+      "permanent": false
+    },
+    {
+      "source": "/q/weit-gewitter",
+      "destination": "/content/werkzeuge/index.html#wz-gewitter",
+      "permanent": false
+    },
+    {
+      "source": "/q/gerade-jetzt-natur",
+      "destination": "/content/fauna/index.html#natur-jetzt",
+      "permanent": false
+    },
+    {
+      "source": "/q/wassertemperatur-schliersee",
+      "destination": "/content/werkzeuge/index.html#wz-seetemp",
+      "permanent": false
+    },
+    {
+      "source": "/q/spuren-im-schnee",
+      "destination": "/content/winter/wissen.html#spuren",
+      "permanent": false
+    },
+    {
+      "source": "/q/fotolicht",
+      "destination": "/content/winter/wissen.html#fotolicht",
+      "permanent": false
+    },
+    {
+      "source": "/q/schneelast-akku-wachs",
+      "destination": "/content/winter/wissen.html#alltag",
+      "permanent": false
+    },
+    {
+      "source": "/q/winter-labor",
+      "destination": "/content/winter/wissen.html#labor",
+      "permanent": false
     }
   ],
   "git": {
