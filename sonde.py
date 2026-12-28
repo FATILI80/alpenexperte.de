@@ -8,7 +8,7 @@ with sync_playwright() as p:
     c=b.new_context(viewport={'width':360,'height':740},has_touch=True,is_mobile=True,device_scale_factor=1); g=c.new_page(); E=[]; g.on('pageerror',lambda e:E.append(str(e)[:150]))
     if JS: g.route('**/js/flug3d.js*',lambda r:r.fulfill(body=JS,content_type='application/javascript; charset=utf-8'))
     g.goto('https://alpenexperte.de/gravel.html',timeout=60000); g.wait_for_timeout(2500)
-    g.evaluate("[...document.querySelectorAll('#tour-GG-AT-01 button')].find(b=>/3D/.test(b.textContent)).click()"); g.wait_for_timeout(500)
+    g.evaluate("[...document.querySelectorAll('button')].filter(b=>/3D-Flug/.test(b.textContent))[0].click()"); g.wait_for_timeout(500)
     g.evaluate("[...document.querySelectorAll('.flug3d button')].filter(b=>/laden/.test(b.textContent)).pop().click()"); g.wait_for_selector('.maplibregl-ctrl-fullscreen',timeout=30000); g.wait_for_timeout(12000)
     g.evaluate("document.querySelector('.maplibregl-ctrl-fullscreen').scrollIntoView({block:'center'})"); g.locator('.maplibregl-ctrl-fullscreen').click(); g.wait_for_timeout(3000)
     st=lambda:g.evaluate("[document.querySelector('.f3-play').textContent,document.querySelector('.f3-wert').textContent,document.querySelector('.maplibregl-ctrl-compass .maplibregl-ctrl-icon').style.transform].join(' | ')")
