@@ -13,6 +13,6 @@ with sync_playwright() as p:
         except Exception as e: r='TAP FEHLER '+str(e)[:300]; col=''
         print('LIVE',t,r,col)
     g.screenshot(path='daten/h1.png')
-    try: g.locator('#hw-go').tap(timeout=5000); g.wait_for_timeout(6000); print('LIVE Ergebnis',g.evaluate("[document.querySelector('#hw-out').innerText.slice(0,300),scrollY,document.querySelector('#hw-out').getBoundingClientRect().top].join(' | ')"))
+    try: g.locator('#hw-go').tap(timeout=5000); g.wait_for_timeout(6000); print('LIVE Ergebnis',g.evaluate("[document.querySelector('#hw-out').innerText.slice(0,900),scrollY,document.querySelector('#hw-out').getBoundingClientRect().top].join(' | ')"))
     except Exception as e: print('LIVE GO FEHLER',str(e)[:400])
     g.screenshot(path='daten/h2.png'); g.evaluate("scrollTo(0,0)"); g.wait_for_timeout(800); g.screenshot(path='daten/h3.png'); print('LIVE Fehler',E)
