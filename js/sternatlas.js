@@ -36,6 +36,10 @@
   var P = [['Mercury', '#d8c9a8'], ['Venus', '#fff6c8'], ['Mars', '#ff8a5c'], ['Jupiter', '#ffe0a0'], ['Saturn', '#e8d49a']];
   var sterne = null, hip = {}, linien = {}, W, H, R, az0 = 180, alt0 = 32, fov = 95, wahl = null, handy = false, schub = 0, zeit, lst, sonne, liste = [], ani = null;
 
+  // Gipfel ab der Oberen Firstalm (Richtung in Grad) zum Eichen, aus der Rundumblick-Berechnung
+  var GIPFEL = [['Brecherspitz', 62.1], ['Jägerkamp', 85], ['Hochmiesing', 102.2], ['Rotwand', 110.6], ['Hinteres Sonnwendjoch', 138.2], ['Stolzenberg', 156.7], ['Stümpfling', 171], ['Guffert', 199.7], ['Halserspitz', 211.9], ['Risserkogel', 225.6], ['Bodenschneid', 276.5], ['Wasserspitz', 308.5], ['Rainerkopf', 332]];
+  var eichModus = false, offH = 0, offAnfang = 0, haltBis = 0;
+
   function altaz(ra, dec) {
     var h = (lst - ra) * RAD, d = dec * RAD, p = LAT * RAD, sa = Math.sin(d) * Math.sin(p) + Math.cos(d) * Math.cos(p) * Math.cos(h);
     return [Math.asin(Math.max(-1, Math.min(1, sa))) / RAD, ((Math.atan2(-Math.sin(h) * Math.cos(d), Math.sin(d) * Math.cos(p) - Math.cos(d) * Math.sin(p) * Math.cos(h)) / RAD) + 360) % 360];
@@ -94,6 +98,7 @@
       ctx.beginPath(); pts.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); for (d = 110; d >= -110; d -= 5) { q = proj(-35, az0 + d); if (q) ctx.lineTo(q[0], q[1]); } ctx.closePath(); ctx.fillStyle = handy ? 'rgba(4,8,18,.75)' : '#04070f'; ctx.fill();
       ctx.strokeStyle = 'rgba(148,175,220,.55)'; ctx.lineWidth = 1.2; ctx.beginPath(); pts.forEach(function (q, i) { if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }); ctx.stroke();
     }
+    if (eichModus) GIPFEL.forEach(function (g) { var p = proj(berg(g[1]), g[1]); if (!p || p[0] < 10 || p[0] > W - 10 || p[1] < 20 || p[1] > H - 4) return; ctx.strokeStyle = '#f5d77a'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(p[0], p[1] - 2); ctx.lineTo(p[0], p[1] - 16); ctx.stroke(); schrift(g[0], p[0], p[1] - 21, '#f5d77a', true, belegt, true); });
     RI.forEach(function (n, i) { var p = proj(0, i * 45); if (p && p[0] > 20 && p[0] < W - 20 && p[1] > 0) schrift(n + ' ' + i * 45 + '°', p[0], p[1] + 16, '#cbd5e1', false, belegt, true); });
     for (i = 30; i < 90; i += 30) { var g = proj(i, az0 - fov * 0.42 / Math.max(.4, Math.cos(i * RAD))); if (g && g[1] > 14 && g[1] < H) schrift(i + '°', 6, g[1], 'rgba(160,180,225,.8)', false, belegt); }
     if (ziel) { (HS[ziel.f.id] || []).forEach(function (s) { if (ziel.f.id === 'plej') return; var a = altaz(hip[s[0]][0], hip[s[0]][1]), p = proj(a[0], a[1]); if (p && a[0] > berg(a[1]) && p[0] > 0 && p[0] < W && p[1] > 0 && p[1] < H) schrift(s[1], p[0] + 8, p[1] - 5, '#f8fafc', false, belegt); }); if (!HS[ziel.f.id] || ziel.f.id === 'plej') { c = proj(ziel.mitte[0], ziel.mitte[1]); if (c) schrift(ziel.f.n, c[0], c[1] + 34, '#f5d77a', true, belegt, true); } }
@@ -108,7 +113,12 @@
   function grenze() { return fov > 85 ? 2.7 : fov > 58 ? 3.3 : fov > 40 ? 4.0 : 4.6; }
   function wegweiser(ziel) {
     var x = W / 2, y = H / 2; ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.arc(x, y, 22, 0, 6.2832); ctx.moveTo(x - 32, y); ctx.lineTo(x - 14, y); ctx.moveTo(x + 14, y); ctx.lineTo(x + 32, y); ctx.moveTo(x, y - 32); ctx.lineTo(x, y - 14); ctx.moveTo(x, y + 14); ctx.lineTo(x, y + 32); ctx.stroke();
-    if (stern) { var si = INFO[stern]; melde((si.n || si.b + ' ' + si.c) + ': ' + komma(si.m, 1) + ' mag, ' + (si.p ? ferne(si.p, si.e) + ' Lichtjahre, ' : '') + farbe(si.f) + '.'); return; } var pos = richtung(az0) + ' ' + Math.round(az0) + '°, Höhe ' + Math.round(alt0) + '°. '; if (!ziel) { melde(pos); return; } var d = abstand([alt0, az0], ziel.mitte); if (d < Math.max(6, ziel.weit * 0.5)) { melde(pos + ziel.f.n + ' liegt in der Bildmitte.'); return; }
+    if (Date.now() < haltBis) return;
+    if (eichModus) { melde(sonne > -6 ? 'Auf einen Berg zielen und die Karte schieben, bis die Kante passt (gilt ab Oberer Firstalm).' : 'Auf Mond, hellen Stern oder Berg zielen und die Karte schieben, bis sie passt.'); return; }
+    if (stern) { var si = INFO[stern]; melde((si.n || si.b + ' ' + si.c) + ': ' + komma(si.m, 1) + ' mag, ' + (si.p ? ferne(si.p, si.e) + ' Lichtjahre, ' : '') + farbe(si.f) + '.'); return; } var pos = richtung(az0) + ' ' + Math.round(az0) + '°, Höhe ' + Math.round(alt0) + '°. '; if (!ziel) {
+      if (alt0 < -4) { melde('Handy höher halten, es zeigt unter den Horizont.'); return; }
+      var nah = null; liste.forEach(function (o) { if (o.frei < 0.6 || o.f.id === 'dreieck') return; var e = abstand([alt0, az0], o.mitte); if (e < Math.max(7, o.weit * 0.8) && (!nah || e < nah.e)) nah = { e: e, n: o.f.n }; }); melde(pos + (nah ? 'Bildmitte: ' + nah.n + '.' : '')); return;
+    } var d = abstand([alt0, az0], ziel.mitte); if (d < Math.max(6, ziel.weit * 0.5)) { melde(pos + ziel.f.n + ' liegt in der Bildmitte.'); return; }
     var dx = wrap(ziel.mitte[1] - az0) * Math.cos(Math.min(75, Math.max(alt0, ziel.mitte[0])) * RAD), dy = ziel.mitte[0] - alt0, w = Math.atan2(-dy, dx), r = Math.min(W, H) / 2 - 26;
     ctx.save(); ctx.translate(x + Math.cos(w) * r, y + Math.sin(w) * r); ctx.rotate(w); ctx.fillStyle = '#f5d77a'; ctx.beginPath(); ctx.moveTo(16, 0); ctx.lineTo(-10, -11); ctx.lineTo(-10, 11); ctx.closePath(); ctx.fill(); ctx.restore();
     var s = []; if (Math.abs(dx) > 4) s.push(Math.round(Math.abs(wrap(ziel.mitte[1] - az0))) + '° nach ' + (dx > 0 ? 'rechts' : 'links')); if (Math.abs(dy) > 4) s.push(Math.round(Math.abs(dy)) + '° ' + (dy > 0 ? 'höher' : 'tiefer')); melde(ziel.f.n + ': ' + s.join(', ') + '.');
@@ -150,20 +160,24 @@
     if (HS[o.f.id]) h += '<div style="overflow-x:auto;"><table style="border-collapse:collapse;width:100%;"><thead><tr>' + ['Stern', 'Helligkeit (mag)', 'Entfernung (Lichtjahre)', 'Farbe'].map(function (t) { return '<th scope="col" style="' + TD + 'text-align:left;border-bottom:2px solid #1e1b4b;font-size:.86rem;">' + t + '</th>'; }).join('') + '</tr></thead><tbody>' + HS[o.f.id].map(function (s) { return '<tr><td style="' + TD + 'font-weight:600;">' + s[1] + '</td><td style="' + TD + '">' + komma(parseFloat(s[2]), 1) + '</td><td style="' + TD + '">' + (s[4] ? ferne(s[4], s[5]) : 'nicht sicher gemessen') + '</td><td style="' + TD + '">' + farbe(parseFloat(s[3])) + '</td></tr>'; }).join('') + '</tbody></table></div>';
     k.innerHTML = h;
   }
+  function eichKnoepfe() {
+    var o = wahl && hol(wahl); $('lern-eichen').textContent = eichModus ? 'Passt so' : 'Eichen'; $('lern-null').style.display = eichModus && (off !== offAnfang || offH) ? '' : 'none'; $('lern-stimmt').style.display = eichModus && o && o.da ? '' : 'none'; $('lern-handy').style.display = handy && eichModus ? 'none' : ''; if (o) $('lern-eich-name').textContent = o.f.n;
+  }
   function waehle(id, fest) { stern = null; wahl = wahl === id && !fest ? null : id; knoepfe(); werte(); var o = wahl && hol(wahl); if (o) { $('lern-eich-name').textContent = o.f.n; zeig(o); } else fahr(az0, 32, 95); stand(); }
   function knoepfe() {
-    var h = $('lern-knoepfe'), x = h.scrollLeft; h.innerHTML = ''; liste.forEach(function (o) { if ((!o.da || o.f.allg) && o.f.id !== wahl) return; var b = document.createElement('button'), an = o.f.id === wahl; b.type = 'button'; b.setAttribute('aria-pressed', an); b.textContent = o.f.n; b.style.cssText = KN + (an ? 'background:#1e1b4b;color:#fff;' : 'background:#fff;color:#1e1b4b;'); b.onclick = function () { waehle(o.f.id); }; h.appendChild(b); if (an) x = Math.max(0, b.offsetLeft - h.offsetLeft - 60); }); h.scrollLeft = x;
+    var h = $('lern-knoepfe'), x = h.scrollLeft; h.innerHTML = '';
+    if (handy) { var fr = document.createElement('button'); fr.type = 'button'; fr.textContent = 'Frei schauen'; fr.setAttribute('aria-pressed', !wahl && !stern); fr.style.cssText = KN + 'background:#fff;color:#1e1b4b;'; fr.onclick = function () { stern = null; if (wahl) waehle(wahl); else { knoepfe(); zeichne(); } h.scrollLeft = 0; }; h.appendChild(fr); }
+    eichKnoepfe(); liste.forEach(function (o) { if ((!o.da || o.f.allg) && o.f.id !== wahl) return; var b = document.createElement('button'), an = o.f.id === wahl; b.type = 'button'; b.setAttribute('aria-pressed', an); b.textContent = o.f.n; b.style.cssText = KN + (an ? 'background:#1e1b4b;color:#fff;' : 'background:#fff;color:#1e1b4b;'); b.onclick = function () { waehle(o.f.id); }; h.appendChild(b); if (an) x = Math.max(0, b.offsetLeft - h.offsetLeft - 60); }); h.scrollLeft = x;
   }
   function stand() { $('lern-zeit-text').textContent = uhr(zeit) + ' Uhr'; if (handy) return; melde(vorschau && !schub ? 'Berechnet für heute ' + uhr(zeit) + ' Uhr, wenn es dunkel ist.' : schub ? 'Berechnet für ' + uhr(zeit) + ' Uhr' + (sonne > -6 ? ', dann ist es schon hell.' : '.') : 'Berechnet für jetzt, ' + uhr(zeit) + ' Uhr.'); }
   $('lern-zeit').addEventListener('input', function () { schub = +this.value; rechneZeit(); if (wahl) { var o = hol(wahl); az0 = o.mitte[1]; alt0 = Math.max(27, Math.min(72, o.mitte[0] - 3)); } knoepfe(); werte(); stand(); zeichne(); });
 
   // Vollbild im Handy-Modus: Die Karte füllt den Bildschirm, die Seite dahinter kann nicht wegrutschen
-  var voll = false, platz = null, wach = null, css = document.createElement('style'), hilfe = document.createElement('span'), eich = $('lern-eich');
-  while (eich.firstChild && eich.firstChild.id !== 'lern-stimmt') hilfe.appendChild(eich.firstChild); hilfe.className = 'lern-hilfe'; eich.insertBefore(hilfe, eich.firstChild);
+  var voll = false, platz = null, wach = null, css = document.createElement('style');
   css.textContent = '#lern-box.voll{position:fixed!important;inset:0;z-index:2147483000;margin:0!important;max-width:none!important;background:#0a1024;color:#fff!important;display:flex;flex-direction:column;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-sizing:border-box;overscroll-behavior:none;touch-action:none}' +
     '#lern-box.voll>*{flex:0 0 auto}#lern-box.voll>#lern-flaeche{flex:1 1 0;min-height:0;overflow:hidden;border-radius:10px}#lern-box.voll #lern-karte{touch-action:none!important}#lern-box.voll #lern-knoepfe{touch-action:pan-x}' +
-    '#lern-box.voll>label,#lern-box.voll>#lern-zeit,#lern-box.voll>#lern-info,#lern-box.voll>details,#lern-box.voll .lern-hilfe{display:none!important}#lern-box.voll #lern-stand{color:#fff!important;height:3em;overflow:hidden;line-height:1.5;margin:6px 2px!important;font-size:min(1rem,22px)}' +
-    '#lern-box.voll #lern-eich{padding:0!important;background:none!important}#lern-box.voll #lern-stimmt{width:100%;margin:0!important}#lern-box.voll #lern-handy{margin:6px 0 0!important;border:1px solid #94a3b8!important}#lern-box.voll button{font-size:min(1rem,20px)!important;background:#1b2547!important;color:#fff!important;border:1px solid #64748b!important}#lern-box.voll button[aria-pressed=true]{background:#f5d77a!important;color:#0a1024!important}#lern-box.voll #lern-eich{margin-top:6px!important}';
+    '#lern-box.voll>label,#lern-box.voll>#lern-zeit,#lern-box.voll>#lern-info,#lern-box.voll>details{display:none!important}#lern-box.voll #lern-stand{color:#fff!important;height:3.9em!important;overflow:hidden;line-height:1.3!important;margin:6px 2px 4px!important;font-size:min(1.05rem,19px)!important}' +
+    '#lern-box.voll #lern-eich{padding:0!important;background:none!important}#lern-box.voll #lern-stimmt{width:100%;margin:6px 0 0!important}#lern-box.voll #lern-handy{margin:6px 0 0!important;border:1px solid #94a3b8!important}#lern-box.voll button{font-size:min(1rem,20px)!important;background:#1b2547!important;color:#fff!important;border:1px solid #64748b!important}#lern-box.voll button[aria-pressed=true]{background:#f5d77a!important;color:#0a1024!important}#lern-box.voll #lern-eich{margin-top:6px!important}';
   document.head.appendChild(css); cv.parentNode.id = 'lern-flaeche';
   function vollEin() {
     if (voll) return; voll = true; platz = document.createElement('div'); platz.style.height = box.offsetHeight + 'px'; box.parentNode.insertBefore(platz, box); document.body.appendChild(box); box.classList.add('voll'); document.documentElement.style.overflow = 'hidden';
@@ -180,37 +194,51 @@
   function ereignis(e) {
     if (e.alpha == null || e.beta == null || e.gamma == null) return; gesehen = true;
     var a = e.alpha * RAD, b = e.beta * RAD, g = e.gamma * RAD, z = [-(Math.cos(g) * Math.sin(a) * Math.sin(b) + Math.cos(a) * Math.sin(g)), -(Math.sin(a) * Math.sin(g) - Math.cos(a) * Math.cos(g) * Math.sin(b)), -Math.cos(b) * Math.cos(g)];
-    if (typeof e.webkitCompassHeading === 'number' && !e.absolute && off === 0 && !ereignis.ios) { ereignis.ios = true; off = wrap(e.webkitCompassHeading - Math.atan2(z[0], z[1]) / RAD); }
+    if (typeof e.webkitCompassHeading === 'number' && !e.absolute && off === 0 && !ereignis.ios) { ereignis.ios = true; off = offAnfang = wrap(e.webkitCompassHeading - Math.atan2(z[0], z[1]) / RAD); }
     v = v ? [v[0] * .8 + z[0] * .2, v[1] * .8 + z[1] * .2, v[2] * .8 + z[2] * .2] : z; var n = Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]) || 1, az = Math.atan2(v[0], v[1]) / RAD, t = Date.now();
-    spur.push([t, az]); while (spur[0][0] < t - 2000) spur.shift();
-    if (t - letzt < 60) return; letzt = t; az0 = (az + off + 720) % 360; alt0 = Math.max(-10, Math.min(88, Math.asin(Math.max(-1, Math.min(1, v[2] / n))) / RAD)); zeichne();
+    var hoehe = Math.asin(Math.max(-1, Math.min(1, v[2] / n))) / RAD; spur.push([t, az, hoehe]); while (spur[0][0] < t - 2000) spur.shift();
+    if (t - letzt < 60) return; letzt = t; az0 = (az + off + 720) % 360; alt0 = Math.max(-10, Math.min(88, hoehe + offH)); zeichne();
   }
   function handyEin() {
-    stern = null; vollEin();
+    stern = null; wahl = null; eichModus = false; haltBis = 0; vollEin(); // startet frei, ohne Sternbild und Pfeil
     if (ani) cancelAnimationFrame(ani); handy = true; gesehen = false; v = null; schub = 0; $('lern-zeit').value = 0; $('lern-zeit').disabled = true; fov = 62; rechneZeit(); knoepfe(); werte();
     if ('ondeviceorientationabsolute' in window) { window.addEventListener('deviceorientationabsolute', ereignis, true); setTimeout(function () { if (handy && !gesehen) window.addEventListener('deviceorientation', ereignis, true); }, 1000); } else window.addEventListener('deviceorientation', ereignis, true);
-    $('lern-handy').textContent = 'Beenden'; $('lern-eich').style.display = 'block'; $('lern-eich-name').textContent = wahl ? hol(wahl).f.n : 'oben ein Sternbild wählen'; melde('Halte das Handy wie beim Fotografieren zum Himmel.'); zeichne();
+    $('lern-handy').textContent = 'Beenden'; $('lern-eich').style.display = 'block'; $('lern-knoepfe').scrollLeft = 0; melde('Halte das Handy wie beim Fotografieren zum Himmel.'); zeichne();
     setTimeout(function () { if (handy && !gesehen) { handyAus(); melde('Dieses Gerät liefert keine Bewegungsdaten. Du kannst die Karte mit dem Finger verschieben.'); } }, 2800);
   }
-  function handyAus(zurueck) { vollAus(zurueck === true); stern = null; handy = false; off = 0; $('lern-zeit').disabled = false; ereignis.ios = false; window.removeEventListener('deviceorientationabsolute', ereignis, true); window.removeEventListener('deviceorientation', ereignis, true); $('lern-handy').textContent = 'Handy-Modus: Handy zum Himmel halten'; $('lern-eich').style.display = 'none'; rechneZeit(); knoepfe(); if (wahl) waehle(wahl, true); else { fahr(az0, 32, 95); stand(); } }
+  function handyAus(zurueck) { vollAus(zurueck === true); stern = null; handy = false; eichModus = false; if (!('ondeviceorientationabsolute' in window)) { off = offAnfang = offH = 0; } $('lern-zeit').disabled = false; ereignis.ios = false; window.removeEventListener('deviceorientationabsolute', ereignis, true); window.removeEventListener('deviceorientation', ereignis, true); $('lern-handy').textContent = 'Handy-Modus: Handy zum Himmel halten'; $('lern-eich').style.display = 'none'; rechneZeit(); knoepfe(); if (wahl) waehle(wahl, true); else { fahr(az0, 32, 95); stand(); } }
   $('lern-handy').addEventListener('click', function () {
     if (handy) { handyAus(); return; } var D = window.DeviceOrientationEvent;
     if (D && typeof D.requestPermission === 'function') D.requestPermission().then(function (r) { if (r === 'granted') handyEin(); else melde('Ohne deine Erlaubnis für Bewegungssensoren geht das nicht.'); }).catch(function () { melde('Die Erlaubnis konnte nicht abgefragt werden.'); }); else handyEin();
   });
+  function fertig() {
+    eichModus = false; var k = Math.round(wrap(off - offAnfang)), h = Math.round(offH); haltBis = Date.now() + 3000;
+    melde(k || h ? 'Geeicht: ' + (k ? Math.abs(k) + '° nach ' + (k > 0 ? 'rechts' : 'links') : '') + (k && h ? ', ' : '') + (h ? Math.abs(h) + '° nach ' + (h > 0 ? 'oben' : 'unten') : '') + ' korrigiert.' : 'Nichts verschoben.'); knoepfe(); zeichne();
+  }
+  $('lern-eichen').addEventListener('click', function () { if (eichModus) { fertig(); return; } eichModus = true; stern = null; haltBis = 0; knoepfe(); zeichne(); });
+  $('lern-null').addEventListener('click', function () { off = offAnfang; offH = 0; knoepfe(); zeichne(); });
   $('lern-stimmt').addEventListener('pointerdown', function () { tipp = Date.now(); });
   $('lern-stimmt').addEventListener('click', function () {
     var o = wahl && hol(wahl); if (!o || !spur.length) { melde('Wähle zuerst oben ein Objekt, das du am Himmel sicher erkennst.'); return; }
     var t = tipp || Date.now(), w = spur.filter(function (s) { return s[0] >= t - 800 && s[0] <= t - 120; }); if (!w.length) w = [spur[spur.length - 1]]; var x = 0, y = 0; w.forEach(function (s) { x += Math.cos(s[1] * RAD); y += Math.sin(s[1] * RAD); });
-    off = wrap(o.mitte[1] - Math.atan2(y, x) / RAD); tipp = 0; letzteMeldung = ''; zeichne();
+    var hm = 0; w.forEach(function (s) { hm += s[2]; }); off = wrap(o.mitte[1] - Math.atan2(y, x) / RAD); offH = Math.max(-30, Math.min(30, o.mitte[0] - hm / w.length)); tipp = 0; fertig();
   });
   // Finger: seitlich ziehen dreht die Karte, tippen wählt ein Bild; senkrecht scrollt die Seite weiter
   var zieh = null; cv.style.touchAction = 'pan-y';
   cv.addEventListener('pointerdown', function (e) { zieh = { x: e.clientX, y: e.clientY, az: az0, weit: 0 }; if (ani) { cancelAnimationFrame(ani); ani = null; } });
-  window.addEventListener('pointermove', function (e) { if (!zieh || handy) return; var dx = e.clientX - zieh.x; zieh.weit = Math.max(zieh.weit, Math.abs(dx) + Math.abs(e.clientY - zieh.y)); if (zieh.weit > 6) { az0 = (zieh.az - dx * fov / W / Math.max(.35, Math.cos(alt0 * RAD)) + 720) % 360; zeichne(); } });
+  window.addEventListener('pointermove', function (e) {
+    if (!zieh) return; var dx = e.clientX - zieh.x, dy = e.clientY - zieh.y; zieh.weit = Math.max(zieh.weit, Math.abs(dx) + Math.abs(dy));
+    if (handy) { // beim Eichen schiebt der Finger die Karte gegen die Handy-Richtung
+      if (zieh.weit <= 6) return; if (!eichModus) { haltBis = Date.now() + 2500; melde('Zum Verschieben zuerst „Eichen“ antippen.'); return; }
+      var mx = e.clientX - (zieh.lx == null ? zieh.x : zieh.lx), my = e.clientY - (zieh.ly == null ? zieh.y : zieh.ly), g = fov / W; zieh.lx = e.clientX; zieh.ly = e.clientY;
+      var da = -mx * g / Math.max(.35, Math.cos(alt0 * RAD)), dh = my * g, neuH = Math.max(-30, Math.min(30, offH + dh)); off = wrap(off + da); az0 = (az0 + da + 720) % 360; alt0 = Math.max(-10, Math.min(88, alt0 + neuH - offH)); offH = neuH; eichKnoepfe(); zeichne(); return;
+    }
+    if (zieh.weit > 6) { az0 = (zieh.az - dx * fov / W / Math.max(.35, Math.cos(alt0 * RAD)) + 720) % 360; zeichne(); }
+  });
   window.addEventListener('pointercancel', function () { zieh = null; });
   window.addEventListener('pointerup', function (e) {
-    if (!zieh) return; var z = zieh; zieh = null; if (z.weit > 6 || e.target !== cv) return; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height, best = null;
-    var sb = null; Object.keys(INFO).forEach(function (h) { var s = INFO[h]; if (s.m > grenze() + 0.4) return; var a = altaz(hip[h][0], hip[h][1]); if (a[0] < berg(a[1])) return; var p = proj(a[0], a[1]); if (!p) return; var d = Math.hypot(p[0] - x, p[1] - y) + s.m; if (d < 24 && (!sb || d < sb.d)) sb = { d: d, h: h }; }); if (sb) { stern = +sb.h; if (handy) letzteMeldung = ''; werte(); zeichne(); return; }
+    if (!zieh) return; var z = zieh; zieh = null; if (z.weit > 6 || e.target !== cv || eichModus) return; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) * W / r.width, y = (e.clientY - r.top) * H / r.height, best = null;
+    var sb = null; Object.keys(INFO).forEach(function (h) { var s = INFO[h]; if (s.m > grenze() + 0.4) return; var a = altaz(hip[h][0], hip[h][1]); if (a[0] < berg(a[1])) return; var p = proj(a[0], a[1]); if (!p) return; var d = Math.hypot(p[0] - x, p[1] - y) + s.m; if (d < 24 && (!sb || d < sb.d)) sb = { d: d, h: h }; }); if (sb) { stern = +sb.h; if (handy) { letzteMeldung = ''; knoepfe(); } werte(); zeichne(); return; }
     liste.forEach(function (o) { if (o.frei < .6 || o.f.id === 'wagen') return; o.pts.concat([o.mitte]).forEach(function (q) { var p = proj(q[0], q[1]); if (!p) return; var d = Math.hypot(p[0] - x, p[1] - y); if (d < 34 && (!best || d < best.d)) best = { d: d, id: o.f.id }; }); });
     if (best) waehle(best.id, true);
   });

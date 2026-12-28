@@ -204,7 +204,8 @@
           // Kamera: von schräg hinten über der Strecke, Blick 1–2 km voraus; lange Touren etwas höher
           var zoomF = Math.max(10, Math.min(13.8, 13.8 - Math.log(Math.max(1, km / 15)) / Math.LN2 * 0.7));
           var ab = (play.textContent.indexOf('Weiter') >= 0 && play._m) ? play._m : 0;
-          var t0 = performance.now() - dauer * ab / S.L, peilung = null;
+          var ae = Math.min(1, ab / S.L), aq = ae < .5 ? Math.sqrt(ae / 2) : 1 - Math.sqrt(2 * (1 - ae)) / 2; // Umkehrung des weichen Anfahrens
+          var t0 = performance.now() - dauer * aq, peilung = null;
           play.textContent = '⏸ Pause';
           lauf = {};
           (function schritt(jetzt) {
