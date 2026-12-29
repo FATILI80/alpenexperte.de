@@ -1,34 +1,10 @@
-import requests,re,io,time,urllib.robotparser,html,json,os,pdfplumber
-H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}; os.makedirs('daten',exist_ok=True)
-def T(h): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',h,flags=re.S))))
-aus=[]
-for dom in('https://www.tegernsee-schliersee.de','https://www.tegernsee.com'):
-    r=requests.get(dom+'/robots.txt',headers=H,timeout=40); rp=urllib.robotparser.RobotFileParser(); rp.parse(r.text.splitlines()); print('LIVE',dom,'robots',r.status_code,'darf',rp.can_fetch(H['User-Agent'],dom+'/a-parkplatz-x'),re.findall(r'(?i)sitemap: *(\S+)',r.text)[:5])
-    L=set(); todo=re.findall(r'(?i)sitemap: *(\S+)',r.text) or [dom+'/sitemap.xml']; seen=set()
-    while todo and len(seen)<40:
-        u=todo.pop(); 
-        if u in seen: continue
-        seen.add(u)
-        try: x=requests.get(u,headers=H,timeout=60).text
-        except Exception as e: print('LIVE sm',u,repr(e)[:60]); continue
-        for loc in re.findall(r'<loc>\s*(.*?)\s*</loc>',x):
-            loc=html.unescape(loc)
-            if loc.endswith('.xml') or 'sitemap' in loc: todo.append(loc)
-            elif re.search(r'park(platz|haus|en|deck)|tiefgarage|toilette|wc-|ueberfuehrer|gaestekarte',loc): L.add(loc)
-    print('LIVE',dom,'Sitemaps',len(seen),'Treffer',len(L))
-    for u in ('/a-parkplatz-bahnhof-zufahrt-gartenstrasse','/a-parkplatz-gebuehrenpflichtig-m-parkschein-gaesteinfo','/a-parkplatz-frei-und-zeitl-unbegrenzt-an-d-schlierach','/a-parkplatz-zeitl-frei-u-unbegrenzt-an-d-seestr-festplatz') if 'schliersee' in dom else ('/a-parkplatz-seeglas','/a-parkplatz-am-see','/a-parkplatz-wiesseer-strasse','/a-parkplatz-seestrasse-1','/a-parkplatz-bahnhof-1','/a-parkplatz-aquadome','/a-parkplatz-tiefgarage-fuerstenstrasse','/pois/parkplatz-freizeitanlage-point','/pois/parkplatz-klosterwachtstrasse','/pois/parkplatz-riederstein'): L.add(dom+u)
-    for u in sorted(L)[:110]:
-        if not rp.can_fetch(H['User-Agent'],u): print('LIVE gesperrt',u); continue
-        try: r=requests.get(u,headers=H,timeout=60)
-        except Exception as e: print('LIVE',u,repr(e)[:60]); continue
-        t=T(r.text); g=re.findall(r'"latitude":\s*"?([\d.]+)"?,\s*"longitude":\s*"?([\d.]+)',r.text) or re.findall(r'destination=([\d.]+)(?:%2C|,)([\d.]+)',r.text) or re.findall(r'data-lat="([\d.]+)"[^>]*data-l(?:ng|on)="([\d.]+)"',r.text)
-        ti=(re.search(r'<h1[^>]*>(.*?)</h1>',r.text,re.S) or [None,''])[1]; i=max(t.find('Parkgebühren'),t.find('Gebührenpflichtige Parkzeit'),t.find('kostenpflichtig'))
-        aus.append(dict(u=u,code=r.status_code,titel=T(ti).strip(),geo=g[:1],text=t[max(0,i-150):i+700] if i>0 else t[:400])); time.sleep(.7)
-json.dump(aus,open('daten/parken.json','w'),ensure_ascii=False,indent=0)
-for a in aus: print('LIVE P',a['code'],a['u'].split('/',3)[3][:70],'|',a['titel'][:60],'|',a['geo'],'|',a['text'][150:330].replace('LIVE',''))
-q=requests.get('https://www.alpenverein-muenchen-oberland.de/uploads/images/bNwTvBzKKrd1lPjvRbvmAg/netz-oberland-winter-2026-12-13.pdf',headers=H,timeout=90); print('LIVE DAV',q.status_code)
-if q.ok:
-    with pdfplumber.open(io.BytesIO(q.content)) as d:
-        for n,x in enumerate(d.pages):
-            for z in (x.extract_text() or '').split('\n'):
-                if re.search(r'Fischhausen|Schliersee|Bayrischzell|Hausham',z): print('LIVE DAV',n+1,z[:300])
+import requests,re,html,json,time,os
+H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}; os.makedirs('daten',exist_ok=True); U=json.loads('''["https://www.tegernsee.com/a-parkplatz-am-see", "https://www.tegernsee.com/a-parkplatz-aquadome", "https://www.tegernsee.com/a-parkplatz-bahnhof-1", "https://www.tegernsee.com/a-parkplatz-seestrasse-1", "https://www.tegernsee.com/a-parkplatz-tiefgarage-fuerstenstrasse", "https://www.tegernsee.com/a-parkplatz-wiesseer-strasse", "https://www.tegernsee.com/pois/behinderten-wc-1", "https://www.tegernsee.com/pois/behinderten-wc-2", "https://www.tegernsee.com/pois/hornparkplatz", "https://www.tegernsee.com/pois/oeffentliche-toilette-birkenmoosstrasse", "https://www.tegernsee.com/pois/oeffentliche-toilette-duernbach", "https://www.tegernsee.com/pois/oeffentliche-toilette-gmund-bahnhof", "https://www.tegernsee.com/pois/oeffentliche-toilette-kisslingerstrasse", "https://www.tegernsee.com/pois/oeffentliche-toilette-kobellstrasse", "https://www.tegernsee.com/pois/oeffentliche-toilette-museum-gsotthaber-hof", "https://www.tegernsee.com/pois/oeffentliche-toilette-parkplatz-am-see", "https://www.tegernsee.com/pois/oeffentliche-toilette-popperwiese", "https://www.tegernsee.com/pois/oeffentliche-toilette-seeforum", "https://www.tegernsee.com/pois/oeffentliche-toilette-seeglas", "https://www.tegernsee.com/pois/oeffentliche-toilette-start-wanderung-neureuth", "https://www.tegernsee.com/pois/oeffentliche-toilette-touristinformation", "https://www.tegernsee.com/pois/oeffentliche-toilette-wallbergstrasse", "https://www.tegernsee.com/pois/parkplatz-2", "https://www.tegernsee.com/pois/parkplatz-adelhofstrasse", "https://www.tegernsee.com/pois/parkplatz-am-dourdanplatz-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-am-freibad-abwinkl-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-am-fussballplatz", "https://www.tegernsee.com/pois/parkplatz-am-haus-des-gastes-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-am-see", "https://www.tegernsee.com/pois/parkplatz-am-soellbachgrund-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-am-sommerkeller-1", "https://www.tegernsee.com/pois/parkplatz-am-sonnenbichl-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-am-strandbad", "https://www.tegernsee.com/pois/parkplatz-an-der-bayersaege-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-aquadome", "https://www.tegernsee.com/pois/parkplatz-bahnhof-1", "https://www.tegernsee.com/pois/parkplatz-bahnhofplatz", "https://www.tegernsee.com/pois/parkplatz-bucherweg-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-feldstrasse", "https://www.tegernsee.com/pois/parkplatz-finsterwald", "https://www.tegernsee.com/pois/parkplatz-freizeitanlage-point", "https://www.tegernsee.com/pois/parkplatz-gmund-seeglas", "https://www.tegernsee.com/pois/parkplatz-gut-kaltenbrunn", "https://www.tegernsee.com/pois/parkplatz-hauptstrasse", "https://www.tegernsee.com/pois/parkplatz-hirschbergstrasse-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-klosterwachtstrasse", "https://www.tegernsee.com/pois/parkplatz-kurpark-abwinkl-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-laerchenwaldstrasse", "https://www.tegernsee.com/pois/parkplatz-mangfallstrasse", "https://www.tegernsee.com/pois/parkplatz-oedberg", "https://www.tegernsee.com/pois/parkplatz-prinzenruhweg-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-rathausplatz", "https://www.tegernsee.com/pois/parkplatz-riederstein", "https://www.tegernsee.com/pois/parkplatz-ringberg-friedhof", "https://www.tegernsee.com/pois/parkplatz-rosenstrasse", "https://www.tegernsee.com/pois/parkplatz-schlossplatz", "https://www.tegernsee.com/pois/parkplatz-seeforum", "https://www.tegernsee.com/pois/parkplatz-seestrasse", "https://www.tegernsee.com/pois/parkplatz-seestrasse-1", "https://www.tegernsee.com/pois/parkplatz-spielbank-bad-wiessee", "https://www.tegernsee.com/pois/parkplatz-strandbadseesauna", "https://www.tegernsee.com/pois/parkplatz-tiefgarage-fuerstenstrasse", "https://www.tegernsee.com/pois/parkplatz-wallberg", "https://www.tegernsee-schliersee.de/kostenfrei-leistungen-mit-der-gaestekarte", "https://www.tegernsee-schliersee.de/kostenfreies-parken-1", "https://www.tegernsee-schliersee.de/gaestekarte", "https://www.tegernsee-schliersee.de/a-wanderparkplatz-duernbach", "https://www.tegernsee-schliersee.de/a-parkplatz-zeitl-frei-und-unbegrenzt-unterleiten", "https://www.tegernsee-schliersee.de/a-parkplatz-gebuehrenpflichtig-m-parkschein-seepromenade-minigolf", "https://www.tegernsee.com/a-der-ueberfuehrer-ruderfaehre-von-der-point-zur-ueberfahrt", "https://www.tegernsee-schliersee.de/a-schliersee-schifffahrt", "https://www.tegernsee-schliersee.de/a-wander-und-badeparkplatz-fischhausen"]''')
+def T(h): return re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style|nav|header|footer).*?</\1>','',h,flags=re.S)))).strip()
+A=[]
+for u in U:
+    try: r=requests.get(u,headers=H,timeout=60)
+    except Exception as e: print('LIVE',u,repr(e)[:60]); continue
+    i=r.text.find('<h1'); t=T(r.text[i:]) if i>0 else T(r.text); t=re.split(r'Karte öffnen|jetzt Route planen|Impressionen|Das könnte|Auch interessant|Sprache wählen',t)[0]
+    A.append((u,t[:1500])); print('LIVE T',u.split('/',3)[3],'|',t[:900]); time.sleep(.7)
+json.dump(A,open('daten/parken2.json','w'),ensure_ascii=False)
