@@ -1,26 +1,16 @@
-import requests,json,os,time,urllib.parse,re
-H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}; os.makedirs('daten',exist_ok=True)
-def probe(u,**k):
-    try: r=requests.get(u,headers=H,timeout=90,**k); return r
-    except Exception as e: print('LIVE Fehler',u[:90],repr(e)[:90])
-for u in ('https://water.discomap.eea.europa.eu/arcgis/rest/services/BathingWater?f=json','https://water.discomap.eea.europa.eu/arcgis/rest/services?f=json'):
-    r=probe(u)
-    if r is not None: print('LIVE',u,r.status_code,r.text[:900].replace('\n',' '))
-q="SELECT TOP 5 * FROM [WISE_BWD].[latest].[assessment_BathingWaterStatus]"
-r=probe('https://discodata.eea.europa.eu/sql?query='+urllib.parse.quote(q)+'&p=1&nrOfHits=5&mail=null&schema=null')
-if r is not None: print('LIVE disco',r.status_code,r.text[:1500])
-q="SELECT bathingWaterIdentifier,nameText,season,quality,lon,lat FROM [WISE_BWD].[latest].[assessment_BathingWaterStatus] WHERE countryCode='DE' AND lat BETWEEN 47.6 AND 47.78 AND lon BETWEEN 11.65 AND 11.95"
-r=probe('https://discodata.eea.europa.eu/sql?query='+urllib.parse.quote(q)+'&p=1&nrOfHits=500&mail=null&schema=null')
-if r is not None: print('LIVE disco2',r.status_code,r.text[:3000])
-r=probe('https://www.lgl.bayern.de/gesundheit/hygiene/wasser/badeseen/linkliste.htm'); 
-if r is not None: print('LIVE lgl',r.status_code,[z for z in re.findall(r'>([^<>]*(?:Tegernsee|Schliersee|Miesbach)[^<>]*)<',r.text)][:30],re.findall(r'href="([^"]*miesbach[^"]*)"',r.text)[:10])
-# MOSMIX-Stationen
-r=probe('https://www.dwd.de/DE/leistungen/met_verfahren_mosmix/mosmix_stationskatalog.cfg?view=nasPublication')
-if r is not None:
-    L=[]
-    for z in r.text.split('\n'):
-        m=re.match(r'\s*(\S+)\s+(\S+)\s+(.+?)\s+(-?\d+\.\d+)\s+(-?\d+\.\d+)\s+(-?\d+)\s*$',z)
-        if m:
-            la,lo=float(m[4]),float(m[5]); la=int(la)+(la-int(la))/.6; lo=int(lo)+(lo-int(lo))/.6
-            if 47.6<la<47.8 and 11.6<lo<11.95: L.append((m[1],m[3],round(la,3),round(lo,3),m[6]))
-    print('LIVE MOSMIX',r.status_code,L)
+import json,os,urllib.request
+import numpy as np, rasterio
+from rasterio.warp import transform as wtrans
+from PIL import Image
+os.environ['GDAL_DISABLE_READDIR_ON_OPEN']='EMPTY_DIR'; os.makedirs('daten',exist_ok=True)
+def holj(u,data): return json.load(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(data).encode(),headers={'Content-Type':'application/json','User-Agent':'alpenexperte-seeeis'}),timeout=120))
+K=(47.684,11.700,47.757,11.892)
+for d in ('2026-01-30','2019-02-13'):
+    F=[f for f in holj('https://earth-search.aws.element84.com/v1/search',{'collections':['sentinel-2-l2a'],'intersects':{'type':'Point','coordinates':[11.80,47.72]},'datetime':f'{d}T00:00:00Z/{d}T23:59:59Z','limit':10})['features'] if '32TQT' in f['id']]
+    A=F[0]['assets']; off=F[0]['properties'].get('earthsearch:boa_offset_applied'); print('LIVE',d,F[0]['id'],off,[k for k in A if k in('red','green','blue')]); B=[]
+    for b in ('red','green','blue'):
+        with rasterio.open(A[b]['href']) as ds:
+            xs,ys=wtrans('EPSG:4326',ds.crs,[K[1],K[3],K[1],K[3]],[K[0],K[2],K[2],K[0]]); inv=~ds.transform; P=[inv*(x,y) for x,y in zip(xs,ys)]; c0,c1=int(min(p[0] for p in P)),int(max(p[0] for p in P)); r0,r1=int(min(p[1] for p in P)),int(max(p[1] for p in P))
+            B.append(ds.read(1,window=((r0,r1),(c0,c1))).astype(float)/10000)
+    a=np.stack(B,-1); print('LIVE Werte',[round(float(np.percentile(a,q)),3) for q in (1,25,50,75,95,99)])
+    x=np.clip(a/ max(0.75,float(np.percentile(a,99.3))),0,1)**0.55; Image.fromarray((x*255).astype('uint8')).save(f'daten/s2_{d}.png'); print('LIVE Bild',x.shape)
