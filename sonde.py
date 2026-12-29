@@ -1,21 +1,13 @@
-import requests,re,io,subprocess,sys
-H={'User-Agent':'Mozilla/5.0'}
-
-import pdfplumber
-def pdf(u,n=6000,pat=None):
-    r=requests.get(u,headers=H,timeout=40); print('LIVE',r.status_code,len(r.content),u[-90:],r.headers.get('last-modified'))
-    if r.status_code!=200 or not r.content.startswith(b'%PDF'): return
+import requests,re,io,pdfplumber
+H={'User-Agent':'Mozilla/5.0'}; D='https://www.alpenverein-muenchen-oberland.de/uploads/images/'
+for u in('bNwTvBzKKrd1lPjvRbvmAg/netz-oberland-winter-2026-12-13.pdf','w4MlcQVNCDfUdfP20keM6A/netz-oberland-werktags-winter-2026-12-13.pdf'):
+    r=requests.get(D+u,headers=H,timeout=40)
     with pdfplumber.open(io.BytesIO(r.content)) as p:
-        t='\n'.join((x.extract_text() or '') for x in p.pages[:4])
-    print('\n'.join('LIVE '+l for l in t[:n].split('\n')))
-pdf('https://www.seenschifffahrt.de/fileadmin/user_upload/Fahrplaene/TS/TS_timetable_winter_2026-27.pdf',5200)
-B='https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/fahrplanmedien/'
-for l in('356','359','360','358'):
-    for v in('2027/%s-s27-1-MFP_M.pdf','2027/%s-j27-1-MFP_M.pdf','2026/%s-s26-1-MFP_M.pdf'):
-        r=requests.head(B+v%l,headers=H,timeout=30); print('LIVE',r.status_code,v%l,r.headers.get('last-modified'))
-r=requests.get('https://www.mvv-muenchen.de/plaene-bahnhoefe/fahrplanauskunft/minifahrplaene/index.html',headers=H,timeout=40); print('LIVE mini',r.status_code,len(r.text),re.findall(r'href="([^"]*35[69][^"]*)"',r.text)[:10])
-for p in('seen/wassertemperatur/bayern/gmund_tegernsee-18201303','seen/wasserstand/bayern/gmund_tegernsee-18201303'):
-    r=requests.get(f'https://www.gkd.bayern.de/de/{p}/messwerte',headers=H,timeout=40); print('LIVE',r.status_code,re.findall(r'(\d\d\.\d\d\.\d{4} \d\d:\d\d)(?: Uhr)?</td><td[^>]*>\s*([\d,]+)',r.text)[:3])
-D='https://www.alpenverein-muenchen-oberland.de/uploads/images/'
-pdf(D+'bNwTvBzKKrd1lPjvRbvmAg/netz-oberland-winter-2026-12-13.pdf',7000)
-pdf(B+'2026/359-s26-1-MFP_M.pdf',2500)
+        for x in p.pages:
+            t=x.extract_text() or ''
+            if 'RB 57' in t: print('\n'.join('LIVE '+l for l in t.split('\n') if re.search(r'RB 57|356|355|359|360|Sutten|gratis|Angaben|Moni|Gmund',l)))
+    print('LIVE =====')
+for p in('wassertemperatur','wasserstand'):
+    r=requests.get(f'https://www.gkd.bayern.de/de/seen/{p}/bayern/gmund_tegernsee-18201303/messwerte',headers=H,timeout=40); print('LIVE',p,r.status_code,re.findall(r'(\d\d\.\d\d\.\d{4} \d\d:\d\d)(?:(?!\d\d\.\d\d\.\d{4})[\s\S]){0,250}?<td[^>]*>\s*(-?\d+(?:,\d+)?)\s*<',r.text)[:3])
+for u in('https://www.wallbergbahn.de/winter/betriebszeiten/','https://www.wallbergbahn.de/'):
+    t=re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',requests.get(u,headers=H,timeout=40).text,flags=re.S))); print('LIVE',u,[t[max(0,m.start()-100):m.start()+160] for m in re.finditer(r'(?i)rodelbahn',t)][:4])
