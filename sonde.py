@@ -1,24 +1,19 @@
-import requests,re,io,time,urllib.robotparser,pdfplumber,html
-H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}
-def T(u):
-    r=requests.get(u,headers=H,timeout=60); return r.status_code,re.sub(r'\s+',' ',html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'<(script|style).*?</\1>','',r.text,flags=re.S)))),r.text
-r=requests.get('https://www.tegernsee.com/robots.txt',headers=H,timeout=40); print('LIVE robots',r.status_code,r.text[:500].replace('\n',' | '))
-rp=urllib.robotparser.RobotFileParser(); rp.parse(r.text.splitlines())
-L=set()
-for u in('https://www.tegernsee.com/a-parkplatz-aquadome','https://www.tegernsee.com/a-parkplatz-tiefgarage-fuerstenstrasse','https://www.tegernsee.com/a-parkplatz-bahnhof-1','https://www.tegernsee.com/mvv-beitritt-des-landkreises','https://www.tegernsee.com/sitemap.xml'):
-    if not rp.can_fetch('*',u): print('LIVE gesperrt',u); continue
-    c,t,h=T(u); L|=set(re.findall(r'(?:https://www\.tegernsee\.com)?/((?:pois/|a-)[a-z0-9-]*park[a-z0-9-]*|[a-z0-9-]*park(?:en|platz|plaetze)[a-z0-9-]*)["<]',h)); time.sleep(1)
-L={x for x in L if 'stadtpark' not in x and 'kurpark' not in x}; print('LIVE Seiten',len(L),sorted(L)[:80])
-for x in sorted(L)[:60]:
-    u='https://www.tegernsee.com/'+x
-    if not rp.can_fetch('*',u): continue
+import json,os,time,urllib.request
+import numpy as np, rasterio
+from rasterio.warp import transform as wtrans
+from PIL import Image, ImageDraw
+os.environ['GDAL_DISABLE_READDIR_ON_OPEN']='EMPTY_DIR'; os.makedirs('daten',exist_ok=True)
+def holj(u,data): return json.load(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(data).encode(),headers={'Content-Type':'application/json','User-Agent':'alpenexperte-seeeis'}),timeout=120))
+K=(47.690,11.710,47.754,11.895); B=[]
+for d in ('2019-02-13','2020-03-09','2022-02-12','2026-01-20','2026-01-27','2026-01-30'):
+    F=[f for f in holj('https://earth-search.aws.element84.com/v1/search',{'collections':['sentinel-2-l2a'],'intersects':{'type':'Point','coordinates':[11.80,47.72]},'datetime':f'{d}T00:00:00Z/{d}T23:59:59Z','limit':10})['features'] if '32TQT' in f['id']]
     try:
-        c,t,h=T(u); i=t.find('Gebührenpflichtige Parkzeit'); j=t.find('Parkplatz in ')
-        print('LIVE P',x,c,'|',t[j:j+60] if j>0 else '','|',t[i:i+420] if i>0 else t[t.find('Parkplatz'):][:260])
-    except Exception as e: print('LIVE P',x,repr(e)[:60])
-    time.sleep(1)
-for u in('https://www.seenschifffahrt.de/fileadmin/user_upload/Preislisten/TS_prices.pdf','https://www.seenschifffahrt.de/fileadmin/user_upload/Fahrplaene/TS/TS_Fahrplan_Winter.pdf'):
-    q=requests.get(u,headers=H,timeout=60)
-    with pdfplumber.open(io.BytesIO(q.content)) as d:
-        for x in d.pages[:3]:
-            for z in (x.extract_text() or '').split('\n')[:70]: print('LIVE PDF',u[-14:],z[:230])
+        with rasterio.open(F[0]['assets']['visual']['href']) as ds:
+            xs,ys=wtrans('EPSG:4326',ds.crs,[K[1],K[3]],[K[0],K[2]]); inv=~ds.transform; c0,r1=inv*(xs[0],ys[0]); c1,r0=inv*(xs[1],ys[1])
+            a=ds.read([1,2,3],window=((int(r0),int(r1)),(int(c0),int(c1)))); im=Image.fromarray(np.moveaxis(a,0,-1)).resize((900,int(900*a.shape[1]/a.shape[2]))); ImageDraw.Draw(im).text((8,8),d,fill=(255,60,0)); B.append(im); print('LIVE',d,F[0]['id'],im.size)
+    except Exception as e: print('LIVE',d,repr(e)[:120])
+W=Image.new('RGB',(1810,sum(max(x.size[1] for x in B[i:i+2])+8 for i in range(0,len(B),2)))); y=0
+for i in range(0,len(B),2):
+    for k,x in enumerate(B[i:i+2]): W.paste(x,(k*908,y))
+    y+=max(x.size[1] for x in B[i:i+2])+8
+W.save('daten/tci.jpg',quality=88)
