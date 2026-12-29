@@ -1,9 +1,11 @@
-import json,urllib.request,urllib.parse,time
-def get(ep,q): return urllib.request.urlopen(urllib.request.Request(ep,data=urllib.parse.urlencode({'data':q}).encode(),headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=150).read()
-q='[out:json][timeout:120];(node["natural"~"peak|ridge|saddle|cliff|hill"](47.705,11.745,47.755,11.80);node["place"~"locality|hamlet|isolated_dwelling"]["name"](47.715,11.755,47.74,11.785);node["tourism"~"alpine_hut|viewpoint"]["name"](47.715,11.755,47.74,11.785);nwr["amenity"="restaurant"]["name"~"Neureuth"](47.70,11.74,47.75,11.80););out tags center;'
-for n in range(6):
-    ep=('https://overpass-api.de/api/interpreter','https://overpass.private.coffee/api/interpreter','https://overpass.kumi.systems/api/interpreter')[n%3]
-    try:
-        for e in json.loads(get(ep,q))['elements']: c=e.get('center',e); print('LIVE N',e['tags'].get('name'),e['tags'].get('ele'),[e['tags'].get(k) for k in('natural','place','tourism','amenity') if k in e['tags']],round(c['lat'],4),round(c['lon'],4))
-        break
-    except Exception as ex: print('LIVE',ep,repr(ex)[:80]); time.sleep(20)
+import requests,re,html,time
+H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}
+for s in ('a-parkplatz-bahnhof-zufahrt-gartenstrasse','a-parkplatz-bahnhof-zufahrt-gartenstrasse-schranke','a-parkplatz-gebuehrenpflichtig-m-parkschein-gaesteinfo','a-parkplatz-frei-und-zeitl-unbegrenzt-an-d-schlierach','a-parkplatz-gebuehrenpflichtig-m-parkschein-seepromenade-minigolf','a-parkplatz-zeitl-frei-u-unbegrenzt-an-d-seestr-festplatz','a-parkplatz-zeitl-frei-und-unbegrenzt-unterleiten','a-parkplatz-zeitl-frei-und-unbegrenzt-carl-schwarz-strasse','a-wander-und-badeparkplatz-fischhausen','a-parkplatz-neuhaus-bahnhof','a-wanderparkplatz-duernbach','a-parkplatz-bahnhofstrasse-zufahrt','a-schliersee-schifffahrt','a-oeffentliche-toilette-friedhof'):
+    r=requests.get('https://www.tegernsee-schliersee.de/'+s,headers=H,timeout=60); t=html.unescape(r.text)
+    print('LIVE',s,r.status_code,set(re.findall(r'https?://[^"\s]*(?:maps|route)[^"\s]*',t)) , re.findall(r'(47\.[67]\d{2,}).{0,60}?(11\.\d{3,})',t)[:3], re.findall(r'(?i)(?:lat|lng|lon)[a-z]*["\s:=]+["\']?(\d{2}\.\d+)',t)[:4]); time.sleep(.8)
+L=requests.get('https://www.tegernsee-schliersee.de/data/_ats/sitemaps/de.xml',headers=H,timeout=60).text
+U=[]
+for x in re.findall(r'<loc>\s*(.*?)\s*</loc>',L):
+    if x.endswith('.xml'): U+=re.findall(r'<loc>\s*(.*?)\s*</loc>',requests.get(html.unescape(x),headers=H,timeout=60).text)
+    else: U.append(x)
+print('LIVE Seiten',len(U)); print('LIVE',[u.split('/',3)[3] for u in U if re.search(r'(?i)schliersee.*(rund|see|bade|strand|spiel)|toilette|spielplatz|badeplatz|strandbad|westerberg|fischhausen|insel|woerth|erlebnispfad|barfuss|boot|sup|eis',u)][:90])
