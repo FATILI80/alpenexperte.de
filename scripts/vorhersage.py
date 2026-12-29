@@ -223,6 +223,9 @@ def main():
     if roh.get('version') != VERSION: roh = {'version': VERSION}
     jetzt = dt.datetime.now(UTC); neu = False
     def merken(k, reihen): roh[k] = {q: {str(t): w for t, w in r.items()} for q, r in reihen.items()}
+    # Neuer Punkt in punkte.json: den laufenden Modellstand noch einmal laden, sonst fehlen ihm die Werte und der Lauf bricht ab (29.12.2026)
+    fehlt = [p['id'] for p in PUNKTE if p['id'] not in (roh.get('d2') or {})] if roh.get('d2') else []
+    if fehlt: print('Neue Punkte:', fehlt)
     # 1) ICON-D2
     L = laeufe('icon-d2')
     ziele = [next(l for l in reversed(L) if vollstaendig('icon-d2', l, F_D2, 48))]
@@ -230,7 +233,7 @@ def main():
         frueh = [l for l in L if zeit(l) <= jetzt - dt.timedelta(hours=18)]
         if frueh: ziele.insert(0, frueh[-1])
     for l in ziele:
-        if roh.get('d2_lauf') == l: continue
+        if roh.get('d2_lauf') == l and not fehlt: continue
         t = time.time(); R = lade('icon-d2', l, {f: NORMAL for f in F_D2}, list(range(49))); g = gitter('icon-d2', l)
         roh['hoehe'] = {q: g[q][1] for q in g}; roh['abstand'] = {q: g[q][2] for q in g}
         S = stundenwerte(R, l, list(range(49)), g); alt = roh.setdefault('alt', {}); ab = int(jetzt.timestamp() // 3600) - 54
@@ -242,7 +245,7 @@ def main():
     try:
         L = [l for l in laeufe('icon-eu') if zeit(l).hour in (0, 12)]
         l = next(l for l in reversed(L) if vollstaendig('icon-eu', l, F_EU, 120))
-        if roh.get('eu_lauf') != l:
+        if roh.get('eu_lauf') != l or fehlt:
             t = time.time(); st = list(range(36, 79)) + list(range(81, 121, 3)); R = lade('icon-eu', l, {f: NORMAL for f in F_EU}, st); g = gitter('icon-eu', l)
             merken('eu', stundenwerte(R, l, st, g, roh['hoehe'])); roh['eu_lauf'] = l; neu = True; print('ICON-EU', l, round(time.time() - t), 's')
     except Exception as e: print('ICON-EU fehlgeschlagen:', e)
