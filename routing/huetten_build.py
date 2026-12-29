@@ -144,7 +144,7 @@ SPITZING = [
 ]
 SCHLIERSEE = [
  dict(id='schliersbergalm', name='Schliersbergalm', hoehe='1.061 m', kopf='Alpenhotel · Schliersee', bild='Schliersbergalmausblickschliersee.jpg', tags='euwb',
-      text='Direkt über dem Schliersee, mit der Schliersbergbahn in rund 2 Minuten oder zu Fuß in unter einer Stunde ab Bahnhof. Sommerrodelbahn (rund 1 km), Spielplatz und Freibad.',
+      text='Direkt über dem Schliersee, mit der Schliersbergbahn in 4 bis 5 Minuten oder zu Fuß in rund einer Stunde. Sommerrodelbahn (rund 1 km), Spielplatz und Freibad.',
       f=[('Adresse', 'Schliersbergalm 1, 83727 Schliersee; Talstation Dekan-Maier-Weg 7'), ('Übernachtung', 'Hotelzimmer'), ('Bahn', 'November bis April täglich 8:30–18 Uhr, April bis Oktober 8:30–22 Uhr, jede Viertelstunde')],
       q=[('Schliersbergalm – Öffnungszeiten', 'https://www.schliersbergalm.de/offnungszeiten.html'), ('Anfahrt', 'https://www.schliersbergalm.de/anfahrt.html')]),
  dict(id='gindelalm', symbol=True, name='Gindelalm', hoehe='1.242 m', kopf='Drei bewirtschaftete Hütten · zwischen Schliersee und Tegernsee', bild='haeuschen-von-sennerin.jpg', tags='eus',
