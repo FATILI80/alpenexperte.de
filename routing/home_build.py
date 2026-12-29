@@ -122,7 +122,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('28.12.2026', '/content/schule/index.html', 'Für Schulen: vier Schätzfragen und vier fertige Unterrichtsstunden mit Messwerten vom Spitzingsee'),
+NEU = [('29.12.2026', '/content/tegernsee/index.html', 'Ein Tag am Tegernsee: Wassertemperatur, Schiff, Wallbergbahn, Hütten mit Gehzeiten, Bahn und Bus'),
+       ('28.12.2026', '/content/schule/index.html', 'Für Schulen: vier Schätzfragen und vier fertige Unterrichtsstunden mit Messwerten vom Spitzingsee'),
        ('27.12.2026', '/content/winter/index.html#huetten-heute', 'Welche Hütte hat heute offen: Betriebsurlaub und geänderte Zeiten bis Anfang Januar sind jetzt eingetragen'),
        ('27.12.2026', '/content/klima/region.html', 'Was sich am Spitzingsee verändert hat: elf Auswertungen zu Schnee, Frost, Blühterminen, Bächen, Starkregen, Lawinen und Satelliten'),
        ('27.12.2026', '/content/obere-firstalm/index.html#anreise', 'Zur Oberen Firstalm: Anreise mit Bahn, Bus und Auto auf einen Blick'),

@@ -4179,7 +4179,7 @@
     },
     {
       "source": "/region/tegernsee(/|/index\\.html)?",
-      "destination": "/content/regional/index.html#tegernsee",
+      "destination": "/content/tegernsee/index.html",
       "permanent": true
     },
     {
@@ -5448,11 +5448,6 @@
       "permanent": true
     },
     {
-      "source": "/content/tegernsee(/|/index\\.html)?",
-      "destination": "/content/regional/index.html#tegernsee",
-      "permanent": true
-    },
-    {
       "source": "/content/tegernsee-limnologie(/|/index\\.html)?",
       "destination": "/content/limnologie/index.html",
       "permanent": true
@@ -6424,7 +6419,7 @@
     },
     {
       "source": "/tegernsee(/|/index\\.html)?",
-      "destination": "/content/regional/index.html#tegernsee",
+      "destination": "/content/tegernsee/index.html",
       "permanent": true
     },
     {
