@@ -90,7 +90,7 @@ b = [CSS, HEUTE([('wx', 'Wetter in Tegernsee', '…', 'wird geladen'), ('so', 'S
  H2('wasser', 'Wie warm ist der See?'), P(f'Der Tegernsee bleibt frisch. Im Juli und August liegt er meist zwischen 18 und 22 °C, auf 20 °C kommt er an knapp jedem zweiten Tag. Der <a href="/content/schliersee/index.html#wasser">Schliersee</a> ist im Hochsommer rund 2 °C wärmer. Wärmster Messwert: 24,8 °C am 5. August 2018.{q(*LFU)}'),
  WASSER('tegernsee', 'Tegernsee', 'schliersee', 'Schliersee'), '<p class="kl">Eigene Auswertung der Tageswerte von 2016 bis 2026, gemessen am Ufer in Gmund. In flachen Buchten ist es oft wärmer.</p>',
  P('Freie Badeplätze, Strandbäder, Hundestrände und Wasserqualität: <a href="/content/limnologie/index.html">Seen und Baden</a>.'),
- '<h3 id="eis" style="margin:22px 0 4px;font-size:1.2rem">Friert der See zu?</h3>',
+ '<h3 id="eis" style="margin:22px 0 4px;font-size:1.2rem;scroll-margin-top:140px">Friert der See zu?</h3>',
  P(f'Selten. In den acht Wintern von 2018/19 bis 2025/26 kein einziges Mal: Auf den klaren Satellitenbildern war höchstens der Rand weiß.{q(*S2)} Am 30. Januar 2026 lag er offen da, während der Schliersee zugefroren war. Der Tegernsee ist viermal so groß und fast doppelt so tief, darum kühlt er langsamer aus.'),
  SATELLIT(), '<p class="kl">Beide Seen am 30. Januar 2026, gleicher Maßstab. Enthält veränderte Copernicus-Sentinel-Daten 2026, eigene Auswertung. Dünnes, klares Eis ist auf solchen Bildern kaum zu erkennen.</p>',
  H2('parken', 'Parken: was es kostet'), P('Für einen ganzen Tag, die günstigsten zuerst:'),
@@ -117,7 +117,7 @@ b = [CSS, HEUTE([('wx', 'Wetter in Tegernsee', '…', 'wird geladen'), ('so', 'S
  '<ul class="ts-w">' + LI('RB 57', f'München – Holzkirchen – Gmund – Tegernsee. Am Wochenende jede halbe Stunde, werktags jede Stunde.{q(*DAV)}') + LI('359, Ringbus', f'Tegernsee – Rottach-Egern – Bad Wiessee – Gmund.{q(*DAV)}') + LI('356', f'Tegernsee – Rottach-Egern – Wallbergbahn – Kreuth.{q(*DAV)}')
  + LI('360', f'Tegernsee – Rottach-Egern – Moni-Alm. Letzte Rückfahrt ab Moni-Alm um 17 Uhr.{q(*B360)}') + LI('355', f'Tegernsee – Gmund – Schliersee – Neuhaus: verbindet die beiden Seen ohne Umweg über Holzkirchen.{q(*NETZ)}') + '</ul>',
  P('Genaue Zeiten für den eigenen Tag: <a href="https://www.mvv-muenchen.de/" target="_blank" rel="noopener">MVV-Auskunft</a>.'),
- '<h3 id="rueber" style="margin:20px 0 4px;font-size:1.2rem">Hinüber zum Spitzingsee</h3>',
+ '<h3 id="rueber" style="margin:20px 0 4px;font-size:1.2rem;scroll-margin-top:140px">Hinüber zum Spitzingsee</h3>',
  P('Die <a href="/huetten.html#moni-alm">Moni-Alm</a> liegt zwischen beiden Seen. Bis dorthin fährt der Bus 360, von dort ist die Obere Firstalm zu Fuß in rund einer Stunde erreichbar. Zwischen Moni-Alm und Valepp gibt es keinen Bus.'),
  H2('sicher', 'Sicher auf dem Wasser'),
  '<ul class="ts-w">' + LI('Orange Blitze am Ufer', f'40 in der Minute heißt: starker Wind kommt. 90 heißt Sturm, dann sofort ans Ufer. Die Leuchten laufen vom 1. April bis 31. Oktober, 7 bis 22 Uhr.{q(*STU)}')

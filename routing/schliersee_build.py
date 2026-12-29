@@ -81,7 +81,7 @@ b = [CSS, HEUTE([('wx', 'Wetter in Schliersee', '…', 'wird geladen'), ('so', '
  H2('wasser', 'Wie warm ist der See?'), P(f'Der Schliersee wird schnell warm. Von Mitte Juni bis Anfang September hat er meist 20 °C und mehr, im Juli an neun von zehn Tagen. Der <a href="/content/tegernsee/index.html#wasser">Tegernsee</a> bleibt im Hochsommer rund 2 °C kühler. Wärmster Messwert: 27,0 °C am 24. August 2023.{q(*LFU)}'),
  WASSER('schliersee', 'Schliersee', 'tegernsee', 'Tegernsee'), '<p class="kl">Eigene Auswertung der Tageswerte von 2016 bis 2026.</p>',
  P('Strandbad, freie Badestellen und Wasserqualität: <a href="/content/limnologie/index.html">Seen und Baden</a>.'),
- '<h3 id="eis" style="margin:22px 0 4px;font-size:1.2rem">Friert der See zu?</h3>',
+ '<h3 id="eis" style="margin:22px 0 4px;font-size:1.2rem;scroll-margin-top:140px">Friert der See zu?</h3>',
  P(f'Manchmal. In den acht Wintern von 2018/19 bis 2025/26 war er zweimal zu: im Februar 2019 und Ende Januar 2026. Im Februar 2022 war gut die Hälfte weiß, in den anderen Wintern höchstens der Rand.{q(*S2)}'),
  P('<strong>Auf das Eis nur, wenn die Gemeinde es ausdrücklich freigibt.</strong> Von oben sieht man nicht, ob es trägt.'),
  SATELLIT(), '<p class="kl">Beide Seen am 30. Januar 2026, gleicher Maßstab. Enthält veränderte Copernicus-Sentinel-Daten 2026, eigene Auswertung. Dünnes, klares Eis ist auf solchen Bildern kaum zu erkennen.</p>',

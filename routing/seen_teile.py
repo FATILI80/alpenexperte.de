@@ -5,7 +5,7 @@ Wassertemperatur 2016 bis 2026 vom Gewässerkundlichen Dienst: je Woche unteres 
 import json, math, html, re
 E = lambda t: html.escape(t, quote=True)
 KARTE = json.load(open('routing/seen_karte.json', encoding='utf-8')); FEST = json.load(open('routing/seen_daten.json', encoding='utf-8'))
-CSS = '''<style>.sh{background:#17352a;color:#fff;border-radius:6px;padding:4px 16px;margin:16px 0 8px}.sh>div{border-top:1px solid #3d5c4d;padding:13px 0 12px}.sh>div:first-child{border-top:0}
+CSS = '''<style>.sh{background:#17352a;color:#fff;border-radius:6px;padding:4px 16px;margin:16px 0 8px}html.neu main .sh{scroll-margin-top:122px}.sh>div{border-top:1px solid #3d5c4d;padding:13px 0 12px}.sh>div:first-child{border-top:0}
 .sh .z{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 14px}.sh span{font-size:1rem;color:#dce8de}.sh b{font-size:1.32rem;line-height:1.25;color:#fff}.sh p{margin:3px 0 0;font-size:.96rem;line-height:1.45;color:#fff}.sh a{color:#fff!important;text-decoration:underline!important}
 @media(min-width:760px){.sh{display:grid;grid-template-columns:1fr 1fr;column-gap:40px}.sh>div:nth-child(2){border-top:0}}
 .ts-t{border-top:1px solid #b9c6b8}.ts-t:last-of-type{border-bottom:1px solid #b9c6b8}.ts-t summary{cursor:pointer;padding:14px 34px 14px 0;position:relative;list-style:none}.ts-t summary::-webkit-details-marker{display:none}.ts-t summary::after{content:"";position:absolute;right:6px;top:22px;width:9px;height:9px;border:solid #17352a;border-width:0 2px 2px 0;transform:rotate(45deg)}.ts-t[open] summary::after{transform:rotate(225deg);top:27px}
