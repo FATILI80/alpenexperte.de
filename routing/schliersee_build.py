@@ -7,6 +7,7 @@ q = Q('Stand: 29. Dezember 2026. Fahrpläne und Öffnungszeiten vor dem Losfahre
 SB = ('Schliersbergalm – Seilbahn, Fahrtzeiten und Fragen', 'https://schliersbergalm.com/kontakt/')
 SCH = ('Alpenregion Tegernsee Schliersee – Schliersee Schifffahrt', 'https://www.tegernsee-schliersee.de/a-schliersee-schifffahrt')
 RUND = ('Alpenregion Tegernsee Schliersee – Rundweg um den Schliersee', 'https://barrierefrei.tegernsee-schliersee.de/aktiv-sein/rundweg-um-den-schliersee')
+INSEL = ('Alpenregion Tegernsee Schliersee – Insel Wörth', 'https://www.tegernsee-schliersee.de/a-insel-im-see')
 B362 = ('MVV – Fahrplan Bus 362 Schliersee – Neuhaus – Spitzingsee, gültig 13.12.2026 bis 31.10.2027 (PDF)', 'https://efa.mvv-muenchen.de/ttb2/mvv_19362___H_s27_1.pdf')
 DAV = ('Alpenverein München & Oberland – Bahn und Bus im Oberland, Winter 2026/27 (PDF)', 'https://www.alpenverein-muenchen-oberland.de/uploads/images/bNwTvBzKKrd1lPjvRbvmAg/netz-oberland-winter-2026-12-13.pdf')
 NETZ = ('MVV – Netzplan 2027, Gesamtnetz (PDF)', 'https://www.mvv-muenchen.de/fileadmin/mediapool/downloads/plaene/netzplaene/2027/2027_layout_MVV_Regio_A0_GESAMT_SCREEN.pdf')
@@ -32,7 +33,7 @@ b = [CSS, JETZT, f'<p style="font-size:.9rem;margin:4px 0 0">Wassertemperatur ge
  P('Ruhetage und wo es nur mit Bargeld geht, stehen im <a href="/huetten.html">Hüttenführer</a>. Im Winter vorher die <a href="/content/winter/index.html">Lage am Berg</a> ansehen.'),
  H2('schiff', 'Schiff und Insel'),
  P(f'Von Mai bis September fährt das Schiff täglich zwischen 11 und 17 Uhr, jede Stunde ab Vitalwelt. Eine Rundfahrt dauert 45 Minuten. Es fährt ab 10 Personen, im April und Oktober nur bei schönem Wetter.{q(*SCH)}'),
- P('Mitten im See liegt die Insel Wörth. Auskunft gibt die Schifffahrt unter <a href="tel:+4980264640">08026 4640</a>.'),
+ P(f'An der Insel Wörth mitten im See fährt das Schiff vorbei, es legt dort nicht an.{q(*INSEL)} Auskunft gibt die Schifffahrt unter <a href="tel:+4980264640">08026 4640</a>.'),
  H2('bus', 'Bahn und Bus'),
  P('Ein Fahrschein gilt für Bahn und Bus, der Landkreis gehört zum MVV. Mehr dazu unter <a href="/anreise.html">Anreise</a>.'),
  '<ul class="ts-w">' + f'<li><strong>RB 55</strong>München – Miesbach – Hausham – Schliersee – Fischhausen-Neuhaus – Bayrischzell, jede Stunde.{q(*DAV)}</li><li><strong>362</strong>Schliersee – Neuhaus – Spitzingsattel – Spitzingsee. Vom Bahnhof Schliersee zum Sattel braucht er rund 15 bis 20 Minuten.{q(*B362)}</li><li><strong>355</strong>Schliersee – Gmund – Tegernsee: verbindet die beiden Seen ohne Umweg über Holzkirchen.{q(*NETZ)}</li></ul>',
@@ -45,4 +46,4 @@ if __name__ == '__main__':
     seite('content/schliersee/index.html', 'Ein Tag am Schliersee: Rundweg, Schliersbergalm, Schiff, Bus und Bahn', 'Ein Tag am Schliersee', 'Um den See, hinauf zur Alm, und was bei Regen geht.',
           FIG('Schliersbergalmausblickschliersee.webp', 'Blick von der Schliersbergalm über den Schliersee', 'Blick von der Schliersbergalm, eigene Aufnahme.'),
           [('jetzt', 'Heute'), ('tage', 'Ideen'), ('zufuss', 'Hütten'), ('schiff', 'Schiff'), ('bus', 'Bahn & Bus')], ''.join(b),
-          'Schliersee an einem Tag: Wassertemperatur jetzt, Rundweg um den See, Schliersbergbahn, Hütten mit Gehzeiten, Schiff zur Insel Wörth, Regentipps und Bus 362 und 355.', 'Schliersee', '← <a href="/content/regional/index.html">Die Region</a> · <a href="/content/wandern/index.html">Wandern</a>')
+          'Schliersee an einem Tag: Wassertemperatur jetzt, Rundweg um den See, Schliersbergbahn, Hütten mit Gehzeiten, Schiffsrundfahrt, Regentipps und Bus 362 und 355.', 'Schliersee', '← <a href="/content/regional/index.html">Die Region</a> · <a href="/content/wandern/index.html">Wandern</a>')

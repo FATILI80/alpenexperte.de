@@ -69,7 +69,7 @@ b.append(KARTEN([
      'Fünf Schiffe' + q(*MUC_S) + ', die Tradition reicht bis 1894 zurück' + q(*SCHIFF_P) + '. Gefahren wird ganzjährig, außer wenn der See zugefroren ist und am 24. Dezember' + q(*SCHIFF_W)
      + ' – im Winter mit eigenem Fahrplan. Eine Rundfahrt ist bei Regen die bequemste Art, den See zu sehen.'),
     ('Schliersee-Schifffahrt &amp; Insel Wörth', 'sonne', 'Schliersee, Seepromenade',
-     'Rundfahrten auf dem Schliersee; die kleine Insel Wörth ist öffentlich zugänglich und gehört seit 1971 dem Freistaat Bayern' + q(*SCHL_SEE) + '. Kontakt der Schifffahrt: 08026 4640' + q(*SCHL_SEE) + '.'),
+     'Rundfahrten auf dem Schliersee. An der kleinen Insel Wörth fährt das Schiff vorbei, es legt dort nicht an' + q('Alpenregion Tegernsee Schliersee – Insel Wörth', 'https://www.tegernsee-schliersee.de/a-insel-im-see') + '. Sie gehört seit 1971 dem Freistaat Bayern' + q(*SCHL_SEE) + '. Kontakt der Schifffahrt: 08026 4640' + q(*SCHL_SEE) + '.'),
     ('See- und Warmbad Rottach-Egern', 'sonne', 'Nördliche Hauptstraße 35, Rottach-Egern',
      'Bad direkt am Tegernsee-Ufer mit Sandstrand und Wassertemperaturen bis 33 °C' + q(*WARMBAD2) + ', laut Servus Tegernsee ein besonders kinderfreundliches Freibad mit Wiese, Kiosk und Duschen' + q(*WARMBAD) + '.'),
     ('Warmfreibad Kreuth', 'sonne', 'Nördliche Hauptstraße 3, Kreuth',
