@@ -122,8 +122,8 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('29.12.2026', '/content/schliersee/index.html', 'Ein Tag am Schliersee: Wassertemperatur, Rundweg, Schliersbergalm, Schiff, Hütten mit Gehzeiten, Bahn und Bus'),
-       ('29.12.2026', '/content/tegernsee/index.html', 'Ein Tag am Tegernsee: Wassertemperatur, Schiff, Wallbergbahn, Hütten mit Gehzeiten, Bahn und Bus'),
+NEU = [('29.12.2026', '/content/schliersee/index.html', 'Ein Tag am Schliersee: Wetter, Wasser und Sonne am Ufer, Karte mit Toiletten und Parkplätzen, Parkpreise, Rundweg, Hütten, Schiff, Bahn und Bus'),
+       ('29.12.2026', '/content/tegernsee/index.html', 'Ein Tag am Tegernsee: Wetter, Wasser und Sonne am Ufer, Karte mit Toiletten und Parkplätzen, Parkpreise, Schiff, Wallbergbahn, Hütten, Bus und Bahn'),
        ('28.12.2026', '/content/schule/index.html', 'Für Schulen: vier Schätzfragen und vier fertige Unterrichtsstunden mit Messwerten vom Spitzingsee'),
        ('27.12.2026', '/content/winter/index.html#huetten-heute', 'Welche Hütte hat heute offen: Betriebsurlaub und geänderte Zeiten bis Anfang Januar sind jetzt eingetragen'),
        ('27.12.2026', '/content/klima/region.html', 'Was sich am Spitzingsee verändert hat: elf Auswertungen zu Schnee, Frost, Blühterminen, Bächen, Starkregen, Lawinen und Satelliten'),
@@ -189,7 +189,7 @@ NEU = [('29.12.2026', '/content/schliersee/index.html', 'Ein Tag am Schliersee: 
        ('10.12.2026', '/bildnachweis.html', 'Bildnachweis: alle Fotos mit Quelle und Lizenz'),
        ('9.12.2026', '/content/sternenhimmel/index.html', 'Sternenhimmel: Sternkarte mit Handy-Modus, Meteor-Kalender, Mondphasen, Kamera-Rechner und eigene Nachtfotos')]
 # Mini-Bilder für „Neu auf der Seite“ (23.12.2026, Fatihs Wunsch); ohne eigenes Bild ein Symbol
-NEU_BILD = {'/#highlights': 'sonnwendjoch-firstalm-2026-12-900.webp', '/content/gravel/touren/f09.html#flug3d': 'neu-3d-flug-f09.webp',
+NEU_BILD = {'/content/schliersee/index.html': 'Schliersbergalmausblickschliersee-400.webp', '/content/tegernsee/index.html': 'tegernsee-see-400.webp', '/#highlights': 'sonnwendjoch-firstalm-2026-12-900.webp', '/content/gravel/touren/f09.html#flug3d': 'neu-3d-flug-f09.webp',
             '/content/winter/index.html#alm-notiz': 'alm-notiz-2026-12-22-sterne-400.webp', '/content/sternenhimmel/index.html': 'sternennacht-firstalm-2026-12-22-900.webp'}
 NEU_SYM = [('farbe', '🎨'), ('lawin', '⚠️'), ('notfall', '🆘'), ('satellit', '🛰️'), ('iss', '🛰️'), ('stern', '🌌'), ('nacht', '🌙'), ('mond', '🌙'),
            ('rodel', '🛷'), ('schnee', '❄️'), ('winter', '❄️'), ('eis', '🧊'), ('wetter', '⛅'), ('gewitter', '⛈️'), ('gravel', '🚴'), ('mtb', '🚵'),
@@ -202,7 +202,7 @@ def _neu_li(d, u, t):
         mini = f'<img src="/images/{b}" alt="" loading="lazy" style="width:56px;height:56px;object-fit:cover;border-radius:10px;flex:none;">'
     else:
         tl = t.lower()
-        sym = next((e for w, e in NEU_SYM if w in tl), '🆕')
+        sym = next((e for w, e in NEU_SYM if (_re.search(r'\beis', tl) if w == 'eis' else w in tl)), '🆕')  # „Parkpreise“ ist kein Eis
         mini = f'<span aria-hidden="true" style="width:56px;height:56px;border-radius:10px;flex:none;background:#e8f5e9;display:flex;align-items:center;justify-content:center;font-size:1.6rem;">{sym}</span>'
     return (f'<li style="padding:9px 12px;border-top:1px solid #f1f5f9;display:flex;gap:12px;align-items:center;">{mini}<div style="min-width:0;">'
             f'<span style="display:block;color:#6b7280;font-size:.8rem;">{d}</span>'

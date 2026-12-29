@@ -65,6 +65,8 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | Kreuzotter.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Schliersbergalmausblickschliersee.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Schliersee.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| schliersee-berge.webp | Eigene Aufnahme – Foto: Fatih Özhan (Ausschnitt aus Schliersee.jpg) | Eigenes Werk |
+| satellit-schliersee-2026-01-30.webp | Satellitenbild vom 30. Januar 2026 (Sentinel-2), eigener Ausschnitt. Enthält veränderte Copernicus-Sentinel-Daten 2026 | Copernicus-Daten, freie Nutzung mit Quellenangabe |
 | Slyrs Whiskey Tasting.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | Wandern.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | winter-guide-fackel.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
@@ -121,6 +123,8 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | spitzingsee-perfekt.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | sternenhimmel-aushang-motiv.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | tegernsee-see.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
+| tegernsee-berge.webp | Eigene Aufnahme – Foto: Fatih Özhan (Ausschnitt aus tegernsee-see.jpg) | Eigenes Werk |
+| satellit-tegernsee-2026-01-30.webp | Satellitenbild vom 30. Januar 2026 (Sentinel-2), eigener Ausschnitt. Enthält veränderte Copernicus-Sentinel-Daten 2026 | Copernicus-Daten, freie Nutzung mit Quellenangabe |
 | trautwein-gedenktafel.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | wanderer-bayern.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |
 | wandern-brecherspitz.jpg | Eigene Aufnahme – Foto: Fatih Özhan | Eigenes Werk |

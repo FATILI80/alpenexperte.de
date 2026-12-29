@@ -16,6 +16,7 @@
   plan(); setInterval(plan, 30000);
   fetch('/api/seetemp').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var j = (d.werte || [])[0], n = jetzt(); if (!j) throw 0;
-    setz('w', j.wert.toFixed(1).replace('.', ',') + ' °C', 'Gemessen ' + (j.zeit.slice(0, 10) === n.d ? 'heute' : 'am ' + (+j.zeit.slice(8, 10)) + '.' + (+j.zeit.slice(5, 7)) + '.') + ' um ' + j.zeit.slice(11, 16) + ' Uhr.');
+    setz('w', j.wert.toFixed(1).replace('.', ',') + '\u00a0°C', 'Gemessen ' + (j.zeit.slice(0, 10) === n.d ? 'heute' : 'am ' + (+j.zeit.slice(8, 10)) + '.' + (+j.zeit.slice(5, 7)) + '.') + ' um ' + j.zeit.slice(11, 16) + ' Uhr.');
+    window.seeWasser = j; document.dispatchEvent(new CustomEvent('seewasser', { detail: j }));
   }).catch(function () { setz('w', '–', 'Der Messwert ist gerade nicht da. <a href="https://www.gkd.bayern.de/de/seen/wassertemperatur/bayern/schliersee-18222008/messwerte" target="_blank" rel="noopener">Beim Landesamt nachsehen</a>'); });
 })();

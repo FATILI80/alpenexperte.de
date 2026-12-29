@@ -8,14 +8,13 @@
   function uhr(m) { return Math.floor(m / 60) + ':' + z2(m % 60); }
   function setz(a, k, t) { $('ts-' + a).textContent = k; $('ts-' + a + '2').innerHTML = t; }
   function plan() {
-    var n = jetzt(), S = SCHIFF.filter(function (s) { return n.d >= s[0] && n.d <= s[1]; })[0], q = ' <a href="#schiff">Alle Zeiten</a>';
+    var n = jetzt(), S = SCHIFF.filter(function (s) { return n.d >= s[0] && n.d <= s[1]; })[0], W = SCHIFF.filter(function (s) { return s[0] > n.d; })[0], q = ' <a href="#schiff">Alle Zeiten</a>';
     if (S) {
       var L = []; S.slice(2).forEach(function (r) { for (var h = r[1]; h <= r[2]; h++) L.push(h * 60 + r[0]); }); L.sort(function (a, b) { return a - b; });
       var N = L.filter(function (m) { return m >= n.m; });
-      if (!N.length) setz('s', 'heute keins mehr', (n.d < S[1] ? 'Morgen ab ' + uhr(L[0]) + ' Uhr.' : 'Das war der letzte Tag dieser Saison.') + q);
+      if (!N.length) setz('s', 'heute keins mehr', (n.d < S[1] ? 'Morgen ab ' + uhr(L[0]) + ' Uhr.' : W ? 'Wieder ab ' + (+W[0].slice(8)) + '.' + (+W[0].slice(5, 7)) + '.' : 'Das war der letzte Tag dieser Saison.') + q);
       else setz('s', N[0] === n.m ? 'jetzt' : uhr(N[0]) + ' Uhr', (N.length > 1 ? 'Danach ' + N.slice(1, 3).map(uhr).join(' und ') + ' Uhr.' : 'Das letzte für heute, es endet in Abwinkl.') + ' Laut Fahrplan, bei Sturm oder Eis nicht.' + q);
     } else {
-      var W = SCHIFF.filter(function (s) { return s[0] > n.d; })[0];
       if (W) setz('s', 'macht Pause', 'Wieder ab ' + (+W[0].slice(8)) + '.' + (+W[0].slice(5, 7)) + '.' + q); else setz('s', 'Fahrplan', '<a href="https://www.seenschifffahrt.de/" target="_blank" rel="noopener">Aktuelle Zeiten beim Betreiber</a>');
     }
     var w = WALLBERG, link = ' <a href="https://www.wallbergbahn.de/" target="_blank" rel="noopener">Rodelbahn offen?</a>';
@@ -27,6 +26,7 @@
   plan(); setInterval(plan, 30000);
   fetch('/api/seetemp?see=tegernsee').then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
     var j = (d.werte || [])[0], n = jetzt(); if (!j) throw 0; var h = j.zeit.slice(0, 10) === n.d;
-    setz('w', j.wert.toFixed(1).replace('.', ',') + ' °C', 'Gemessen ' + (h ? 'heute' : 'am ' + (+j.zeit.slice(8, 10)) + '.' + (+j.zeit.slice(5, 7)) + '.') + ' um ' + j.zeit.slice(11, 16) + ' Uhr.');
+    setz('w', j.wert.toFixed(1).replace('.', ',') + '\u00a0°C', 'Gemessen ' + (h ? 'heute' : 'am ' + (+j.zeit.slice(8, 10)) + '.' + (+j.zeit.slice(5, 7)) + '.') + ' um ' + j.zeit.slice(11, 16) + ' Uhr.');
+    window.seeWasser = j; document.dispatchEvent(new CustomEvent('seewasser', { detail: j }));
   }).catch(function () { setz('w', '–', 'Der Messwert ist gerade nicht da. <a href="https://www.gkd.bayern.de/de/seen/wassertemperatur/bayern/gmund_tegernsee-18201303/messwerte" target="_blank" rel="noopener">Beim Landesamt nachsehen</a>'); });
 })();

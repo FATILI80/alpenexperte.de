@@ -27,7 +27,7 @@ for z in open('BILDNACHWEIS.md', encoding='utf-8'):
     lt = f'<a href="{LIZ[lz]}" target="_blank" rel="noopener">{E_(lz)}</a>' if lz in LIZ else E_(lz)
     if 'Wikimedia' in quelle or ' – ' in quelle and 'Eigen' not in liz:
         q = E_(quelle)
-        if 'Wikimedia' not in quelle:
+        if not any(k in quelle for k in ('Wikimedia', 'Copernicus', 'OpenStreetMap')):
             q += ' (Wikimedia Commons)'
     else:
         q = E_(quelle)
