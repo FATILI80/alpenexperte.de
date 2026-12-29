@@ -1,2 +1,2 @@
-eccodes
-numpy
+requests
+playwright
