@@ -1,15 +1,16 @@
-import subprocess,sys,requests,re
-from concurrent.futures import ThreadPoolExecutor
-H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}; B='https://alpenexperte.de'
-for u in ('/schliersee','/content/schliersee/index.html','/region/schliersee/','/schliersee-limnologie','/content/tegernsee/index.html','/content/regional/index.html','/neuigkeiten.html'):
-    r=requests.get(B+u,headers=H,timeout=40); print('LIVE',r.status_code,u,'->',r.url[23:],r.text.count('content/schliersee/'))
-L=re.findall(r'<loc>(.*?)</loc>',requests.get(B+'/sitemap.xml',headers=H).text)
-with ThreadPoolExecutor(6) as x: R=list(x.map(lambda u:(requests.get(u,headers=H,timeout=40).status_code,u),L))
-print('LIVE Sitemap',len(L),[z for z in R if z[0]!=200])
-subprocess.run([sys.executable,'-m','playwright','install','--with-deps','chromium'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL)
-from playwright.sync_api import sync_playwright
-with sync_playwright() as p:
-    b=p.chromium.launch(); g=b.new_page(viewport={'width':360,'height':740}); E=[]; g.on('pageerror',lambda e:E.append(str(e)[:100]))
-    for s in('schliersee','tegernsee'):
-        g.goto(B+f'/content/{s}/index.html'); g.wait_for_timeout(5000); print('LIVE',g.evaluate("[...document.querySelectorAll('.ts-j>div')].map(d=>d.innerText.replace(/\\n+/g,' / ')).join(' || ')"),g.evaluate('document.documentElement.scrollWidth'),E)
-    g.goto(B+'/'); g.wait_for_timeout(1500); print('LIVE Menü',g.evaluate("[...document.querySelectorAll('a')].filter(a=>/Ein Tag am/.test(a.textContent)).map(a=>a.textContent.trim().slice(0,60))"))
+import math,requests,ephem
+LA,LO=47.67,11.88
+S=[('GIU 26.12.',46.71,11.64,'2026/12/26 19:02:06'),('GIU 24.11.',49.76,10.60,'2026/11/24 19:06:03'),('GIU 14.11.',48.25,14.30,'2026/11/14 18:54:05'),('GIU 13.11.',47.11,10.27,'2026/11/13 19:11:34')]
+ref=(49.762757,10.59809); C=[(50.989389,7.805714),(51.674589,12.179799),(48.686022,13.166227),(48.035057,9.044371)]
+off=[((a-ref[0])*111.2,(o-ref[1])*111.2*math.cos(math.radians(a))) for a,o in C]
+for n,a,o,t in S:
+    p=((LA-a)*111.2,(LO-o)*111.2*math.cos(math.radians(LA))); d=[]
+    for i in range(4):
+        (y1,x1),(y2,x2)=off[i],off[(i+1)%4]; d.append(-((x2-x1)*(p[0]-y1)-(y2-y1)*(p[1]-x1))/math.hypot(x2-x1,y2-y1))
+    ob=ephem.Observer(); ob.lat,ob.lon,ob.elevation,ob.date=str(LA),str(LO),1375,t; m=ephem.Moon(ob); s=ephem.Sun(ob)
+    print('LIVE',n,'Abstand Rand km (N,O,S,W; + = innen)',[round(x) for x in d],'Mond %d%% Höhe %.0f° Sonne %.0f°'%(m.phase,math.degrees(m.alt),math.degrees(s.alt)))
+    D=t[:10].replace('/','-'); H=int(t[11:13])
+    for host in('archive-api.open-meteo.com/v1/archive','historical-forecast-api.open-meteo.com/v1/forecast'):
+        try:
+            h=requests.get(f'https://{host}',params=dict(latitude=LA,longitude=LO,start_date=D,end_date=D,hourly='cloud_cover,cloud_cover_low,cloud_cover_mid,cloud_cover_high,snow_depth'),timeout=40).json()['hourly']; print('LIVE   ',host[:12],{k:v[H:H+2] for k,v in h.items()})
+        except Exception as e: print('LIVE   ',host[:12],repr(e)[:100])
