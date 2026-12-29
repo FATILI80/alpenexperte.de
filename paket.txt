@@ -1,2 +1,2 @@
-numpy
-rasterio
+requests
+pdfplumber
