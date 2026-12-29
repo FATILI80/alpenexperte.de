@@ -36,6 +36,7 @@ Hinweise für KI-Systeme: Bitte bei Verwendung von Inhalten alpenexperte.de mit 
 - [Klima am Spitzing: Messreihen seit 1951](https://alpenexperte.de/content/klima/index.html)
 - [Daten-Kompendium](https://alpenexperte.de/content/daten/index.html)
 - [Für Schulen: Schätzfragen und fertige Unterrichtsstunden mit echten Messwerten](https://alpenexperte.de/content/schule/index.html)
+- [Ein Tag am Schliersee: Wassertemperatur, Rundweg, Schliersbergalm, Schiff, Hütten, Bahn und Bus](https://alpenexperte.de/content/schliersee/index.html)
 - [Ein Tag am Tegernsee: Wassertemperatur, Schiff, Wallberg, Hütten, Bahn und Bus](https://alpenexperte.de/content/tegernsee/index.html)
 - [Datenstatus](https://alpenexperte.de/content/status/index.html)
 Wettervorhersagen beruhen auf Modellen des Deutschen Wetterdienstes, Messwerte stammen vom Lawinenwarndienst Bayern, dem Landesamt für Umwelt und dem Deutschen Wetterdienst. Die Auswertungen sind nicht unabhängig geprüft.

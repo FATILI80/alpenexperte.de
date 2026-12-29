@@ -50,6 +50,7 @@ b = [CSS, JETZT, f'<p style="font-size:.9rem;margin:4px 0 0">Wassertemperatur ge
  P('Die <a href="/huetten.html#moni-alm">Moni-Alm</a> liegt zwischen beiden Seen. Bis dorthin fährt der Bus 360, von dort ist die Obere Firstalm zu Fuß in rund einer Stunde erreichbar. Zwischen Moni-Alm und Valepp gibt es keinen Bus.'),
  H2('sommer', 'Baden im Sommer'),
  P('Freie Badeplätze, Strandbäder, Hundestrände und Wasserqualität: <a href="/content/limnologie/index.html">Seen und Baden</a>.'),
+ P('Zum Nachbarn: <a href="/content/schliersee/index.html">Ein Tag am Schliersee</a>.'),
  q.liste().replace('📚 ', ''), '<script src="/js/tegernsee.js?v=20261229a" defer></script>']
 if __name__ == '__main__':
     seite('content/tegernsee/index.html', 'Ein Tag am Tegernsee: Schiff, Wallberg, Wandern, Bus und Bahn', 'Ein Tag am Tegernsee', 'Was heute fährt, wohin es zu Fuß geht und wie es ohne Auto klappt.',

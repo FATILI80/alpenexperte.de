@@ -4173,8 +4173,13 @@
       "permanent": true
     },
     {
+      "source": "/schliersee(/|/index\\.html)?",
+      "destination": "/content/schliersee/index.html",
+      "permanent": true
+    },
+    {
       "source": "/region/schliersee(/|/index\\.html)?",
-      "destination": "/content/regional/index.html#schliersee",
+      "destination": "/content/schliersee/index.html",
       "permanent": true
     },
     {
