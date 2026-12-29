@@ -8,6 +8,14 @@
 "mosmix": "K4181"
 },
 {
+"id": "tegernsee",
+"name": "Tegernsee",
+"lat": 47.7072,
+"lon": 11.7565,
+"h": 731,
+"mosmix": "N4176"
+},
+{
 "id": "firstalm",
 "name": "Obere Firstalm",
 "lat": 47.6701,
