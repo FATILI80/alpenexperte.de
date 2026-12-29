@@ -41,7 +41,8 @@ def fit(p):
             a=(a0+X/s); e=np.interp(a%360,AZ,H); A=np.stack([np.ones_like(e),-e],1); c,_,_,_=np.linalg.lstsq(A,Y,rcond=None); r=float(np.sqrt(np.mean((A@c-Y)**2)))
             if r<best[0] and 0.5*s<c[1]<2*s: best=(r,s,a0,c[0],c[1])
     return p,best
-with ProcessPoolExecutor(4) as ex: L=sorted(ex.map(fit,PTS),key=lambda z:z[1][0])
+import multiprocessing as mp
+with ProcessPoolExecutor(4,mp_context=mp.get_context('fork')) as ex: L=sorted(ex.map(fit,PTS),key=lambda z:z[1][0])
 for z in L[:12]: print('LIVE FIT',z)
 
 import json
