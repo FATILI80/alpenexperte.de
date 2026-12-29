@@ -1,19 +1,40 @@
-import json,os,time,urllib.request
-import numpy as np, rasterio
-from rasterio.warp import transform as wtrans
-from PIL import Image, ImageDraw
-os.environ['GDAL_DISABLE_READDIR_ON_OPEN']='EMPTY_DIR'; os.makedirs('daten',exist_ok=True)
-def holj(u,data): return json.load(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(data).encode(),headers={'Content-Type':'application/json','User-Agent':'alpenexperte-seeeis'}),timeout=120))
-K=(47.690,11.710,47.754,11.895); B=[]
-for d in ('2019-02-13','2020-03-09','2022-02-12','2026-01-20','2026-01-27','2026-01-30'):
-    F=[f for f in holj('https://earth-search.aws.element84.com/v1/search',{'collections':['sentinel-2-l2a'],'intersects':{'type':'Point','coordinates':[11.80,47.72]},'datetime':f'{d}T00:00:00Z/{d}T23:59:59Z','limit':10})['features'] if '32TQT' in f['id']]
-    try:
-        with rasterio.open(F[0]['assets']['visual']['href']) as ds:
-            xs,ys=wtrans('EPSG:4326',ds.crs,[K[1],K[3]],[K[0],K[2]]); inv=~ds.transform; c0,r1=inv*(xs[0],ys[0]); c1,r0=inv*(xs[1],ys[1])
-            a=ds.read([1,2,3],window=((int(r0),int(r1)),(int(c0),int(c1)))); im=Image.fromarray(np.moveaxis(a,0,-1)).resize((900,int(900*a.shape[1]/a.shape[2]))); ImageDraw.Draw(im).text((8,8),d,fill=(255,60,0)); B.append(im); print('LIVE',d,F[0]['id'],im.size)
-    except Exception as e: print('LIVE',d,repr(e)[:120])
-W=Image.new('RGB',(1810,sum(max(x.size[1] for x in B[i:i+2])+8 for i in range(0,len(B),2)))); y=0
-for i in range(0,len(B),2):
-    for k,x in enumerate(B[i:i+2]): W.paste(x,(k*908,y))
-    y+=max(x.size[1] for x in B[i:i+2])+8
-W.save('daten/tci.jpg',quality=88)
+import json,os,time,urllib.parse,requests
+H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}; os.makedirs('daten',exist_ok=True)
+def op(q):
+    for ep in ('https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'):
+        for n in range(3):
+            try:
+                r=requests.post(ep,data={'data':q},headers=H,timeout=300)
+                if r.ok: return r.json()
+                print('LIVE',ep,r.status_code)
+            except Exception as e: print('LIVE',ep,repr(e)[:80])
+            time.sleep(15)
+B={'schliersee':(47.697,11.835,47.752,11.895),'tegernsee':(47.675,11.690,47.765,11.785)}
+for n,b in B.items():
+    bb='%s,%s,%s,%s'%b
+    q=f'''[out:json][timeout:280];(
+ nwr["amenity"~"^(toilets|drinking_water|parking|ferry_terminal|water_point|shower|boat_rental|bicycle_rental|charging_station|kiosk|fountain|public_bath|townhall|theatre|place_of_worship)$"]({bb});
+ nwr["leisure"~"^(playground|bathing_place|swimming_area|beach_resort|swimming_pool|water_park|park|marina|slipway|picnic_table|miniature_golf)$"]({bb});
+ nwr["natural"~"^(beach|water|peninsula)$"]({bb});
+ nwr["railway"~"^(station|halt)$"]({bb});
+ nwr["public_transport"~"^(station|platform)$"]({bb});
+ nwr["highway"="bus_stop"]({bb});
+ nwr["man_made"="pier"]({bb});
+ nwr["tourism"~"^(viewpoint|information|museum|picnic_site|attraction|artwork)$"]({bb});
+ nwr["historic"]({bb});
+ nwr["emergency"~"^(lifeguard|lifeguard_base|defibrillator|water_rescue|life_ring)$"]({bb});
+ nwr["place"~"^(island|islet|village|hamlet|town|suburb|neighbourhood|locality)$"]({bb});
+ nwr["aerialway"="station"]({bb});
+);out tags center geom;'''
+    d=op(q); json.dump(d,open(f'daten/osm_{n}.json','w'),ensure_ascii=False); print('LIVE',n,len(d['elements']))
+    q=f'''[out:json][timeout:280];(way["highway"]({bb});way["railway"="rail"]({bb});way["route"="ferry"]({bb});relation["route"~"hiking|foot|ferry|walking"]({bb});way["waterway"~"river|stream"]({bb}););out body geom;'''
+    d=op(q); json.dump(d,open(f'daten/wege_{n}.json','w'),ensure_ascii=False); print('LIVE wege',n,len(d['elements']))
+# Gegenprobe Horizont: PVGIS (JRC)
+for v in ('v5_3','v5_2'):
+    for n,la,lo in (('vitalwelt',47.7331,11.8603),('fischhausen',47.7131,11.8692),('rathaus',47.7089,11.7529),('wiessee',47.7133,11.7271),('rottach',47.6952,11.7681)):
+        try:
+            r=requests.get(f'https://re.jrc.ec.europa.eu/api/{v}/printhorizon',params=dict(lat=la,lon=lo,outputformat='json',browser=0),headers=H,timeout=60)
+            if r.ok and r.text.strip().startswith('{'): P=r.json()['outputs']['horizon_profile']; json.dump(P,open(f'daten/pvgis_{n}.json','w')); print('LIVE PVGIS',v,n,len(P),P[:2])
+            else: print('LIVE PVGIS',v,n,r.status_code,r.text[:160].replace('\n',' '))
+        except Exception as e: print('LIVE PVGIS',n,repr(e)[:90])
+        time.sleep(1)
