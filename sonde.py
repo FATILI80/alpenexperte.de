@@ -1,34 +1,27 @@
-exec(open('/tmp/w/quell.py').read().split('L=[')[0]) if False else None
+src=open(__file__.replace('q3.py','q3.py')).read()
 import requests,re,html,io
 from pypdf import PdfReader
 H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}
 def g(u):
     try:
-        r=requests.get(u,headers=H,timeout=40)
+        r=requests.get(u,headers=H,timeout=60)
         if r.content[:4]==b'%PDF': t=' '.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(r.content)).pages)
         else: t=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',r.text)))
         return r.status_code,re.sub(r'\s+',' ',t),r.url
     except Exception as e: return 0,repr(e)[:100],u
-L=[('https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_182131.pdf','St\\. Bernhard|Spitzingsee|Haindl'),
-('https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_187177.pdf','Maxlrain|Tuntenhausen'),
-('https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_187186.pdf','Maxlrain|Gemeinde Tunt'),
-('https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_187179.pdf','Maxlrain|Gemeinde Tunt'),
-('https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_182119.pdf','Birkenstein|Gemeinde Fisch'),
-('https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_182114.pdf','Birkenstein|Gemeinde Fisch'),
-('https://test-www.erzbistum-muenchen.de/cms-media/media-11943820.pdf','1786'),
-('https://www.achensee.com/de/map-detail/jausenstation-erzherzog-johann-klause-122258381/','(?i)geschlo|Klause'),
-('https://www.tt.com/artikel/15704696/beliebtes-ausflugsgasthaus-in-brandenberg-bleibt-heuer-geschlossen','Pächter|2016'),
-('https://www.forsthausvalepp.de/','2024|eröffn|Öffnungs'),('https://forsthausvalepp.de/','2024|eröffn|Öffnungs'),
-('https://www.abendzeitung-muenchen.de/bayern/millionen-euro-fuer-die-sanierung-jetzt-faehrt-kein-bus-zu-manuel-neuers-wirtshaus-art-993210','August'),
-('https://www.schliersee.de/josefsthaler-wasserfaelle','(?i)wasserf'),
-('https://servus-schliersee.de/en/hiking/josefsthaler-waterfalls/','12 meter|45 min'),
-('https://www.alpenbahnen-spitzingsee.de/de/','Taubenstein'),
-('https://www.skiresort.info/ski-resort/spitzingsee-tegernsee/innovations','Taubenstein'),
-('https://www.walleralm.de/','Winter|Uhr|Zufahrt|Gehzeit'),('https://www.lukas-alm.de/','Enterrottach|Moni|Std|Stunde'),
-('https://www.milchhaeusl-schliersee.de/','Uhr|Kurweg'),
-('https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/ross-und-buchstein_bergwanderung','(?i)abgespeckt|speckig|glatt|II'),
-('https://www.thecrag.com/en/climbing/germany/area/667366416','Westpfeiler')]
+B='https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_'
+L=[(B+'182114.pdf','178[0-9]|Welden|geweiht'),(B+'187179.pdf','Rheinstein|Schloss Maxlrain'),
+('https://www.fischbachau.de/wallfahrtskapelle-birkenstein','1786|Weihe'),('https://www.fischbachau.de/birkenstein','1786|Weihe'),
+('https://www.wallfahrt-birkenstein.de/','1786|Weihe|Geschichte'),('https://www.wallfahrt-birkenstein.de/geschichte','1786'),
+('https://www.erzbistum-muenchen.de/cms-media/media-11943820.pdf','1786|404'),
+('https://de.wikipedia.org/wiki/Maxlrain_(Adelsgeschlecht)','1734|Rheinstein'),('https://de.wikipedia.org/wiki/Schloss_Maxlrain','1734|Rheinstein'),
+('https://www.hdbg.eu/burgen/detail/schloss-maxlrain/','1734|Rheinstein'),
+('https://services.alpenverein.de/chameleon/public/16666/brecherspitz-_berschreitung-23-2010_16666.pdf','Ostgrat|Grat'),
+('https://www.alpenverein-muenchen-oberland.de/alpinwelt/archiv/spitzing-reportage-alpinwelt-4-2022','Ostgrat'),
+('https://www.alpenverein-muenchen-oberland.de/uploads/images/ciG00F5aO3RT4lDLJhj4Rg/suedwestschmankerl_buchstein_bv.pdf','Buchsteinf|Kalk'),
+('https://www.brandenberg.tirol.gv.at/','Klause'),
+('https://www.schliersee.de/spitzingsee-parken','Kurvenlift'),('https://www.schliersee.de/parken','Kurvenlift')]
 for u,p in L:
-    c,t,z=g(u); print('LIVE ##',c,z[:115],len(t))
-    if c!=200: continue
-    for m in list(re.finditer(p,t))[:4]: print('LIVE   ',t[max(0,m.start()-110):m.end()+190])
+    c,t,z=g(u); print('LIVE ##',c,z[:120],len(t))
+    if c==200:
+        for m in list(re.finditer(p,t))[:4]: print('LIVE   ',t[max(0,m.start()-130):m.end()+200])
