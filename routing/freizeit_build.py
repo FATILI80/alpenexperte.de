@@ -29,7 +29,7 @@ GSOTT3 = ('museen-in-bayern.de – Museum im Gsotthaber Hof', 'https://museen-in
 GOLF1 = ('ADAC Maps – Tegernseer Golf-Club Bad Wiessee', 'https://maps.adac.de/poi/tegernseer-golf-club-bad-wiessee-bad-wiessee')
 GOLF2 = ('1golf.eu – Margarethenhof Golfclub am Tegernsee', 'https://www.1golf.eu/club/der-margarethenhof-golf-hotel-am-tegernsee')
 GOLF3 = ('Althoff Seehotel Überfahrt – Golfplätze am Tegernsee', 'https://www.althoffcollection.com/en/althoff-seehotel-ueberfahrt/the-hotel/golf-holidays-at-lake-tegernsee')
-JOS = ('tourentipp.com – Josefstaler Wasserfälle (PDF)', 'https://www.tourentipp.com/portal/touren/1830/pdf/get')
+JOS = ('servus-schliersee.de – Josefsthaler Wasserfälle', 'https://servus-schliersee.de/en/hiking/josefsthaler-waterfalls/')
 SOIN = ('Bayerische Schlösserverwaltung – Soinsee', 'https://schloesser.bayern.de/englisch/lakes/objects/soinsee.htm')
 ADAC_W = ('ADAC Südbayern – Winterliche Ausflugstipps', 'https://www.adac.de/der-adac/regionalclubs/suedbayern/news/ausflugstipps-weihnachtsferien-bayern-2025/')
 
@@ -79,8 +79,8 @@ b.append(KARTEN([
 b.append(H2('natur', '🌊 Wasserfälle &amp; Bergseen'))
 b.append(KARTEN([
     ('Josefsthaler Wasserfälle', 'sonne', 'Ende der Josefstaler Straße, Neuhaus',
-     'Kurze Runde, 3,5 km und rund 150 Hm, etwa 1:30 h – vorbei an Kaskaden und Gumpen, an heißen Tagen schattig und gut für Kinder, aber nicht für den Kinderwagen' + q(*JOS)
-     + '. Unterwegs keine Einkehr. An der Josefstaler Straße gibt es kaum legale Parkplätze; besser der Wanderparkplatz an der Abzweigung zum Spitzingsee oder mit der Bahn bis Fischhausen-Neuhaus' + q(*JOS) + '.'),
+     'Der höchste Fall misst 12 m, im Sommer kühlt man sich im flachen Wasser ab. Vom Parken an der Josefstaler Straße sind es 1 km und eine halbe Stunde, ab Bahnhof Fischhausen-Neuhaus 6 km und rund 1,5 Stunden' + q(*JOS)
+     + '. Unterwegs keine Einkehr. An der Josefstaler Straße nur vor dem Anwohnerbereich parken, sonst am Bahnhof Fischhausen-Neuhaus' + q(*JOS) + '.'),
     ('Soinsee', 'sonne', 'östlich der Rotwand, nur zu Fuß',
      'Kleiner Bergsee in einem vom Gletscher geformten Becken, rund 5 Hektar groß und etwa 12 m tief; er ist sechs bis acht Monate im Jahr zugefroren' + q(*SOIN)
      + '. Keine Straße, keine Bahn – Zustieg vom Spitzingsee oder von Bayrischzell' + q(*SOIN) + '. Touren zur Rotwand: <a href="/content/wandern/index.html">Wandern</a>.'),

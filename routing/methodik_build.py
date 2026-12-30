@@ -63,6 +63,7 @@ b.append(UL(['<b>Dafür spricht:</b> eine lange Reihe am selben Ort, und der Rü
 b.append(P('Alle langen Reihen mit Grafiken: <a href="/content/klima/index.html">Klima am Spitzing</a>.'))
 b.append(H2('fehler', '🔧 Fehlerbuch', 'Was falsch war oder übersehen und dann korrigiert wurde.'))
 b.append(TAB(['Datum', 'Was war falsch', 'Was geändert wurde'], [
+    ['30.12.2026', 'Quellen: 13 Seiten stützten sich noch auf Tourenportale. Zum Parken am Kurvenlift stand ein Preis aus einem Nutzerhinweis (6 €) da, und bei den Josefsthaler Wasserfällen fehlte der kurze Weg.', 'Quellen ersetzt oder gestrichen, Angaben zu Parken, Wasserfällen, Roß- und Buchstein und Leonhardstein danach angepasst. Auf fünf Seiten bleibt eine alte Quelle, weil es noch keine bessere gibt.'],
     ['29.12.2026', 'Schliersee: Die Telefonnummer der Schifffahrt war veraltet, und die Schliersbergbahn stand mit 2 Minuten Fahrzeit im Hüttenführer.', 'Richtig sind 08026 922786 und 4 bis 5 Minuten, jeweils laut Betreiber.'],
     ['29.12.2026', 'Schiff auf dem Schliersee: Auf drei Seiten klang es so, als fahre das Schiff zur Insel Wörth.', 'Es hält dort nur, wenn die Insel für Tagesgäste offen ist. Alle drei Seiten berichtigt.'],
     ['27.12.2026', 'Rechte an Daten: Lawinenstufen und Satellitenzahlen standen pauschal unter CC BY 4.0, obwohl ihre Quellen keine offene Lizenz nennen. Die Radiosondendaten der NOAA waren als „gemeinfrei“ bezeichnet.', 'Beide Dateien von der Lizenz ausgenommen und Bedingungen jeder Quelle auf einer eigenen Seite zusammengestellt.'],

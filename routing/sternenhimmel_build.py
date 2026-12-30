@@ -236,7 +236,7 @@ VSW = ('muenchen.de – Bayerische Volkssternwarte', 'https://www.muenchen.de/se
 VSW2 = ('muenchen.de – Himmelsbeobachtung in München', 'https://www.muenchen.de/freizeit/tipps-fuer-sternengucker-muenchen.html')
 
 M33 = ('ESO – Messier 33 in the northern constellation of Triangulum', 'https://eso.org/public/images/eso1424b')
-RODEL = ('bergtour-online.de – Obere Firstalm Rodeln: beleuchtet bis 22:30', 'https://www.bergtour-online.de/bergtouren/wintertouren/rodeltouren/obere-firstalm-rodeln/')
+RODEL = ('mondscheinrodeln.de – Seite der Oberen Firstalm: Rodelbahn bis 22:30 Uhr beleuchtet', 'https://www.mondscheinrodeln.de/')
 
 
 NASA_STS = ('NASA: Spot the Station – Sichtungen der ISS für deinen Ort', 'https://spotthestation.nasa.gov/')

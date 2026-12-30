@@ -37,7 +37,7 @@ b.append(H2('vergleich', '🌊 Drei Seen im Vergleich')
 b.append(H2('orte', '📍 Die Orte') + GRID([
  CARD('spitzingsee', 'Spitzingsee', 'Ortsteil von Schliersee · 1.084 m', 'Der Ort am See besteht im Wesentlichen aus der Kirche, den Hotels und Gaststätten; rund 200 Einwohner.' + q('Wikipedia – Spitzingsee (village)', 'https://en.wikipedia.org/wiki/Spitzingsee_(village)') + q(*WV_SP),
       [('See', '28 ha, max. 16,3 m tief, gespeist von Lochgraben und Firstgraben' + q(*WP_SP) + q(*WV_SP)),
-       ('Kirche', 'St. Bernhard, 1937/38 von Friedrich Ferdinand Haindl, Baudenkmal' + q('komoot/Denkmalliste – St. Bernhard (Spitzingsee)', 'https://www.komoot.com/highlight/3633424')),
+       ('Kirche', 'St. Bernhard, 1937/38 von Friedrich Ferdinand Haindl, Baudenkmal' + q('Landesamt für Denkmalpflege – Denkmalliste Schliersee (PDF)', 'https://geodaten.bayern.de/denkmal_static_data/externe_denkmalliste/pdf/denkmalliste_merge_182131.pdf')),
        ('Anfahrt', 'Spitzingstraße (St 2077) von Neuhaus über den Spitzingsattel' + q(*WV_SP)), ('Hütte', '<a href="/huetten.html#obere-firstalm">Obere Firstalm</a> · <a href="/content/wandern/index.html">Touren ab der Firstalm</a>')],
       img='spitzingsee-perfekt.jpg', alt='Spitzingsee im Sommer'),
  CARD('schliersee', 'Schliersee', 'Markt · See auf 777 m', 'Der Ort geht auf ein Kloster auf dem Kirchbichl zurück, das am 21. Januar 779 als „Zelle am Slyrse“ erstmals urkundlich erwähnt wird.' + q(*HDBG) + ' Rundweg, Schliersbergalm, Schiff und Bus: <a href="/content/schliersee/index.html">Ein Tag am Schliersee</a>.',

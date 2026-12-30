@@ -208,7 +208,7 @@ seite("vertikale-architektur", 5, "Felsästhetik: Warum der Kalk hier so kletter
  ("Rotwand (Bayern) – Gestein", "https://de.wikipedia.org/wiki/Rotwand_(Bayern)"),
  ("Spektrum Lexikon der Geowissenschaften – Karren", "https://www.spektrum.de/lexikon/geowissenschaften/karren/8093"),
  ("via-ferrata.de – Blankenstein Normalweg (abgespeckt)", "https://www.via-ferrata.de/gipfeldatenbank/bergtour/blankenstein?tab=reviews"),
- ("tourentipp.com – Ross- und Buchstein (abgespeckte Rinne, PDF)", "https://tourentipp.com/portal/touren/32/pdf/get"),
+ ("DAV München & Oberland – Buchstein, Südwandschmankerl: abgespeckter Normalweg (PDF)", "https://www.alpenverein-muenchen-oberland.de/uploads/images/ciG00F5aO3RT4lDLJhj4Rg/suedwestschmankerl_buchstein_bv.pdf"),
  ("via-ferrata.de – Taubenstein Südgrat (kompakter Fels)", "https://www.via-ferrata.de/touren/gps/taubenstein-suedgrat?tab=reviews"),
  ("theCrag – Löchelwand (loser Fels)", "https://www.thecrag.com/de/klettern/germany/area/6731659860"),
  ("bergsteigen.com – Hey Leoni, Leonhardstein (Nässe)", "https://www.bergsteigen.com/touren/klettern/hey-leoni-leonhardstein/")],

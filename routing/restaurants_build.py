@@ -42,7 +42,7 @@ SCHLIERSEE = [
       q=[('Terofal Schliersee', 'https://www.terofal-schliersee.de/restaurant'), ('ADAC – Bauerntheater', 'https://maps.adac.de/poi/schlierseer-bauerntheater-gemeinde-schliersee')]),
  dict(id='cafe-milchhaeusl', name='Café Milchhäusl am See', kopf='Café · Seeufer', bild='Schliersee.jpg', bildalt='Schliersee (Symbolbild)', text='Direkt am Ufer, aus einer Hütte von 1923 entstanden, Café seit 1937. Kuchen, Brotzeiten, mittags Kasspatz’n und Bauerngröstl – klassische Einkehr bei der Seerunde.',
       f=[('Adresse', 'Kurweg 4, 83727 Schliersee'), ('Geöffnet', 'Frühstück bis 11:30 Uhr, warme Küche 11:30–13:30 Uhr; Öffnungstage vorher beim Café prüfen'), ('Kontakt', tel('+4980264676', '08026 4676') + ' · milchhaeusl-schliersee.de')],
-      q=[('komoot', 'https://www.komoot.com/highlight/6055453'), ('Café Milchhäusl', 'https://www.milchhaeusl-schliersee.de/')]),
+      q=[('Café Milchhäusl', 'https://www.milchhaeusl-schliersee.de/')]),
  dict(id='cafe-mesner', name='Café Mesner', kopf='Café · Ortsmitte', text='Traditionscafé mit Kaffee, Kuchen und Gebäck.',
       f=[('Adresse', 'Lautererstraße 2, 83727 Schliersee'), ('Geöffnet', 'laut Telefonbuch Di–Fr 9–18 Uhr'), ('Kontakt', tel('+4980266436', '08026 6436'))],
       q=[('Das Telefonbuch', 'https://adresse.dastelefonbuch.de/Schliersee/1-Cafe-Mesner-Schliersee-Lautererstr.html')]),
