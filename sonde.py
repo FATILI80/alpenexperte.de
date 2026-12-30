@@ -1,20 +1,5 @@
-src=open(__file__.replace('q3.py','q3.py')).read()
-import requests,re,html,io
-from pypdf import PdfReader
-H={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}
-def g(u):
-    try:
-        r=requests.get(u,headers=H,timeout=60)
-        if r.content[:4]==b'%PDF': t=' '.join((p.extract_text() or '') for p in PdfReader(io.BytesIO(r.content)).pages)
-        else: t=html.unescape(re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',r.text)))
-        return r.status_code,re.sub(r'\s+',' ',t),r.url
-    except Exception as e: return 0,repr(e)[:100],u
-D='https://www.alpenverein-muenchen-oberland.de/mitgliederservice/alpine-beratung-dav/tourentipps/bayerische-voralpen-mitte/'
-L=[(D+'leonhardstein_bergwanderung','Ausgangspunkt|Schwierigkeit|Einkehr|I\\)'),(D.rstrip('/'),'Leonhard|Brecherspitz'),
-('https://www.mondscheinrodeln.de/','Dezember|März|beleuchtet'),
-(D+'ross-und-buchstein_bergwanderung','Schwierigkeit|Drahtseil|Nordseite|Altweiber'),
-('https://www.tegernseer-huette.de/anreise','Bayerwald|Steig')]
-for u,p in L:
-    c,t,z=g(u); print('LIVE ##',c,z[:120],len(t))
-    if c==200:
-        for m in list(re.finditer(p,t))[:4]: print('LIVE   ',t[max(0,m.start()-130):m.end()+200])
+import requests,time
+B='https://alpenexperte.de/'
+L=[('anreise.html','im Winter kostet er 10 €'),('content/freizeit/index.html','Der höchste Fall misst 12 m'),('content/gravel/touren/f22.html','mindestens zehn Minuten'),('content/gravel/touren/gg-at-01.html','seit 2016 keinen'),('gravel.html','seit 2016 keinen'),('content/klettern/index.html','Sonnenplatten'),('content/klettern/vertikale-architektur.html','abgespeckter Normalweg'),('content/kultur_geschichte/index.html','wiki/Schloss_Maxlrain'),('content/kultur_geschichte/spitzing-chronik.html','innovations'),('content/regional/index.html','denkmalliste_merge_182131'),('content/sternenhimmel/index.html','mondscheinrodeln.de'),('huetten.html','Abendzeitung'),('restaurants.html','milchhaeusl'),('content/obere-firstalm/index.html','mit QR-Code nur mit Karte'),('content/obere-firstalm/index.html','50 Minuten bis eine Stunde'),('content/methodik/index.html','30.12.2026')]
+for p,k in L:
+    r=requests.get(B+p+'?x=%d'%time.time(),timeout=40); print('LIVE',r.status_code,k in r.content.decode('utf8'),p)
