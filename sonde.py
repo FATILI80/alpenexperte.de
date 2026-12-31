@@ -1,14 +1,17 @@
-import urllib.request,zipfile,io,json,os,datetime as D
+import urllib.request,zipfile,io,collections,os,json
 B='https://opendata.dwd.de/climate_environment/CDC/observations_germany/climate/'
 def z(p):
-    f=zipfile.ZipFile(io.BytesIO(urllib.request.urlopen(urllib.request.Request(B+p,headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=90).read())); n=[x for x in f.namelist() if x.startswith('produkt')][0]; return [[c.strip() for c in l.split(';')] for l in f.read(n).decode('latin1').strip().split('\n')[1:]]
-T={c[1]:float(c[4]) for c in z('10_minutes/precipitation/recent/10minutenwerte_nieder_04617_akt.zip') if c[1]>='202610150000'}
-H={c[1]:float(c[3]) for c in z('hourly/precipitation/recent/stundenwerte_RR_04617_akt.zip') if c[1]>='2026101600'}
-for name,R in (('0..-50',range(0,60,10)),('-10..-60',range(10,70,10)),('+0..+50',range(-50,10,10))):
-    n=ok=0
-    for k,v in H.items():
-        t=D.datetime.strptime(k,'%Y%m%d%H'); w=[T.get((t-D.timedelta(minutes=m)).strftime('%Y%m%d%H%M')) for m in R]
-        if v<=0 or None in w or min(w)<0: continue
-        n+=1; ok+=abs(sum(w)-v)<=0.06
-    print('LIVE',name,'nasse Stunden',n,'gleich',ok)
-os.makedirs('daten',exist_ok=True); json.dump({k:v for k,v in H.items() if k>='2026121900'},open('daten/std.json','w')); print('LIVE fehlend std',sorted(k for k,v in H.items() if v<0 and k>='2026122000')[:3],sum(v<0 for k,v in H.items() if k>='2026122000'))
+    r=urllib.request.urlopen(urllib.request.Request(B+p,headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=90).read(); f=zipfile.ZipFile(io.BytesIO(r)); n=[x for x in f.namelist() if x.startswith('produkt')][0]; return f.read(n).decode('latin1').strip().split('\n')
+os.makedirs('daten',exist_ok=True); out={}
+for p in ('10_minutes/precipitation/recent/10minutenwerte_nieder_04617_akt.zip','10_minutes/precipitation/now/10minutenwerte_nieder_04617_now.zip'):
+    try:
+        L=z(p); print('LIVE',p,L[0].strip(),L[-1].strip())
+        for l in L[1:]:
+            c=[x.strip() for x in l.split(';')]
+            if c[1]>='202612190000': out[c[1]]=float(c[4])
+    except Exception as e: print('LIVE X',p,e)
+json.dump(out,open('daten/zehn.json','w'))
+print('LIVE',len(out),min(out),max(out),collections.Counter(k[:8] for k in out),'fehlend -999:',collections.Counter(k[:8] for k,v in out.items() if v<0))
+try:
+    L=z('hourly/precipitation/recent/stundenwerte_RR_04617_akt.zip'); print('LIVE h',L[0].strip()); [print('LIVE h',x.strip()) for x in L[-3:]]; print('LIVE h20',[x for x in L if ';2026122010' in x or ';2026122011' in x or ';2026122012' in x])
+except Exception as e: print('LIVE X h',e)
