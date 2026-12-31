@@ -1,0 +1,7 @@
+{
+  "name": "alpenexperte-sprachen",
+  "private": true,
+  "description": "Baut die türkischen und englischen Seiten aus Markdown (Eleventy).",
+  "scripts": { "build": "eleventy" },
+  "devDependencies": { "@11ty/eleventy": "3.1.2" }
+}
