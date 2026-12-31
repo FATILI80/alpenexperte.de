@@ -1,3 +1,1 @@
-eccodes
-numpy
-scipy
+requests
