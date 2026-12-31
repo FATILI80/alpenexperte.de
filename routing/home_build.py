@@ -122,7 +122,9 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('31.12.2026', '/content/sternenhimmel/index.html#himmel-heute', 'Sterne heute Nacht: wann Mond, Planeten und helle Sterne wirklich über den Berg kommen, berechnet mit der Bergkante der Oberen Firstalm'),
+NEU = [('31.12.2026', '/content/tr/index.html', 'Türkisch und Englisch: Anreise, Rodelbahn, Sterne und Sicherheit als eigene Seiten'),
+       ('31.12.2026', '/content/wandern/index.html', 'Tourenseiten lassen sich mit einem Tipp offline speichern'),
+       ('31.12.2026', '/content/sternenhimmel/index.html#himmel-heute', 'Sterne heute Nacht: wann Mond, Planeten und helle Sterne wirklich über den Berg kommen, berechnet mit der Bergkante der Oberen Firstalm'),
        ('31.12.2026', '/wetter-webcams.html#niederschlag', 'Regenradar und Schneekarte: gemessener Regen der letzten 2 Stunden und Vorhersage für 48 Stunden zum Abspielen, ganz oben auf der Wetterseite'),
        ('29.12.2026', '/content/schliersee/index.html', 'Ein Tag am Schliersee: Wetter, Wasser und Sonne am Ufer, Karte mit Toiletten und Parkplätzen, Parkpreise, Rundweg, Hütten, Schiff, Bahn und Bus'),
        ('29.12.2026', '/content/tegernsee/index.html', 'Ein Tag am Tegernsee: Wetter, Wasser und Sonne am Ufer, Karte mit Toiletten und Parkplätzen, Parkpreise, Schiff, Wallbergbahn, Hütten, Bus und Bahn'),
@@ -193,7 +195,7 @@ NEU = [('31.12.2026', '/content/sternenhimmel/index.html#himmel-heute', 'Sterne 
 # Mini-Bilder für „Neu auf der Seite“ (23.12.2026, Fatihs Wunsch); ohne eigenes Bild ein Symbol
 NEU_BILD = {'/content/schliersee/index.html': 'Schliersbergalmausblickschliersee-400.webp', '/content/tegernsee/index.html': 'tegernsee-see-400.webp', '/#highlights': 'sonnwendjoch-firstalm-2026-12-900.webp', '/content/gravel/touren/f09.html#flug3d': 'neu-3d-flug-f09.webp',
             '/content/winter/index.html#alm-notiz': 'alm-notiz-2026-12-22-sterne-400.webp', '/content/sternenhimmel/index.html': 'sternennacht-firstalm-2026-12-22-900.webp'}
-NEU_SYM = [('farbe', '🎨'), ('lawin', '⚠️'), ('notfall', '🆘'), ('satellit', '🛰️'), ('iss', '🛰️'), ('stern', '🌌'), ('nacht', '🌙'), ('mond', '🌙'),
+NEU_SYM = [('türkisch', '🌍'), ('offline', '📥'), ('farbe', '🎨'), ('lawin', '⚠️'), ('notfall', '🆘'), ('satellit', '🛰️'), ('iss', '🛰️'), ('stern', '🌌'), ('nacht', '🌙'), ('mond', '🌙'),
            ('rodel', '🛷'), ('schnee', '❄️'), ('winter', '❄️'), ('eis', '🧊'), ('wetter', '⛅'), ('gewitter', '⛈️'), ('gravel', '🚴'), ('mtb', '🚵'),
            ('wander', '🥾'), ('tour', '🥾'), ('hütte', '🏠'), ('kind', '🧒'), ('familie', '🧒'), ('wald', '🌲'), ('see', '🌊'), ('natur', '🌿'),
            ('foto', '📸'), ('bild', '📸'), ('karte', '🗺️'), ('geschichte', '📜'), ('licht', '💡'), ('suche', '🔎'), ('kompass', '🧭')]

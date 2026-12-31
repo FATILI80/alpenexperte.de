@@ -11,10 +11,10 @@
   D.body.appendChild(m);
   // Sprachen: sichtbare Zeile unter dem Kopf
   var sz = D.createElement('nav'); sz.className = 'sprachzeile notranslate'; sz.setAttribute('translate', 'no'); sz.setAttribute('aria-label', 'Sprache wählen, Choose language'); sz.innerHTML = '<div>__GLOBUS__</div>';
-  function sprache(u, l, n) { var a = D.createElement('a'); a.href = u; a.rel = 'nofollow noopener'; a.lang = l; a.textContent = n; sz.firstChild.appendChild(a); }
+  function sprache(u, l, n) { var a = D.createElement('a'); a.href = u; if (/translate\.goog/.test(u)) a.rel = 'nofollow noopener'; else a.hreflang = l; a.lang = l; a.textContent = n; sz.firstChild.appendChild(a); }
   if (/translate\.goog$/.test(location.hostname)) sprache('https://alpenexperte.de' + location.pathname, 'de', 'Deutsch (Original)');
-  else { var LP = {}; D.querySelectorAll('#langPick [role=menu] a').forEach(function (a) { LP[a.lang] = a; }); ['en', 'tr', 'it', 'fr', 'ru', 'zh-CN', 'ja'].forEach(function (l) { if (LP[l]) sprache(LP[l].href, l, LP[l].textContent.replace(/^\S+\s/, '')); }); }
-  if (sz.querySelector('a')) sz.firstChild.insertAdjacentHTML('beforeend', '<small>Übersetzung: Google</small>');
+  else { var LP = {}; D.querySelectorAll('#langPick [role=menu] a').forEach(function (a) { LP[a.lang] = a; }); ['de', 'en', 'tr', 'it', 'fr', 'ru', 'zh-CN', 'ja'].forEach(function (l) { if (LP[l]) sprache(LP[l].href, l, LP[l].textContent.replace(/^\S+\s/, '')); }); }
+  if (sz.querySelector('a[href*="translate.goog"]')) sz.firstChild.insertAdjacentHTML('beforeend', sz.querySelector('a[hreflang]') ? '<small>ab Italiano: Google</small>' : '<small>Übersetzung: Google</small>');
   if (sz.querySelector('a')) k.parentNode.insertBefore(sz, k.nextSibling);
   k.querySelector('button').addEventListener('click', function () { m.showModal(); });
   m.addEventListener('click', function (e) { if (e.target === m || e.target.closest('.zu')) m.close(); if (e.target.closest('.suche')) { m.close(); var w = D.getElementById('navi-knopf'); if (w) w.click(); else location.href = '/suche.html'; } });

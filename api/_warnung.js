@@ -190,6 +190,8 @@ async function handler(req, res) {
     if (was === 'wache') { // unabhängig vom 5-Minuten-Takt: stündlich aus messlog.yml und täglich über Vercel Cron
       const roh = await redis('GET', 'warn:stand'), aus = await redis('GET', 'warn:stoerung'), m = wache(Date.now(), roh ? JSON.parse(roh) : null, aus);
       if (!m) return res.status(200).json({ ok: true, stoerung: aus || null });
+      const std = +new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', hourCycle: 'h23' }).format(new Date());
+      if (std < 6 || std >= 23) return res.status(200).json({ ok: true, nachts: m.titel }); // nachts niemanden wegen Technik wecken, der erste Aufruf ab 6 Uhr meldet es
       if (!(await redis('SET', 'warn:wache', '1', 'NX', 'EX', 60))) return res.status(200).json({ ok: true, uebersprungen: true }); // zwei gleichzeitige Aufrufe melden nur einmal
       const L = await abos(), jwk = L.length ? await schluessel() : null, st = await Promise.all(L.map(([, a]) => sende(jwk, a, m).catch(() => 0))), an = st.filter((x) => x >= 200 && x < 300).length;
       if (L.length && !an) return res.status(502).json({ fehler: 'Meldung nicht zugestellt' }); // Zustand bleibt, nächster Aufruf versucht es erneut
