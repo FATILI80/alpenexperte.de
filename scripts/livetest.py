@@ -27,13 +27,13 @@ def menue(pg):
     pg.locator('button[aria-haspopup=dialog]').first.click(timeout=8000)
     n = pg.evaluate("[document.querySelectorAll('#menue details').length,document.querySelectorAll('#menue details a').length]")
     return None if n[0] >= 5 and n[1] >= 40 else f'Menü hat nur {n[0]} Gruppen und {n[1]} Links'
-def start(pg): return [text(pg, w) for w in ('#l-wetter', '#l-lawine', '#l-rodeln')] + [menue(pg)]
+def start(pg): return [text(pg, w) for w in ['#l-wetter', '#l-lawine'] + ([] if pg.evaluate("document.querySelector('#l-rodeln')?.hidden") else ['#l-rodeln'])] + [menue(pg)]
 def ampel(pg): auf(pg, '#wh-ampel'); return [text(pg, '#wh-ampel', mind=20)]
 def wetter(pg): auf(pg, '#nk-box'); a = [text(pg, '#ms-out', r'\d.*°'), gemalt(pg, '#nk-box canvas') if pg.evaluate("!!document.querySelector('#nk-box canvas')") else text(pg, '#nk-box')]; return a
 def sterne(pg):
     auf(pg, '#himmel-heute'); auf(pg, '#lern-karte'); pg.wait_for_timeout(1500)
     return [text(pg, '#himmel-heute', r'über den Berg|Bergkante'), gemalt(pg, '#lern-karte')]
-def berg(pg): n = pg.evaluate("document.querySelectorAll('#pa-c svg path, #pa-c svg text').length"); return [None if n > 10 else f'Rundumblick zeichnet nur {n} Teile']
+def berg(pg): n = pg.evaluate("document.querySelectorAll('#pa-s *').length"); return [None if n > 100 else f'Rundumblick zeichnet nur {n} Teile']
 def tuerkisch(pg): return [text(pg, 'main', '112'), None if pg.evaluate("document.querySelectorAll('.sprachzeile a').length") >= 3 else 'Sprachzeile fehlt']
 TESTS = [('Startseite und Menü', '/', start), ('Rodel-Ampel', '/content/winter/index.html', ampel), ('Wetter und Radar', '/wetter-webcams.html', wetter), ('Sternkarte und Heute Nacht', '/content/sternenhimmel/index.html', sterne),
          ('Welcher Berg ist das', '/content/panorama/index.html', berg), ('Türkische Seite', '/content/tr/guvenlik.html', tuerkisch)]

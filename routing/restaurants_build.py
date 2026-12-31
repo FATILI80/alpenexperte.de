@@ -103,7 +103,7 @@ HAUSHAM = [
 LEITZACH = [
  dict(id='klosterstueberl-fischbachau', name='Klosterstüberl Fischbachau', kopf='Bayerisches Wirtshaus · Augustiner · Fischbachau', text='Augustiner-Wirtshaus unterm Breitenstein: drinnen sitzt man unter alten Gewölbedecken, draußen im Schatten der Bäume mit Blick auf die Berge.', tipp='Ein Lieblingsladen – hier kann man richtig toll essen.',
       f=[('Adresse', 'Kirchplatz 9, 83730 Fischbachau'), ('Geöffnet', 'Do–Mo 10–22 Uhr, warme Küche 11:30–20:30 Uhr, Di/Mi Ruhetag; vom 25.12.2026 bis 10.01.2027 täglich'), ('Kontakt', tel('+498028909411', '08028 909411') + ' · klosterstueberl.com')],
-      q=[FA, ('Klosterstüberl Fischbachau', 'https://klosterstueberl.com/'), ('bavaria.travel', 'https://bavaria.travel/accessible-holidays/klosterstueberl-fischbachau')]),
+      q=[FA, ('Klosterstüberl Fischbachau', 'https://klosterstueberl.com/')]),
  dict(id='cafe-winklstueberl', name='Café Winklstüberl', kopf='Ausflugscafé · Fischbachau', text='Familiengeführt seit 1950 am Fuß des Breitensteins, deutschlandweit bekannt für seine Torten – allen voran die Bayerische Vanillecremetorte. Dazu eine Sammlung von über 900 Kaffeemühlen, Terrasse und Kinderspielplatz.',
       f=[('Adresse', 'Leitzachtalstraße 68, 83730 Fischbachau')],
       q=[('Café Winklstüberl', 'https://www.winklstueberl.de/')]),
