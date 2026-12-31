@@ -15,6 +15,9 @@
 - **Beobachtung 17:45 Uhr:** der Sturm ist vorbei. Foto der zweiten Messfläche: geschlossene Schneedecke, zu dunkel zum Schätzen, keine Höhe gemessen.
 - **Vorhersage für den Wind (ICON-D2, Lauf 12 UTC):** Böen um 18 Uhr noch knapp 60 km/h, erst ab 21 Uhr unter 30.
 - **Schätzung des Beobachters 17:50 Uhr:** 7 bis 8 cm Schnee an der zweiten Messfläche (Augenmaß, nicht mit dem Maßstab gemessen).
-- **Stand:** 17:50 Uhr.
+- **Abend-Satz der Stundenvorhersage:** vollständig (96 Zeilen, Lauf 15 UTC).
+- **Ergebnis:** Der Schnee kam von 12:14 bis etwa 15 Uhr, nicht ab 7 Uhr. Niederschlag gemessen 6,0 mm, vorhergesagt am Vormittag rund 8 mm (Lauf 06 UTC). Den Beginn traf der Lauf vom Vormittag, der Lauf vom Vortag lag um Stunden zu früh. Der Schneefall endete früher als der vorhergesagte Hauptteil (13 bis 16 Uhr).
+- **Berichtigung:** Der Auszug aus dwdlog in diesem Ordner enthält als mess_firstalm_nied_1h noch Vorhersagewerte (MOSMIX), keine Messung. Gültig sind die 10-Minuten-Werte der Station und die am 31.12. berichtigte Reihe im Branch messlog.
+- **Stand:** 19 Uhr, abgeschlossen.
 
 Dateien: Auszüge aus messlog, dwdlog, modelllog und spanne; vollständige Stundenvorhersage; Niederschlag von fünf Modellen (Open-Meteo, abgerufen gegen 11:20 Uhr).
