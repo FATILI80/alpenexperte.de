@@ -1,2 +1,4 @@
-requests
+eccodes
 numpy
+scipy
+pillow
