@@ -14,6 +14,7 @@
 - **Messung Brecherspitz und Spitzingsee (LfU, ungeprüft):** stärkster Wind um 15 Uhr; Schneehöhe Spitzingsee 26 cm um 13 Uhr, 29 cm um 15 und 16 Uhr.
 - **Beobachtung 17:45 Uhr:** der Sturm ist vorbei. Foto der zweiten Messfläche: geschlossene Schneedecke, zu dunkel zum Schätzen, keine Höhe gemessen.
 - **Vorhersage für den Wind (ICON-D2, Lauf 12 UTC):** Böen um 18 Uhr noch knapp 60 km/h, erst ab 21 Uhr unter 30.
-- **Stand:** 17:45 Uhr. Die Schneehöhe an der Messfläche fehlt noch.
+- **Schätzung des Beobachters 17:50 Uhr:** 7 bis 8 cm Schnee an der zweiten Messfläche (Augenmaß, nicht mit dem Maßstab gemessen).
+- **Stand:** 17:50 Uhr.
 
 Dateien: Auszüge aus messlog, dwdlog, modelllog und spanne; vollständige Stundenvorhersage; Niederschlag von fünf Modellen (Open-Meteo, abgerufen gegen 11:20 Uhr).
