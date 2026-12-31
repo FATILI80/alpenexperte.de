@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+type: dataset
+title: "Messreihen und Auswertungen für die Region Spitzingsee, Schliersee und Tegernsee"
+message: "Bitte so zitieren und zusätzlich die ursprüngliche Datenquelle nennen. Bedingungen je Datei: https://alpenexperte.de/rechtliches/datennutzung.html"
+authors:
+  - name: "alpenexperte.de"
+    website: "https://alpenexperte.de/"
+license: CC-BY-4.0
+url: "https://alpenexperte.de/content/daten/index.html"
+repository-code: "https://github.com/FATILI80/alpenexperte.de"
+abstract: "Aufbereitete Reihen zu Schnee, Niederschlag, Temperatur und weiteren Größen. Die Lizenz gilt für data/reihen und data/schule, nicht für lawinenstufen-monate.csv, satelliten-nacht.csv, Texte und Fotos."
+date-released: 2026-12-31
+keywords: [Spitzingsee, Schliersee, Tegernsee, Schneehöhe, Bayerische Alpen]
