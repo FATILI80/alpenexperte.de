@@ -1,9 +1,14 @@
 // Regenradar für die Obere Firstalm (letzte Stunde und 2 Stunden Vorhersage, 5-Minuten-Schritte, 1 km²) und amtliche Warnungen des Deutschen Wetterdienstes,
 // beides über Bright Sky (brightsky.dev, frei nutzbar). Dazu Saharastaub aus unserer DWD-Auswertung (Branch "vorhersage"). 5 Minuten Cache.
-const wetter = require('./wetter.js'), alm = require('./firstalm.js');
+const wetter = require('./wetter.js'), alm = require('./firstalm.js'), { radarbilder } = require('./_radarbild.js');
 const LAT = 47.6701, LON = 11.854, UA = { headers: { 'User-Agent': 'alpenexperte.de (Kontakt: siehe Impressum)' } };
 const hole = async (p) => { const r = await fetch('https://api.brightsky.dev/' + p, UA); if (!r.ok) throw new Error(r.status); return r.json(); };
 module.exports = async (req, res) => {
+  const q = req.query || Object.fromEntries(new URL(req.url, 'http://x').searchParams);
+  if (q.karte) { // Radarbilder für die Regen- und Schneekarte
+    try { const k = await radarbilder(); res.setHeader('Cache-Control', 'public, s-maxage=240, stale-while-revalidate=300'); return res.status(200).json(k); }
+    catch (e) { res.setHeader('Cache-Control', 'no-store'); return res.status(503).json({ fehler: 'Radar gerade nicht verfügbar' }); }
+  }
   const o = { quelle: 'Deutscher Wetterdienst (Radarkomposit RV, Warnungen, ICON-ART), CC BY 4.0; Radar und Warnungen über brightsky.dev' };
   const von = new Date(Math.floor(Date.now() / 3e5) * 3e5 - 3600e3).toISOString();
   const bis = new Date(Date.now() + 2 * 3600e3).toISOString();

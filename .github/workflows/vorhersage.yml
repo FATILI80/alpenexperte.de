@@ -21,7 +21,7 @@ jobs:
         with:
           path: main
           sparse-checkout: scripts
-      - run: pip install --quiet eccodes numpy
+      - run: pip install --quiet eccodes numpy scipy pillow
       - name: Branch vorhersage holen oder anlegen
         run: |
           URL="https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
@@ -34,6 +34,7 @@ jobs:
           ENDE=$((SECONDS + 20000))
           while true; do
             python3 -u main/scripts/vorhersage.py daten || echo "Fehlgeschlagen, nächster Versuch später"
+            timeout 900 python3 -u main/scripts/karte.py daten || echo "Karte fehlgeschlagen, nächster Versuch später"
             (cd daten && git checkout -q --orphan neu && git add -A && git commit -q -m "Vorhersage $(date -u +%FT%H:%M)" && git branch -M neu vorhersage && git push -q -f origin vorhersage) || echo "Speichern fehlgeschlagen"
             [ $((SECONDS + 2400)) -gt $ENDE ] && break
             sleep 2400
