@@ -1,4 +1,2 @@
-eccodes
-numpy
-scipy
-pillow
+requests
+playwright
