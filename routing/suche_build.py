@@ -15,7 +15,7 @@ for f in sorted(files):
                 'd': html.unescape(d.group(1)) if d else '', 'h': html.unescape(' · '.join(x for x in h if x))[:600]})
 json.dump(idx, open('js/suche-index.json', 'w', encoding='utf-8'), ensure_ascii=False, separators=(',', ':'))
 body = ('<div style="background:#f1f5f9;border:1px solid #cbd5e1;border-radius:12px;padding:12px;">'
-        '<input id="q" type="search" placeholder="z. B. Rodeln, Brecherspitz, Gravel Tirol, Gams …" autofocus style="width:100%;padding:11px;border-radius:8px;border:1px solid #94a3b8;font-size:1.05rem;">'
+        '<input id="q" type="search" aria-label="Suche auf alpenexperte.de" placeholder="z. B. Rodeln, Brecherspitz, Gravel Tirol, Gams …" autofocus style="width:100%;padding:11px;border-radius:8px;border:1px solid #94a3b8;font-size:1.05rem;">'
         '<p id="anz" style="font-size:.88rem;color:#334155;margin:8px 0 0;"></p></div><div id="treffer" style="margin-top:12px;"></div>'
         '<p style="font-size:.8rem;color:#4b5563;">Die Suche läuft komplett in deinem Browser; deine Eingabe wird nicht verschickt.</p>'
         '<script>(function(){var I=[],q=document.getElementById("q"),out=document.getElementById("treffer"),anz=document.getElementById("anz");'
