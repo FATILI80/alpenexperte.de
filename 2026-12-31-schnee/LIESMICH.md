@@ -8,6 +8,12 @@
 - **Beobachtung 12:38 Uhr:** der Schneefall wird deutlich stärker.
 - **Fotos von der obersten Tischplatte auf der Terrasse** (Schätzung nach Augenmaß, nicht gemessen): 12:40 Uhr fast schneefrei, 12:55 Uhr dünn weiß, 13:23 Uhr etwa 2 cm.
 - **Beobachtung 14:03 Uhr:** kräftige Böen, Schneetreiben, schlechte Sicht. Erste Messfläche gestört, seitdem zweite Messfläche. Dort nach Augenmaß etwa 4 bis 5 cm (nicht gemessen).
-- **Stand:** 14:05 Uhr. Wie es ausging, steht noch nicht fest.
+- **Zweite Messfläche:** lag um 12:40 Uhr schneefrei da (Angabe des Beobachters).
+- **Beobachtung 14:23 Uhr:** dichtes Schneetreiben.
+- **Messung DWD-Station Obere Firstalm:** Niederschlag von 12:50 bis 15:00 Uhr, zusammen 6,0 mm, danach bis 17:20 Uhr trocken.
+- **Messung Brecherspitz und Spitzingsee (LfU, ungeprüft):** stärkster Wind um 15 Uhr; Schneehöhe Spitzingsee 26 cm um 13 Uhr, 29 cm um 15 und 16 Uhr.
+- **Beobachtung 17:45 Uhr:** der Sturm ist vorbei. Foto der zweiten Messfläche: geschlossene Schneedecke, zu dunkel zum Schätzen, keine Höhe gemessen.
+- **Vorhersage für den Wind (ICON-D2, Lauf 12 UTC):** Böen um 18 Uhr noch knapp 60 km/h, erst ab 21 Uhr unter 30.
+- **Stand:** 17:45 Uhr. Die Schneehöhe an der Messfläche fehlt noch.
 
 Dateien: Auszüge aus messlog, dwdlog, modelllog und spanne; vollständige Stundenvorhersage; Niederschlag von fünf Modellen (Open-Meteo, abgerufen gegen 11:20 Uhr).
