@@ -39,4 +39,14 @@ assert.equal(W.regen(T, [], R(3, 5)), null);
 assert.equal(W.regen(T, reg(() => ({ mm: 0.5, umkreis: 0.5 })), R(1, 2)).id, 'regen'); // Radar geht vor
 assert.equal(W.bisAbend(Date.parse('2027-07-10T08:00:00Z')), 12 * 3600); // 10 Uhr Sommerzeit bis 22 Uhr
 assert.equal(W.bisAbend(Date.parse('2027-01-10T08:00:00Z')), 13 * 3600); // 9 Uhr Winterzeit
+// Wächter
+const st = (min, fehler = {}) => ({ zeit: new Date(T - min * 6e4).toISOString(), fehler });
+assert.equal(W.wache(T, st(5), null), null);
+assert.equal(W.wache(T, st(40), null), null); // kurze Lücke beim Neustart des Ablaufs ist normal
+assert.equal(W.wache(T, st(50), null).art, 'aus');
+assert.equal(W.wache(T, null, null).art, 'aus');
+assert.equal(W.wache(T, st(50), iso(-10)), null); // nur einmal melden
+assert.equal(W.wache(T, st(5), iso(-60)).art, 'wieder');
+assert.equal(W.wache(T, st(5, { zellen: 'x' }), null), null); // eine Quelle reicht noch
+assert.match(W.wache(T, st(5, { zellen: 'x', alarme: 'x' }), null).text, /nicht erreichbar/);
 console.log('Auswertung in Ordnung');

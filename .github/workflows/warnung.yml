@@ -18,11 +18,16 @@ jobs:
     steps:
       - name: Alle 5 Minuten prüfen
         run: |
-          ENDE=$((SECONDS + 20700))
+          ENDE=$((SECONDS + 20700)); AUS=0; STOERUNG=0
           while [ $SECONDS -lt $ENDE ]; do
-            echo "$(date -u +%H:%M) $(curl -s -m 40 --retry 2 'https://alpenexperte.de/api/warnung?aktion=pruefen' | head -c 400)"
+            A=$(curl -s -m 40 --retry 2 'https://alpenexperte.de/api/warnung?aktion=pruefen' | head -c 400)
+            echo "$(date -u +%H:%M) $A"
+            case "$A" in *'"ok":true'*) AUS=0 ;; *) AUS=$((AUS + 1)) ;; esac
+            [ $AUS -ge 6 ] && STOERUNG=1
             sleep $((300 - $(date +%s) % 300 + 20))
           done
+          # Eine halbe Stunde am Stück ohne Antwort: Lauf als fehlgeschlagen markieren, dann schickt GitHub eine E-Mail
+          if [ $STOERUNG = 1 ]; then echo "::error::Alm-Warnung war mindestens 30 Minuten nicht erreichbar"; exit 1; fi
       - name: Nächsten Lauf starten
         if: always()
         env:
