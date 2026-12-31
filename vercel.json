@@ -2,6 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "cleanUrls": false,
   "trailingSlash": false,
+  "crons": [
+    {
+      "path": "/api/beobachtung?modul=warnung&aktion=wache",
+      "schedule": "0 6 * * *"
+    }
+  ],
   "headers": [
     {
       "source": "/content/(gravel|wandern|winter)/gpx/(.*)",

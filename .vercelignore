@@ -85,6 +85,7 @@ scripts/
 /config/
 /docs/
 /templates/
+/_sprachen/
 /_tools/
 /_archiv/
 /routing/alte_startseite.html

@@ -56,7 +56,7 @@ for f, s in S.items():
             for z in re.findall(muster, t):
                 if int(z) >= 15 and int(z) != soll: melde('Tourenzahl', f, f'{z} statt {soll} ({muster[6:40]})')
     # 5 Menü
-    if f not in ('offline.html', '404.html', 'index.html'):  # Startseite hat ihr eigenes Menü (js/start-heute.js)
+    if f not in ('offline.html', 'offline-hinweis.html', '404.html', 'index.html'):  # Startseite hat ihr eigenes Menü (js/start-heute.js)
         if zaehl('id="navToggle"', f) != 1: melde('Menü', f, 'Menüknopf fehlt oder ist doppelt')
         n = len(re.findall(r'<script[^>]*src="/?js/(?:main|script)\.js', s))
         if n != 1: melde('Menü', f, f'Menü-Skript {n}-mal geladen')

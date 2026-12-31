@@ -78,6 +78,16 @@ function regen(jetzt, radar, v) {
 }
 const bisAbend = (jetzt) => { const [h, m] = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(new Date(jetzt)).split(':').map(Number), s = (22 * 60 - h * 60 - m) * 60; return s > 1800 ? s : 7200; }; // schaltet sich um 22 Uhr ab
 
+// ---------- Wächter: meldet, wenn die Prüfung selbst stillsteht (31.12.2026) ----------
+// stand = letzter gespeicherter Prüfstand; aus = seit wann die Störung schon gemeldet ist (null = keine). Ergebnis: null, eine Störungs- oder eine Entwarnungsmeldung
+const STILL = 45; // Minuten ohne Prüfung bis zur Meldung (normal sind 5)
+function wache(jetzt, stand, aus) {
+  const min = stand ? Math.round((jetzt - Date.parse(stand.zeit)) / 6e4) : Infinity, f = (stand && stand.fehler) || {}, blind = !!(f.zellen && f.alarme);
+  if (min <= STILL && !blind) return aus ? { id: 'system', art: 'wieder', titel: '✅ Warnsystem läuft wieder', text: 'Ab jetzt kommen wieder Warnungen aufs Handy.' } : null;
+  if (aus) return null; // schon gemeldet
+  return { id: 'system', art: 'aus', eilig: true, titel: '🔴 Warnsystem steht still', text: (min > STILL ? 'Seit mehr als ' + STILL + ' Minuten wurde nicht geprüft.' : 'Gewitterradar und amtliche Warnungen sind nicht erreichbar.') + ' Im Moment kommen keine Unwetterwarnungen. Bitte selbst zum Himmel und auf dwd.de schauen.' };
+}
+
 // ---------- Quellen ----------
 async function hole(url, art) { const r = await fetch(url, { headers: UA, signal: AbortSignal.timeout(8000) }); if (!r.ok) throw new Error('HTTP ' + r.status); return art === 'text' ? r.text() : r.json(); }
 async function konrad(jetzt) { // neueste Datei: alle 5 Minuten, erscheint rund 5 Minuten später
@@ -177,9 +187,18 @@ async function handler(req, res) {
       await redis('SET', 'warn:stand', JSON.stringify({ zeit: new Date(jetzt).toISOString(), fehler, zellen: (q.zellen || []).length, aktuell: M.map((m) => ({ titel: m.titel, text: m.text })) }));
       return res.status(200).json({ ok: true, geraete: L.length, gesendet: neu, aktuell: M.length, fehler });
     }
+    if (was === 'wache') { // unabhängig vom 5-Minuten-Takt: stündlich aus messlog.yml und täglich über Vercel Cron
+      const roh = await redis('GET', 'warn:stand'), aus = await redis('GET', 'warn:stoerung'), m = wache(Date.now(), roh ? JSON.parse(roh) : null, aus);
+      if (!m) return res.status(200).json({ ok: true, stoerung: aus || null });
+      if (!(await redis('SET', 'warn:wache', '1', 'NX', 'EX', 60))) return res.status(200).json({ ok: true, uebersprungen: true }); // zwei gleichzeitige Aufrufe melden nur einmal
+      const L = await abos(), jwk = L.length ? await schluessel() : null, st = await Promise.all(L.map(([, a]) => sende(jwk, a, m).catch(() => 0))), an = st.filter((x) => x >= 200 && x < 300).length;
+      if (L.length && !an) return res.status(502).json({ fehler: 'Meldung nicht zugestellt' }); // Zustand bleibt, nächster Aufruf versucht es erneut
+      if (m.art === 'aus') await redis('SET', 'warn:stoerung', new Date().toISOString()); else await redis('DEL', 'warn:stoerung');
+      return res.status(200).json({ ok: true, gemeldet: m.titel, geraete: an });
+    }
     const s = await redis('GET', 'warn:stand'), log = (await redis('LRANGE', 'warn:log', 0, 19)) || [];
     return res.status(200).json({ terrasse: await redis('GET', 'warn:terrasse'), stand: s ? JSON.parse(s) : null, meldungen: log.map((x) => JSON.parse(x)) });
   } catch (e) { return res.status(502).json({ fehler: 'Speicher nicht erreichbar' }); }
 }
 module.exports = handler;
-Object.assign(module.exports, { lage, regen, bisAbend, zellen, ankunft, verschluesseln, vapid, oeffentlich });
+Object.assign(module.exports, { lage, wache, regen, bisAbend, zellen, ankunft, verschluesseln, vapid, oeffentlich });
