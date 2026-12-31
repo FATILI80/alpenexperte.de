@@ -86,6 +86,23 @@ if git('rev-parse', '--verify', '-q', BASIS):
                 if f not in alt_seiten: alt_seiten[f] = git('show', f'{BASIS}:{f}')
                 if neu & set(re.findall(r'(?:src|href)="/?' + name + r'(\?v=[^"]*)?"', alt_seiten[f])): melde('Version', f, f'{j} geändert, aber gleiche Versionsnummer')
 else: print('Hinweis: Vergleichsstand', BASIS, 'fehlt, Versionsnummern nicht geprüft')
+# 8b türkische und englische Seiten: Uhrzeiten, Preise, Telefonnummern, Kilometer und Höhen müssen auf den deutschen Seiten stehen
+def klar(f): return re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', re.sub(r'(?s)<(script|style)\b.*?</\1>', ' ', S.get(f, '')))))
+DAZU = {'content/en/getting-there.html': ['content/heimweg/index.html'], 'content/tr/ulasim.html': ['content/heimweg/index.html'], 'content/tr/index.html': ['content/wandern/index.html', 'content/obere-firstalm/index.html', 'content/uebernachten/index.html']}  # sonst zählt nur die im Kopf genannte deutsche Seite
+for f in seiten:
+    if 'Automatisch gebaut aus _sprachen/' not in S[f]: continue
+    q = re.search(r'hreflang="de" href="https://alpenexperte\.de/([^"]*)"', S[f]); q = [(q[1] if q else '') or 'index.html'] + DAZU.get(f, [])
+    deutsch = ' '.join(klar(x) for x in q); dz = re.sub(r'[^0-9]', '', deutsch); uhr = {f'{int(a):02d}:{b}' for a, b in re.findall(r'\b(\d{1,2})[:.](\d{2})\b', deutsch)}
+    zahl = {x.replace('.', '') for x in re.findall(r'\d[\d.]*(?:,\d+)?', deutsch)}
+    t = re.sub(r'(?s)<footer.*', ' ', S[f][S[f].find('<article'):]); en = f.startswith('content/en/'); t = re.sub(r'\s+', ' ', html.unescape(re.sub(r'<[^>]+>', ' ', t)))
+    for h, m in re.findall(r'\b(\d{1,2})[:.](\d{2})\b(?!\d| ?m\b| ?metre)', t):
+        z = f'{int(h) + (12 if en and re.search(re.escape(h + "." + m) + r" ?pm", t) else 0):02d}:{m}'
+        if int(h) < 24 and int(m) < 60 and z not in uhr: melde('Übersetzung', f, f'Uhrzeit {z} steht nicht auf {" oder ".join(q)}')
+    for w in re.findall(r'€ ?(\d+)|(\d+) ?€|(\d[\d.,]*) ?(?:km|m)\b', t):
+        w = ''.join(w); w = w.replace(',', '') if en and re.fullmatch(r'\d,\d{3}', w) else (w.replace('.', ',') if en else w.replace('.', ''))
+        if w not in zahl: melde('Übersetzung', f, f'Wert {w} steht nicht auf {" oder ".join(q)}')
+    for tel in re.findall(r'href="tel:\+49(\d+)"', S[f]):
+        if tel not in dz: melde('Übersetzung', f, f'Telefonnummer 0{tel} steht nicht auf {" oder ".join(q)}')
 # 9 abgelaufener Gruß (nur Hinweis)
 g = lies('routing/gruss.html') if os.path.exists('routing/gruss.html') else ''
 m = re.match(r'<!-- BIS (\d{4}-\d{2}-\d{2})', g)

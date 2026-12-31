@@ -1,0 +1,30 @@
+name: Fremde Links
+on:
+  schedule:
+    - cron: '23 9 1 * *' # am Monatsersten, vor dem Prüfgang am Abend
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      # Nicht geprüft: Partnerlinks (jeder Aufruf zählte als Klick), Übersetzung, Buchungs- und Suchseiten, Seiten, die Programme laut robots.txt ausschließen
+      - name: lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          fail: false
+          format: json
+          output: lychee.json
+          args: >-
+            --no-progress --max-concurrency 6 --timeout 25 --max-retries 2 --retry-wait-time 5
+            --user-agent "alpenexperte.de (Kontakt: siehe Impressum)"
+            --scheme https --scheme http
+            --accept "200..=299,401,403,405,406,429,999"
+            --exclude "amazon\.|amzn\.|awin1\.com|ikhnaie\.me|webgains|anrdoezrs|jdoqocy|tkqlhce|dpbolvw|kqzyfj|digistore24|booking\.com|translate\.goog|google\.[a-z]+/(maps|search)|live\.tegernsee-schliersee\.de|alpenexperte\.de|instagram\.com|openstreetmap\.org|schema\.org|w3\.org"
+            --exclude-path routing --exclude-path templates --exclude-path docs --exclude-path _archiv --exclude-path _sprachen
+            "./**/*.html"
+      - name: Auswertung
+        run: python3 scripts/fremdlinks.py lychee.json | tee -a "$GITHUB_STEP_SUMMARY"

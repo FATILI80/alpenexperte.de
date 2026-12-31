@@ -1,0 +1,19 @@
+name: Wochentest der echten Seite
+on:
+  schedule:
+    - cron: '37 6 * * 1' # montags, vor dem Wochencheck
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q playwright==1.55.0 && playwright install --with-deps chromium-headless-shell > /dev/null
+      - name: Startseite, Rodel-Ampel, Wetter, Sternkarte, Berge, Türkisch
+        run: python3 scripts/livetest.py
