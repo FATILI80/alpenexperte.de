@@ -6,6 +6,7 @@
 - **Vorhersage vom 31.12., Lauf 06 UTC:** fast nichts bis 11 Uhr, rund 8 mm, Hauptteil 13 bis 16 Uhr, Böen bis gut 80 km/h.
 - **Beobachtung 12:14 Uhr:** es beginnt leicht zu schneien.
 - **Beobachtung 12:38 Uhr:** der Schneefall wird deutlich stärker.
-- **Stand:** 12:40 Uhr. Wie es ausging, steht noch nicht fest.
+- **Fotos von der obersten Tischplatte auf der Terrasse** (Schätzung nach Augenmaß, nicht gemessen): 12:40 Uhr fast schneefrei, 12:55 Uhr dünn weiß, 13:23 Uhr etwa 2 cm.
+- **Stand:** 13:25 Uhr. Wie es ausging, steht noch nicht fest.
 
 Dateien: Auszüge aus messlog, dwdlog, modelllog und spanne; vollständige Stundenvorhersage; Niederschlag von fünf Modellen (Open-Meteo, abgerufen gegen 11:20 Uhr).
