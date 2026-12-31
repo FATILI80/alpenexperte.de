@@ -1,42 +1,44 @@
-import requests,bz2,re,os,numpy as np,eccodes as ec,datetime as d
+import urllib.request,re,os,json,math,numpy as np,eccodes as ec
 from concurrent.futures import ThreadPoolExecutor
-os.makedirs('daten',exist_ok=True); S=requests.Session()
-B='https://opendata.dwd.de/weather/nwp/icon-d2/grib/'
-def lauf():
-    now=d.datetime.now(d.timezone.utc)
-    for k in range(2,14):
-        t=now-d.timedelta(hours=k)
-        if t.hour%3: continue
-        u=f'{B}{t:%H}/tot_prec/icon-d2_germany_regular-lat-lon_single-level_{t:%Y%m%d%H}_036_2d_tot_prec.grib2.bz2'
-        if S.head(u,timeout=30).status_code==200: return t
-L=lauf(); print('LIVE Lauf',L)
-def hol(a):
-    v,s=a; u=f'{B}{L:%H}/{v}/icon-d2_germany_regular-lat-lon_single-level_{L:%Y%m%d%H}_{s:03d}_2d_{v}.grib2.bz2'
-    r=S.get(u,timeout=60)
-    if r.status_code!=200: return a,None
-    b=bz2.decompress(r.content); o=[];p=0
-    g=ec.codes_new_from_message(b)
-    ni,nj=ec.codes_get(g,'Ni'),ec.codes_get(g,'Nj'); x=ec.codes_get_values(g).reshape(nj,ni)
-    G=(ec.codes_get(g,'latitudeOfFirstGridPointInDegrees'),ec.codes_get(g,'longitudeOfFirstGridPointInDegrees'),ec.codes_get(g,'iDirectionIncrementInDegrees'),ec.codes_get(g,'jDirectionIncrementInDegrees'),ni,nj)
-    ec.codes_release(g); return a,(x,G)
-A=[(v,s) for v in ('tot_prec','snow_gsp','grau_gsp','snow_con') for s in range(0,37)]
-with ThreadPoolExecutor(8) as p: R=dict(p.map(hol,A))
-for v in ('tot_prec','snow_gsp','grau_gsp','snow_con'): print('LIVE',v,sum(R[(v,s)] is not None for s in range(37)))
-G=R[('tot_prec',1)][1]; print('LIVE G',G)
-la0,lo0,di,dj,ni,nj=G; lo0=lo0-360 if lo0>180 else lo0
-y0,y1=int((46.0-la0)/dj),int((49.6-la0)/dj); x0,x1=int((8.8-lo0)/di),int((15.2-lo0)/di)
-out={}
-for v in ('tot_prec','snow_gsp','grau_gsp','snow_con'):
-    if R[(v,1)] is None: continue
-    out[v]=np.stack([R[(v,s)][0][y0:y1,x0:x1] if R[(v,s)] else np.zeros((y1-y0,x1-x0)) for s in range(37)]).astype('f4')
-np.savez_compressed('daten/d2.npz',lauf=str(L),lat0=la0+y0*dj,lon0=lo0+x0*di,di=di,dj=dj,**out); print('LIVE',{k:v.shape for k,v in out.items()},os.path.getsize('daten/d2.npz'))
-N='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
-for f in ('ne_10m_admin_0_boundary_lines_land','ne_10m_lakes','ne_10m_lakes_europe','ne_10m_rivers_europe'):
-    r=S.get(N+f+'.geojson',timeout=90); print('LIVE',f,r.status_code,len(r.content))
-    if r.status_code==200:
-        import json
-        def drin(c):
-            if isinstance(c[0],(int,float)): return 8<c[0]<16 and 45.4<c[1]<50.2
-            return any(drin(z) for z in c)
-        j=r.json(); j['features']=[{'geometry':q['geometry'],'n':(q['properties'].get('name') or '')} for q in j['features'] if q['geometry'] and drin(q['geometry']['coordinates'])]
-        json.dump(j,open('daten/'+f+'.json','w'))
+from scipy.spatial import cKDTree
+os.makedirs('daten',exist_ok=True)
+N='https://opendata.dwd.de/weather/nwp/v1/m/icon-d2/p/'
+def hole(u):
+    for _ in range(3):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=60).read()
+        except Exception as e: f=e
+    raise f
+def li(u): return [x for x in re.findall(r'href="([^"?][^"]*)"',hole(u).decode()) if x[0] not in './']
+def w(b):
+    h=ec.codes_new_from_message(b); ec.codes_set(h,'missingValue',1e20); v=ec.codes_get_values(h); ec.codes_release(h); v[v>9e19]=0; return v
+S=lambda h:f'PT{h:03d}H00M.grib2'
+L=sorted(x.strip('/') for x in li(N+'TOT_PREC/r/'))
+l=next(x for x in reversed(L) if S(36) in li(f'{N}SNOW_GSP/r/{x}/s/') and S(36) in li(f'{N}TOT_PREC/r/{x}/s/')); print('LIVE Lauf',l)
+C={}
+for p in('CLAT','CLON'):
+    r=sorted(x.strip('/') for x in li(f'{N}{p}/r/')); r=l if l in r else r[-1]; u=f'{N}{p}/r/{r}/s/'; C[p]=w(hole(u+li(u)[0]))
+la,lo=C['CLAT'],C['CLON']
+if abs(la).max()<2: la,lo=np.degrees(la),np.degrees(lo)
+W,H=440,400; X0,X1,Y0,Y1=9.4,14.6,46.35,49.45
+m=lambda f:math.log(math.tan(math.pi/4+math.radians(f)/2))
+xs=X0+(np.arange(W)+.5)/W*(X1-X0); H=round(W*(m(Y1)-m(Y0))/math.radians(X1-X0)); my=m(Y1)-(np.arange(H)+.5)/H*(m(Y1)-m(Y0)); ys=np.degrees(2*np.arctan(np.exp(my))-math.pi/2)
+gx,gy=np.meshgrid(xs,ys); k=.669
+ds,ix=cKDTree(np.c_[lo*k,la]).query(np.c_[gx.ravel()*k,gy.ravel()],k=3); g=1/np.maximum(ds,1e-4); g/=g.sum(1,keepdims=True)
+print('LIVE Raster',W,H,'max Abstand Grad',ds[:,0].max())
+F=('TOT_PREC','SNOW_GSP','GRAU_GSP','SNOW_CON')
+def eins(a):
+    try: return a,hole(f'{N}{a[0]}/r/{l}/s/{S(a[1])}')
+    except Exception: return a,None
+A={f:np.zeros((37,H,W),'f4') for f in F}
+with ThreadPoolExecutor(10) as p:
+    for (f,h),b in p.map(eins,[(f,h) for f in F for h in range(1,37)]):
+        if b is None: print('LIVE fehlt',f,h); continue
+        v=w(b); A[f][h]=(v[ix]*g).sum(1).reshape(H,W)
+np.savez_compressed('daten/d2.npz',lauf=l,W=W,H=H,b=[X0,X1,Y0,Y1],rr=np.diff(A['TOT_PREC'],axis=0),sn=np.diff(sum(A[f] for f in F[1:]),axis=0)); print('LIVE',os.path.getsize('daten/d2.npz'))
+B='https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/'
+def drin(c): return (8<c[0]<16 and 45.4<c[1]<50.2) if isinstance(c[0],(int,float)) else any(drin(z) for z in c)
+for f in('ne_10m_admin_0_boundary_lines_land','ne_10m_lakes','ne_10m_lakes_europe','ne_10m_rivers_europe'):
+    try:
+        j=json.loads(hole(B+f+'.geojson')); q=[{'g':x['geometry'],'n':x['properties'].get('name') or ''} for x in j['features'] if x['geometry'] and drin(x['geometry']['coordinates'])]
+        json.dump(q,open(f'daten/{f}.json','w')); print('LIVE',f,len(q))
+    except Exception as e: print('LIVE',f,e)
