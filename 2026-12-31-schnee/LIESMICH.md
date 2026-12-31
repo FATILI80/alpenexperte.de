@@ -1,0 +1,9 @@
+# 31.12.2026: Der Schnee kam später als vorhergesagt
+
+- **Beobachtung an der Oberen Firstalm (11:14 Uhr):** kein Schneefall, obwohl die Vorhersagen Schnee ab etwa 7 Uhr zeigten.
+- **Messung DWD-Station Obere Firstalm:** bis 10:50 Uhr praktisch kein Niederschlag.
+- **Vorhersage vom 30.12., Lauf 06 UTC:** rund 5 mm bis 11 Uhr (aus den 24-Stunden-Summen im modelllog).
+- **Vorhersage vom 31.12., Lauf 06 UTC:** fast nichts bis 11 Uhr, rund 8 mm, Hauptteil 13 bis 16 Uhr, Böen bis gut 80 km/h.
+- **Stand:** 11:20 Uhr. Wie es ausging, steht noch nicht fest.
+
+Dateien: Auszüge aus messlog, dwdlog, modelllog und spanne; vollständige Stundenvorhersage; Niederschlag von fünf Modellen (Open-Meteo, abgerufen gegen 11:20 Uhr).
