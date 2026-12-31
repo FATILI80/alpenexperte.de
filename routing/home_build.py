@@ -122,7 +122,7 @@ teile.append(f'<section aria-labelledby="touren-teaser" style="{W}">' + H2('tour
              '<p style="margin:8px 0 0;">🎡 <a href="/content/freizeit/index.html" style="font-weight:700;color:#14532d;">Freizeit &amp; Ausflüge</a> &nbsp;·&nbsp; 👨‍👩‍👧 <a href="/content/familie/index.html" style="font-weight:700;color:#14532d;">Mit Kindern unterwegs</a> &nbsp;·&nbsp; 🌧️ <a href="/content/schlechtwetter/index.html" style="font-weight:700;color:#14532d;">Schlechtwetter-Tipps</a></p></section>')
 
 # 4) Neu auf der Seite
-NEU = [('31.12.2026', '/wetter-webcams.html#niederschlag', 'Regen und Schnee auf der Karte: Vorhersage für 48 Stunden zum Abspielen und Regenradar, ganz oben auf der Wetterseite'),
+NEU = [('31.12.2026', '/wetter-webcams.html#niederschlag', 'Regenradar und Schneekarte: gemessener Regen der letzten 2 Stunden und Vorhersage für 48 Stunden zum Abspielen, ganz oben auf der Wetterseite'),
        ('29.12.2026', '/content/schliersee/index.html', 'Ein Tag am Schliersee: Wetter, Wasser und Sonne am Ufer, Karte mit Toiletten und Parkplätzen, Parkpreise, Rundweg, Hütten, Schiff, Bahn und Bus'),
        ('29.12.2026', '/content/tegernsee/index.html', 'Ein Tag am Tegernsee: Wetter, Wasser und Sonne am Ufer, Karte mit Toiletten und Parkplätzen, Parkpreise, Schiff, Wallbergbahn, Hütten, Bus und Bahn'),
        ('28.12.2026', '/content/schule/index.html', 'Für Schulen: vier Schätzfragen und vier fertige Unterrichtsstunden mit Messwerten vom Spitzingsee'),
