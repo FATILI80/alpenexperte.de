@@ -7,6 +7,7 @@
 - **Beobachtung 12:14 Uhr:** es beginnt leicht zu schneien.
 - **Beobachtung 12:38 Uhr:** der Schneefall wird deutlich stärker.
 - **Fotos von der obersten Tischplatte auf der Terrasse** (Schätzung nach Augenmaß, nicht gemessen): 12:40 Uhr fast schneefrei, 12:55 Uhr dünn weiß, 13:23 Uhr etwa 2 cm.
-- **Stand:** 13:25 Uhr. Wie es ausging, steht noch nicht fest.
+- **Beobachtung 14:03 Uhr:** kräftige Böen, Schneetreiben, schlechte Sicht. Erste Messfläche gestört, seitdem zweite Messfläche. Dort nach Augenmaß etwa 4 bis 5 cm (nicht gemessen).
+- **Stand:** 14:05 Uhr. Wie es ausging, steht noch nicht fest.
 
 Dateien: Auszüge aus messlog, dwdlog, modelllog und spanne; vollständige Stundenvorhersage; Niederschlag von fünf Modellen (Open-Meteo, abgerufen gegen 11:20 Uhr).
