@@ -26,8 +26,8 @@ html.neu .site-footer{background:#17352a!important;color:#c3d0c4!important;borde
 #menue{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#17352a;color:#fff;font:18px/1.45 'Schibsted Grotesk',system-ui,sans-serif}#menue::backdrop{background:rgba(16,28,24,.6)}
 #menue .innen{max-width:980px;margin:0 auto;padding:16px 20px 40px}#menue .oben{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}
 #menue button{min-height:44px;padding:0 16px;background:#e7ece5;color:#17352a;border:0;border-radius:6px;font:600 17px 'Schibsted Grotesk',system-ui,sans-serif;cursor:pointer}
-#menue h2{margin:24px 0 4px;font-size:17px;font-weight:700;line-height:1.4;letter-spacing:0;color:#e0b27a}#menue .innen>div:not(.oben){display:flex;flex-wrap:wrap;column-gap:16px}
-#menue .innen>div:not(.oben) a{flex:1 1 calc(50% - 8px)}@media(min-width:760px){#menue .innen>div:not(.oben) a{flex:0 0 calc(25% - 12px)}}#menue .innen>div:not(.oben) a,#menue .suche{display:flex;align-items:center;min-height:44px;color:#fff;text-decoration:none;font-size:18px;font-weight:400}#menue .suche{width:100%;margin-top:16px;padding:0 14px;border:1px solid #8fa58a;border-radius:6px;background:none;color:#fff;text-align:left}
+#menue details{margin:0;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;background:none}#menue summary{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0;font-size:21px;font-weight:700;color:#e0b27a;background:none;cursor:pointer;list-style:none}#menue summary::-webkit-details-marker{display:none}#menue summary::before{content:none}#menue summary::after{content:'+';font-size:28px;font-weight:400;color:#fff}#menue details[open] summary::after{content:'–'}#menue details>div{display:flex;flex-wrap:wrap;column-gap:16px;padding-bottom:12px}
+#menue details a{flex:1 1 calc(50% - 8px)}@media(min-width:760px){#menue details a{flex:0 0 calc(25% - 12px)}}#menue details a,#menue .suche{display:flex;align-items:center;min-height:46px;color:#fff;text-decoration:none;font-size:18px;font-weight:400}#menue .suche{width:100%;margin-top:16px;padding:0 14px;border:1px solid #8fa58a;border-radius:6px;background:none;color:#fff;text-align:left}
 #menue p{margin:4px 0 0;font-size:15px;color:#c3d0c4}
 html.neu main a:not([style*="background"]):not(.neu-dunkel):not(.aff-tile):not(.aff40-all):not([style*="color:#fff"]):not([class*="btn"]){color:#1d5a3c}
 html.neu main h3.neu-h,html.neu main h4.neu-h{padding-left:0!important}
@@ -53,4 +53,4 @@ html.neu main ul:not(nav ul):not([class*="nav"]):not([style*="list-style"]):not(
 html.neu main nav[aria-label="Inhalt"] ul{list-style:disc}
 html.neu main :is(ol,ul)>li{overflow-wrap:break-word}html.neu main :is(ol,ul)>li::marker{color:#46584c}
 html.neu main p[style="color:#1f2933;line-height:1.65;"]+p[style="color:#1f2933;line-height:1.65;"],html.neu main p[style="color:#1f2933;line-height:1.6;"]+p[style="color:#1f2933;line-height:1.6;"]{margin-top:.75em}
-#menue .innen>div:not(.oben) a{padding-top:7px;padding-bottom:7px;line-height:1.2}
+#menue details a{padding-top:7px;padding-bottom:7px;line-height:1.2}
