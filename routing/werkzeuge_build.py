@@ -5,7 +5,7 @@ import sys
 sys.path.insert(0, 'routing')
 from kern import seite, H2, P
 
-V = '20261226w'
+V = '20261231w'
 GRUPPEN = [
     ('winter', '❄️ Winter am Spitzing', [
         ('lawine', '🏔️ Lawinenlage heute', 'Gefahrenstufe und Lawinenprobleme für die Region – direkt vom Lawinenwarndienst Bayern, verständlich aufbereitet.', 'Lagebericht laden'),

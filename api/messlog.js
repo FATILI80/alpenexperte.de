@@ -1,7 +1,7 @@
 // Unsere stündlichen Mitschriften aus dem öffentlichen Branch "messlog":
 // messlog.csv   – Open-Meteo gegen LfU-Messung (Schneehöhe Spitzingsee Freiland, 1.100 m) und Modell-Niederschlag Obere Firstalm
 // modelllog.csv – seit 23.12.2026: unsere Vorhersage aus DWD ICON-D2 für Spitzingsee, Obere Firstalm und Brecherspitz (davor stand das Modell von Open-Meteo in messlog.csv/dwdlog.csv)
-// dwdlog.csv    – seit 20.12.2026: DWD-Vorhersage (MOSMIX) und Open-Meteo in Messhöhe Brecherspitz, gemessener Niederschlag DWD 04617 Obere Firstalm
+// dwdlog.csv    – seit 20.12.2026: DWD-Vorhersage (MOSMIX) und Open-Meteo in Messhöhe Brecherspitz, gemessener Niederschlag DWD 04617 Obere Firstalm (Spalte am 31.12.2026 berichtigt: bis dahin stand dort die Vorhersage)
 // inversion.csv – seit 20.12.2026: gemessene Temperatur Spitzingsee (1.100 m) und Brecherspitz (ca. 1.625 m), stündlich
 // lawine.csv    – Gefahrenstufe Lawinenwarndienst Bayern, Region DE-BY-42, je Tag
 // 30 Minuten Cache.

@@ -26,7 +26,7 @@ WZ.prognose = function (el) {
     if (N.length >= 48) {
       var sm = N.reduce(function (a, z) { return a + z.mod; }, 0), sg = N.reduce(function (a, z) { return a + z.mess; }, 0);
       html += '<p style="margin:14px 0 4px;"><strong>🌧️ Niederschlag an der Oberen Firstalm</strong>, ' + N.length + ' Stunden:</p><p style="margin:0;">Gemessen ' + WZ.z(sg, 1) + ' mm, vorhergesagt ' + WZ.z(sm, 1) + ' mm' +
-        (sm > 0.5 ? ' – das Modell lag bei rund <strong>' + WZ.z(sg / sm * 100) + ' %</strong> der Messung.' : '.') +
+        (sg > 0.5 ? ' – das Modell lag bei rund <strong>' + WZ.z(sm / sg * 100) + ' %</strong> der Messung.' : '.') +
         ' <span style="color:#475569;">Bei Schnee und Wind fängt jedes Messgefäß etwas zu wenig auf; der echte Wert liegt eher noch höher.</span></p>';
     } else {
       html += '<p style="margin:14px 0 0;"><strong>🌧️ Niederschlag an der Oberen Firstalm:</strong> Seit dem 20.12.2026 wird die Vorhersage Stunde für Stunde mit der DWD-Station an der Alm verglichen. Die Auswertung erscheint ab 48 Stunden (noch ' + (48 - N.length) + ').</p>';
