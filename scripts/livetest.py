@@ -48,7 +48,7 @@ def lauf(b, name, pfad, f):
     except Exception as e: return [str(e).split('\n')[0][:200]]
     finally: c.close()
 with sync_playwright() as p:
-    b = p.chromium.launch(); offen = TESTS
+    b = p.chromium.launch(channel=os.environ.get('BROWSER') or None); offen = TESTS
     for runde in (1, 2):
         rest = []
         for t in offen:

@@ -98,6 +98,9 @@ for f in seiten:
     for h, m in re.findall(r'\b(\d{1,2})[:.](\d{2})\b(?!\d| ?m\b| ?metre)', t):
         z = f'{int(h) + (12 if en and re.search(re.escape(h + "." + m) + r" ?pm", t) else 0):02d}:{m}'
         if int(h) < 24 and int(m) < 60 and z not in uhr: melde('Übersetzung', f, f'Uhrzeit {z} steht nicht auf {" oder ".join(q)}')
+    euro = set(re.findall(r'(\d+)(?:,\d\d)? ?(?:€|Euro)', deutsch))
+    for w in re.findall(r'€ ?(\d+)|(\d+) ?€', t):
+        if ''.join(w) not in euro: melde('Übersetzung', f, f'Preis {"".join(w)} € steht nicht auf {" oder ".join(q)}')
     for w in re.findall(r'€ ?(\d+)|(\d+) ?€|(\d[\d.,]*) ?(?:km|m)\b', t):
         w = ''.join(w); w = w.replace(',', '') if en and re.fullmatch(r'\d,\d{3}', w) else (w.replace('.', ',') if en else w.replace('.', ''))
         if w not in zahl: melde('Übersetzung', f, f'Wert {w} steht nicht auf {" oder ".join(q)}')
