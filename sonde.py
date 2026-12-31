@@ -1,6 +1,4 @@
-import requests,datetime as d
-j=requests.get('https://alpenexperte.de/api/jetzt?karte=1&x=5',timeout=60).json(); print('LIVE',d.datetime.fromtimestamp(j['gemessen_bis']+3600,d.timezone.utc).strftime('%H:%M'),[(d.datetime.fromtimestamp(t+3600,d.timezone.utc).strftime('%H:%M'),a) for t,a in zip(j['zeiten'],j['alm'])][9:])
-z=requests.get('https://alpenexperte.de/api/firstalm',timeout=60).json()['zehn'][-13:]; print('LIVE',z)
-b=requests.get('https://alpenexperte.de/api/brecherspitz',timeout=60).json(); print('LIVE',b['temperatur'][:2],b['wind'][:2],b.get('boe',[])[:2])
-for a in ('wetter?latitude=47.6701&longitude=11.854&hourly=precipitation,wind_gusts_10m,temperature_2m&forecast_days=1',):
-    h=requests.get('https://alpenexperte.de/api/'+a,timeout=60).json()['hourly']; print('LIVE',[(h['time'][i][11:16],h['precipitation'][i],h['wind_gusts_10m'][i],h['temperature_2m'][i]) for i in range(12,19)])
+import urllib.request,re,random
+for u in ('gravel.html','content/wandern/index.html','suche.html','content/winter/index.html'):
+    s=urllib.request.urlopen(urllib.request.Request('https://alpenexperte.de/'+u+'?x=%d'%random.randint(1,9**9),headers={'User-Agent':'alpenexperte.de (Kontakt: siehe Impressum)'}),timeout=30).read().decode()
+    print('LIVE',u,len(s),'aria-label="Touren ab der' in s,'<h2 id="touren-title"><span' in s,'aria-label="Suche auf alpenexperte.de"' in s,'aria-label="Aktivität"' in s)
