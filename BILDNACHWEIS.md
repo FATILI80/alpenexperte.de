@@ -167,4 +167,7 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | postkarte-schneemaenner-sternennacht-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
 | nebelmeer-mondnacht-firstalm-2026-12-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
 | cafe-milchhaeusl-schliersee.webp | Eigene Aufnahme – Foto: Fatih Özhan (Café Milchhäusl, Schliersee) | Eigenes Werk |
+| neu/bank.webp | Eigene Aufnahme – Foto: Fatih Özhan (Gravelbike an einer Holzbank) | Eigenes Werk |
+| neu/nacht-hang.webp | Eigene Aufnahme – Foto: Fatih Özhan (Verschneiter Hang bei Nacht mit beleuchteter Alm) | Eigenes Werk |
+| neu/nacht-himmel.webp | Eigene Aufnahme – Foto: Fatih Özhan (Sternenhimmel) | Eigenes Werk |
 | karte/*.webp (3D-Karte der Startseite) | Eigene Darstellung; Gelände © Mapterhorn (mapterhorn.com/attribution), Wald, Häuser und Wege © OpenStreetMap-Mitwirkende | ODbL (Kartendaten), eigenes Werk (Bild) |
