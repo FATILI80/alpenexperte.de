@@ -13,7 +13,7 @@ def grat(a0, a1, farbe, h, css=''):
 Z = lambda k, s: f'<img src="/images/zeichen/{k}.svg" alt="" width="{s}" height="{s}">'
 LAGE = [('warnung', 'lawine', '/wetter-webcams.html#jetzt', 'Warnungen', 'Wird geladen …', True), ('wetter', 'wetter', '/wetter-webcams.html', 'Wetter an der Alm', 'Wird geladen …', False), ('inversion', 'inversion', '/content/klima/index.html', 'Inversion', '', True),
         ('lawine', 'lawine', '/content/werkzeuge/index.html#wz-lawine', 'Lawinenbericht', 'Wird geladen …', False), ('rodeln', 'rodeln', '/content/winter/firstalm-rodelbahn.html', 'Rodelbahn', 'Wird geladen …', True), ('bus', 'bus', '/content/heimweg/index.html', 'Heimweg', 'Bus und Taxi ab Spitzingsattel', False)]
-lage = ''.join(f'<a id="l-{k}" href="{u}"{" hidden" if v else ""}>{Z(i, 42)}<span><b>{a}</b><small>{b}</small></span></a>' for k, i, u, a, b, v in LAGE)
+lage = ''.join(f'<a id="l-{k}" href="{u}"{" hidden" if v else ""}>{Z(i, 42)}<span><b>{a}</b><small>{b}</small></span></a>' for k, i, u, a, b, v in LAGE if k != 'bus')  # der Bus steht oben in der Karte
 def bild(u, src, alt, a, b, pos='50% 50%', eager=False):
     return f'<a href="{u}"><img src="{src}" alt="{alt}" loading="{"eager" if eager else "lazy"}" style="object-position:{pos}"><span><b>{a}</b><small>{b}</small></span></a>'
 hoch = (bild('/content/panorama/index.html#blick', '/images/neu/sonnwend.webp', 'Blick von der Alm zum Hinteren Sonnwendjoch', 'Welcher Berg ist das?', 'Handy auf den Gipfel halten', '42% 30%', True)
@@ -67,25 +67,27 @@ footer{background:#17352a;color:#c3d0c4;font-size:16px}footer .innen{padding-top
 dialog{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:#17352a;color:#fff}dialog::backdrop{background:rgba(16,28,24,.6)}dialog .innen{padding-top:16px;padding-bottom:40px}dialog .oben{display:flex;justify-content:space-between;align-items:center;font-size:20px;font-weight:700}dialog button{background:#e7ece5;color:#17352a}
 dialog details{margin:0;padding:0;border:0;border-bottom:1px solid rgba(255,255,255,.22);border-radius:0;background:none}dialog summary{display:flex;justify-content:space-between;align-items:center;min-height:58px;padding:0;font-size:21px;font-weight:700;color:#e0b27a;background:none;cursor:pointer;list-style:none}dialog summary::-webkit-details-marker{display:none}dialog summary::before{content:none}dialog summary::after{content:'+';font-size:28px;font-weight:400;color:#fff}dialog details[open] summary::after{content:'–'}dialog details>div{display:flex;flex-wrap:wrap;column-gap:16px;padding-bottom:12px}dialog details a{flex:1 1 calc(50% - 8px);padding:7px 0;line-height:1.2}dialog details a,dialog .suche{display:flex;align-items:center;min-height:46px;text-decoration:none;font-size:18px}dialog .suche{margin-top:16px;padding:0 14px;border:1px solid #8fa58a;border-radius:6px}
 @media(min-width:760px){dialog details a{flex:0 0 calc(25% - 12px)}}'''
+HELD = open('routing/karte_start/held.html', encoding='utf-8').read().replace('%%SPRACHEN%%', sprachen).replace('%%SCHALTER%%', schalter)  # 3D-Karte statt Foto (1.1.2027)
+HELD_CSS = open('routing/karte_start/held.css', encoding='utf-8').read()
 html = f'''<!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Spitzingsee, Schliersee &amp; Tegernsee aus erster Hand</title><meta name="description" content="Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter. Eigene Erfahrung und geprüfte Daten, aus 1.375 m Höhe."><meta name="theme-color" content="#17352a"><meta name="color-scheme" content="only light">
 <link rel="canonical" href="https://alpenexperte.de/"><link rel="alternate" hreflang="de" href="https://alpenexperte.de/"><link rel="alternate" hreflang="en" href="https://alpenexperte.de/content/en/index.html"><link rel="alternate" hreflang="tr" href="https://alpenexperte.de/content/tr/index.html"><link rel="alternate" hreflang="x-default" href="https://alpenexperte.de/"><link rel="icon" type="image/svg+xml" href="/images/favicon.svg">
 <meta property="og:title" content="Spitzingsee, Schliersee &amp; Tegernsee aus erster Hand"><meta property="og:description" content="Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter. Eigene Erfahrung und geprüfte Daten, aus 1.375 m Höhe."><meta property="og:image" content="https://alpenexperte.de/images/hero-panorama.jpg"><meta property="og:type" content="website"><meta property="og:url" content="https://alpenexperte.de/"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://alpenexperte.de/images/hero-panorama.jpg">
 <script type="application/ld+json">{{"@context":"https://schema.org","@type":"WebSite","name":"alpenexperte.de","url":"https://alpenexperte.de/","description":"Spitzingsee, Schliersee und Tegernsee aus erster Hand: Wandern, Gravel, Rodeln, Hütten und Wetter. Eigene Erfahrung und geprüfte Daten, aus 1.375 m Höhe."}}</script>
-{MODUS_JS}<style>{CSS}</style><script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments);}};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
-<div class="kopf">{kopfbild}<div class="dunkel"></div>
-<div class="innen"><header><a href="/">alpenexperte.de</a><button type="button" id="menue-auf" aria-haspopup="dialog">Menü</button>{sprachen}</header><div>{schalter}<h1>Heute am Spitzingsee</h1><p id="jetzt">&nbsp;</p></div></div>{grat(95, 215, '#e7ece5', 56, 'position:absolute;left:0;right:0;bottom:-1px')}</div>
-<main class="innen"><nav id="highlights" class="bilder hoch" aria-label="Handy hochhalten">{hoch}</nav>
+{MODUS_JS}<style>{CSS}
+{HELD_CSS}</style><script>window.va=window.va||function(){{(window.vaq=window.vaq||[]).push(arguments);}};</script><script defer src="/_vercel/insights/script.js"></script></head><body>
+{HELD}
+<main class="innen" style="padding-top:16px"><nav id="highlights" class="bilder hoch" aria-label="Handy hochhalten">{hoch}</nav>
 <section class="lage" aria-label="Lage heute">{lage}</section>
 <h2>Raus gehen</h2>{raus}
 <a class="weiter" href="/content/heute/index.html">Was machen wir heute? Vier Fragen, passende Touren</a>
 <h2 id="themen">Gut zu wissen</h2><nav class="gut" aria-label="Weitere Themen">{gut}</nav>
-<h2>Neu auf der Seite</h2><nav class="neues" aria-label="Neu auf der Seite">{neues}</nav></main>
+<h2>Neu auf der Seite</h2><nav class="neues" aria-label="Neu auf der Seite">{neues}</nav><p class="herkunft">Karte oben: Gelände <a href="https://mapterhorn.com/attribution" target="_blank" rel="noopener">© Mapterhorn</a>, Wald, Häuser und Wege <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a>. Gezeichnet, zeigt nicht die aktuelle Schneelage.</p></main>
 <div style="padding-top:26px">{grat(215, 335, '#17352a', 70)}</div>
 <footer><div class="innen"><p>Eigene Erfahrung und geprüfte Daten, aus 1.375 m Höhe am Spitzingsee.</p><nav aria-label="Rechtliches"><a href="/about.html">Über diese Seite</a><a href="/kontakt.html">Fehler melden</a><a href="/bildnachweis.html">Fotos</a><a href="/content/methodik/index.html">Woher die Daten kommen</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/haftungsausschluss.html">Haftung</a><a href="/rechtliches/affiliate-transparenz.html">Werbelinks</a></nav></div></footer>
 <dialog id="menue" aria-label="Menü"><div class="innen"><div class="oben"><span>Menü</span><button type="button" id="menue-zu">Schließen</button></div><a class="suche" href="/suche.html">Suchen</a>{menue}</div></dialog>
-<script src="/js/blick.js?v=20261226b" defer></script><script src="/js/start-heute.js?v=20261226q" defer></script></body></html>
+<script src="/js/blick.js?v=20261226b" defer></script><script src="/js/karte-start.js?v=20270101a" defer></script><script src="/js/start-heute.js?v=20261226q" defer></script></body></html>
 '''
 js = open('routing/neu_vorlage.js', encoding='utf-8').read().replace('__GLOBUS__', GLOBUS).replace('__MENUE__', menue.replace("'", "\\'")).replace('__GRAT__', grat(215, 335, '#17352a', 70))
 open('js/neu.js', 'w', encoding='utf-8').write(js)

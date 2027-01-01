@@ -166,3 +166,4 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | postkarte-schneemaenner-sternennacht.jpg | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
 | postkarte-schneemaenner-sternennacht-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
 | nebelmeer-mondnacht-firstalm-2026-12-400.webp | Eigene Aufnahme – Foto: Fatih Özhan (Mondnacht 22.12.2026, Obere Firstalm und Umgebung) | Eigenes Werk |
+| karte/*.webp (3D-Karte der Startseite) | Eigene Darstellung; Gelände © Mapterhorn (mapterhorn.com/attribution), Wald, Häuser und Wege © OpenStreetMap-Mitwirkende | ODbL (Kartendaten), eigenes Werk (Bild) |
