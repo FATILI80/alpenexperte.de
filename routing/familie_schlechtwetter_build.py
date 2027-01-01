@@ -91,7 +91,7 @@ b.append(BOX('<b>Ganzjährig:</b> SLYRS (täglich, auch an Feiertagen), Lantenha
 b.append(H2('destillerien', '🥃 Destillerien'))
 b.append(TAB(['', 'Adresse', 'Gut zu wissen'], [
     ('<b>SLYRS Whisky</b>, Neuhaus', 'Bayrischzeller Straße 13, 83727 Neuhaus/Schliersee' + q(*SLY), 'das ganze Jahr täglich 10–18 Uhr, auch sonn- und feiertags; auf eigene Faust mit Film und Verkostung, Einlass bis 17 Uhr' + q(*SLE) + '. Führung mit Guide online buchbar' + q(*MTS) + '. Vom Bahnhof Fischhausen-Neuhaus rund 1 km zu Fuß' + q(*SLY) + '.'),
-    ('<b>LANTENHAMMER Erlebnisdestillerie</b>, Hausham', 'Josef-Lantenhammer-Platz 1, 83734 Hausham', 'täglich 10–18 Uhr, an Feiertagen geschlossen; am 31. Dezember 2026 nur 9–12 Uhr' + q(*LH) + '.'),
+    ('<b>LANTENHAMMER Erlebnisdestillerie</b>, Hausham', 'Josef-Lantenhammer-Platz 1, 83734 Hausham', 'täglich 10–18 Uhr, an Feiertagen geschlossen' + q(*LH) + '.'),
 ]))
 b.append(H2('museen', '🏛️ Museen'))
 b.append(TAB(['', 'Adresse', 'Öffnungszeiten'], [

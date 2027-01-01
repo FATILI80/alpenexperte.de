@@ -229,9 +229,6 @@ GEM = ('EarthSky – Geminid meteor shower 2026', 'https://earthsky.org/astronom
 RMG = ('Royal Museums Greenwich – Geminids 2026', 'https://www.rmg.co.uk/discover/explore/geminid-meteor-shower-when-and-where-see-it-uk')
 ZDF = ('ZDFheute – Nächste Sonnenfinsternis am 2. August 2027', 'https://www.zdfheute.de/panorama/sonnenfinsternis-naechstes-jahr-2027-wann-ort-100.html')
 MOFI = ('NASA Goddard Space Flight Center (F. Espenak) – Lunar Eclipses 2021–2030', 'https://eclipse.gsfc.nasa.gov/LEdecade/LEdecade2021.html')
-IDA = ('DarkSky International – Winklmoosalm Dark Sky Park', 'https://darksky.org/places/winklmoosalm-dark-sky-park/')
-RIW = ('Tourist-Info Reit im Winkl – Sternenpark Winklmoos-Alm', 'https://www.reitimwinkl.de/en/dark-sky-park-winklmoos-alm')
-RUND = ('Tourist-Info Reit im Winkl – Sternenpark-Rundweg', 'https://www.reitimwinkl.de/en/sternenpark-rundweg')
 VSW = ('muenchen.de – Bayerische Volkssternwarte', 'https://www.muenchen.de/sehenswuerdigkeiten/orte/120489.html')
 VSW2 = ('muenchen.de – Himmelsbeobachtung in München', 'https://www.muenchen.de/freizeit/tipps-fuer-sternengucker-muenchen.html')
 
@@ -565,12 +562,8 @@ b.append(ABEND('sterne'))
 b.append(H2('zum-mitnehmen', '🖨️ Zum Mitnehmen', 'Für die Zimmer und den Rucksack.'))
 b.append(UL(['<a href="/downloads/sternenhimmel-infoblatt.pdf">Infoblatt als PDF</a>: wann, wohin, was anziehen, Rücksicht auf Wildtiere, mit QR-Code zu dieser Seite.',
              '<a href="/content/sternenhimmel/sternenjagd.html">Sternenjagd für Kinder</a>: Suchaufgaben zum Ausdrucken.']))
-b.append(H2('orte', '📍 Wo man in Bayern noch mehr sieht', 'Drei Gebiete in Bayern sind von DarkSky International als Sternenpark anerkannt – dazu eine Sternwarte in München.'))
+b.append(H2('orte', '📍 Wo man in Bayern noch mehr sieht', 'Zwei Sternenparks in Bayern, anerkannt von DarkSky International – dazu eine Sternwarte in München.'))
 b.append(GRID([
- CARD('winklmoos', 'Sternenpark Winklmoos-Alm', 'Reit im Winkl · Chiemgau',
-      'Seit 2018 International Dark Sky Park – der erste in den Alpen und der vierte in Deutschland.' + q(*IDA) + q(*RIW),
-      [('Führungen', 'im Sommer öffentliche Sternführungen mit dem Physiker Manuel Philipp, Termine bei der Tourist-Info Reit im Winkl' + q(*RIW)),
-       ('Rundweg', 'Sternenpark-Rundweg ab Parkplatz Winklmoos-Alm, 1,6 km' + q(*RUND))], icon='🌌'),
  CARD('rhoen', 'Sternenpark Rhön', 'Biosphärenreservat Rhön · Bayern, Hessen, Thüringen',
       'Seit 2014 International Dark Sky Reserve, eines der ersten in Deutschland. Die dunkle Kernzone besteht aus drei getrennten Gebieten.' + q(*RHOEN), [], icon='🌌'),
  CARD('bayerischer-wald', 'Sternenpark Bayerischer Wald', 'Naturpark und Nationalpark Bayerischer Wald',
@@ -667,7 +660,7 @@ seite('content/sternenhimmel/index.html', 'Sternenhimmel über Spitzingsee und M
       FIG('sternenhimmel-titel-1210.jpg', 'Sterne über einem verschneiten Hang auf der Oberen Firstalm', 'Sterne über dem Hang bei der Oberen Firstalm, 8. Dezember 2026, gegen 0:13 Uhr (Smartphone, mehrere Sekunden belichtet).'),
       KNAV + [('quellen', '📚 Quellen')],
       ''.join(b),
-      'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenpark Winklmoos.',
+      'Sternenhimmel am Spitzingsee: Lichtverschmutzung ehrlich eingeordnet, Neumonde und Meteorströme 2027, Milchstraßen-Zentrum, Sonnenfinsternis 2.8.2027, Fernglas statt Teleskop, Sternenparks in Bayern.',
       'Sternenhimmel', 'Weiter: <a href="/content/sternenhimmel/sonne-licht.html">Sonnenzeiten &amp; Alpenglühen</a> · <a href="/wetter-webcams.html">Wetter &amp; Webcams</a> · <a href="/content/layering/index.html">Layering</a> · <a href="/content/fauna/index.html">Tierwelt</a>')
 
 import seo_inject; seo_inject.main()

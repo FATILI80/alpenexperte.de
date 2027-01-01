@@ -102,7 +102,7 @@ teile.append(f'<section aria-labelledby="erste-hand" style="{W}">' + H2('erste-h
              + bildkarte('/restaurants.html', 'klosterhof-zur-post-spareribs.jpg', 'Spareribs mit Pommes auf der Terrasse des Klosterhofs zur Post in Bayrischzell', '🍽️ Meine Lieblingslokale im Tal',
                          'Vom Augustiner im Ratskeller über Döner mit echtem Kalbfleisch bis zum besten Käsekuchen – 27 Tipps mit Adresse.')
              + bildkarte('/content/kultur_geschichte/firstalm-geschichte.html', 'firstalmen.jpg', 'Obere und Untere Firstalm', '📜 Geschichte der Firstalm',
-                         'Unterkunftshaus Ehrensberger, alte Ansichtskarten, der berühmte Skifasching und die Sanierung 2018.')
+                         'Das alte Unterkunftshaus auf Ansichtskarten, der berühmte Skifasching und die Sanierung 2018.')
              + bildkarte('/content/ausruestung/index.html', 'wandern-brecherspitz.jpg', 'Wanderweg zur Brecherspitz', '🎒 Aus der Praxis an der Alm',
                          'Meine Ausrüstung für Sommer und Winter – und worauf es auf den Wegen hier wirklich ankommt.')
              + '</div></section>')

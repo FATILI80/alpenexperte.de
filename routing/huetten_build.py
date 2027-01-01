@@ -232,7 +232,7 @@ TEGERNSEE = [
       f=[('Geöffnet', 'im Winter Fr/Sa 10:30–21 Uhr, So 10:30–16 Uhr, Mi/Do 10:30–16 Uhr nur bei gutem Wetter; Mo/Di Ruhetag.' + bis('2026-12-31', 'Am 28. und 29. Dezember 2026 offen, am 30. geschlossen, am 31. bis 15 Uhr.')), ('Übernachtung', '40 Betten in Zimmern und Lagern, Anfrage nur per E-Mail; Hüttenschlafsack ist Pflicht'), ('Zustieg', 'ca. 1:30 h ab Parkplatz Klamm (Winterstube)'), ('Kontakt', tel('+498029244', '08029 244') + ' · buchsteinhuette.com')],
       q=[('Buchsteinhütte', 'https://www.buchsteinhuette.com/'), ('Tegernseer Tal Tourismus', TT + 'gastronomie/buchstein-huette')]),
  dict(id='tegernseer-huette', name='Tegernseer Hütte', hoehe='1.650 m', kopf='DAV Sektion Tegernsee · zwischen Roß- und Buchstein', bild='tegernseer-huette.jpg', tags='eus',
-      text='Spektakulär in der Scharte zwischen Roßstein und Buchstein. Trittsicherheit nötig; kürzester Weg ab Bayerwald über die Sonnbergalm.',
+      text='Liegt in der Scharte zwischen Roßstein und Buchstein. Trittsicherheit nötig; kürzester Weg ab Bayerwald über die Sonnbergalm.',
       f=[('Geöffnet', 'Mitte Mai bis Anfang November; im Winter geschlossen'), ('Übernachtung', '21 Matratzenlager in zwei Räumen, Hüttenschlafsack mitbringen'), ('Zustieg', '2–3 h ab Parkplatz „Roß- und Buchstein“, 4,5 km und ca. 900 Hm'),
          ('Kontakt', tel('+491754115813', '0175 4115813'))],
       q=[('muenchen.de', MU + 'tegernsee'), ('Tegernseer Tal Tourismus', TT + 'gastronomie/tegernseer-huette'), ('Tegernseer Hütte – Kommen', 'https://tegernseerhuette.de/kommen'), ('Tegernseer Hütte – Bleiben', 'https://tegernseerhuette.de/bleiben')]),

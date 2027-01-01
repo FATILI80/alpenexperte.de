@@ -19,8 +19,8 @@ WV = ('Wikivoyage – Wintersport in den Bayerischen Alpen', 'https://de.wikivoy
 SA38 = ('Stadtarchiv München, Fotosammlung Nachlass Hermann Schlott: „Ski-Fasching auf der Firstalm beim Schliersee“, März 1938 (online-Katalog, ID 699583)', '')
 BAV56 = ('bavarikon / Bayerische Staatsbibliothek, Fotoarchiv Felicitas Timpe: „Skirennen Fasching 12. Februar 1956“, Schliersee, Firstalm', 'https://www.bavarikon.de/object/bav:BSB-BAR-0000000000217369?lang=de')
 BR58 = ('Schliersee Magazin – Fasching (Hinweis auf den BR-Film „Damals im Narrentreiben“ mit Aufnahmen vom Firstalm-Fasching 1958)', 'https://magazin.schliersee.de/tag/fasching/')
-AKV = ('ansichtskartenversand.com – Kartentitel „Obere Firstalm, Unterkunftshaus von Joh. u. Theresia Ehrensberger“', 'https://www.ansichtskartenversand.com/ak/91-Ansichtskarten-Deutschland/24367-weitere-Ansichten-Schliersee/?lang=1')
-AKP = ('akpool.de – Kartentitel „Obere Firstalm geg. Rotwand, Winter – Bes. Joh. Ehrensberger“, gelaufen 1941', 'https://www.akpool.de/kategorien/3789-ansichtskarten-83727-schliersee/list?per_page=100')
+AKV = ('ansichtskartenversand.com – Kartentitel „Obere Firstalm, Unterkunftshaus von …“ (Name ausgelassen)', 'https://www.ansichtskartenversand.com/ak/91-Ansichtskarten-Deutschland/24367-weitere-Ansichten-Schliersee/?lang=1')
+AKP = ('akpool.de – Kartentitel „Obere Firstalm geg. Rotwand, Winter – Bes. …“ (Name ausgelassen), gelaufen 1941', 'https://www.akpool.de/kategorien/3789-ansichtskarten-83727-schliersee/list?per_page=100')
 HSA = ('heimatsammlung.de – Fotokarte „Obere Firstalm – Rotwand“, Verlag Georg Eitzenberger Schliersee', 'https://www.heimatsammlung.de/topo_unter/83_ab_02/83_02/83_unter_05.htm')
 KARTEN = ('Ansichtskarten aus dem Kartenhandel, Vorder- und Rückseiten am 21.12.2026 gesichtet: Verlag Georg Eitzenberger Nr. 925 (gelaufen 22.6.1939), 1664, 1892, 3187, 3208, 3344 (gelaufen 1956, Farbfassung 1959); Lotte Süssmihl Nr. 142; Alpiner Verlag Werner Nicolai; Wanderplakette „Obere Firstalm 1350 Meter“', '')
 EBAY = ('eBay (Angebot beendet): Kartentitel „Obere Firstalm 1345 m gegen Sonnwendjoch“', 'https://www.ebay.de/itm/237177182343')
@@ -61,14 +61,14 @@ b.append(P('Wann das erste Gasthaus auf der Oberen Firstalm entstand, ist nicht 
 b.append(P('Gut belegt ist die Zeit ab den 1930er-Jahren, und zwar durch alte Ansichtskarten. Viele stammen vom Schlierseer Photographen und Verleger Georg Eitzenberger; auf der Bildseite steht klein sein Monogramm „GE“.' + q(*KARTEN) + q(*HSA)
            + ' Was die Rückseiten verraten:'))
 b.append(UL([
-    '<b>1939:</b> Eine Karte, gelaufen im Juni 1939, nennt das Haus „Obere Fürstalm“, Besitzer Joh. Ehrensberger. Geöffnet war damals von Oktober bis Mai, also in der Skisaison, mit Betten, Matratzenlager und „Herrliches Skigelände“.' + q(*KARTEN),
-    '<b>1941:</b> Eine Winterkarte mit Blick zur Rotwand, gelaufen 1941, nennt ebenfalls „Bes. Joh. Ehrensberger“.' + q(*AKP)
-    + ' Auf einer anderen Karte heißt es „Unterkunftshaus von Joh. u. Theresia Ehrensberger“.' + q(*AKV),
-    '<b>Ganzjährig:</b> Andere Eitzenberger-Karten werben mit „Ganzjährig bewirtschaftet“, Zentralheizung und „Telefon: Schliersee 405“. Eine davon nennt als Besitzer Johann und Therese Ehrensberger und zählt 38 Betten und 30 Matratzenlager.' + q(*KARTEN),
-    '<b>Pächter oder Besitzer?</b> Auf einem Hüttenstempel steht „Unterkunftshütte Fürstalm 1345 m, Pächter Hans Ehrensberger“, auf den gedruckten Karten dagegen „Besitzer“. Was wann galt, lässt sich aus den Karten allein nicht klären.' + q(*KARTEN),
+    '<b>1939:</b> Eine Karte, gelaufen im Juni 1939, nennt das Haus „Obere Fürstalm“ und den damaligen Besitzer. Geöffnet war damals von Oktober bis Mai, also in der Skisaison, mit Betten, Matratzenlager und „Herrliches Skigelände“.' + q(*KARTEN),
+    '<b>1941:</b> Eine Winterkarte mit Blick zur Rotwand, gelaufen 1941, nennt ebenfalls den Besitzer („Bes.“).' + q(*AKP)
+    + ' Auf einer anderen Karte heißt es „Unterkunftshaus von“ und dann die Namen eines Ehepaars.' + q(*AKV),
+    '<b>Ganzjährig:</b> Andere Eitzenberger-Karten werben mit „Ganzjährig bewirtschaftet“, Zentralheizung und „Telefon: Schliersee 405“. Eine davon nennt das Besitzer-Ehepaar und zählt 38 Betten und 30 Matratzenlager.' + q(*KARTEN),
+    '<b>Pächter oder Besitzer?</b> Auf einem Hüttenstempel steht „Unterkunftshütte Fürstalm 1345 m, Pächter …“, auf den gedruckten Karten dagegen „Besitzer“. Was wann galt, lässt sich aus den Karten allein nicht klären.' + q(*KARTEN),
     '<b>1950er-Jahre:</b> Die Eitzenberger-Karte „Obere Firstalm geg. Rotwand“ wurde 1956 in Spitzingsee abgestempelt, eine farbige Fassung 1959.' + q(*KARTEN),
     '<b>Weitere Verlage:</b> Auch die Fotomeisterin Lotte Süssmihl aus Neuhaus am Schliersee brachte eine Karte heraus, „Obere Firstalm gegen Sonnwendjoch“ (undatiert).' + q(*KARTEN),
-    '<b>Berggasthaus:</b> Auf einer Karte des Alpinen Verlags Werner Nicolai aus Neuhaus heißt es „Berggasthaus“ mit „Sommer-Autozufahrt“, Besitzer J. u. E. Ehrensberger.' + q(*KARTEN),
+    '<b>Berggasthaus:</b> Auf einer Karte des Alpinen Verlags Werner Nicolai aus Neuhaus heißt es „Berggasthaus“ mit „Sommer-Autozufahrt“, dazu die Besitzer.' + q(*KARTEN),
 ]))
 b.append(P('Auch die Höhe hat sich auf dem Papier verändert: Auf den alten Karten und Stempeln stehen 1.340, 1.345, 1.350 und 1.370 m, eine alte Wanderplakette trägt „1350 Meter“.' + q(*KARTEN) + q(*EBAY)
            + ' Heute gelten 1.375 m.' + q(*OF)

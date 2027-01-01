@@ -97,7 +97,7 @@ b.append(P('<a href="/restaurants.html">Addresses and more places (German) →</
 b.append(H2('history', '📜 A bit of history'))
 b.append(P('The name comes from the roof-ridge (German <em>First</em>) shape of the Bodenschneid above the pasture. Old postcards call the house the „Unterkunftshaus Obere Firstalm“; the Firstalm ski carnival, one of the oldest in Upper Bavaria, began between 1925 and 1930 (the sources differ). In 2018 the hut was renovated from the ground up instead of being replaced. <a href="/content/kultur_geschichte/firstalm-geschichte.html">Full history with sources (German) →</a>'))
 b.append(H2('safety', '🆘 Emergency'))
-b.append(UL(['Emergency number in Germany and Austria: <strong>112</strong>.', 'Check the avalanche bulletin for the Bavarian Alps in winter: <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">lawinenwarndienst.bayern.de</a>.', 'It gets dark early: in December around 5 pm at the Firstalm. <a href="/content/sternenhimmel/sonne-licht.html">Sunrise and sunset times →</a>']))
+b.append(UL(['Emergency number in Germany and Austria: <strong>112</strong>.', 'Check the avalanche bulletin for the Bavarian Alps in winter: <a href="https://www.lawinenwarndienst.bayern.de" target="_blank" rel="noopener">lawinenwarndienst.bayern.de</a>.', 'It gets dark early: in December and January around 5 pm at the Firstalm. <a href="/content/sternenhimmel/sonne-licht.html">Sunrise and sunset times →</a>']))
 b.append(q.liste())
 
 seite('content/en/index.html',
