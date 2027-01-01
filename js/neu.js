@@ -84,6 +84,8 @@
   var um = new MutationObserver(function (L) { var S = new Set(); L.forEach(function (x) { if (x.target.matches && x.target.matches(KN) && x.target.isConnected) S.add(x.target); }); S.forEach(neuFarbe); um.takeRecords(); });
   um.observe(main, { attributes: true, attributeFilter: ['aria-pressed', 'aria-selected', 'aria-current', 'class', 'style'], subtree: true });
   var z = 0; new MutationObserver(function (L) { if (z || !L.some(function (x) { return x.addedNodes.length; })) return; z = setTimeout(function () { z = 0; emojis(main); kontrast(main); um.takeRecords(); }, 150); }).observe(main, { childList: true, subtree: true });
+  // Diagramme mit Kurven: Zeichenbewegung nachladen, nur wo es welche gibt
+  addEventListener('load', function () { setTimeout(function () { if (D.querySelector('main svg polyline[fill=none]') && !matchMedia('(prefers-reduced-motion:reduce)').matches) { var b = D.createElement('script'); b.src = '/js/bewegung.js?v=20270101a'; D.head.appendChild(b); } }, 300); });
   // Sprungziele: Kapitel klappen auf und Inhalte laden nach, deshalb nach dem Laden noch einmal ansteuern, bis der Gast selbst scrollt
   var frei = true; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (x) { addEventListener(x, function () { frei = false; }, { passive: true, once: true }); });
   function ziel() { var e; try { e = location.hash.length > 1 && D.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {} if (!e || !frei) return; for (var q = e; q; q = q.parentElement) if (q.tagName === 'DETAILS') q.open = true; var o = e.getBoundingClientRect().top; if (o < 55 || o > 220) e.scrollIntoView(); }
