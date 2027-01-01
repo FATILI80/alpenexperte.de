@@ -87,7 +87,7 @@ html = f'''<!DOCTYPE html>
 <div style="padding-top:26px">{grat(215, 335, '#17352a', 70)}</div>
 <footer><div class="innen"><p>Eigene Erfahrung und geprüfte Daten, aus 1.375 m Höhe am Spitzingsee.</p><nav aria-label="Rechtliches"><a href="/about.html">Über diese Seite</a><a href="/kontakt.html">Fehler melden</a><a href="/bildnachweis.html">Fotos</a><a href="/content/methodik/index.html">Woher die Daten kommen</a><a href="/impressum.html">Impressum</a><a href="/datenschutz.html">Datenschutz</a><a href="/haftungsausschluss.html">Haftung</a><a href="/rechtliches/affiliate-transparenz.html">Werbelinks</a></nav></div></footer>
 <dialog id="menue" aria-label="Menü"><div class="innen"><div class="oben"><span>Menü</span><button type="button" id="menue-zu">Schließen</button></div><a class="suche" href="/suche.html">Suchen</a>{menue}</div></dialog>
-<script src="/js/blick.js?v=20261226b" defer></script><script src="/js/karte-start.js?v=20270101c" defer></script><script src="/js/bewegung.js?v=20270101a" defer></script><script src="/js/start-heute.js?v=20261226q" defer></script></body></html>
+<script src="/js/blick.js?v=20261226b" defer></script><script src="/js/karte-start.js?v=20270101d" defer></script><script src="/js/bewegung.js?v=20270101a" defer></script><script src="/js/start-heute.js?v=20261226q" defer></script></body></html>
 '''
 js = open('routing/neu_vorlage.js', encoding='utf-8').read().replace('__GLOBUS__', GLOBUS).replace('__MENUE__', menue.replace("'", "\\'")).replace('__GRAT__', grat(215, 335, '#17352a', 70))
 open('js/neu.js', 'w', encoding='utf-8').write(js)
