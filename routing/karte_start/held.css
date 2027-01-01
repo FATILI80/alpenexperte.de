@@ -23,6 +23,7 @@ dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-betwe
 
 @media(min-width:760px) and (min-aspect-ratio:1/1){.held>svg,.held>img{top:0;height:100%}.held>img{-webkit-mask-image:none;mask-image:none}.held>img.h{display:none!important}.held>img.q[src]{display:block}.held>.modus{margin:8px 40px 0}.held>canvas,.held>#nsvg,.held>img.nb{height:100%}.held[data-n] #was{font-size:32px}.held .sprachzeile{margin:0 40px;width:fit-content}.zahl h1{font-size:34px}.zahl b{font-size:112px}.held{min-height:760px}}
 @media not all and (min-width:760px) and (min-aspect-ratio:1/1){.held>svg.h,.held>img.h:not(.nb){top:calc(156px + var(--o,0px));height:calc(100% - var(--b,270px) - 132px - var(--o,0px))}}
-.held .modus{flex-wrap:nowrap}.held .modus button{padding:0 10px}.oben{gap:10px}.oben a{font-size:18px}.oben button{padding:0 13px}dl{display:flex;flex-wrap:wrap;gap:10px 14px}dt{white-space:nowrap}
+.oben,.ende{flex-wrap:wrap}.held .modus button{padding:0 10px}.oben{gap:10px}.oben a{font-size:18px}.oben button{padding:0 13px}dl{display:flex;flex-wrap:wrap;gap:10px 14px}dt{white-space:nowrap}
+.held>#schilder{display:block;height:100%;pointer-events:none}.held[data-n]>#schilder{display:none}.zahl b,.zahl #was,.zahl h1{-webkit-text-size-adjust:none;text-size-adjust:none}
 .herkunft{font-size:14px;color:#46584c;margin:28px 0 20px}
 @media (prefers-reduced-motion:reduce){.held *,.held *::before{animation:none!important;transition:none!important}}
