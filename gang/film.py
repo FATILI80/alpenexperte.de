@@ -4,24 +4,25 @@ from mathutils import Matrix
 from PIL import Image
 from scipy import ndimage as nd
 A=dict(a.split('=') for a in sys.argv[1:] if '=' in a); g=lambda k,d:type(d)(A.get(k,d)); HIER=os.path.dirname(os.path.abspath(__file__)); t0=time.time()
-NN=1300;N=1200;FX,FZ,FN,FS=-2200,-4400,320,30
-p=np.asarray(Image.open(HIER+'/nah.png').convert('RGB')).astype(float); HN=(p[...,0]*256+p[...,1])/100+1150-NN
+NN=1000;NX,NZ=3000,1100;FX,FZ,FN,FS=-2409,-4230,320,30
+p=np.asarray(Image.open(HIER+'/nah.png').convert('RGB')).astype(float); HN=(p[...,0]*256+p[...,1])/80+1000-NN
 p=np.asarray(Image.open(HIER+'/fern.png').convert('RGB')).astype(float); HF=(p[...,0]*256+p[...,1])/20+600-NN
 WA=np.asarray(Image.open(HIER+'/maske.webp').convert('RGB')).astype(float)/255; W=json.load(open(HIER+'/welt.json')); P=np.array(W['weg']); L=np.r_[0,np.cumsum(np.hypot(*np.diff(P,axis=0).T))]
 mc=lambda a,x,y,o=1:nd.map_coordinates(a,[y,x],order=o,mode='nearest')
 hf=lambda x,z:mc(HF,(x-FX)/FS,(z-FZ)/FS)
 def hm(x,z,o=1):
-    r=np.minimum(np.minimum(x,z),np.minimum(N-1-x,N-1-z)); k=np.clip(r/70,0,1); return mc(HN,x,z,o)*k+hf(x,z)*(1-k)
+    r=np.minimum(np.minimum(x,z),np.minimum(NX-1-x,NZ-1-z)); k=np.clip(r/90,0,1); return mc(HN,x,z,o)*k+hf(x,z)*(1-k)
 auf=lambda s:np.array([np.interp(s,L,P[:,i]) for i in(0,1)])
 rs=np.random.default_rng(11); T_=[rs.standard_normal((256,256)) for _ in range(6)]
 def no(x,y,i=0): return nd.map_coordinates(T_[i%6],[y%256,x%256],order=3,mode='grid-wrap',prefilter=False)*1.5
 def fb(x,y,o=4,i=0): return sum(no(x*2**k+17*k,y*2**k+31*k,i+k)*.5**k for k in range(o))*.55
+SEG=None
 def lage(x,z): # seitlicher Abstand, Strecke, Richtung zum Weg
     bd=np.full(x.shape,1e9);la=np.zeros_like(x);lo=np.zeros_like(x)
-    for q in range(1,len(P)):
+    for q in(range(1,len(P)) if SEG is None else SEG):
         a,b=P[q-1],P[q]; d=b-a; l=np.hypot(*d); t=np.clip(((x-a[0])*d[0]+(z-a[1])*d[1])/l/l,0,1); ex=x-a[0]-d[0]*t; ez=z-a[1]-d[1]*t; e=ex*ex+ez*ez; m=e<bd; bd=np.where(m,e,bd); la=np.where(m,np.sqrt(e)*np.sign(d[0]*ez-d[1]*ex),la); lo=np.where(m,L[q-1]+l*t,lo)
     return la,lo
-B=np.fromfile(HIER+'/baum.bin','<u2').reshape(-1,3)/[50,50,100]
+B=np.fromfile(HIER+'/baum.bin','<u2').reshape(-1,3)/[20,20,100]
 def fein(x,z,zelle): # Schneerelief in Metern
     la,lo=lage(x,z); ka=fb(lo*.55,la*.2,3,2)*.16; a=np.abs(la)+ka; weg=1-np.clip((a-1.75)/.5,0,1); weg=weg*weg*(3-2*weg); band=lambda l:np.clip(1.6-zelle/l*4,0,1)
     d=fb(x*.16,z*.16,3,0)*.17+fb(x*.9,z*.9,3,1)*.045*band(.5)+fb(x*5,z*5,3,3)*.010*band(.12)
@@ -64,43 +65,43 @@ for m in bpy.data.materials:
         q=e.links[0].from_socket; hs=n.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.78; hs.inputs['Value'].default_value=.62; l.new(q,hs.inputs['Color']); ge=n.new('ShaderNodeNewGeometry'); sx=n.new('ShaderNodeSeparateXYZ'); l.new(ge.outputs['Normal'],sx.inputs[0]); te=n.new('ShaderNodeTexNoise'); te.inputs['Scale'].default_value=2.2; tc=n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'],te.inputs['Vector'])
         ma=n.new('ShaderNodeMath'); ma.operation='MULTIPLY_ADD'; ma.inputs[1].default_value=1.; l.new(sx.outputs[2],ma.inputs[0]); l.new(te.outputs[0],ma.inputs[2]); mr=n.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=.95; mr.inputs['From Max'].default_value=1.45; mr.inputs['To Max'].default_value=.55; l.new(ma.outputs[0],mr.inputs['Value']); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; l.new(mr.outputs[0],mx.inputs['Factor']); l.new(hs.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(.86,.89,.93,1); l.new(mx.outputs[2],e)
 # --- Kamera
-FPS=24; DAU=g('dauer',32.); NF=int(DAU*FPS); S0,S1=96.,356.; tt=np.arange(-60,NF+60)/FPS
-ro=np.clip(tt,0,DAU); ra_=1.6; v_=(S1-S0)/(DAU-ra_); sv=np.where(ro<ra_,v_*ro*ro/2/ra_,np.where(ro>DAU-ra_,S1-S0-v_*(DAU-ro)**2/2/ra_,v_*(ro-ra_/2)))+S0
+FPS=24; S0,S1=34.,2505.; ss=np.arange(S0,S1+.5,1.); hs_=nd.gaussian_filter1d(hm(*np.array([auf(a) for a in ss]).T),18); ge=np.clip(-np.gradient(hs_),0,.13); vv=nd.gaussian_filter1d(10.5+ge/.13*7.,45,mode='nearest'); vv*=np.clip(.28+(ss-S0)/26,0,1)*np.clip(.22+(S1-ss)/34,0,1); tz=np.r_[0,np.cumsum(1/((vv[1:]+vv[:-1])/2))]; DAU=tz[-1]; NF=int(DAU*FPS); tt=np.arange(-60,NF+60)/FPS; sv=np.interp(tt,tz,ss)
 KP=np.array([auf(a) for a in sv]); ZP=np.array([auf(a+13) for a in sv]); KP=np.stack([nd.gaussian_filter1d(KP[:,i],9,mode='nearest') for i in(0,1)],1); ZP=np.stack([nd.gaussian_filter1d(ZP[:,i],14,mode='nearest') for i in(0,1)],1)
 KH=nd.gaussian_filter1d(hm(KP[:,0],KP[:,1]),12,mode='nearest')+1.45; ZH=nd.gaussian_filter1d(hm(ZP[:,0],ZP[:,1]),20,mode='nearest')+1.25
-f0,f1=g('f0',0),g('f1',NF-1); s=float(sv[60+(f0+f1)//2]); ca_,ce_=float(sv[60+f0]),float(sv[60+f1]); print('Strecke',ca_,ce_,'von',NF)
+f0,f1=g('f0',0),min(g('f1',NF-1),NF-1); s=float(sv[60+(f0+f1)//2]); ca_,ce_=float(sv[60+f0]),float(sv[60+f1]); print('Strecke',round(ca_),round(ce_),'von',NF,'Dauer',round(DAU)); SEG=[q for q in range(1,len(P)) if L[q]>ca_-60 and L[q-1]<ce_+130]
 x0,z0=auf(s); a0,a1=auf(s-3),auf(s+9); rich=math.atan2(a1[1]-a0[1],a1[0]-a0[0]); yaw=rich+g('yaw',0.)
 # --- Gelände: Kreisgitter um die Kamera, dann 1 m, dann Ferne
 fk=g('fein',1.)
-sl=np.arange(ca_-1,ce_+26,.022*fk); ll=np.arange(-2.7,2.71,.0125*fk); SL,LL=np.meshgrid(sl,ll,indexing='ij'); pp=np.stack([np.interp(sl,L,P[:,i]) for i in(0,1)],1); pp=np.stack([nd.gaussian_filter1d(pp[:,i],30/fk,mode='nearest') for i in(0,1)],1); tg=np.gradient(pp,axis=0); tg/=np.hypot(*tg.T)[:,None]; X=pp[:,0,None]-tg[:,1,None]*LL; Z=pp[:,1,None]+tg[:,0,None]*LL
+sl=np.arange(max(ca_-1,1),ce_+24,.024*fk); ll=np.arange(-2.7,2.71,.0125*fk); SL,LL=np.meshgrid(sl,ll,indexing='ij'); pp=np.stack([np.interp(sl,L,P[:,i]) for i in(0,1)],1); pp=np.stack([nd.gaussian_filter1d(pp[:,i],30/fk,mode='nearest') for i in(0,1)],1); tg=np.gradient(pp,axis=0); tg/=np.hypot(*tg.T)[:,None]; X=pp[:,0,None]-tg[:,1,None]*LL; Z=pp[:,1,None]+tg[:,0,None]*LL
 H=hm(X,Z)+fein(X,Z,np.full(X.shape,.0135*fk))+.004; netz('weg',X,-Z,H,ms); print('Weg',X.shape,round(time.time()-t0),flush=True)
-bp=np.array([auf(a) for a in np.arange(ca_-4,ce_+75,2.)]); b0,b1=bp.min(0)-13,bp.max(0)+13; zb=max(.08*fk,math.sqrt(np.prod(b1-b0)/1.4e6)); X,Z=np.meshgrid(np.arange(b0[0],b1[0],zb),np.arange(b0[1],b1[1],zb)); la_,lo_=lage(X,Z); H=hm(X,Z)+fein(X,Z,np.full(X.shape,zb)); H-=np.where((np.abs(la_)<2.5)&(lo_>ca_-.6)&(lo_<ce_+25.5),.09,0); netz('rand',X,-Z,H,ms); print('Rand',X.shape,round(zb,3),round(time.time()-t0),flush=True)
-i=np.arange(0,N,1.5); X,Z=np.meshgrid(i,i); inn=(X>b0[0]+2)&(X<b1[0]-2)&(Z>b0[1]+2)&(Z<b1[1]-2); H=hm(X,Z)+fein(X,Z,np.full(X.shape,1.5))-np.where(inn,1.5,0); netz('mitte',X,-Z,H,ms)
-X,Z=np.meshgrid(FX+np.arange(FN)*FS,FZ+np.arange(FN)*FS); H=hf(X,Z)-np.where((X>40)&(Z>40)&(X<1160)&(Z<1160),25,0)-np.where((X>0)&(Z>0)&(X<1199)&(Z<1199),.6,0)
+bp=np.array([auf(a) for a in np.arange(max(0,ca_-4),min(2575,ce_+75),2.)]); b0,b1=bp.min(0)-13,bp.max(0)+13; zb=max(.08*fk,math.sqrt(np.prod(b1-b0)/1.4e6)); X,Z=np.meshgrid(np.arange(b0[0],b1[0],zb),np.arange(b0[1],b1[1],zb)); la_,lo_=lage(X,Z); H=hm(X,Z)+fein(X,Z,np.full(X.shape,zb)); H-=np.where((np.abs(la_)<2.5)&(lo_>ca_-.6)&(lo_<ce_+25.5),.09,0); netz('rand',X,-Z,H,ms); print('Rand',X.shape,round(zb,3),round(time.time()-t0),flush=True)
+X,Z=np.meshgrid(np.arange(0,NX,2.),np.arange(0,NZ,2.)); inn=(X>b0[0]+2)&(X<b1[0]-2)&(Z>b0[1]+2)&(Z<b1[1]-2); H=hm(X,Z)+fb(X*.16,Z*.16,3,0)*.17-np.where(inn,1.5,0); netz('mitte',X,-Z,H,ms)
+X,Z=np.meshgrid(FX+np.arange(0,(FN-1)*FS+1,11.),FZ+np.arange(0,(FN-1)*FS+1,11.)); H=mc(HF,(X-FX)/FS,(Z-FZ)/FS,3)+fb(X*.012,Z*.012,4,1)*1.6-np.where((X>40)&(Z>40)&(X<NX-40)&(Z<NZ-40),25,0)-np.where((X>0)&(Z>0)&(X<NX-1)&(Z<NZ-1),.6,0)
 # Ferne: Schnee, Fels an Steilhängen
 mf=bpy.data.materials.new('ferne'); schneestoff(mf,.02,False); n=mf.node_tree.nodes; l=mf.node_tree.links; b=[q for q in n if q.type=='BSDF_PRINCIPLED'][0]; ge=n.new('ShaderNodeNewGeometry'); sx=n.new('ShaderNodeSeparateXYZ'); l.new(ge.outputs['True Normal'],sx.inputs[0]); tx=n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value=.02; tx.inputs['Detail'].default_value=9; tc=n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'],tx.inputs['Vector']); ad=n.new('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=.5; l.new(tx.outputs[0],ad.inputs[0]); l.new(sx.outputs[2],ad.inputs[2]); mr=n.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=.80; mr.inputs['From Max'].default_value=.95; l.new(ad.outputs[0],mr.inputs['Value']); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; l.new(mr.outputs[0],mx.inputs['Factor']); mx.inputs[6].default_value=(.16,.15,.145,1); mx.inputs[7].default_value=(.90,.925,.955,1); l.new(mx.outputs[2],b.inputs['Base Color'])
 netz('ferne',X,-Z,H,mf)
 # --- Bäume als Instanzen
-rb=np.random.default_rng(2); wp=np.array([auf(a) for a in np.arange(80,500,.5)]); dd=np.hypot(B[:,0,None]-wp[None,:,0],B[:,1,None]-wp[None,:,1]); im_=dd.argmin(1); dm=dd.min(1); soll=np.minimum(.13*B[:,2]*.95,2.7)+1.15; w_=dm<soll; ri=(B[w_,:2]-wp[im_[w_]])/np.maximum(dm[w_],.05)[:,None]; B[w_,:2]=wp[im_[w_]]+ri*soll[w_,None]; print('gerückt',int(w_.sum()),'höchstens',round(float((soll-dm)[w_].max()),1),'m')
+rb=np.random.default_rng(2); wp=np.array([auf(a) for a in np.arange(0,2578,.5)]); from scipy.spatial import cKDTree as KD; dm,im_=KD(wp).query(B[:,:2]); soll=np.minimum(.13*B[:,2]*.95,2.7)+1.15; w_=dm<soll; ri=(B[w_,:2]-wp[im_[w_]])/np.maximum(dm[w_],.05)[:,None]; B[w_,:2]=wp[im_[w_]]+ri*soll[w_,None]; print('gerückt',int(w_.sum()),'höchstens',round(float((soll-dm)[w_].max()),1),'m')
 near=np.hypot(B[:,0]-x0,B[:,1]-z0)
-M=g('fern',42000); e=np.sqrt(rb.random(M*7))*3300; a=rb.random(M*7)*6.2832; fx,fz=700+np.cos(a)*e,500+np.sin(a)*e; ok=~((fx>-4)&(fz>-4)&(fx<1204)&(fz<1204)); fx,fz=fx[ok],fz[ok]; u=((fx-FX)/7.5).round().astype(int); v=((fz-FZ)/7.5).round().astype(int); ok=(u>=0)&(v>=0)&(u<1280)&(v<1280); fx,fz,u,v=fx[ok],fz[ok],u[ok],v[ok]; ok=WA[v,u,0]>.5; fx,fz=fx[ok][:M],fz[ok][:M]
+M=g('fern',70000); e=np.sqrt(rb.random(M*9))*4300; a=rb.random(M*9)*6.2832; fx,fz=1500+np.cos(a)*e,550+np.sin(a)*e; ok=~((fx>-4)&(fz>-4)&(fx<NX+4)&(fz<NZ+4)); fx,fz=fx[ok],fz[ok]; u=((fx-FX)/7.5).round().astype(int); v=((fz-FZ)/7.5).round().astype(int); ok=(u>=0)&(v>=0)&(u<1280)&(v<1280); fx,fz,u,v=fx[ok],fz[ok],u[ok],v[ok]; ok=WA[v,u,0]>.5; fx,fz=fx[ok][:M],fz[ok][:M]
 alle=np.r_[B,np.c_[fx,fz,16+rb.random(len(fx))*14]]; d=np.r_[near,np.full(len(fx),9e3)]; y=hm(alle[:,0],alle[:,1]); hoehe=alle[:,2]; typ=np.where(hoehe>11,rb.integers(0,3,len(alle)),3+rb.integers(0,3,len(alle))); typ=np.where((hoehe>24)&(typ!=0)&(rb.random(len(alle))<.6),0,typ)
 from scipy.spatial import cKDTree
 nb=cKDTree(alle[:,:2]); za=np.array([len(q) for q in nb.query_ball_point(alle[:len(B),:2],7.)]); frei=za<=5; print('Nachbarn',np.percentile(za,[5,20,50,80])); typ[:len(B)]=np.where(frei&(hoehe[:len(B)]<19),3+rb.integers(0,2,len(B)),typ[:len(B)]); print('freistehend',int(frei.sum()))
-NM=['fir_tree_01_a','fir_tree_01_b','fir_tree_01_c','fir_sapling_medium_a','fir_sapling_medium_b','fir_sapling_medium_c']; nah=(d<9e3) if g('lod',1.)>0 else d<0
-def streu(k,lod):
-    w=(typ==k)&(nah if lod==0 else ~nah); n_=int(w.sum()); 
+NM=['fir_tree_01_a','fir_tree_01_b','fir_tree_01_c','fir_sapling_medium_a','fir_sapling_medium_b','fir_sapling_medium_c']; nah=np.r_[dm<g('lod',48.),np.zeros(len(fx),bool)]; zweit=rb.random(len(alle))<.5; kipp=rb.normal(0,.022,(len(alle),2)); dreh=rb.random(len(alle))*6.283; breit=np.clip(rb.normal(1,.11,len(alle)),.78,1.28)
+def streu(k,lod,zw):
+    w=(typ==k)&(nah if lod==0 else ~nah)&(zweit==zw); n_=int(w.sum()); 
     if not n_: return
-    me=bpy.data.meshes.new(f'p{k}{lod}'); me.vertices.add(n_); me.vertices.foreach_set('co',np.c_[alle[w,0],-alle[w,1],y[w]-.25].astype(np.float32).ravel()); o=bpy.data.objects.new(me.name,me); S.collection.objects.link(o); ob=bpy.data.objects[NM[k]+f'_LOD{lod}']; sn=bpy.data.objects[NM[k]+('_schnee' if lod==0 else '_schnee1')]; hz=ob.dimensions.z or 1
-    a=me.attributes.new('sk','FLOAT','POINT'); a.data.foreach_set('value',(hoehe[w]/hz*(1 if lod==0 else 1)).astype(np.float32)); a=me.attributes.new('dr','FLOAT','POINT'); a.data.foreach_set('value',(rb.random(n_)*6.283).astype(np.float32))
+    me=bpy.data.meshes.new(f'p{k}{lod}{int(zw)}'); me.vertices.add(n_); me.vertices.foreach_set('co',np.c_[alle[w,0],-alle[w,1],y[w]-.25].astype(np.float32).ravel()); o=bpy.data.objects.new(me.name,me); S.collection.objects.link(o); ob=bpy.data.objects[NM[k]+f'_LOD{lod}']; sn=bpy.data.objects[NM[k]+('_schnee' if lod==0 else '_schnee1')+('B' if zw else '')]; hz=ob.dimensions.z or 1
+    q=(hoehe[w]/hz).astype(np.float32); a=me.attributes.new('sk','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',np.c_[q*breit[w],q*breit[w],q].astype(np.float32).ravel()); a=me.attributes.new('dr','FLOAT_VECTOR','POINT'); a.data.foreach_set('vector',np.c_[kipp[w],dreh[w]].astype(np.float32).ravel())
     t=bpy.data.node_groups.new('streu'+me.name,'GeometryNodeTree'); t.interface.new_socket('Geometry',in_out='INPUT',socket_type='NodeSocketGeometry'); t.interface.new_socket('Geometry',in_out='OUTPUT',socket_type='NodeSocketGeometry'); N_=t.nodes.new; gi=N_('NodeGroupInput'); go=N_('NodeGroupOutput'); ip=N_('GeometryNodeInstanceOnPoints'); jo=N_('GeometryNodeJoinGeometry'); mp=N_('GeometryNodeMeshToPoints'); t.links.new(gi.outputs[0],mp.inputs[0])
     for q in(ob,sn): oi=N_('GeometryNodeObjectInfo'); oi.inputs['Object'].default_value=q; t.links.new(oi.outputs['Geometry'],jo.inputs[0])
     gi_=N_('GeometryNodeGeometryToInstance'); t.links.new(jo.outputs[0],gi_.inputs[0]); t.links.new(mp.outputs[0],ip.inputs['Points']); t.links.new(gi_.outputs[0],ip.inputs['Instance'])
     na=[N_('GeometryNodeInputNamedAttribute') for _ in range(2)]
-    for q,nm in zip(na,('sk','dr')): q.data_type='FLOAT'; q.inputs['Name'].default_value=nm
-    t.links.new(na[0].outputs['Attribute'],ip.inputs['Scale']); cx=N_('ShaderNodeCombineXYZ'); t.links.new(na[1].outputs['Attribute'],cx.inputs[2]); t.links.new(cx.outputs[0],ip.inputs['Rotation']); t.links.new(ip.outputs[0],go.inputs[0]); mo=o.modifiers.new('s','NODES'); mo.node_group=t; print(NM[k],lod,n_,flush=True)
+    for q,nm in zip(na,('sk','dr')): q.data_type='FLOAT_VECTOR'; q.inputs['Name'].default_value=nm
+    t.links.new(na[0].outputs['Attribute'],ip.inputs['Scale']); er=N_('FunctionNodeEulerToRotation'); t.links.new(na[1].outputs['Attribute'],er.inputs[0]); t.links.new(er.outputs[0],ip.inputs['Rotation']); t.links.new(ip.outputs[0],go.inputs[0]); mo=o.modifiers.new('s','NODES'); mo.node_group=t; print(NM[k],lod,n_,flush=True)
 for k in range(6):
-    for lod in(0,1): streu(k,lod)
+    for lod in(0,1):
+        for zw in(False,True): streu(k,lod,zw)
 # Ungenutztes weg
 benutzt={m.node_group for o in S.collection.objects for m in o.modifiers}; halt={q.inputs['Object'].default_value for t in benutzt if t for q in t.nodes if q.type=='OBJECT_INFO'}
 for o in list(bpy.data.objects):
@@ -110,7 +111,7 @@ S.render.threads_mode='FIXED'; S.render.threads=os.cpu_count()
 # --- Häuser: Maße aus OSM und Oberflächenmodell, Gestaltung frei
 def stoff(n_,f,r_=.8):
     m=bpy.data.materials.new(n_); m.use_nodes=True; b=[q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'][0]; b.inputs['Base Color'].default_value=(*f,1); b.inputs['Roughness'].default_value=r_; return m
-holz=stoff('holz',(.085,.045,.025)); putz=stoff('putz',(.62,.58,.50)); glas=stoff('glas',(.02,.025,.03),.08); rahmen=stoff('rahmen',(.7,.68,.62)); MM=[holz,putz,glas,rahmen,ms]
+holz=stoff('holz',(.030,.019,.013)); putz=stoff('putz',(.62,.58,.50)); glas=stoff('glas',(.02,.025,.03),.08); rahmen=stoff('rahmen',(.7,.68,.62)); laden=stoff('laden',(.018,.06,.035)); MM=[holz,putz,glas,rahmen,ms,laden]
 n=holz.node_tree.nodes; l=holz.node_tree.links; b=[q for q in n if q.type=='BSDF_PRINCIPLED'][0]; tc=n.new('ShaderNodeTexCoord'); wv=n.new('ShaderNodeTexWave'); wv.bands_direction='Z'; wv.inputs['Scale'].default_value=1.9; wv.inputs['Distortion'].default_value=.4; l.new(tc.outputs['Object'],wv.inputs['Vector']); bu=n.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.03; l.new(wv.outputs[1],bu.inputs['Height']); l.new(bu.outputs[0],b.inputs['Normal'])
 V=[];F=[];FM=[]
 def eck(Q,m): i=len(V); V.extend(Q); F.append(tuple(range(i,i+len(Q)))); FM.append(m)
@@ -124,6 +125,9 @@ for cx,cz,a,l_,b_,tr,fi,gr in W['haus']:
                 if h+1.2>t-.2: continue
                 u=(q+.5)/k_
                 for br_,ho,da,m in((.62,.72,.03,3),(.5,.6,.05,2)):
+                    if m==3:
+                        for vz in(-1,1):
+                            c2=(i0+(i1-i0)*u+nx*.04+(i1-i0)/w_*vz*1.0,j0+(j1-j0)*u+nj*.04+(j1-j0)/w_*vz*1.0); d2=((i1-i0)/w_*.34,(j1-j0)/w_*.34); eck([O(c2[0]-d2[0],c2[1]-d2[1],h+.6-ho),O(c2[0]+d2[0],c2[1]+d2[1],h+.6-ho),O(c2[0]+d2[0],c2[1]+d2[1],h+.6+ho),O(c2[0]-d2[0],c2[1]-d2[1],h+.6+ho)],5)
                     c_=(i0+(i1-i0)*u+nx*da,j0+(j1-j0)*u+nj*da); d_=((i1-i0)/w_*br_,(j1-j0)/w_*br_); eck([O(c_[0]-d_[0],c_[1]-d_[1],h+.6-ho),O(c_[0]+d_[0],c_[1]+d_[1],h+.6-ho),O(c_[0]+d_[0],c_[1]+d_[1],h+.6+ho),O(c_[0]-d_[0],c_[1]-d_[1],h+.6+ho)],m)
     for e_ in(-1,1): eck([O(e_*X_,-Z_,t),O(e_*X_,Z_,t),O(e_*X_,0,f_)],0)
     u=1.; k_=(f_-t)/Z_; yu=t-k_*u
