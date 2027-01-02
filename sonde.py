@@ -10,5 +10,11 @@ for k in('fir_tree_01','fir_sapling_medium'):
         if 'disp' not in p: hol(w['url'],f'ph/{k}/{p}')
 print('LIVE Kerne',os.cpu_count(),os.popen('free -g|sed -n 2p').read().strip(),flush=True)
 a=subprocess.run([PY,'baeume.py'],capture_output=True,text=True); print('LIVE',a.stdout.count('Schnee'),a.stderr[-200:].replace('\n',' '),flush=True)
-for i,z in enumerate(AUF):
-    t=time.time(); a=subprocess.run([PY,'szene.py']+z.split()+[f'out=../b{i}.png'],capture_output=True,text=True); subprocess.run([PY,'-c',f"from PIL import Image;Image.open('../b{i}.png').convert('RGB').save('../daten/b{i}.jpg',quality=93)"]); print('LIVE',i,z,round(time.time()-t),'s',a.returncode,[q[-150:] for q in a.stdout.split('\n') if 'bereit' in q or 'FERTIG' in q or 'rror' in q][-3:],a.stderr[-150:].replace('\n',' ') if a.returncode else '',flush=True)
+z=AUF[0]; P=subprocess.Popen([PY,'film.py']+z.split()+['out=../bilder'],stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+for q in P.stdout:
+    if any(x in q for x in('BILD','Strecke','Weg','Rand','ger','rror','line ','ABBR','Killed')): print('LIVE',q.strip()[:220],flush=True)
+print('LIVE Ende',P.wait(),len(glob.glob('../bilder/*.jpg')))
+if 'einzeln=1' in z: subprocess.run('cp ../bilder/*.jpg ../daten/',shell=True)
+else:
+    subprocess.run('uv pip install -q --python ../v/bin/python imageio-ffmpeg',shell=True); FF=subprocess.check_output([PY,'-c','import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())'],text=True).strip(); n0=min(int(os.path.basename(f)[1:5]) for f in glob.glob('../bilder/*.jpg'))
+    subprocess.run([FF,'-y','-loglevel','error','-framerate','24','-start_number',str(n0),'-i','../bilder/f%04d.jpg','-c:v','libx264','-crf','12','-preset','slow','-pix_fmt','yuv420p',f'../daten/t{n0:04d}.mp4']); print('LIVE',os.popen('ls -la ../daten').read().replace(chr(10),' | '))
