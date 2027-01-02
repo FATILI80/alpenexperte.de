@@ -171,4 +171,4 @@ Stand: 19.12.2026. Nur Bilder, die auf der Website eingebunden sind. Wikimedia-B
 | neu/nacht-hang.webp | Eigene Aufnahme – Foto: Fatih Özhan (Verschneiter Hang bei Nacht mit beleuchteter Alm) | Eigenes Werk |
 | neu/nacht-himmel.webp | Eigene Aufnahme – Foto: Fatih Özhan (Sternenhimmel) | Eigenes Werk |
 | karte/*.webp (3D-Karte der Startseite) | Eigene Darstellung; Gelände © Mapterhorn (mapterhorn.com/attribution), Wald, Häuser und Wege © OpenStreetMap-Mitwirkende | ODbL (Kartendaten), eigenes Werk (Bild) |
-| videos/rodelbahn-firstalm.mp4, rodelbahn-film.webp | Eigene Darstellung, mit Blender berechnet; Gelände und Bäume: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, © Mapterhorn, © OpenStreetMap-Mitwirkende; Baummodelle Poly Haven | CC BY 4.0 / ODbL (Daten), CC0 (Modelle), eigenes Werk (Bild) |
+| medien/rodelbahn-firstalm.mp4, rodelbahn-film.webp | Eigene Darstellung, mit Blender berechnet; Gelände und Bäume: Bayerische Vermessungsverwaltung – www.geodaten.bayern.de, © Mapterhorn, © OpenStreetMap-Mitwirkende; Baummodelle Poly Haven | CC BY 4.0 / ODbL (Daten), CC0 (Modelle), eigenes Werk (Bild) |
