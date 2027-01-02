@@ -11,4 +11,4 @@ for k in('fir_tree_01','fir_sapling_medium'):
 print('LIVE Kerne',os.cpu_count(),os.popen('free -g|sed -n 2p').read().strip(),flush=True)
 a=subprocess.run([PY,'baeume.py'],capture_output=True,text=True); print('LIVE',a.stdout.count('Schnee'),a.stderr[-200:].replace('\n',' '),flush=True)
 for i,z in enumerate(AUF):
-    t=time.time(); a=subprocess.run([PY,'szene.py']+z.split()+[f'out=../daten/b{i}.png'],capture_output=True,text=True); print('LIVE',i,z,round(time.time()-t),'s',a.returncode,[q[-150:] for q in a.stdout.split('\n') if 'bereit' in q or 'FERTIG' in q or 'rror' in q][-3:],a.stderr[-150:].replace('\n',' ') if a.returncode else '',flush=True)
+    t=time.time(); a=subprocess.run([PY,'szene.py']+z.split()+[f'out=../b{i}.png'],capture_output=True,text=True); subprocess.run([PY,'-c',f"from PIL import Image;Image.open('../b{i}.png').convert('RGB').save('../daten/b{i}.jpg',quality=93)"]); print('LIVE',i,z,round(time.time()-t),'s',a.returncode,[q[-150:] for q in a.stdout.split('\n') if 'bereit' in q or 'FERTIG' in q or 'rror' in q][-3:],a.stderr[-150:].replace('\n',' ') if a.returncode else '',flush=True)

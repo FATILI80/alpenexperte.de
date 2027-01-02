@@ -35,7 +35,7 @@ def fein(x,z,zelle): # Schneerelief in Metern
     for j,(c,sw,ph,ri_) in enumerate(((.25,.70,0,1),(-1.05,.64,.3,-1),(1.38,.76,.1,1),(-.45,.69,.55,1))): # Fußspuren
         q=lo/sw+ph; n=np.floor(q); hh=lambda k:np.modf(np.abs(np.sin(n*12.9898+k*78.233+j*37.7)*43758.5453))[0]; da=hh(1)>.12
         se=np.where(n%2==0,.10,-.10)+(hh(2)-.5)*.09+c+.3*no(n*.05,np.full_like(n,j*7.),3); u=(la-se)*ri_; v=((q-n)-.5)*sw+(hh(3)-.5)*.06; dr=np.where(n%2==0,.16,-.16)+(hh(4)-.5)*.2; u,v=u*np.cos(dr)-v*np.sin(dr),u*np.sin(dr)+v*np.cos(dr); v*=ri_
-        br=np.where(v>.0,.052,.041)*(1-.25*np.clip(v/.15,-1,1)**2); e=np.maximum(np.abs(u)/br,np.abs(v)/.152); f=1/(1+np.exp((e-1)*15)); pr=.5+.5*np.sign(np.sin(v*2*math.pi/.034)); ti=(.020+.022*hh(5))
+        br=np.where(v>.0,.052,.041)*(1-.25*np.clip(v/.15,-1,1)**2); e=(np.abs(u/br)**3.2+np.abs(v/.152)**3.2)**(1/3.2); f=1/(1+np.exp((e-1)*15)); pr=.5+.5*np.sign(np.sin(v*2*math.pi/.034)); ti=(.014+.018*hh(5))
         w-=da*band(.05)*(f*(ti+.006*pr*band(.02))-.35*ti*np.exp(-((e-1.28)/.16)**2))
     return d*(1-weg)+w*weg-.03*weg
 def netz(name,X,Y,Z,mat,zu=False):
@@ -61,11 +61,11 @@ for m in bpy.data.materials:
 # --- Kamera
 s=g('s',200.); x0,z0=auf(s); a0,a1=auf(s-3),auf(s+9); rich=math.atan2(a1[1]-a0[1],a1[0]-a0[0]); yaw=rich+g('yaw',0.)
 # --- Gelände: Kreisgitter um die Kamera, dann 1 m, dann Ferne
-nw=g('nw',2600); rr=[.25]; 
+nw=g('nw',2600); rr=[.03,.06,.1,.15,.2,.25]; 
 while rr[-1]<95: rr.append(rr[-1]*(1+2*math.pi/nw*1.35))
 rr=np.array(rr); w=np.linspace(0,2*math.pi,nw,endpoint=False); R_,W_=np.meshgrid(rr,w,indexing='ij'); X=x0+R_*np.cos(W_); Z=z0+R_*np.sin(W_); ze=R_*2*math.pi/nw; H=hm(X,Z,1); H=mc(nd.spline_filter(HN,3) if False else HN,X,Z,1); H=H+fein(X,Z,ze); netz('boden',X,-Z,H,ms,True); print('Kreis',X.shape,round(time.time()-t0),flush=True)
 i=np.arange(0,N,1.5); X,Z=np.meshgrid(i,i); d=np.hypot(X-x0,Z-z0); H=hm(X,Z)+fein(X,Z,np.full(X.shape,1.5))-np.where(d<92,1.5,0); netz('mitte',X,-Z,H,ms)
-X,Z=np.meshgrid(FX+np.arange(FN)*FS,FZ+np.arange(FN)*FS); H=hf(X,Z)-np.where((X>5)&(Z>5)&(X<1195)&(Z<1195),40,0)
+X,Z=np.meshgrid(FX+np.arange(FN)*FS,FZ+np.arange(FN)*FS); H=hf(X,Z)-np.where((X>40)&(Z>40)&(X<1160)&(Z<1160),25,0)-np.where((X>0)&(Z>0)&(X<1199)&(Z<1199),.6,0)
 # Ferne: Schnee, Fels an Steilhängen
 mf=bpy.data.materials.new('ferne'); schneestoff(mf,.02,False); n=mf.node_tree.nodes; l=mf.node_tree.links; b=[q for q in n if q.type=='BSDF_PRINCIPLED'][0]; ge=n.new('ShaderNodeNewGeometry'); sx=n.new('ShaderNodeSeparateXYZ'); l.new(ge.outputs['True Normal'],sx.inputs[0]); tx=n.new('ShaderNodeTexNoise'); tx.inputs['Scale'].default_value=.02; tx.inputs['Detail'].default_value=9; tc=n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'],tx.inputs['Vector']); ad=n.new('ShaderNodeMath'); ad.operation='MULTIPLY_ADD'; ad.inputs[1].default_value=.5; l.new(tx.outputs[0],ad.inputs[0]); l.new(sx.outputs[2],ad.inputs[2]); mr=n.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=.80; mr.inputs['From Max'].default_value=.95; l.new(ad.outputs[0],mr.inputs['Value']); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; l.new(mr.outputs[0],mx.inputs['Factor']); mx.inputs[6].default_value=(.16,.15,.145,1); mx.inputs[7].default_value=(.90,.925,.955,1); l.new(mx.outputs[2],b.inputs['Base Color'])
 netz('ferne',X,-Z,H,mf)
@@ -74,7 +74,7 @@ rb=np.random.default_rng(2); near=np.hypot(B[:,0]-x0,B[:,1]-z0)
 M=g('fern',42000); e=np.sqrt(rb.random(M*7))*3300; a=rb.random(M*7)*6.2832; fx,fz=700+np.cos(a)*e,500+np.sin(a)*e; ok=~((fx>-4)&(fz>-4)&(fx<1204)&(fz<1204)); fx,fz=fx[ok],fz[ok]; u=((fx-FX)/7.5).round().astype(int); v=((fz-FZ)/7.5).round().astype(int); ok=(u>=0)&(v>=0)&(u<1280)&(v<1280); fx,fz,u,v=fx[ok],fz[ok],u[ok],v[ok]; ok=WA[v,u,0]>.5; fx,fz=fx[ok][:M],fz[ok][:M]
 alle=np.r_[B,np.c_[fx,fz,16+rb.random(len(fx))*14]]; d=np.r_[near,np.full(len(fx),9e3)]; y=hm(alle[:,0],alle[:,1]); hoehe=alle[:,2]; typ=np.where(hoehe>11,rb.integers(0,3,len(alle)),3+rb.integers(0,3,len(alle))); typ=np.where((hoehe>24)&(typ!=0)&(rb.random(len(alle))<.6),0,typ)
 from scipy.spatial import cKDTree
-nb=cKDTree(alle[:,:2]); frei=np.array([len(q) for q in nb.query_ball_point(alle[:len(B),:2],8.)])<9; typ[:len(B)]=np.where(frei&(hoehe[:len(B)]<26),3+rb.integers(0,2,len(B)),typ[:len(B)]); print('freistehend',int(frei.sum()))
+nb=cKDTree(alle[:,:2]); za=np.array([len(q) for q in nb.query_ball_point(alle[:len(B),:2],7.)]); frei=za<=5; print('Nachbarn',np.percentile(za,[5,20,50,80])); typ[:len(B)]=np.where(frei&(hoehe[:len(B)]<19),3+rb.integers(0,2,len(B)),typ[:len(B)]); print('freistehend',int(frei.sum()))
 NM=['fir_tree_01_a','fir_tree_01_b','fir_tree_01_c','fir_sapling_medium_a','fir_sapling_medium_b','fir_sapling_medium_c']; nah=d<g('lod',38.)
 def streu(k,lod):
     w=(typ==k)&(nah if lod==0 else ~nah); n_=int(w.sum()); 
@@ -95,6 +95,32 @@ for o in list(bpy.data.objects):
     if o.users_collection==() and o not in halt: bpy.data.objects.remove(o)
 bpy.data.orphans_purge(do_recursive=True)
 S.render.threads_mode='FIXED'; S.render.threads=os.cpu_count()
+# --- Häuser: Maße aus OSM und Oberflächenmodell, Gestaltung frei
+def stoff(n_,f,r_=.8):
+    m=bpy.data.materials.new(n_); m.use_nodes=True; b=[q for q in m.node_tree.nodes if q.type=='BSDF_PRINCIPLED'][0]; b.inputs['Base Color'].default_value=(*f,1); b.inputs['Roughness'].default_value=r_; return m
+holz=stoff('holz',(.085,.045,.025)); putz=stoff('putz',(.62,.58,.50)); glas=stoff('glas',(.02,.025,.03),.08); rahmen=stoff('rahmen',(.7,.68,.62)); MM=[holz,putz,glas,rahmen,ms]
+n=holz.node_tree.nodes; l=holz.node_tree.links; b=[q for q in n if q.type=='BSDF_PRINCIPLED'][0]; tc=n.new('ShaderNodeTexCoord'); wv=n.new('ShaderNodeTexWave'); wv.bands_direction='Z'; wv.inputs['Scale'].default_value=1.9; wv.inputs['Distortion'].default_value=.4; l.new(tc.outputs['Object'],wv.inputs['Vector']); bu=n.new('ShaderNodeBump'); bu.inputs['Distance'].default_value=.03; l.new(wv.outputs[1],bu.inputs['Height']); l.new(bu.outputs[0],b.inputs['Normal'])
+V=[];F=[];FM=[]
+def eck(Q,m): i=len(V); V.extend(Q); F.append(tuple(range(i,i+len(Q)))); FM.append(m)
+for cx,cz,a,l_,b_,tr,fi,gr in W['haus']:
+    ca,sa=math.cos(a),math.sin(a); y=float(hm(np.array([cx]),np.array([cz]))[0])-.4; O=lambda i,j,h:(cx+ca*i-sa*j,-(cz+sa*i+ca*j),y+h); X_,Z_=l_/2,b_/2; t=tr+.4; f_=fi+.4; so=2.9 if l_>17 else 0
+    for (i0,j0,i1,j1) in((-X_,-Z_,X_,-Z_),(X_,-Z_,X_,Z_),(X_,Z_,-X_,Z_),(-X_,Z_,-X_,-Z_)):
+        for h0,h1,m in([(0,so,1),(so,t,0)] if so and t>so+1 else [(0,t,0)]): eck([O(i0,j0,h0),O(i1,j1,h0),O(i1,j1,h1),O(i0,j0,h1)],m)
+        w_=math.hypot(i1-i0,j1-j0); nx,nj=(j1-j0)/w_,-(i1-i0)/w_; k_=int(w_/3.2)
+        for q in range(k_):
+            for h in([1.25,4.0] if so and t>5 else [1.3]):
+                if h+1.2>t-.2: continue
+                u=(q+.5)/k_
+                for br_,ho,da,m in((.62,.72,.03,3),(.5,.6,.05,2)):
+                    c_=(i0+(i1-i0)*u+nx*da,j0+(j1-j0)*u+nj*da); d_=((i1-i0)/w_*br_,(j1-j0)/w_*br_); eck([O(c_[0]-d_[0],c_[1]-d_[1],h+.6-ho),O(c_[0]+d_[0],c_[1]+d_[1],h+.6-ho),O(c_[0]+d_[0],c_[1]+d_[1],h+.6+ho),O(c_[0]-d_[0],c_[1]-d_[1],h+.6+ho)],m)
+    for e_ in(-1,1): eck([O(e_*X_,-Z_,t),O(e_*X_,Z_,t),O(e_*X_,0,f_)],0)
+    u=1.; k_=(f_-t)/Z_; yu=t-k_*u
+    for h,m in((.02,0),(.5,4)): 
+        for e_ in(-1,1): eck([O(-X_-u,e_*(Z_+u),yu+h),O(X_+u,e_*(Z_+u),yu+h),O(X_+u,0,f_+h),O(-X_-u,0,f_+h)],m)
+    for e_ in(-1,1):
+        eck([O(-X_-u,e_*(Z_+u),yu),O(X_+u,e_*(Z_+u),yu),O(X_+u,e_*(Z_+u),yu+.5),O(-X_-u,e_*(Z_+u),yu+.5)],4)
+        for g_ in(-1,1): eck([O(g_*(X_+u),e_*(Z_+u),yu),O(g_*(X_+u),0,f_),O(g_*(X_+u),0,f_+.5),O(g_*(X_+u),e_*(Z_+u),yu+.5)],4)
+me=bpy.data.meshes.new('haus'); me.from_pydata(V,[],F); [me.materials.append(m) for m in MM]; me.polygons.foreach_set('material_index',FM); S.collection.objects.link(bpy.data.objects.new('haus',me))
 # --- Himmel und Sonne, 2. Januar, MEZ
 st=g('z',12.5); de=math.radians(-22.95); br=math.radians(47.67); hw=(st-12-(15-11.854)/15-.067)*math.pi/12; hh=math.asin(math.sin(br)*math.sin(de)+math.cos(br)*math.cos(de)*math.cos(hw)); az=math.atan2(math.sin(hw),math.cos(hw)*math.sin(br)-math.tan(de)*math.cos(br))+math.pi; print('Sonne',round(math.degrees(hh),1),round(math.degrees(az)))
 wo=bpy.data.worlds.new('himmel'); S.world=wo; wo.use_nodes=True; n=wo.node_tree.nodes; l=wo.node_tree.links; n.clear(); o=n.new('ShaderNodeOutputWorld'); bg=n.new('ShaderNodeBackground'); sk=n.new('ShaderNodeTexSky'); sk.sky_type='MULTIPLE_SCATTERING'; sk.sun_elevation=hh; sk.sun_rotation=az; sk.sun_disc=True; sk.altitude=1375; l.new(sk.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=g('hell',.1); l.new(bg.outputs[0],o.inputs[0])
