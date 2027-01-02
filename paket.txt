@@ -1,5 +1,1 @@
-bpy
-numpy
-scipy
-pillow
-scikit-image
+uv
