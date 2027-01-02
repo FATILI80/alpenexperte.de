@@ -64,7 +64,7 @@ for m in bpy.data.materials:
         q=e.links[0].from_socket; hs=n.new('ShaderNodeHueSaturation'); hs.inputs['Saturation'].default_value=.78; hs.inputs['Value'].default_value=.62; l.new(q,hs.inputs['Color']); ge=n.new('ShaderNodeNewGeometry'); sx=n.new('ShaderNodeSeparateXYZ'); l.new(ge.outputs['Normal'],sx.inputs[0]); te=n.new('ShaderNodeTexNoise'); te.inputs['Scale'].default_value=2.2; tc=n.new('ShaderNodeTexCoord'); l.new(tc.outputs['Object'],te.inputs['Vector'])
         ma=n.new('ShaderNodeMath'); ma.operation='MULTIPLY_ADD'; ma.inputs[1].default_value=1.; l.new(sx.outputs[2],ma.inputs[0]); l.new(te.outputs[0],ma.inputs[2]); mr=n.new('ShaderNodeMapRange'); mr.inputs['From Min'].default_value=.95; mr.inputs['From Max'].default_value=1.45; mr.inputs['To Max'].default_value=.55; l.new(ma.outputs[0],mr.inputs['Value']); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; l.new(mr.outputs[0],mx.inputs['Factor']); l.new(hs.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(.86,.89,.93,1); l.new(mx.outputs[2],e)
 # --- Kamera
-FPS=24; DAU=g('dauer',40.); NF=int(DAU*FPS); S0,S1=96.,416.; tt=np.arange(-60,NF+60)/FPS
+FPS=24; DAU=g('dauer',32.); NF=int(DAU*FPS); S0,S1=96.,356.; tt=np.arange(-60,NF+60)/FPS
 ro=np.clip(tt,0,DAU); ra_=1.6; v_=(S1-S0)/(DAU-ra_); sv=np.where(ro<ra_,v_*ro*ro/2/ra_,np.where(ro>DAU-ra_,S1-S0-v_*(DAU-ro)**2/2/ra_,v_*(ro-ra_/2)))+S0
 KP=np.array([auf(a) for a in sv]); ZP=np.array([auf(a+13) for a in sv]); KP=np.stack([nd.gaussian_filter1d(KP[:,i],9,mode='nearest') for i in(0,1)],1); ZP=np.stack([nd.gaussian_filter1d(ZP[:,i],14,mode='nearest') for i in(0,1)],1)
 KH=nd.gaussian_filter1d(hm(KP[:,0],KP[:,1]),12,mode='nearest')+1.45; ZH=nd.gaussian_filter1d(hm(ZP[:,0],ZP[:,1]),20,mode='nearest')+1.25
