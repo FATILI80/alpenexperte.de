@@ -142,7 +142,7 @@ st=g('z',12.5); de=math.radians(-22.95); br=math.radians(47.67); hw=(st-12-(15-1
 wo=bpy.data.worlds.new('himmel'); S.world=wo; wo.use_nodes=True; n=wo.node_tree.nodes; l=wo.node_tree.links; n.clear(); o=n.new('ShaderNodeOutputWorld'); bg=n.new('ShaderNodeBackground'); sk=n.new('ShaderNodeTexSky'); sk.sky_type='MULTIPLE_SCATTERING'; sk.sun_elevation=hh; sk.sun_rotation=az; sk.sun_disc=True; sk.altitude=1375; l.new(sk.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=g('hell',.1); l.new(bg.outputs[0],o.inputs[0])
 # --- Bild
 c=bpy.data.cameras.new('k'); k=bpy.data.objects.new('k',c); S.collection.objects.link(k); S.camera=k; y0=float(hm(np.array([x0]),np.array([z0]))[0])+1.68; ni=g('nick',0.); v=(math.cos(yaw)*math.cos(ni),-math.sin(yaw)*math.cos(ni),math.sin(ni)); from mathutils import Vector
-c.clip_end=20000; c.clip_start=.05; c.sensor_fit='VERTICAL'; c.angle=math.radians(g('fov',64.)); k.rotation_mode='QUATERNION'; alt=None
+c.clip_end=20000; c.clip_start=g('clip',.05); c.sensor_fit='VERTICAL'; c.angle=math.radians(g('fov',64.)); k.rotation_mode='QUATERNION'; alt=None
 for f in range(f0-1,f1+2):
     a=60+f; p=Vector((KP[a,0],-KP[a,1],KH[a])); z_=Vector((ZP[a,0],-ZP[a,1],ZH[a])); q=(z_-p).to_track_quat('-Z','Y'); 
     if alt and q.dot(alt)<0: q=-q
